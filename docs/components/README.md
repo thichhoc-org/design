@@ -178,6 +178,23 @@ top) clear the safe areas and, below `lg`, the bottom navigation bar
 |---|---|---|---|
 | **[Table](table.md)** | `columns` (`header`, `group`, `value`, `cell` slot, `numeric`, `align`, `width`, `minWidth`, `ellipsis`, `sortable`, `filter`, `fixed`: start · end, `resizable`, `card`: title · field · hidden); `sort` + `multiSort`, `filters`, `search`, `toolbar`; `selection` (`mode`: checkbox · radio, `all`); `expandable`; `rowActions`; `summary`; `page` + `pagination` slot; `layout`: auto · table · cards; `density`; `maxHeight`; `virtual` | hover, selected, focus, sorted, filtered, loading, empty, error | Controlled: the app sorts, filters and pages. Cards below `sm`. Real table semantics, `aria-sort`, roving row focus (↑ ↓ Home End, Space, Enter, → ←). Numbers in the mono face: Be Vietnam Pro has no `tnum`. Flutter `ThTable`; rows are merged semantics nodes. |
 
+## Form (#33)
+
+State: our own on both platforms (decision in
+[architecture.md](../architecture.md#forms)); the visual parts also run under
+react-hook-form and Flutter's `Form` / `FormField`. Inputs plug in through the
+shared field props above plus the value contract (`value` / `onValueChange`,
+Flutter `builder: (context, field)`), so Data entry II needs no change to
+Form. Select, RadioGroup and CheckboxGroup gained `hideLabel` for it.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[Form](form.md)** | `layout`: vertical · horizontal · inline; `requiredMark`: required · optional · hidden; `labelSpan`; `disabled`; `readOnly`; `validateOn`: blur · change · submit; `errorSummary`; `scrollToFirstError`; `initialValues`, `onFinish` (Flutter `onSubmit`) | submitting, summary shown | `useForm()` ↔ `ThFormController`. Submit: `type="submit"` ↔ `controller.submit()`. `th-form`. |
+| **[FormField](form.md#formfield)** | `name`, `label`, `hint`, `extra`, `tooltip`, `required`, `rules`, `dependencies`, `error`, `messages`: control · field | error, validating, disabled, read-only | Web injects props into one input (or a render function); Flutter `builder: (context, field)` or `child:` (layout only). |
+| **Validation** | `Rule` ↔ `ThRule`: `required` (`whitespace`), `type`: email · url · number · integer, `min`, `max`, `pattern`, `validate` (Flutter `validator`, sync or async), `message` | — | Vietnamese messages from the strings table (`form*`). Same rule table tested on both sides. |
+| **[FormList](form.md#formlist)** | `name`, `label`, `min`, `max`, `rules`, `newItem`, `addLabel`, `reorderable`, `rowLabel`; controlled `keys` + `onAdd` / `onRemove` / `onMove` | add, remove, move up / down | Flutter `rowBuilder`. Focus follows the row; changes announced. |
+| **Dependencies** | `dependencies` (re-check); `useWatch(name)` ↔ `ThFormWatch` (show / change) | — | A field that leaves the page stops counting. |
+
 ## Not in this repo
 
 Domain components (gradebook, roll call, attendance, checkout, lesson blocks)
