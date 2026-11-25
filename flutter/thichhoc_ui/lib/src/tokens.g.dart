@@ -1,0 +1,389 @@
+// AUTO-GENERATED from packages/tokens/src/tokens.json by packages/tokens/scripts/build.mjs.
+// Do not edit by hand: change tokens.json and run `pnpm tokens`. Token set 0.1.0.
+// ignore_for_file: lines_longer_than_80_chars, constant_identifier_names
+
+import 'package:flutter/widgets.dart';
+
+/// Token set version.
+const String thTokensVersion = '0.1.0';
+
+/// The daisy logo's own colours. Drawing the mark and large decorative areas only.
+abstract final class ThBrand {
+  /// The logo tile background — sage-teal.
+  static const teal = Color(0xFF4A7D7B);
+  /// The daisy's petals.
+  static const petal = Color(0xFFFBFBF8);
+  /// The gold rim around the daisy's centre.
+  static const gold = Color(0xFFEAA41F);
+  /// The petals' drop shadow.
+  static const shadow = Color(0xFF2F5B59);
+}
+
+/// Semantic UI colours for one scheme. Plain values: lib/src/theme.dart wraps
+/// them in a ThemeExtension, read them with `context.th.colors`.
+@immutable
+class ThColors {
+  const ThColors({
+    required this.paper,
+    required this.paperShade,
+    required this.paperCard,
+    required this.ink,
+    required this.inkSoft,
+    required this.inkFaint,
+    required this.accent,
+    required this.accentStrong,
+    required this.accentSoft,
+    required this.onAccent,
+    required this.leaf,
+    required this.pollen,
+    required this.rule,
+    required this.ruleStrong,
+    required this.success,
+    required this.successSoft,
+    required this.warning,
+    required this.warningSoft,
+    required this.danger,
+    required this.dangerSoft,
+    required this.scrim,
+  });
+
+  /// Page background: petal white with a breath of teal. Never pure #fff for a whole page.
+  final Color paper;
+  /// Tinted surface one step from the page: featured blocks, footers, table headers, input wells.
+  final Color paperShade;
+  /// Raised surfaces: cards, sheets, dialogs, menus.
+  final Color paperCard;
+  /// Headings and strong text.
+  final Color ink;
+  /// Body text.
+  final Color inkSoft;
+  /// Secondary text, captions, placeholders — still AA on every surface.
+  final Color inkFaint;
+  /// Links, primary actions, selected state: the logo teal deepened (light) or lifted (dark) until it passes AA as text.
+  final Color accent;
+  /// Hover / pressed state of a filled accent action.
+  final Color accentStrong;
+  /// Pale accent tint: badges, selected rows, soft buttons. Accent text must stay readable on it.
+  final Color accentSoft;
+  /// Text and icons on a filled accent surface.
+  final Color onAccent;
+  /// The logo's own teal for large areas only (hero panels, the daisy disc). Not a text colour.
+  final Color leaf;
+  /// Daisy-centre yellow. Decoration and the keyboard focus ring only — never text.
+  final Color pollen;
+  /// Hairlines, dividers, card borders.
+  final Color rule;
+  /// Borders that must be seen: text-field outlines, checkbox boxes (WCAG 1.4.11 needs 3:1).
+  final Color ruleStrong;
+  /// Correct answer, completed, paid.
+  final Color success;
+  /// Background of a success banner or badge.
+  final Color successSoft;
+  /// Needs attention but nothing is broken: expiring, pending.
+  final Color warning;
+  /// Background of a warning banner or badge.
+  final Color warningSoft;
+  /// Wrong answer, destructive action, error.
+  final Color danger;
+  /// Background of an error banner or badge.
+  final Color dangerSoft;
+  /// Behind modals and sheets; consumers apply their own opacity (about 45%).
+  final Color scrim;
+
+  static const light = ThColors(
+    paper: Color(0xFFF6F9F8),
+    paperShade: Color(0xFFE6EFEC),
+    paperCard: Color(0xFFFFFFFF),
+    ink: Color(0xFF14302E),
+    inkSoft: Color(0xFF3E5957),
+    inkFaint: Color(0xFF566E6B),
+    accent: Color(0xFF2C6B66),
+    accentStrong: Color(0xFF1F524E),
+    accentSoft: Color(0xFFD5E6E2),
+    onAccent: Color(0xFFFFFFFF),
+    leaf: Color(0xFF4A8A84),
+    pollen: Color(0xFFF2B705),
+    rule: Color(0xFFCFDEDA),
+    ruleStrong: Color(0xFF78928E),
+    success: Color(0xFF2E7D32),
+    successSoft: Color(0xFFE8F5E8),
+    warning: Color(0xFF8A5A00),
+    warningSoft: Color(0xFFFBEEC6),
+    danger: Color(0xFFC0392B),
+    dangerSoft: Color(0xFFFBE9E7),
+    scrim: Color(0xFF0B1A19),
+  );
+  static const dark = ThColors(
+    paper: Color(0xFF0F1D1C),
+    paperShade: Color(0xFF162A28),
+    paperCard: Color(0xFF1B302E),
+    ink: Color(0xFFE8F1EF),
+    inkSoft: Color(0xFFBCCDCA),
+    inkFaint: Color(0xFF91A8A4),
+    accent: Color(0xFF7CBDB5),
+    accentStrong: Color(0xFF9FD0C9),
+    accentSoft: Color(0xFF1F3F3B),
+    onAccent: Color(0xFF0F1D1C),
+    leaf: Color(0xFF4A8A84),
+    pollen: Color(0xFFF2B705),
+    rule: Color(0xFF2B4643),
+    ruleStrong: Color(0xFF5F7F7B),
+    success: Color(0xFF7CCB80),
+    successSoft: Color(0xFF1C3A20),
+    warning: Color(0xFFF2C14E),
+    warningSoft: Color(0xFF3A2F12),
+    danger: Color(0xFFFF8F82),
+    dangerSoft: Color(0xFF3D201D),
+    scrim: Color(0xFF000000),
+  );
+
+  ThColors copyWith({
+    Color? paper,
+    Color? paperShade,
+    Color? paperCard,
+    Color? ink,
+    Color? inkSoft,
+    Color? inkFaint,
+    Color? accent,
+    Color? accentStrong,
+    Color? accentSoft,
+    Color? onAccent,
+    Color? leaf,
+    Color? pollen,
+    Color? rule,
+    Color? ruleStrong,
+    Color? success,
+    Color? successSoft,
+    Color? warning,
+    Color? warningSoft,
+    Color? danger,
+    Color? dangerSoft,
+    Color? scrim,
+  }) {
+    return ThColors(
+      paper: paper ?? this.paper,
+      paperShade: paperShade ?? this.paperShade,
+      paperCard: paperCard ?? this.paperCard,
+      ink: ink ?? this.ink,
+      inkSoft: inkSoft ?? this.inkSoft,
+      inkFaint: inkFaint ?? this.inkFaint,
+      accent: accent ?? this.accent,
+      accentStrong: accentStrong ?? this.accentStrong,
+      accentSoft: accentSoft ?? this.accentSoft,
+      onAccent: onAccent ?? this.onAccent,
+      leaf: leaf ?? this.leaf,
+      pollen: pollen ?? this.pollen,
+      rule: rule ?? this.rule,
+      ruleStrong: ruleStrong ?? this.ruleStrong,
+      success: success ?? this.success,
+      successSoft: successSoft ?? this.successSoft,
+      warning: warning ?? this.warning,
+      warningSoft: warningSoft ?? this.warningSoft,
+      danger: danger ?? this.danger,
+      dangerSoft: dangerSoft ?? this.dangerSoft,
+      scrim: scrim ?? this.scrim,
+    );
+  }
+
+  static ThColors lerp(ThColors a, ThColors b, double t) {
+    return ThColors(
+      paper: Color.lerp(a.paper, b.paper, t)!,
+      paperShade: Color.lerp(a.paperShade, b.paperShade, t)!,
+      paperCard: Color.lerp(a.paperCard, b.paperCard, t)!,
+      ink: Color.lerp(a.ink, b.ink, t)!,
+      inkSoft: Color.lerp(a.inkSoft, b.inkSoft, t)!,
+      inkFaint: Color.lerp(a.inkFaint, b.inkFaint, t)!,
+      accent: Color.lerp(a.accent, b.accent, t)!,
+      accentStrong: Color.lerp(a.accentStrong, b.accentStrong, t)!,
+      accentSoft: Color.lerp(a.accentSoft, b.accentSoft, t)!,
+      onAccent: Color.lerp(a.onAccent, b.onAccent, t)!,
+      leaf: Color.lerp(a.leaf, b.leaf, t)!,
+      pollen: Color.lerp(a.pollen, b.pollen, t)!,
+      rule: Color.lerp(a.rule, b.rule, t)!,
+      ruleStrong: Color.lerp(a.ruleStrong, b.ruleStrong, t)!,
+      success: Color.lerp(a.success, b.success, t)!,
+      successSoft: Color.lerp(a.successSoft, b.successSoft, t)!,
+      warning: Color.lerp(a.warning, b.warning, t)!,
+      warningSoft: Color.lerp(a.warningSoft, b.warningSoft, t)!,
+      danger: Color.lerp(a.danger, b.danger, t)!,
+      dangerSoft: Color.lerp(a.dangerSoft, b.dangerSoft, t)!,
+      scrim: Color.lerp(a.scrim, b.scrim, t)!,
+    );
+  }
+}
+
+/// Font family names. The families are bundled in this package (see pubspec.yaml).
+abstract final class ThFonts {
+  /// Pass as `package:` when building a TextStyle outside ThTheme.
+  static const package = 'thichhoc_ui';
+  /// Headings and display text: a grotesque with enough quirk to be recognisable at large sizes.
+  static const display = 'Bricolage Grotesque';
+  /// Everything else: body, buttons, labels, inputs. Drawn for Vietnamese.
+  static const body = 'Be Vietnam Pro';
+  /// Code, numbers that must align, keyboard keys.
+  static const mono = 'JetBrains Mono';
+}
+
+/// One step of the type scale. `tracking` is in em; multiply by size for letterSpacing.
+@immutable
+class ThTextSpec {
+  const ThTextSpec({required this.size, required this.lineHeight, required this.weight, required this.tracking, required this.family});
+  final double size;
+  final double lineHeight;
+  final FontWeight weight;
+  final double tracking;
+  final String family;
+
+  /// A TextStyle in [color], with the family resolved from this package.
+  TextStyle style({Color? color}) => TextStyle(
+        fontFamily: family,
+        package: ThFonts.package,
+        fontSize: size,
+        height: lineHeight,
+        fontWeight: weight,
+        letterSpacing: tracking * size,
+        color: color,
+      );
+}
+
+/// The type scale.
+abstract final class ThText {
+  /// Hero headline, one per page.
+  static const display = ThTextSpec(size: 56.0, lineHeight: 1.04, weight: FontWeight.w600, tracking: -0.035, family: ThFonts.display);
+  /// Page title.
+  static const h1 = ThTextSpec(size: 40.0, lineHeight: 1.1, weight: FontWeight.w600, tracking: -0.03, family: ThFonts.display);
+  /// Section title.
+  static const h2 = ThTextSpec(size: 30.0, lineHeight: 1.15, weight: FontWeight.w600, tracking: -0.02, family: ThFonts.display);
+  /// Sub-section, card group title.
+  static const h3 = ThTextSpec(size: 22.0, lineHeight: 1.25, weight: FontWeight.w600, tracking: -0.01, family: ThFonts.display);
+  /// Card title, dialog title, app bar title.
+  static const title = ThTextSpec(size: 18.0, lineHeight: 1.35, weight: FontWeight.w600, tracking: 0.0, family: ThFonts.body);
+  /// The paragraph under a page title.
+  static const lead = ThTextSpec(size: 19.0, lineHeight: 1.6, weight: FontWeight.w400, tracking: 0.0, family: ThFonts.body);
+  /// Default UI and app body text.
+  static const body = ThTextSpec(size: 16.0, lineHeight: 1.6, weight: FontWeight.w400, tracking: 0.0, family: ThFonts.body);
+  /// Long-form text in a reading column: legal pages, blog, postings.
+  static const reading = ThTextSpec(size: 17.0, lineHeight: 1.65, weight: FontWeight.w400, tracking: 0.0, family: ThFonts.body);
+  /// Buttons, form labels, tabs.
+  static const label = ThTextSpec(size: 14.0, lineHeight: 1.4, weight: FontWeight.w600, tracking: 0.0, family: ThFonts.body);
+  /// Helper text, metadata, table cells in dense views.
+  static const small = ThTextSpec(size: 13.0, lineHeight: 1.45, weight: FontWeight.w400, tracking: 0.0, family: ThFonts.body);
+  /// Captions, badges, timestamps. The smallest size allowed.
+  static const caption = ThTextSpec(size: 12.0, lineHeight: 1.4, weight: FontWeight.w500, tracking: 0.01, family: ThFonts.body);
+}
+
+/// Spacing in logical pixels.
+abstract final class ThSpace {
+  /// Base step. Every margin and padding is a multiple of it.
+  static const unit = 4.0;
+  /// Horizontal page padding on phones.
+  static const gutter = 16.0;
+  /// Horizontal page padding from tablet width up.
+  static const gutterWide = 32.0;
+  /// Vertical gap between major page sections on desktop.
+  static const section = 96.0;
+}
+
+/// Fixed sizes in logical pixels.
+abstract final class ThSize {
+  /// Default height of buttons, inputs, selects. Also the minimum hit target.
+  static const controlMd = 44.0;
+  /// Compact control height; the hit area is still padded to 44.
+  static const controlSm = 36.0;
+  /// Prominent call to action on landing pages and onboarding.
+  static const controlLg = 52.0;
+  /// Minimum touch target on every platform.
+  static const hit = 44.0;
+  /// Default icon size in controls and rows.
+  static const icon = 20.0;
+  /// Icons inline with small text.
+  static const iconSm = 16.0;
+  /// Max width of the page frame: header, footer, wide pages.
+  static const pageWidth = 1160.0;
+  /// The measure for long text. Any wider and the eye loses the line on a wrap.
+  static const readerWidth = 740.0;
+  /// Max width of a phone-first app screen when shown on a wide display.
+  static const appWidth = 480.0;
+}
+
+/// Corner radii in logical pixels.
+abstract final class ThRadius {
+  /// Badges, chips, small inputs.
+  static const sm = 8.0;
+  /// Buttons, inputs, menu items.
+  static const md = 12.0;
+  /// Cards and panels.
+  static const lg = 16.0;
+  /// Large feature cards, images.
+  static const xl = 20.0;
+  /// Bottom sheets and dialogs.
+  static const sheet = 28.0;
+  /// Fully rounded: pills, avatars, switches.
+  static const pill = 999.0;
+}
+
+/// Viewport widths in logical pixels.
+abstract final class ThBreakpoint {
+  /// Large phones in landscape.
+  static const sm = 640.0;
+  /// Tablets: gutter widens, two-column layouts start.
+  static const md = 768.0;
+  /// Laptops: full navigation visible.
+  static const lg = 1024.0;
+  /// Desktop.
+  static const xl = 1280.0;
+}
+
+/// Material elevation levels for the shadow tokens.
+abstract final class ThElevation {
+  /// Cards resting on the page.
+  static const e1 = 1.0;
+  /// Menus, popovers, hovered cards.
+  static const e2 = 3.0;
+  /// Dialogs and sheets.
+  static const e3 = 6.0;
+}
+
+/// Durations and curves. Honour MediaQuery.disableAnimationsOf(context).
+abstract final class ThMotion {
+  /// Hover, press, toggles.
+  static const durationFast = Duration(milliseconds: 120);
+  /// Most transitions: fades, small moves.
+  static const durationBase = Duration(milliseconds: 200);
+  /// Sheets, dialogs, page-level transitions.
+  static const durationSlow = Duration(milliseconds: 320);
+  /// Default easing for anything moving on screen.
+  static const easeStandard = Cubic(0.2, 0.0, 0.0, 1.0);
+  /// Elements arriving.
+  static const easeEnter = Cubic(0.0, 0.0, 0.0, 1.0);
+  /// Elements leaving.
+  static const easeExit = Cubic(0.3, 0.0, 1.0, 1.0);
+}
+
+/// A canvas for published artwork and the inset platform UI covers.
+@immutable
+class ThFormatSpec {
+  const ThFormatSpec({required this.size, required this.safe});
+  final Size size;
+  final EdgeInsets safe;
+}
+
+/// Social and web artwork canvases.
+abstract final class ThFormat {
+  /// Link preview (Open Graph) for web pages and blog posts; also Facebook link posts.
+  static const og = ThFormatSpec(size: Size(1200.0, 630.0), safe: EdgeInsets.fromLTRB(40.0, 40.0, 40.0, 40.0));
+  /// Square feed post: Facebook, Instagram.
+  static const postSquare = ThFormatSpec(size: Size(1080.0, 1080.0), safe: EdgeInsets.fromLTRB(60.0, 60.0, 60.0, 60.0));
+  /// Portrait 4:5 feed post — the largest a feed shows: Instagram, Facebook.
+  static const postPortrait = ThFormatSpec(size: Size(1080.0, 1350.0), safe: EdgeInsets.fromLTRB(60.0, 60.0, 60.0, 60.0));
+  /// Instagram/Facebook story: the top bar and the reply field cover the edges.
+  static const story = ThFormatSpec(size: Size(1080.0, 1920.0), safe: EdgeInsets.fromLTRB(60.0, 250.0, 60.0, 340.0));
+  /// Reels and TikTok: captions, the action rail on the right and the description at the bottom cover the edges.
+  static const reel = ThFormatSpec(size: Size(1080.0, 1920.0), safe: EdgeInsets.fromLTRB(60.0, 220.0, 160.0, 480.0));
+  /// Facebook page cover; phones crop the sides.
+  static const fbCover = ThFormatSpec(size: Size(1640.0, 624.0), safe: EdgeInsets.fromLTRB(300.0, 60.0, 300.0, 60.0));
+  /// Profile picture; every platform crops it to a circle.
+  static const avatar = ThFormatSpec(size: Size(1080.0, 1080.0), safe: EdgeInsets.fromLTRB(160.0, 160.0, 160.0, 160.0));
+  /// YouTube thumbnail; the duration badge covers the bottom-right corner.
+  static const ytThumb = ThFormatSpec(size: Size(1280.0, 720.0), safe: EdgeInsets.fromLTRB(40.0, 40.0, 40.0, 40.0));
+}

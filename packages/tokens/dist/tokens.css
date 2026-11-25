@@ -1,0 +1,202 @@
+/* AUTO-GENERATED from packages/tokens/src/tokens.json by packages/tokens/scripts/build.mjs.
+   Do not edit by hand: change tokens.json and run `pnpm tokens`. Token set 0.1.0. */
+
+:root {
+  color-scheme: light;
+
+  /* brand — the logo's own colours, for drawing the mark and large decorative areas */
+  --brand-teal: #4a7d7b;
+  --brand-petal: #fbfbf8;
+  --brand-gold: #eaa41f;
+  --brand-shadow: #2f5b59;
+
+  /* colour — light scheme */
+  --paper: #f6f9f8;
+  --paper-shade: #e6efec;
+  --paper-card: #ffffff;
+  --ink: #14302e;
+  --ink-soft: #3e5957;
+  --ink-faint: #566e6b;
+  --accent: #2c6b66;
+  --accent-strong: #1f524e;
+  --accent-soft: #d5e6e2;
+  --on-accent: #ffffff;
+  --leaf: #4a8a84;
+  --pollen: #f2b705;
+  --rule: #cfdeda;
+  --rule-strong: #78928e;
+  --success: #2e7d32;
+  --success-soft: #e8f5e8;
+  --warning: #8a5a00;
+  --warning-soft: #fbeec6;
+  --danger: #c0392b;
+  --danger-soft: #fbe9e7;
+  --scrim: #0b1a19;
+
+  /* type faces. next/font apps: put the font's `variable` class on <html> and
+     name it --font-<role>-face, so these resolve to the hashed family. */
+  --face-display: var(--font-display-face, "Bricolage Grotesque"), ui-sans-serif, system-ui, sans-serif;
+  --face-body: var(--font-body-face, "Be Vietnam Pro"), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --face-mono: var(--font-mono-face, "JetBrains Mono"), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* type scale: --t-<name> size, -lh line height, -w weight, -ls letter spacing */
+  --t-display: 3.5rem;
+  --t-display-lh: 1.04;
+  --t-display-w: 600;
+  --t-display-ls: -0.035em;
+  --t-display-face: var(--face-display);
+  --t-h1: 2.5rem;
+  --t-h1-lh: 1.1;
+  --t-h1-w: 600;
+  --t-h1-ls: -0.03em;
+  --t-h1-face: var(--face-display);
+  --t-h2: 1.875rem;
+  --t-h2-lh: 1.15;
+  --t-h2-w: 600;
+  --t-h2-ls: -0.02em;
+  --t-h2-face: var(--face-display);
+  --t-h3: 1.375rem;
+  --t-h3-lh: 1.25;
+  --t-h3-w: 600;
+  --t-h3-ls: -0.01em;
+  --t-h3-face: var(--face-display);
+  --t-title: 1.125rem;
+  --t-title-lh: 1.35;
+  --t-title-w: 600;
+  --t-title-ls: 0em;
+  --t-title-face: var(--face-body);
+  --t-lead: 1.1875rem;
+  --t-lead-lh: 1.6;
+  --t-lead-w: 400;
+  --t-lead-ls: 0em;
+  --t-lead-face: var(--face-body);
+  --t-body: 1rem;
+  --t-body-lh: 1.6;
+  --t-body-w: 400;
+  --t-body-ls: 0em;
+  --t-body-face: var(--face-body);
+  --t-reading: 1.0625rem;
+  --t-reading-lh: 1.65;
+  --t-reading-w: 400;
+  --t-reading-ls: 0em;
+  --t-reading-face: var(--face-body);
+  --t-label: 0.875rem;
+  --t-label-lh: 1.4;
+  --t-label-w: 600;
+  --t-label-ls: 0em;
+  --t-label-face: var(--face-body);
+  --t-small: 0.8125rem;
+  --t-small-lh: 1.45;
+  --t-small-w: 400;
+  --t-small-ls: 0em;
+  --t-small-face: var(--face-body);
+  --t-caption: 0.75rem;
+  --t-caption-lh: 1.4;
+  --t-caption-w: 500;
+  --t-caption-ls: 0.01em;
+  --t-caption-face: var(--face-body);
+
+  /* space */
+  --space-unit: 0.25rem;
+  --space-gutter: 1rem;
+  --space-gutter-wide: 2rem;
+  --space-section: 6rem;
+
+  /* size */
+  --control-md: 2.75rem;
+  --control-sm: 2.25rem;
+  --control-lg: 3.25rem;
+  --hit: 2.75rem;
+  --icon: 1.25rem;
+  --icon-sm: 1rem;
+  --page-width: 72.5rem;
+  --reader-width: 46.25rem;
+  --app-width: 30rem;
+
+  /* radius */
+  --r-sm: 0.5rem;
+  --r-md: 0.75rem;
+  --r-lg: 1rem;
+  --r-xl: 1.25rem;
+  --r-sheet: 1.75rem;
+  --r-pill: 9999px;
+
+  /* elevation */
+  --elev-1: 0 1px 2px rgb(20 48 46 / 0.06), 0 1px 3px rgb(20 48 46 / 0.08);
+  --elev-2: 0 4px 12px rgb(20 48 46 / 0.08), 0 2px 4px rgb(20 48 46 / 0.06);
+  --elev-3: 0 16px 40px rgb(20 48 46 / 0.14), 0 4px 12px rgb(20 48 46 / 0.08);
+
+  /* motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-enter: cubic-bezier(0, 0, 0, 1);
+  --easing-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+:root[data-theme="dark"] {
+  --paper: #0f1d1c;
+  --paper-shade: #162a28;
+  --paper-card: #1b302e;
+  --ink: #e8f1ef;
+  --ink-soft: #bccdca;
+  --ink-faint: #91a8a4;
+  --accent: #7cbdb5;
+  --accent-strong: #9fd0c9;
+  --accent-soft: #1f3f3b;
+  --on-accent: #0f1d1c;
+  --leaf: #4a8a84;
+  --pollen: #f2b705;
+  --rule: #2b4643;
+  --rule-strong: #5f7f7b;
+  --success: #7ccb80;
+  --success-soft: #1c3a20;
+  --warning: #f2c14e;
+  --warning-soft: #3a2f12;
+  --danger: #ff8f82;
+  --danger-soft: #3d201d;
+  --scrim: #000000;
+  --elev-1: none;
+  --elev-2: none;
+  --elev-3: none;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --paper: #0f1d1c;
+    --paper-shade: #162a28;
+    --paper-card: #1b302e;
+    --ink: #e8f1ef;
+    --ink-soft: #bccdca;
+    --ink-faint: #91a8a4;
+    --accent: #7cbdb5;
+    --accent-strong: #9fd0c9;
+    --accent-soft: #1f3f3b;
+    --on-accent: #0f1d1c;
+    --leaf: #4a8a84;
+    --pollen: #f2b705;
+    --rule: #2b4643;
+    --rule-strong: #5f7f7b;
+    --success: #7ccb80;
+    --success-soft: #1c3a20;
+    --warning: #f2c14e;
+    --warning-soft: #3a2f12;
+    --danger: #ff8f82;
+    --danger-soft: #3d201d;
+    --scrim: #000000;
+    --elev-1: none;
+    --elev-2: none;
+    --elev-3: none;
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@thichhoc/tokens",
+  "version": "0.1.0",
+  "description": "thichhoc design tokens: CSS variables, Tailwind 4 theme, JS/TS and JSON, generated from one source.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "sideEffects": ["*.css"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./tokens.css": "./dist/tokens.css",
+    "./theme.css": "./dist/theme.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./src/tokens.json": "./src/tokens.json"
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test test/*.test.mjs"
+  }
+}

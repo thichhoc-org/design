@@ -1,0 +1,115 @@
+/* AUTO-GENERATED from packages/tokens/src/tokens.json by packages/tokens/scripts/build.mjs.
+   Do not edit by hand: change tokens.json and run `pnpm tokens`. Token set 0.1.0. */
+/* Import AFTER tailwindcss and @thichhoc/tokens/tokens.css. */
+
+@theme inline {
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-petal: var(--brand-petal);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-shadow: var(--brand-shadow);
+  --color-paper: var(--paper);
+  --color-paper-shade: var(--paper-shade);
+  --color-paper-card: var(--paper-card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-leaf: var(--leaf);
+  --color-pollen: var(--pollen);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-scrim: var(--scrim);
+
+  --font-display: var(--face-display);
+  --font-body: var(--face-body);
+  --font-mono: var(--face-mono);
+  --font-sans: var(--face-body);
+
+  --text-display: var(--t-display);
+  --text-display--line-height: var(--t-display-lh);
+  --text-display--font-weight: var(--t-display-w);
+  --text-display--letter-spacing: var(--t-display-ls);
+  --text-h1: var(--t-h1);
+  --text-h1--line-height: var(--t-h1-lh);
+  --text-h1--font-weight: var(--t-h1-w);
+  --text-h1--letter-spacing: var(--t-h1-ls);
+  --text-h2: var(--t-h2);
+  --text-h2--line-height: var(--t-h2-lh);
+  --text-h2--font-weight: var(--t-h2-w);
+  --text-h2--letter-spacing: var(--t-h2-ls);
+  --text-h3: var(--t-h3);
+  --text-h3--line-height: var(--t-h3-lh);
+  --text-h3--font-weight: var(--t-h3-w);
+  --text-h3--letter-spacing: var(--t-h3-ls);
+  --text-title: var(--t-title);
+  --text-title--line-height: var(--t-title-lh);
+  --text-title--font-weight: var(--t-title-w);
+  --text-title--letter-spacing: var(--t-title-ls);
+  --text-lead: var(--t-lead);
+  --text-lead--line-height: var(--t-lead-lh);
+  --text-lead--font-weight: var(--t-lead-w);
+  --text-lead--letter-spacing: var(--t-lead-ls);
+  --text-body: var(--t-body);
+  --text-body--line-height: var(--t-body-lh);
+  --text-body--font-weight: var(--t-body-w);
+  --text-body--letter-spacing: var(--t-body-ls);
+  --text-reading: var(--t-reading);
+  --text-reading--line-height: var(--t-reading-lh);
+  --text-reading--font-weight: var(--t-reading-w);
+  --text-reading--letter-spacing: var(--t-reading-ls);
+  --text-label: var(--t-label);
+  --text-label--line-height: var(--t-label-lh);
+  --text-label--font-weight: var(--t-label-w);
+  --text-label--letter-spacing: var(--t-label-ls);
+  --text-small: var(--t-small);
+  --text-small--line-height: var(--t-small-lh);
+  --text-small--font-weight: var(--t-small-w);
+  --text-small--letter-spacing: var(--t-small-ls);
+  --text-caption: var(--t-caption);
+  --text-caption--line-height: var(--t-caption-lh);
+  --text-caption--font-weight: var(--t-caption-w);
+  --text-caption--letter-spacing: var(--t-caption-ls);
+
+  --spacing: var(--space-unit);
+  --spacing-gutter: var(--space-gutter);
+  --spacing-gutter-wide: var(--space-gutter-wide);
+  --spacing-section: var(--space-section);
+  --spacing-control-md: var(--control-md);
+  --spacing-control-sm: var(--control-sm);
+  --spacing-control-lg: var(--control-lg);
+  --spacing-hit: var(--hit);
+  --spacing-icon: var(--icon);
+  --spacing-icon-sm: var(--icon-sm);
+  --spacing-page: var(--page-width);
+  --spacing-reader: var(--reader-width);
+  --spacing-app: var(--app-width);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-sheet: var(--r-sheet);
+  --radius-pill: var(--r-pill);
+  --shadow-1: var(--elev-1);
+  --shadow-2: var(--elev-2);
+  --shadow-3: var(--elev-3);
+  --ease-standard: var(--easing-standard);
+  --ease-enter: var(--easing-enter);
+  --ease-exit: var(--easing-exit);
+}
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}

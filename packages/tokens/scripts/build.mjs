@@ -1,0 +1,393 @@
+#!/usr/bin/env node
+/* ============================================================
+   build.mjs — generate every platform's tokens from ONE source.
+
+     node scripts/build.mjs          write the outputs
+     node scripts/build.mjs --check  write nothing; fail if any output on
+                                     disk differs from what would be written
+
+   Source:  src/tokens.json
+   Outputs: dist/tokens.css      CSS custom properties (light, dark, auto)
+            dist/theme.css       Tailwind 4 bridge (@theme inline)
+            dist/index.js/.d.ts  the resolved values for JS/TS
+            dist/tokens.json     the same, as plain JSON (scripts, renderers)
+            ../../flutter/thichhoc_ui/lib/src/tokens.g.dart
+
+   --check exists for CI: it catches an edit to tokens.json that was never
+   regenerated, and a hand edit to a generated file.
+   ============================================================ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { contrast } from "./contrast.mjs";
+
+const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
+const REPO = join(PKG, "..", "..");
+const CHECK = process.argv.includes("--check");
+const SRC = join(PKG, "src", "tokens.json");
+const t = JSON.parse(readFileSync(SRC, "utf8"));
+
+const SCHEMES = ["light", "dark"];
+const entries = (group) => Object.entries(group ?? {}).filter(([k]) => !k.startsWith("$"));
+const camel = (s) => s.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
+const rem = (px) => `${+(px / 16).toFixed(4)}rem`;
+const HEX = /^#[0-9a-f]{6}$/;
+
+/* ============================================================
+   Validate first: a bad value should fail here with a clear
+   message, not surface later as a Dart compile error.
+   ============================================================ */
+{
+  const errors = [];
+  const need = (cond, msg) => cond || errors.push(msg);
+  for (const [k, v] of entries(t.brand)) {
+    need(HEX.test(v.value), `brand.${k}: "${v.value}" is not a lowercase #rrggbb`);
+    need(v.why, `brand.${k}: missing "why"`);
+  }
+  for (const [k, v] of entries(t.color)) {
+    for (const s of SCHEMES) need(HEX.test(v[s] ?? ""), `color.${k}.${s}: "${v[s]}" is not a lowercase #rrggbb`);
+    need(v.why, `color.${k}: missing "why"`);
+  }
+  for (const [k, v] of entries(t.font)) {
+    need(v.family && v.fallback && v.why, `font.${k}: needs family, fallback and why`);
+  }
+  for (const [k, v] of entries(t.text)) {
+    need(t.font[v.font], `text.${k}: font "${v.font}" is not declared under "font"`);
+    for (const f of ["size", "lineHeight", "weight", "tracking"]) {
+      need(typeof v[f] === "number", `text.${k}.${f} must be a number`);
+    }
+    need(v.why, `text.${k}: missing "why"`);
+  }
+  for (const g of ["space", "size", "radius", "breakpoint"]) {
+    for (const [k, v] of entries(t[g])) {
+      need(typeof v.value === "number", `${g}.${k}: value must be a number (px)`);
+      need(v.why, `${g}.${k}: missing "why"`);
+    }
+  }
+  for (const [k, v] of entries(t.format)) {
+    need(Number.isInteger(v.width) && Number.isInteger(v.height), `format.${k}: width/height must be integers`);
+    need(Array.isArray(v.safe) && v.safe.length === 4, `format.${k}: safe must be [top, right, bottom, left]`);
+  }
+  // Contrast: every listed pair, in every scheme.
+  for (const [fg, bg, min] of t.contrast.pairs) {
+    if (!t.color[fg] || !t.color[bg]) {
+      errors.push(`contrast pair [${fg}, ${bg}] names a colour that does not exist`);
+      continue;
+    }
+    for (const s of SCHEMES) {
+      const r = contrast(t.color[fg][s], t.color[bg][s]);
+      need(r >= min, `contrast ${s}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
+    }
+  }
+  if (errors.length) {
+    console.error(`tokens.json is invalid:\n  - ${errors.join("\n  - ")}`);
+    process.exit(1);
+  }
+}
+
+/* ============================================================
+   Resolved values — what JS, JSON and every renderer reads.
+   ============================================================ */
+const strip = (group, pick) => Object.fromEntries(entries(group).map(([k, v]) => [k, pick(v)]));
+const resolved = {
+  version: t.version,
+  brand: strip(t.brand, (v) => v.value),
+  color: Object.fromEntries(SCHEMES.map((s) => [s, strip(t.color, (v) => v[s])])),
+  font: strip(t.font, ({ why, ...v }) => v),
+  text: strip(t.text, ({ why, ...v }) => v),
+  space: strip(t.space, (v) => v.value),
+  size: strip(t.size, (v) => v.value),
+  radius: strip(t.radius, (v) => v.value),
+  elevation: strip(t.elevation, ({ why, ...v }) => v),
+  motion: strip(t.motion, ({ why, ...v }) => v.value ?? v.bezier),
+  breakpoint: strip(t.breakpoint, (v) => v.value),
+  format: strip(t.format, ({ why, ...v }) => v),
+};
+
+const BANNER = (c, close = "", cont = c) =>
+  `${c} AUTO-GENERATED from packages/tokens/src/tokens.json by packages/tokens/scripts/build.mjs.\n` +
+  `${cont} Do not edit by hand: change tokens.json and run \`pnpm tokens\`. Token set ${t.version}.${close}\n`;
+
+/* ============================================================
+   CSS. Light is the default. Dark is OPT-IN — data-theme="dark"
+   forces it, data-theme="auto" follows the OS — so an app that was
+   never designed for dark does not flip when the phone does.
+   ============================================================ */
+function css() {
+  const colorVars = (s, ind) => entries(t.color).map(([k, v]) => `${ind}--${k}: ${v[s]};`).join("\n");
+  const elev = (ind, none) => entries(t.elevation).map(([k, v]) => `${ind}--elev-${k}: ${none ? "none" : v.css};`).join("\n");
+  const dark = (ind) => `${colorVars("dark", ind)}\n${elev(ind, true)}\n${ind}color-scheme: dark;`;
+  const lines = [
+    BANNER("/*", " */", "  ").trimEnd(),
+    "",
+    ":root {",
+    "  color-scheme: light;",
+    "",
+    "  /* brand — the logo's own colours, for drawing the mark and large decorative areas */",
+    ...entries(t.brand).map(([k, v]) => `  --brand-${k}: ${v.value};`),
+    "",
+    "  /* colour — light scheme */",
+    colorVars("light", "  "),
+    "",
+    "  /* type faces. next/font apps: put the font's `variable` class on <html> and",
+    "     name it --font-<role>-face, so these resolve to the hashed family. */",
+    ...entries(t.font).map(([k, v]) => `  --face-${k}: var(--font-${k}-face, "${v.family}"), ${v.fallback};`),
+    "",
+    "  /* type scale: --t-<name> size, -lh line height, -w weight, -ls letter spacing */",
+    ...entries(t.text).flatMap(([k, v]) => [
+      `  --t-${k}: ${rem(v.size)};`,
+      `  --t-${k}-lh: ${v.lineHeight};`,
+      `  --t-${k}-w: ${v.weight};`,
+      `  --t-${k}-ls: ${v.tracking}em;`,
+      `  --t-${k}-face: var(--face-${v.font});`,
+    ]),
+    "",
+    "  /* space */",
+    ...entries(t.space).map(([k, v]) => `  --space-${k}: ${rem(v.value)};`),
+    "",
+    "  /* size */",
+    ...entries(t.size).map(([k, v]) => `  --${k}: ${rem(v.value)};`),
+    "",
+    "  /* radius */",
+    ...entries(t.radius).map(([k, v]) => `  --r-${k}: ${v.value >= 999 ? "9999px" : rem(v.value)};`),
+    "",
+    "  /* elevation */",
+    elev("  ", false),
+    "",
+    "  /* motion */",
+    ...entries(t.motion).map(([k, v]) =>
+      v.bezier ? `  --${k.replace(/^ease-/, "easing-")}: cubic-bezier(${v.bezier.join(", ")});` : `  --${k}: ${v.value}ms;`,
+    ),
+    "}",
+    "",
+    ':root[data-theme="dark"] {',
+    dark("  "),
+    "}",
+    "",
+    "@media (prefers-color-scheme: dark) {",
+    '  :root[data-theme="auto"] {',
+    dark("    "),
+    "  }",
+    "}",
+    "",
+    "@media (prefers-reduced-motion: reduce) {",
+    "  :root {",
+    ...entries(t.motion).filter(([, v]) => !v.bezier).map(([k]) => `    --${k}: 0ms;`),
+    "  }",
+    "}",
+    "",
+  ];
+  return lines.join("\n");
+}
+
+/* ============================================================
+   Tailwind 4. Raw tokens use names outside Tailwind's namespaces
+   (--face-*, --t-*, --r-*, --elev-*) so a mapping such as
+   `--font-display: var(--face-display)` can never refer to itself.
+   ============================================================ */
+function theme() {
+  const lines = [
+    BANNER("/*", " */", "  ").trimEnd(),
+    "/* Import AFTER tailwindcss and @thichhoc/tokens/tokens.css. */",
+    "",
+    "@theme inline {",
+    ...entries(t.brand).map(([k]) => `  --color-brand-${k}: var(--brand-${k});`),
+    ...entries(t.color).map(([k]) => `  --color-${k}: var(--${k});`),
+    "",
+    ...entries(t.font).map(([k]) => `  --font-${k}: var(--face-${k});`),
+    "  --font-sans: var(--face-body);",
+    "",
+    ...entries(t.text).flatMap(([k]) => [
+      `  --text-${k}: var(--t-${k});`,
+      `  --text-${k}--line-height: var(--t-${k}-lh);`,
+      `  --text-${k}--font-weight: var(--t-${k}-w);`,
+      `  --text-${k}--letter-spacing: var(--t-${k}-ls);`,
+    ]),
+    "",
+    "  --spacing: var(--space-unit);",
+    ...entries(t.space).filter(([k]) => k !== "unit").map(([k]) => `  --spacing-${k}: var(--space-${k});`),
+    ...entries(t.size).map(([k]) => `  --spacing-${k.replace(/-width$/, "")}: var(--${k});`),
+    "",
+    ...entries(t.radius).map(([k]) => `  --radius-${k}: var(--r-${k});`),
+    ...entries(t.elevation).map(([k]) => `  --shadow-${k}: var(--elev-${k});`),
+    ...entries(t.motion).filter(([, v]) => v.bezier).map(([k]) => `  --${k}: var(--${k.replace(/^ease-/, "easing-")});`),
+    "}",
+    "",
+    "@theme {",
+    ...entries(t.breakpoint).map(([k, v]) => `  --breakpoint-${k}: ${rem(v.value)};`),
+    "}",
+    "",
+  ];
+  return lines.join("\n");
+}
+
+/* ============================================================
+   JS / TS / JSON
+   ============================================================ */
+const json = () => JSON.stringify(resolved, null, 2) + "\n";
+const js = () => `${BANNER("//")}export const tokens = ${JSON.stringify(resolved, null, 2)};\nexport default tokens;\n`;
+const dts = () =>
+  `${BANNER("//")}export declare const tokens: ${JSON.stringify(resolved, null, 2)};\n` +
+  "export default tokens;\n" +
+  "export type Scheme = keyof typeof tokens.color;\n" +
+  "export type ColorName = keyof typeof tokens.color.light;\n" +
+  "export type TextStyleName = keyof typeof tokens.text;\n" +
+  "export type FormatName = keyof typeof tokens.format;\n";
+
+/* ============================================================
+   Dart. Values only, plus ThColors with copyWith/lerp (copyWith
+   and lerp are mechanical, so they are generated too). Only
+   package:flutter/widgets.dart is imported, so the file has no
+   opinion on Material: assembling ThemeData (via material_ui) is the
+   hand-written layer's job, lib/src/theme.dart.
+   ============================================================ */
+function dart() {
+  const color = (hex) => `Color(0xFF${hex.slice(1).toUpperCase()})`;
+  const dbl = (n) => (Number.isInteger(n) ? `${n}.0` : String(n));
+  const cls = (name, doc, body) => [`/// ${doc}`, `abstract final class ${name} {`, ...body, "}", ""];
+  const doc = (why) => `  /// ${why}`;
+  const fields = entries(t.color).map(([k]) => camel(k));
+  const scheme = (s) =>
+    `  static const ${s} = ThColors(\n${entries(t.color).map(([k, v]) => `    ${camel(k)}: ${color(v[s])},`).join("\n")}\n  );`;
+  const weight = (w) => `FontWeight.w${w}`;
+  const L = [
+    BANNER("//").trimEnd(),
+    "// ignore_for_file: lines_longer_than_80_chars, constant_identifier_names",
+    "",
+    "import 'package:flutter/widgets.dart';",
+    "",
+    `/// Token set version.`,
+    `const String thTokensVersion = '${t.version}';`,
+    "",
+    ...cls("ThBrand", "The daisy logo's own colours. Drawing the mark and large decorative areas only.", [
+      ...entries(t.brand).flatMap(([k, v]) => [doc(v.why), `  static const ${camel(k)} = ${color(v.value)};`]),
+    ]),
+    "/// Semantic UI colours for one scheme. Plain values: lib/src/theme.dart wraps",
+    "/// them in a ThemeExtension, read them with `context.th.colors`.",
+    "@immutable",
+    "class ThColors {",
+    "  const ThColors({",
+    ...fields.map((f) => `    required this.${f},`),
+    "  });",
+    "",
+    ...entries(t.color).flatMap(([k, v]) => [doc(v.why), `  final Color ${camel(k)};`]),
+    "",
+    ...SCHEMES.map(scheme),
+    "",
+    "  ThColors copyWith({",
+    ...fields.map((f) => `    Color? ${f},`),
+    "  }) {",
+    "    return ThColors(",
+    ...fields.map((f) => `      ${f}: ${f} ?? this.${f},`),
+    "    );",
+    "  }",
+    "",
+    "  static ThColors lerp(ThColors a, ThColors b, double t) {",
+    "    return ThColors(",
+    ...fields.map((f) => `      ${f}: Color.lerp(a.${f}, b.${f}, t)!,`),
+    "    );",
+    "  }",
+    "}",
+    "",
+    ...cls("ThFonts", "Font family names. The families are bundled in this package (see pubspec.yaml).", [
+      "  /// Pass as `package:` when building a TextStyle outside ThTheme.",
+      "  static const package = 'thichhoc_ui';",
+      ...entries(t.font).flatMap(([k, v]) => [doc(v.why), `  static const ${camel(k)} = '${v.family}';`]),
+    ]),
+    "/// One step of the type scale. `tracking` is in em; multiply by size for letterSpacing.",
+    "@immutable",
+    "class ThTextSpec {",
+    "  const ThTextSpec({required this.size, required this.lineHeight, required this.weight, required this.tracking, required this.family});",
+    "  final double size;",
+    "  final double lineHeight;",
+    "  final FontWeight weight;",
+    "  final double tracking;",
+    "  final String family;",
+    "",
+    "  /// A TextStyle in [color], with the family resolved from this package.",
+    "  TextStyle style({Color? color}) => TextStyle(",
+    "        fontFamily: family,",
+    "        package: ThFonts.package,",
+    "        fontSize: size,",
+    "        height: lineHeight,",
+    "        fontWeight: weight,",
+    "        letterSpacing: tracking * size,",
+    "        color: color,",
+    "      );",
+    "}",
+    "",
+    ...cls("ThText", "The type scale.", [
+      ...entries(t.text).flatMap(([k, v]) => [
+        doc(v.why),
+        `  static const ${camel(k)} = ThTextSpec(size: ${dbl(v.size)}, lineHeight: ${dbl(v.lineHeight)}, weight: ${weight(v.weight)}, tracking: ${dbl(v.tracking)}, family: ThFonts.${camel(v.font)});`,
+      ]),
+    ]),
+    ...[
+      ["ThSpace", "Spacing in logical pixels.", "space"],
+      ["ThSize", "Fixed sizes in logical pixels.", "size"],
+      ["ThRadius", "Corner radii in logical pixels.", "radius"],
+      ["ThBreakpoint", "Viewport widths in logical pixels.", "breakpoint"],
+    ].flatMap(([name, d, g]) =>
+      cls(name, d, entries(t[g]).flatMap(([k, v]) => [doc(v.why), `  static const ${camel(k)} = ${dbl(v.value)};`])),
+    ),
+    ...cls("ThElevation", "Material elevation levels for the shadow tokens.", [
+      ...entries(t.elevation).flatMap(([k, v]) => [doc(v.why), `  static const e${k} = ${dbl(v.level)};`]),
+    ]),
+    ...cls("ThMotion", "Durations and curves. Honour MediaQuery.disableAnimationsOf(context).", [
+      ...entries(t.motion).flatMap(([k, v]) => [
+        doc(v.why),
+        v.bezier
+          ? `  static const ${camel(k)} = Cubic(${v.bezier.map(dbl).join(", ")});`
+          : `  static const ${camel(k)} = Duration(milliseconds: ${v.value});`,
+      ]),
+    ]),
+    "/// A canvas for published artwork and the inset platform UI covers.",
+    "@immutable",
+    "class ThFormatSpec {",
+    "  const ThFormatSpec({required this.size, required this.safe});",
+    "  final Size size;",
+    "  final EdgeInsets safe;",
+    "}",
+    "",
+    ...cls("ThFormat", "Social and web artwork canvases.", [
+      ...entries(t.format).flatMap(([k, v]) => [
+        doc(v.why),
+        `  static const ${camel(k)} = ThFormatSpec(size: Size(${dbl(v.width)}, ${dbl(v.height)}), safe: EdgeInsets.fromLTRB(${[v.safe[3], v.safe[0], v.safe[1], v.safe[2]].map(dbl).join(", ")}));`,
+      ]),
+    ]),
+  ];
+  return L.join("\n").replace(/\n+$/, "\n");
+}
+
+/* ============================================================
+   Write or check.
+   ============================================================ */
+const outputs = [
+  [join(PKG, "dist", "tokens.css"), css()],
+  [join(PKG, "dist", "theme.css"), theme()],
+  [join(PKG, "dist", "index.js"), js()],
+  [join(PKG, "dist", "index.d.ts"), dts()],
+  [join(PKG, "dist", "tokens.json"), json()],
+  [join(REPO, "flutter", "thichhoc_ui", "lib", "src", "tokens.g.dart"), dart()],
+];
+
+let drift = 0;
+for (const [file, content] of outputs) {
+  const rel = relative(REPO, file);
+  if (CHECK) {
+    const onDisk = existsSync(file) ? readFileSync(file, "utf8") : null;
+    if (onDisk !== content) {
+      drift++;
+      console.error(`drift: ${rel} is not what tokens.json generates`);
+    }
+  } else {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, content);
+    console.log(`wrote ${rel}`);
+  }
+}
+if (drift) {
+  console.error("\nRun `pnpm tokens` and commit the result. Never edit generated files by hand.");
+  process.exit(1);
+}
+if (CHECK) console.log("tokens: outputs match tokens.json");
