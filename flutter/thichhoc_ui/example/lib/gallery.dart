@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:thichhoc_ui/thichhoc_ui.dart';
 
 import 'foundations_demo.dart';
+import 'table_demo.dart';
 
 /// One scrolling page with a section per widget.
 class GalleryPage extends StatelessWidget {
@@ -43,6 +44,8 @@ class GalleryPage extends StatelessWidget {
                 const _Section('Stack · Space · Grid · Masonry', _LayoutDemo()),
                 const _Section('Splitter · PageHeader · AppShell', _FrameDemo()),
                 const _Section('Icon · Typography · Divider · Watermark', FoundationsDemo()),
+                // Data display I (#26)
+                const _Section('Table', TableDemo()),
               ],
             ),
           ),

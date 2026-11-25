@@ -46,3 +46,5 @@ export 'src/widgets/divider.dart';
 export 'src/widgets/icon.dart';
 export 'src/widgets/typography.dart';
 export 'src/widgets/watermark.dart';
+// Data display I (#26).
+export 'src/widgets/table.dart';

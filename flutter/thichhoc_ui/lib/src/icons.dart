@@ -53,4 +53,21 @@ abstract final class ThIcons {
 
   /// Copy button of copyable text.
   static const IconData copy = LucideIcons.copy;
+
+  // Table (#26)
+
+  /// Sorted ascending.
+  static const IconData sortAscending = LucideIcons.arrowUp;
+
+  /// Sorted descending.
+  static const IconData sortDescending = LucideIcons.arrowDown;
+
+  /// Sortable, not sorted.
+  static const IconData sortable = LucideIcons.arrowUpDown;
+
+  /// A column's filter menu.
+  static const IconData filter = LucideIcons.listFilter;
+
+  /// The table's search field.
+  static const IconData search = LucideIcons.search;
 }

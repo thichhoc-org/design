@@ -89,10 +89,10 @@ the table from `sm` (tablets).
 | `cell(row, index)` | Render slot. |
 | `numeric` | End-aligned, tabular figures. |
 | `align` | `start` · `center` · `end` (default end when numeric). |
-| `width`, `minWidth` | px. Web: any width switches to a fixed layout. Flutter: columns without a width share the rest (min 160). Resize minimum 64. |
+| `width`, `minWidth` | px. Web: any width switches to a fixed layout. Flutter: columns without a width share the rest (min 160); when every column has one, spare room is shared in proportion, as the web's fixed layout does. Resize minimum 64. |
 | `ellipsis` | One line with "…"; the full text in a tooltip. Always on in virtual mode. |
 | `sortable` | The header becomes a sort button. |
-| `filter` | `{ options: { value, label }[], multiple = true }` → a filter menu (Base UI Menu / an anchored menu). |
+| `filter` | `{ options: { value, label }[], multiple = true }` → a filter menu (web: Base UI Menu with check items; Flutter: a bottom sheet of checkboxes or radios with "Bỏ lọc" — touch-first). |
 | `fixed` | `start` · `end`: stays in view while the table scrolls sideways (the selection and expand columns join the start). |
 | `resizable` | A handle on the header's end edge: drag, or ← → by 16, Home = minimum. |
 | `card` | `title` · `field` · `hidden`. |
