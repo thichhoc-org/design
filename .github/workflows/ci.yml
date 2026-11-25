@@ -5,9 +5,13 @@ on:
     branches: [main]
   pull_request:
 
+# Jobs run on the self-hosted Apple container runner when the repo variable RUNNER is set
+# (["self-hosted","linux","ARM64","apple-container"]); delete the variable to fall back to ubuntu-latest.
+# See infra/runner/README.md.
+
 jobs:
   web:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.RUNNER || '"ubuntu-latest"') }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -22,15 +26,13 @@ jobs:
       - run: pnpm build
 
   flutter:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.RUNNER || '"ubuntu-latest"') }}
     defaults:
       run:
         working-directory: flutter/thichhoc_ui
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
+      - uses: ./.github/actions/setup-flutter
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
