@@ -190,7 +190,7 @@ class _ThTextFieldState extends State<ThTextField> {
 
     final field = AnimatedContainer(
       duration: th.duration(ThMotion.durationFast),
-      constraints: const BoxConstraints(minHeight: ThSize.controlMd),
+      constraints: BoxConstraints(minHeight: th.sizes.controlMd),
       padding: const EdgeInsets.symmetric(horizontal: Sp.x3, vertical: Sp.x2),
       decoration: BoxDecoration(
         color: muted ? c.paperShade : c.paperCard,

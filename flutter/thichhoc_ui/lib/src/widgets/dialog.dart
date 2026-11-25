@@ -21,7 +21,7 @@ class ThDialog extends StatelessWidget {
     this.content,
     this.actions = const [],
     this.onClose,
-    this.closeLabel = 'Đóng',
+    this.closeLabel,
     super.key,
   });
 
@@ -36,8 +36,8 @@ class ThDialog extends StatelessWidget {
   /// the dialog when it is dismissible.
   final VoidCallback? onClose;
 
-  /// Accessible name of the ×.
-  final String closeLabel;
+  /// Accessible name of the ×; null = the theme's `strings.close`.
+  final String? closeLabel;
 
   /// Opens a dialog above everything and completes with the value passed to
   /// `Navigator.pop` (e.g. `true` from the confirm button).
@@ -51,14 +51,14 @@ class ThDialog extends StatelessWidget {
     Widget? content,
     List<Widget> Function(BuildContext context)? actions,
     bool dismissible = true,
-    String closeLabel = 'Đóng',
-    String barrierLabel = 'Đóng',
+    String? closeLabel,
+    String? barrierLabel,
   }) {
     final th = context.th;
     return showGeneralDialog<T>(
       context: context,
       barrierDismissible: dismissible,
-      barrierLabel: barrierLabel,
+      barrierLabel: barrierLabel ?? th.strings.close,
       barrierColor: th.colors.scrim.withValues(alpha: Th.scrimOpacity),
       transitionDuration: th.duration(ThMotion.durationSlow),
       pageBuilder: (context, _, _) => PopScope(
@@ -133,7 +133,7 @@ class ThDialog extends StatelessWidget {
                             if (onClose case final close?)
                               ThIconButton(
                                 icon: ThIcons.close,
-                                label: closeLabel,
+                                label: closeLabel ?? th.strings.close,
                                 size: ThIconButtonSize.sm,
                                 tooltip: false,
                                 onPressed: close,

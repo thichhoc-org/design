@@ -37,7 +37,9 @@ class ThListRow extends StatelessWidget {
   final bool enabled;
 
   /// Minimum row height: 14 space units.
-  static const double minHeight = Sp.x14;
+  /// The comfortable minimum height; compact density uses
+  /// `context.th.sizes.row`.
+  static const double minHeight = ThSize.row;
 
   @override
   Widget build(BuildContext context) {
@@ -50,8 +52,8 @@ class ThListRow extends StatelessWidget {
       inside: true,
       child: AnimatedContainer(
         duration: th.duration(ThMotion.durationFast),
-        constraints: const BoxConstraints(minHeight: minHeight),
-        padding: const EdgeInsets.symmetric(horizontal: Sp.x4, vertical: Sp.x2),
+        constraints: BoxConstraints(minHeight: th.sizes.row),
+        padding: EdgeInsets.symmetric(horizontal: th.sizes.inset, vertical: Sp.x2),
         color: active ? c.paperShade : Th.transparent,
         child: Row(
           spacing: Sp.x3,

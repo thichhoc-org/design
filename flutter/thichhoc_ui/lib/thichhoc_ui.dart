@@ -8,6 +8,7 @@ library;
 
 export 'src/icons.dart';
 export 'src/licenses.dart';
+export 'src/strings.dart';
 export 'src/theme.dart';
 export 'src/tokens.g.dart';
 export 'src/widgets/avatar.dart';

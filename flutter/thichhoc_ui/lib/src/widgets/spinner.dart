@@ -21,7 +21,10 @@ enum ThSpinnerSize {
 /// text it sits in) unless [color] is given. Under reduced motion it rests
 /// as a still arc.
 class ThSpinner extends StatefulWidget {
-  const ThSpinner({this.size = ThSpinnerSize.md, this.color, this.label = 'Đang tải', super.key});
+  const ThSpinner({this.size = ThSpinnerSize.md, this.color, this.label = localized, super.key});
+
+  /// The default [label]: the theme's `strings.loading` ("Đang tải").
+  static const localized = '\u0000th.loading';
 
   final ThSpinnerSize size;
   final Color? color;
@@ -66,7 +69,7 @@ class _ThSpinnerState extends State<ThSpinner> with SingleTickerProviderStateMix
         child: CustomPaint(painter: _RingPainter(color)),
       ),
     );
-    final label = widget.label;
+    final label = widget.label == ThSpinner.localized ? context.th.strings.loading : widget.label;
     if (label == null) return ExcludeSemantics(child: ring);
     return Semantics(label: label, liveRegion: true, child: ring);
   }
