@@ -455,6 +455,18 @@ export declare const tokens: {
     "answer-line": {
       "value": 8,
       "unit": "mm"
+    },
+    "lockup": {
+      "value": 9,
+      "unit": "mm"
+    },
+    "qr": {
+      "value": 20,
+      "unit": "mm"
+    },
+    "answer-grid": {
+      "value": 5,
+      "unit": "mm"
     }
   },
   "printText": {

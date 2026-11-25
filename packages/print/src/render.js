@@ -56,7 +56,7 @@ function fontProblems() {
 
 /* Every platform font Chromium used for the text, via the DevTools protocol:
    anything outside the brand faces and KaTeX is a fallback. */
-async function fallbackFonts(page) {
+async function fallbackFonts(page, extraFamilies = []) {
   const cdp = await page.context().newCDPSession(page);
   try {
     await cdp.send("DOM.enable");
@@ -70,7 +70,7 @@ async function fallbackFonts(page) {
     walk(root);
     // Chromium reports the font's full name ("Be Vietnam Pro SemiBold"), so
     // match on the family prefix.
-    const allowed = [...FONT_FAMILIES, "KaTeX_"];
+    const allowed = [...FONT_FAMILIES, "KaTeX_", ...extraFamilies];
     const found = new Map();
     for (const n of withText) {
       if (["STYLE", "SCRIPT", "TITLE"].includes(n.nodeName)) continue;
@@ -134,6 +134,7 @@ export async function openPrinter() {
         let file = null;
         if (path.startsWith(`${ASSET_PATH}fonts/`)) file = inside(FONTS_DIR, path.slice(`${ASSET_PATH}fonts/`.length));
         else if (path.startsWith(`${ASSET_PATH}katex/`)) file = inside(KATEX_DIR, path.slice(`${ASSET_PATH}katex/`.length));
+        else if (path.startsWith(`${ASSET_PATH}extra-fonts/`)) file = options.fonts?.[Number(path.split("/")[3])]?.file ?? null;
         else if (baseDir) file = inside(baseDir, path.slice(1));
         try {
           if (!file) throw new Error("outside");
@@ -159,7 +160,7 @@ export async function openPrinter() {
       }
 
       const problems = [...missing.map((m) => `not found: ${m}`), ...(await page.evaluate(fontProblems))];
-      if (options.checkFonts !== false) problems.push(...(await fallbackFonts(page)));
+      if (options.checkFonts !== false) problems.push(...(await fallbackFonts(page, (options.fonts ?? []).map((f) => f.family))));
       if (problems.length) throw new PrintError(problems.join("\n"), problems);
 
       const raw = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged, outline });

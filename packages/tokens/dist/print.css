@@ -33,6 +33,9 @@
   --print-bubble-label: 7pt;
   --print-answer-cell: 7mm;
   --print-answer-line: 8mm;
+  --print-lockup: 9mm;
+  --print-qr: 20mm;
+  --print-answer-grid: 5mm;
 
   /* print type scale: --pt-<name> size, -lh line height, -w weight, -ls letter spacing */
   --pt-display: 28pt;

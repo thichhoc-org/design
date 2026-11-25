@@ -35,6 +35,7 @@ into code every app can install, so no app has to copy a hex value by hand.
 | `packages/print` | `@thichhoc/print` | Paged documents → PDF with Chromium: page sizes, running heads, Trang x/y, bleed and crop marks, deterministic output; CLI `thichhoc-print` ([docs/print.md](docs/print.md)) | exams, books, documents, slides |
 | `packages/exam` | `@thichhoc/exam` | The exam format (JSON Schema) and its print/static renderers: paper, answer sheet, key, solutions as PDF, the paper as static HTML; CLI `thichhoc-exam`; adapter from thichhoc-exam-web ([docs/exam.md](docs/exam.md)) | exam apps |
 | `packages/exam-react` | `@thichhoc/exam-react` | The exam on screen: practice, exam and review modes over the exam format, on `@thichhoc/ui`; framework-free scoring and state in `/logic` ([docs/exam.md](docs/exam.md)) | Next.js exam apps |
+| `packages/documents` | `@thichhoc/documents` | Worksheets, handouts, formula sheets, letters (brand and Nghị định 30), quotations, reports, certificates: Markdown + front matter → PDF; Word templates from tokens; CLI `thichhoc-documents` ([docs/publications/documents.md](docs/publications/documents.md)) | teachers, company staff |
 | `flutter/thichhoc_ui` | `thichhoc_ui` (Dart) | Theme, bundled fonts and the same core widgets as `@thichhoc/ui` | Flutter apps |
 | `docs/` | — | Principles, component specs shared by React and Flutter | humans and agents |
 
