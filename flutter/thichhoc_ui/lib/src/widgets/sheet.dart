@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' as m;
 
 import '../foundation/metrics.dart';
+import '../icons.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
+import 'icon_button.dart';
 
 /// Where a [ThSheet] comes from.
 enum ThSheetSide {
@@ -17,15 +19,20 @@ enum ThSheetSide {
 /// A panel that slides in over the screen for a quick choice or edit
 /// without leaving it. Open it with [ThSheet.show].
 ///
-/// Anatomy: drag handle (bottom only) · [title] · scrolling [child] ·
-/// [actions] pinned at the foot. Scrim tap, Esc, system back and (bottom)
-/// a downward swipe close it. The keyboard pushes a bottom sheet up.
+/// Anatomy: drag handle (bottom only) · header with [title] and a close × ·
+/// scrolling [child] · [actions] pinned at the foot. A bottom sheet is up to
+/// [ThSize.appWidth] wide and at most 90 % of the screen tall; an end sheet
+/// is full height and up to [ThSize.appWidth] wide. When dismissible, the
+/// ×, scrim tap, Esc, system back and (bottom) a downward swipe close it.
+/// The keyboard pushes a bottom sheet up.
 class ThSheet extends StatelessWidget {
   const ThSheet({
     required this.title,
     required this.child,
     this.side = ThSheetSide.bottom,
     this.actions = const [],
+    this.onClose,
+    this.closeLabel = 'Đóng',
     super.key,
   });
 
@@ -36,6 +43,16 @@ class ThSheet extends StatelessWidget {
   /// One or two [ThButton]s, sharing the width.
   final List<Widget> actions;
 
+  /// The × in the header; null hides it. [ThSheet.show] wires it to close
+  /// the sheet when it is dismissible.
+  final VoidCallback? onClose;
+
+  /// Accessible name of the ×.
+  final String closeLabel;
+
+  /// Tallest a bottom sheet grows, as a share of the screen height.
+  static const double _maxHeightFactor = .9;
+
   /// Opens a sheet and completes with the value passed to `Navigator.pop`.
   static Future<T?> show<T>(
     BuildContext context, {
@@ -43,18 +60,30 @@ class ThSheet extends StatelessWidget {
     required WidgetBuilder builder,
     ThSheetSide side = ThSheetSide.bottom,
     List<Widget> Function(BuildContext context)? actions,
+    bool dismissible = true,
+    String closeLabel = 'Đóng',
     String barrierLabel = 'Đóng',
   }) {
     final th = context.th;
     return showGeneralDialog<T>(
       context: context,
-      barrierDismissible: true,
+      barrierDismissible: dismissible,
       barrierLabel: barrierLabel,
       barrierColor: th.colors.scrim.withValues(alpha: Th.scrimOpacity),
       transitionDuration: th.duration(ThMotion.durationSlow),
-      pageBuilder: (context, _, _) => _SwipeToClose(
-        enabled: side == ThSheetSide.bottom,
-        child: ThSheet(title: title, side: side, actions: actions?.call(context) ?? const [], child: builder(context)),
+      pageBuilder: (context, _, _) => PopScope(
+        canPop: dismissible,
+        child: _SwipeToClose(
+          enabled: dismissible && side == ThSheetSide.bottom,
+          child: ThSheet(
+            title: title,
+            side: side,
+            actions: actions?.call(context) ?? const [],
+            closeLabel: closeLabel,
+            onClose: dismissible ? () => Navigator.of(context).maybePop() : null,
+            child: builder(context),
+          ),
+        ),
       ),
       transitionBuilder: (context, animation, _, child) {
         final a = CurvedAnimation(parent: animation, curve: ThMotion.easeEnter, reverseCurve: ThMotion.easeExit);
@@ -75,9 +104,8 @@ class ThSheet extends StatelessWidget {
     final media = MediaQuery.of(context);
     final bottom = side == ThSheetSide.bottom;
     const r = Radius.circular(ThRadius.sheet);
-    final radius = bottom
-        ? const BorderRadiusDirectional.vertical(top: r)
-        : const BorderRadiusDirectional.horizontal(start: r);
+    // The end sheet is full height against the edge: square corners.
+    final radius = bottom ? const BorderRadiusDirectional.vertical(top: r) : null;
 
     final panel = m.Material(
       type: m.MaterialType.transparency,
@@ -90,14 +118,18 @@ class ThSheet extends StatelessWidget {
           decoration: BoxDecoration(
             color: c.paperCard,
             borderRadius: radius,
-            border: th.isDark ? Border.all(color: c.rule, width: Th.border) : null,
+            // Bottom: the lower edge is off-screen, so a full border reads
+            // as top + sides.
+            border: bottom
+                ? Border.all(color: c.rule, width: Th.border)
+                : BorderDirectional(
+                    start: BorderSide(color: c.rule, width: Th.border),
+                  ),
             boxShadow: thShadow(3, dark: th.isDark),
           ),
-          padding: EdgeInsets.fromLTRB(
-            ThSpace.gutter,
-            bottom ? Sp.x2 : media.padding.top + Sp.x6,
-            ThSpace.gutter,
-            Sp.x4 + (media.viewInsets.bottom > 0 ? 0 : media.padding.bottom),
+          padding: EdgeInsets.only(
+            top: bottom ? Sp.x2 : media.padding.top,
+            bottom: Sp.x6 + (media.viewInsets.bottom > 0 ? 0 : media.padding.bottom),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -108,21 +140,38 @@ class ThSheet extends StatelessWidget {
                   child: Container(
                     width: Sp.x10,
                     height: Sp.x1,
-                    margin: const EdgeInsets.only(bottom: Sp.x4),
                     decoration: BoxDecoration(color: c.ruleStrong, borderRadius: BorderRadius.circular(ThRadius.pill)),
                   ),
                 ),
-              Semantics(header: true, child: Text(title, style: th.text.title)),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: Sp.x6, end: Sp.x3, top: Sp.x2, bottom: Sp.x2),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: ThSize.hit),
+                  child: Row(
+                    spacing: Sp.x3,
+                    children: [
+                      Expanded(
+                        child: Semantics(
+                          header: true,
+                          child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: th.text.title),
+                        ),
+                      ),
+                      if (onClose case final close?)
+                        ThIconButton(icon: ThIcons.close, label: closeLabel, tooltip: false, onPressed: close),
+                    ],
+                  ),
+                ),
+              ),
               Flexible(
                 fit: bottom ? FlexFit.loose : FlexFit.tight,
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(top: Sp.x4),
+                  padding: const EdgeInsets.symmetric(horizontal: Sp.x6),
                   child: child,
                 ),
               ),
               if (actions.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(top: Sp.x4),
+                  padding: const EdgeInsets.fromLTRB(Sp.x6, Sp.x4, Sp.x6, 0),
                   child: Row(
                     spacing: Sp.x2,
                     children: [for (final a in actions) Expanded(child: a)],
@@ -135,12 +184,16 @@ class ThSheet extends StatelessWidget {
     );
 
     if (bottom) {
+      final room = media.size.height - media.viewInsets.bottom;
       return Padding(
-        padding: EdgeInsets.only(top: media.padding.top + Sp.x10, bottom: media.viewInsets.bottom),
+        padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
         child: Align(
           alignment: Alignment.bottomCenter,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: ThSize.appWidth * 1.5),
+            constraints: BoxConstraints(
+              maxWidth: ThSize.appWidth,
+              maxHeight: (room * _maxHeightFactor).clamp(0, room - media.padding.top),
+            ),
             child: panel,
           ),
         ),
@@ -148,11 +201,7 @@ class ThSheet extends StatelessWidget {
     }
     return Align(
       alignment: AlignmentDirectional.centerEnd,
-      child: SizedBox(
-        width: (media.size.width - ThSpace.gutterWide).clamp(0, ThSize.appWidth * .85),
-        height: double.infinity,
-        child: panel,
-      ),
+      child: SizedBox(width: media.size.width.clamp(0, ThSize.appWidth), height: double.infinity, child: panel),
     );
   }
 }

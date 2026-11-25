@@ -19,7 +19,7 @@ class ThListRow extends StatelessWidget {
     this.leading,
     this.trailing,
     this.onPressed,
-    this.chevron,
+    this.chevron = false,
     this.enabled = true,
     super.key,
   });
@@ -32,8 +32,8 @@ class ThListRow extends StatelessWidget {
   final Widget? trailing;
   final VoidCallback? onPressed;
 
-  /// Show the "opens another screen" chevron. Defaults to `onPressed != null`.
-  final bool? chevron;
+  /// Show the "opens another screen" chevron.
+  final bool chevron;
   final bool enabled;
 
   /// Minimum row height: 14 space units.
@@ -43,19 +43,16 @@ class ThListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final th = context.th;
     final c = th.colors;
-    final showChevron = chevron ?? onPressed != null;
 
     Widget row({bool active = false, bool focused = false}) => FocusRing(
       visible: focused,
-      radius: ThRadius.md,
+      radius: 0,
+      inside: true,
       child: AnimatedContainer(
         duration: th.duration(ThMotion.durationFast),
         constraints: const BoxConstraints(minHeight: minHeight),
         padding: const EdgeInsets.symmetric(horizontal: Sp.x4, vertical: Sp.x2),
-        decoration: BoxDecoration(
-          color: active ? c.paperShade : Th.transparent,
-          borderRadius: BorderRadius.circular(ThRadius.md),
-        ),
+        color: active ? c.paperShade : Th.transparent,
         child: Row(
           spacing: Sp.x3,
           children: [
@@ -71,14 +68,14 @@ class ThListRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    maxLines: 2,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: th.text.body.copyWith(color: c.ink, fontWeight: FontWeight.w500),
+                    style: th.text.body.copyWith(color: c.ink, fontWeight: FontWeight.w600),
                   ),
                   if (subtitle case final s?)
                     Text(
                       s,
-                      maxLines: 2,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: th.text.small.copyWith(color: c.inkFaint),
                     ),
@@ -93,7 +90,7 @@ class ThListRow extends StatelessWidget {
                   child: t,
                 ),
               ),
-            if (showChevron)
+            if (chevron)
               ExcludeSemantics(
                 child: Icon(ThIcons.chevronRight, size: ThSize.icon, color: c.inkFaint),
               ),

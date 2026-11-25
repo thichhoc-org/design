@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' as m;
 
 import '../foundation/metrics.dart';
+import '../foundation/pressable.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
 
@@ -28,8 +29,10 @@ enum ThTextFieldType {
 ///
 /// Anatomy: [label] above, the field (optional [prefix] / [suffix]), and
 /// below it either [hint] or — replacing it, in danger and announced —
-/// [error]. Border `ruleStrong`; focus draws an `accent` ring, error a
-/// `danger` one. Disabled and [readOnly] fields sit on `paperShade`.
+/// [error]. Border `ruleStrong`; focus turns it `accent` (plus the `pollen`
+/// ring under keyboard navigation), error turns it `danger`. Disabled fields
+/// sit on `paperShade` with faint text; [readOnly] ones on `paperShade` with
+/// ink text.
 class ThTextField extends StatefulWidget {
   const ThTextField({
     required this.label,
@@ -42,6 +45,7 @@ class ThTextField extends StatefulWidget {
     this.prefix,
     this.suffix,
     this.multiline = false,
+    this.rows = 3,
     this.type = ThTextFieldType.text,
     this.enabled = true,
     this.readOnly = false,
@@ -76,8 +80,11 @@ class ThTextField extends StatefulWidget {
   /// Widget after the text (unit, icon button…).
   final Widget? suffix;
 
-  /// Several lines; grows with the text from three lines.
+  /// Several lines; grows with the text from [rows] lines.
   final bool multiline;
+
+  /// Starting height of a [multiline] field, in lines.
+  final int rows;
   final ThTextFieldType type;
   final bool enabled;
   final bool readOnly;
@@ -135,8 +142,10 @@ class _ThTextFieldState extends State<ThTextField> {
     final error = widget.error;
     final hasError = error != null;
     final focused = _focus.hasFocus;
-    final muted = !widget.enabled || widget.readOnly;
-    final ring = hasError ? c.danger : (focused ? c.accent : null);
+    final enabled = widget.enabled;
+    final muted = !enabled || widget.readOnly;
+    final edge = !enabled ? c.rule : (hasError ? c.danger : (focused ? c.accent : c.ruleStrong));
+    final keyboardFocus = focused && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
 
     final (keyboard, obscure, autocorrect) = switch (widget.type) {
       ThTextFieldType.text => (widget.multiline ? TextInputType.multiline : TextInputType.text, false, true),
@@ -158,13 +167,13 @@ class _ThTextFieldState extends State<ThTextField> {
       enableSuggestions: !obscure,
       keyboardType: keyboard,
       textInputAction: multiline ? TextInputAction.newline : widget.textInputAction,
-      minLines: multiline ? 3 : 1,
+      minLines: multiline ? widget.rows : 1,
       maxLines: multiline ? null : 1,
       autofillHints: widget.autofillHints,
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
       inputFormatters: [if (widget.maxLength case final n?) LengthLimitingTextInputFormatter(n)],
-      style: text.body.copyWith(color: muted ? c.inkSoft : c.ink),
+      style: text.body.copyWith(color: enabled ? c.ink : c.inkFaint),
       cursorColor: c.accent,
       decoration: m.InputDecoration.collapsed(
         hintText: widget.placeholder,
@@ -187,10 +196,7 @@ class _ThTextFieldState extends State<ThTextField> {
       decoration: BoxDecoration(
         color: muted ? c.paperShade : c.paperCard,
         borderRadius: BorderRadius.circular(ThRadius.md),
-        border: Border.all(color: ring ?? c.ruleStrong, width: Th.border),
-        // A second pixel drawn outside the border: a 2 px ring without moving
-        // the text.
-        boxShadow: ring == null ? null : [BoxShadow(color: ring, spreadRadius: Th.borderStrong - Th.border)],
+        border: Border.all(color: edge, width: Th.border),
       ),
       child: Row(
         crossAxisAlignment: multiline ? CrossAxisAlignment.start : CrossAxisAlignment.center,
@@ -221,7 +227,7 @@ class _ThTextFieldState extends State<ThTextField> {
                   padding: const EdgeInsets.only(bottom: Sp.x2),
                   child: Text(widget.label, style: text.label),
                 ),
-                Opacity(opacity: widget.enabled ? 1 : Th.disabledOpacity, child: field),
+                FocusRing(visible: keyboardFocus, radius: ThRadius.md, child: field),
               ],
             ),
           ),

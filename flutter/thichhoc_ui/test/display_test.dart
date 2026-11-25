@@ -31,6 +31,15 @@ void main() {
       expect(thInitials(null), '');
     });
 
+    test('tone matches @thichhoc/ui avatarTone', () {
+      // Expected values computed with the React avatarTone().
+      expect(thAvatarTone('Nguyễn Lan Anh'), ThAvatarTone.accent);
+      expect(thAvatarTone('Trần Minh Khoa'), ThAvatarTone.accent);
+      expect(thAvatarTone(''), ThAvatarTone.accent);
+      expect(thAvatarTone('Phạm Thu'), ThAvatarTone.shade);
+      expect(thAvatarTone('Bùi Mai'), ThAvatarTone.shade);
+    });
+
     testWidgets('sizes, label, and a failing image falls back to initials', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
@@ -41,7 +50,7 @@ void main() {
               children: [
                 ThAvatar(name: 'Trần Minh Khoa', size: ThAvatarSize.sm),
                 ThAvatar(name: 'Lê Hoa', src: 'https://example.invalid/a.png'),
-                ThAvatar(name: 'Phạm Thu', size: ThAvatarSize.lg, excludeFromSemantics: true),
+                ThAvatar(name: 'Phạm Thu', size: ThAvatarSize.lg, decorative: true),
               ],
             ),
           ),
@@ -64,7 +73,7 @@ void main() {
             spacing: 8,
             children: [
               ThAvatar(name: 'Nguyễn Lan Anh', size: s),
-              ThAvatar(name: 'Trần Minh Khoa', size: s),
+              ThAvatar(name: 'Phạm Thu', size: s),
               ThAvatar(name: 'Đức', size: s),
               ThAvatar(name: '', size: s),
             ],
@@ -112,14 +121,14 @@ void main() {
   });
 
   group('ThListRow', () {
-    testWidgets('min height 56; pressable rows show a chevron and merge their text', (tester) async {
+    testWidgets('min height 56; chevron only when asked; pressable rows merge their text', (tester) async {
       final handle = tester.ensureSemantics();
       var taps = 0;
       await tester.pumpWidget(
         harness(
           Column(
             children: [
-              ThListRow(title: 'Hồ sơ', subtitle: 'lan@thichhoc.com', onPressed: () => taps++),
+              ThListRow(title: 'Hồ sơ', subtitle: 'lan@thichhoc.com', chevron: true, onPressed: () => taps++),
               const ThListRow(title: 'Phiên bản', trailing: Text('2.3.0')),
               ThListRow(title: 'Khoá', enabled: false, onPressed: () => taps++),
             ],
@@ -127,7 +136,7 @@ void main() {
         ),
       );
       expect(tester.getSize(find.byType(ThListRow).at(1)).height, greaterThanOrEqualTo(56));
-      expect(find.byIcon(ThIcons.chevronRight), findsNWidgets(2));
+      expect(find.byIcon(ThIcons.chevronRight), findsOneWidget);
       await tester.tap(find.text('Hồ sơ'));
       await tester.tap(find.text('Khoá'), warnIfMissed: false);
       expect(taps, 1);
@@ -140,19 +149,21 @@ void main() {
       void noop() {}
       return Samples(gap: 0, stretch: true, [
         ThListRow(
-          leading: const ThAvatar(name: 'Nguyễn Lan Anh', excludeFromSemantics: true),
+          leading: const ThAvatar(name: 'Nguyễn Lan Anh', decorative: true),
           title: 'Nguyễn Lan Anh',
           subtitle: 'Lớp 9A · Đã nộp 12/14 bài',
+          chevron: true,
           onPressed: noop,
         ),
         ThListRow(
           leading: const Icon(LucideIcons.bell),
           title: 'Thông báo',
           trailing: const ThBadge('3 mới', tone: ThBadgeTone.accent),
+          chevron: true,
           onPressed: noop,
         ),
         const ThListRow(leading: Icon(LucideIcons.info), title: 'Phiên bản', trailing: Text('2.3.0')),
-        ThListRow(title: 'Đăng xuất', chevron: false, onPressed: noop),
+        ThListRow(title: 'Đăng xuất', onPressed: noop),
         ThListRow(title: 'Đồng bộ', subtitle: 'Cần mạng', enabled: false, onPressed: noop),
       ]);
     });

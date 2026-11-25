@@ -52,14 +52,11 @@ class ThCard extends StatelessWidget {
     final c = th.colors;
     final inset = padding == ThCardPadding.md ? Sp.x4 : Sp.x6;
 
-    Widget surface({bool active = false, bool focused = false}) {
+    Widget surface({bool hovered = false, bool pressed = false, bool focused = false}) {
       final shade = tone == ThCardTone.shade;
-      final bg = switch ((shade, active)) {
-        (false, false) => c.paperCard,
-        (false, true) => Color.alphaBlend(c.paperShade.withValues(alpha: .5), c.paperCard),
-        (true, false) => c.paperShade,
-        (true, true) => c.rule,
-      };
+      final bg = shade ? (hovered || pressed ? c.accentSoft : c.paperShade) : c.paperCard;
+      final edge = shade ? Th.transparent : (hovered || pressed ? c.ruleStrong : c.rule);
+      final level = pressed ? 1 : (hovered ? 2 : 1);
       return FocusRing(
         visible: focused,
         radius: ThRadius.lg,
@@ -69,8 +66,8 @@ class ThCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(ThRadius.lg),
-            border: shade ? null : Border.all(color: c.rule, width: Th.border),
-            boxShadow: shade ? null : thShadow(active ? 2 : 1, dark: th.isDark),
+            border: Border.all(color: edge, width: Th.border),
+            boxShadow: shade ? null : thShadow(level, dark: th.isDark),
           ),
           child: child,
         ),
@@ -83,7 +80,7 @@ class ThCard extends StatelessWidget {
       onPressed: press,
       mergeChildren: semanticLabel == null,
       label: semanticLabel,
-      builder: (context, s) => surface(active: s.hovered || s.pressed, focused: s.focused),
+      builder: (context, s) => surface(hovered: s.hovered, pressed: s.pressed, focused: s.focused),
     );
   }
 }

@@ -21,8 +21,8 @@ class ThSwitch extends StatelessWidget {
   /// A second line under the label.
   final String? description;
 
-  /// Track: [ThSize.hit] wide; thumb: [ThSize.icon]; inset 3 → 26 tall.
-  static const double _inset = ThSpace.unit * .75;
+  /// Track: [ThSize.hit] wide; thumb: [ThSize.icon]; inset 2 → 24 tall.
+  static const double _inset = ThSpace.unit / 2;
   static const double _trackWidth = ThSize.hit;
   static const double _trackHeight = ThSize.icon + 2 * _inset;
 
@@ -31,19 +31,20 @@ class ThSwitch extends StatelessWidget {
     final th = context.th;
     final c = th.colors;
     final change = onChanged;
-    final duration = th.duration(ThMotion.durationBase);
+    final duration = th.duration(ThMotion.durationFast);
     return Pressable(
       onPressed: change == null ? null : () => change(!value),
       semantics: SemanticsProperties(toggled: value, label: label, hint: description),
-      builder: (context, s) => Opacity(
-        opacity: s.enabled ? 1 : Th.disabledOpacity,
+      builder: (context, s) => FocusRing(
+        visible: s.focused,
+        radius: ThRadius.sm,
         child: ChoiceRow(
           label: label,
           description: description,
           controlAtEnd: true,
-          control: FocusRing(
-            visible: s.focused,
-            radius: ThRadius.pill,
+          enabled: s.enabled,
+          control: Opacity(
+            opacity: s.enabled ? 1 : Th.disabledOpacity,
             child: AnimatedContainer(
               duration: duration,
               curve: ThMotion.easeStandard,
@@ -51,7 +52,7 @@ class ThSwitch extends StatelessWidget {
               height: _trackHeight,
               padding: const EdgeInsets.all(_inset),
               decoration: BoxDecoration(
-                color: value ? (s.pressed || s.hovered ? c.accentStrong : c.accent) : c.ruleStrong,
+                color: value ? c.accent : c.ruleStrong,
                 borderRadius: BorderRadius.circular(ThRadius.pill),
               ),
               child: AnimatedAlign(

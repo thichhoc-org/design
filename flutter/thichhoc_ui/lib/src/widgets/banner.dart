@@ -65,31 +65,28 @@ class ThBanner extends StatelessWidget {
       liveRegion: urgent,
       child: Container(
         // Thin outer padding so the close button's 44 hit area fits without
-        // growing the banner; text and icon add their own.
-        padding: EdgeInsetsDirectional.fromSTEB(Sp.x4, Sp.x1, onDismiss == null ? Sp.x4 : Sp.x1, Sp.x1),
+        // growing the banner; icon and text add the rest of the 16.
+        padding: EdgeInsetsDirectional.fromSTEB(Sp.x4, Sp.x1, onDismiss == null ? Sp.x4 : Sp.x1 / 2, Sp.x1),
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(ThRadius.lg)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: Sp.x3,
           children: [
             Padding(
-              // Centre the icon on the first line of text.
-              padding: EdgeInsets.only(top: Sp.x2 + (ThText.body.size * ThText.body.lineHeight - ThSize.icon) / 2),
+              // Centre the icon on the first line (the label style).
+              padding: EdgeInsets.only(top: Sp.x3 + (ThText.label.size * ThText.label.lineHeight - ThSize.icon) / 2),
               child: Icon(icon, size: ThSize.icon, color: fg),
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: Sp.x2),
+                padding: const EdgeInsets.symmetric(vertical: Sp.x3),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
+                  spacing: Sp.x1,
                   children: [
-                    if (title case final t?)
-                      Text(
-                        t,
-                        style: th.text.body.copyWith(color: c.ink, fontWeight: FontWeight.w600),
-                      ),
-                    if (body case final b?) Text(b, style: th.text.body.copyWith(color: c.ink)),
+                    if (title case final t?) Text(t, style: th.text.label),
+                    if (body case final b?) Text(b, style: th.text.small),
                     if (action case final a?)
                       Padding(
                         padding: const EdgeInsets.only(top: Sp.x1),

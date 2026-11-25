@@ -76,7 +76,17 @@ class ThTabs<T> extends StatelessWidget {
                 )
               : null,
         ),
-        child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: row),
+        // The bar (and its hairline) spans the available width; the tabs
+        // scroll sideways when they need more.
+        child: LayoutBuilder(
+          builder: (context, box) => SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minWidth: box.maxWidth.isFinite ? box.maxWidth : 0),
+              child: row,
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -99,27 +109,39 @@ class _Tab extends StatelessWidget {
       onPressed: onTap,
       semantics: SemanticsProperties(button: true, selected: selected, label: label),
       builder: (context, s) {
-        final active = s.hovered || s.pressed;
+        final active = s.enabled && (s.hovered || s.pressed);
         final text = Text(
           label,
           maxLines: 1,
-          style: th.text.label.copyWith(color: selected ? (underline ? c.ink : c.accent) : c.inkSoft),
+          style: th.text.label.copyWith(color: selected ? c.accent : (active ? c.ink : c.inkSoft)),
         );
         Widget ring(Widget w, double radius) => FocusRing(visible: s.focused, radius: radius, child: w);
         final Widget tab;
         if (underline) {
           tab = ring(
-            AnimatedContainer(
-              duration: duration,
-              constraints: const BoxConstraints(minHeight: ThSize.hit),
-              padding: const EdgeInsets.symmetric(horizontal: Sp.x4),
-              decoration: BoxDecoration(
-                color: active && !selected ? c.paperShade : Th.transparent,
-                border: Border(
-                  bottom: BorderSide(color: selected ? c.accent : Th.transparent, width: Th.borderStrong),
-                ),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: ThSize.controlMd),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Sp.x3),
+                    child: text,
+                  ),
+                  // The selected bar: 2 px, as wide as the label.
+                  Positioned(
+                    left: Sp.x3,
+                    right: Sp.x3,
+                    bottom: 0,
+                    height: Th.borderStrong,
+                    child: AnimatedOpacity(
+                      duration: duration,
+                      opacity: selected ? 1 : 0,
+                      child: ColoredBox(color: c.accent),
+                    ),
+                  ),
+                ],
               ),
-              child: Center(widthFactor: 1, heightFactor: 1, child: text),
             ),
             ThRadius.sm,
           );
@@ -132,7 +154,7 @@ class _Tab extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: ThSize.controlSm),
                 padding: const EdgeInsets.symmetric(horizontal: Sp.x4),
                 decoration: BoxDecoration(
-                  color: selected ? c.accentSoft : (active ? c.paperShade : Th.transparent),
+                  color: selected ? c.accentSoft : Th.transparent,
                   borderRadius: BorderRadius.circular(ThRadius.pill),
                 ),
                 child: Center(widthFactor: 1, heightFactor: 1, child: text),

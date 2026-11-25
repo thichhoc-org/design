@@ -162,9 +162,14 @@ class _ThSelectState<T> extends State<ThSelect<T>> {
         hint: widget.error,
       ),
       builder: (context, s) {
-        final ring = hasError ? c.danger : (_open || s.focused ? c.accent : null);
-        return Opacity(
-          opacity: s.enabled ? 1 : Th.disabledOpacity,
+        final edge = !s.enabled
+            ? c.rule
+            : hasError
+            ? c.danger
+            : (_open || s.focused ? c.accent : c.ruleStrong);
+        return FocusRing(
+          visible: s.focused,
+          radius: ThRadius.md,
           child: AnimatedContainer(
             duration: th.duration(ThMotion.durationFast),
             constraints: const BoxConstraints(minHeight: ThSize.controlMd),
@@ -172,8 +177,7 @@ class _ThSelectState<T> extends State<ThSelect<T>> {
             decoration: BoxDecoration(
               color: s.enabled ? c.paperCard : c.paperShade,
               borderRadius: BorderRadius.circular(ThRadius.md),
-              border: Border.all(color: ring ?? c.ruleStrong, width: Th.border),
-              boxShadow: ring == null ? null : [BoxShadow(color: ring, spreadRadius: Th.borderStrong - Th.border)],
+              border: Border.all(color: edge, width: Th.border),
             ),
             child: Row(
               spacing: Sp.x2,
@@ -183,7 +187,7 @@ class _ThSelectState<T> extends State<ThSelect<T>> {
                     current?.label ?? widget.placeholder ?? '',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: text.body.copyWith(color: current == null ? c.inkFaint : c.ink),
+                    style: text.body.copyWith(color: current == null || !s.enabled ? c.inkFaint : c.ink),
                   ),
                 ),
                 AnimatedRotation(

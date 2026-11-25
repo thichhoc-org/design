@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' as m;
 
@@ -5,6 +6,7 @@ import '../foundation/metrics.dart';
 import '../foundation/pressable.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
+import 'spinner.dart';
 
 /// [ThIconButton] variants.
 enum ThIconButtonVariant {
@@ -38,6 +40,8 @@ class ThIconButton extends StatelessWidget {
     this.variant = ThIconButtonVariant.ghost,
     this.size = ThIconButtonSize.md,
     this.tooltip = true,
+    this.loading = false,
+    this.loadingLabel = 'Đang xử lý',
     this.focusNode,
     super.key,
   });
@@ -54,21 +58,30 @@ class ThIconButton extends StatelessWidget {
 
   /// Show [label] as a tooltip on long press / hover.
   final bool tooltip;
+
+  /// Shows a spinner in place of the glyph and ignores presses, keeping
+  /// keyboard focus.
+  final bool loading;
+
+  /// Read by screen readers after [label] while [loading].
+  final String loadingLabel;
   final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
     final th = context.th;
     final c = th.colors;
-    final dimension = size == ThIconButtonSize.sm ? ThSize.controlSm : ThSize.controlMd;
+    final (dimension, glyph) = size == ThIconButtonSize.sm
+        ? (ThSize.controlSm, ThSize.iconSm)
+        : (ThSize.controlMd, ThSize.icon);
     final button = Pressable(
-      label: label,
-      onPressed: onPressed,
+      onPressed: loading ? (onPressed == null ? null : () {}) : onPressed,
+      semantics: SemanticsProperties(button: true, label: label, value: loading ? loadingLabel : null),
       focusNode: focusNode,
       builder: (context, s) {
-        final active = s.pressed || s.hovered;
+        final active = !loading && (s.pressed || s.hovered);
         final (Color bg, Color fg, Color? border) = switch (variant) {
-          ThIconButtonVariant.ghost => (active ? c.paperShade : Th.transparent, c.inkSoft, null),
+          ThIconButtonVariant.ghost => (active ? c.paperShade : Th.transparent, active ? c.ink : c.inkSoft, null),
           ThIconButtonVariant.secondary => (active ? c.paperShade : c.paperCard, c.ink, c.ruleStrong),
           ThIconButtonVariant.primary => (active ? c.accentStrong : c.accent, c.onAccent, null),
         };
@@ -91,7 +104,9 @@ class ThIconButton extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: border == null ? null : Border.all(color: border, width: Th.border),
                   ),
-                  child: Icon(icon, size: ThSize.icon, color: fg),
+                  child: loading
+                      ? ThSpinner(size: ThSpinnerSize.sm, color: fg, label: null)
+                      : Icon(icon, size: glyph, color: fg),
                 ),
               ),
             ),

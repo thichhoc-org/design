@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' as m;
 
 import '../foundation/metrics.dart';
+import '../icons.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
+import 'icon_button.dart';
 
 /// A modal card for a short task that needs full attention: confirm, rename,
 /// pick one thing. Open it with [ThDialog.show].
@@ -13,7 +15,15 @@ import '../tokens.g.dart';
 /// focus; when [dismissible], a tap on the scrim, Esc or the system back
 /// closes it.
 class ThDialog extends StatelessWidget {
-  const ThDialog({required this.title, this.body, this.content, this.actions = const [], super.key});
+  const ThDialog({
+    required this.title,
+    this.body,
+    this.content,
+    this.actions = const [],
+    this.onClose,
+    this.closeLabel = 'Đóng',
+    super.key,
+  });
 
   final String title;
   final String? body;
@@ -21,6 +31,13 @@ class ThDialog extends StatelessWidget {
   /// Anything under [body]: a text field, a list.
   final Widget? content;
   final List<Widget> actions;
+
+  /// The × in the header; null hides it. [ThDialog.show] wires it to close
+  /// the dialog when it is dismissible.
+  final VoidCallback? onClose;
+
+  /// Accessible name of the ×.
+  final String closeLabel;
 
   /// Opens a dialog above everything and completes with the value passed to
   /// `Navigator.pop` (e.g. `true` from the confirm button).
@@ -34,6 +51,7 @@ class ThDialog extends StatelessWidget {
     Widget? content,
     List<Widget> Function(BuildContext context)? actions,
     bool dismissible = true,
+    String closeLabel = 'Đóng',
     String barrierLabel = 'Đóng',
   }) {
     final th = context.th;
@@ -45,13 +63,20 @@ class ThDialog extends StatelessWidget {
       transitionDuration: th.duration(ThMotion.durationSlow),
       pageBuilder: (context, _, _) => PopScope(
         canPop: dismissible,
-        child: ThDialog(title: title, body: body, content: content, actions: actions?.call(context) ?? const []),
+        child: ThDialog(
+          title: title,
+          body: body,
+          content: content,
+          actions: actions?.call(context) ?? const [],
+          closeLabel: closeLabel,
+          onClose: dismissible ? () => Navigator.of(context).maybePop() : null,
+        ),
       ),
       transitionBuilder: (context, animation, _, child) {
         final a = CurvedAnimation(parent: animation, curve: ThMotion.easeEnter, reverseCurve: ThMotion.easeExit);
         return FadeTransition(
           opacity: a,
-          child: ScaleTransition(scale: Tween(begin: .96, end: 1.0).animate(a), child: child),
+          child: ScaleTransition(scale: Tween(begin: .95, end: 1.0).animate(a), child: child),
         );
       },
     );
@@ -76,32 +101,57 @@ class ThDialog extends StatelessWidget {
                 explicitChildNodes: true,
                 label: title,
                 child: Container(
-                  padding: const EdgeInsets.all(Sp.x6),
+                  clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     color: c.paperCard,
                     borderRadius: BorderRadius.circular(ThRadius.sheet),
-                    border: th.isDark ? Border.all(color: c.rule, width: Th.border) : null,
+                    border: Border.all(color: c.rule, width: Th.border),
                     boxShadow: thShadow(3, dark: th.isDark),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Semantics(header: true, child: Text(title, style: th.text.title)),
+                      Padding(
+                        // The × (a 44 target around a 32 circle) sits 6 inside
+                        // its box: the header insets it by that much less.
+                        padding: EdgeInsetsDirectional.only(
+                          start: Sp.x6,
+                          top: Sp.x4,
+                          end: onClose == null ? Sp.x6 : Sp.x2 + Sp.x1 / 2,
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: Sp.x3,
+                          children: [
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: Sp.x3 + Sp.x1 / 2, bottom: Sp.x2),
+                                child: Semantics(header: true, child: Text(title, style: th.text.title)),
+                              ),
+                            ),
+                            if (onClose case final close?)
+                              ThIconButton(
+                                icon: ThIcons.close,
+                                label: closeLabel,
+                                size: ThIconButtonSize.sm,
+                                tooltip: false,
+                                onPressed: close,
+                              ),
+                          ],
+                        ),
+                      ),
                       Flexible(
                         child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(Sp.x6, 0, Sp.x6, Sp.x6),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              if (body case final b?)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: Sp.x2),
-                                  child: Text(b, style: th.text.body),
-                                ),
+                              if (body case final b?) Text(b, style: th.text.body.copyWith(color: c.inkSoft)),
                               if (content case final w?)
                                 Padding(
-                                  padding: const EdgeInsets.only(top: Sp.x4),
+                                  padding: EdgeInsets.only(top: body == null ? 0 : Sp.x4),
                                   child: w,
                                 ),
                             ],
@@ -109,13 +159,20 @@ class ThDialog extends StatelessWidget {
                         ),
                       ),
                       if (actions.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: Sp.x6),
-                          child: Wrap(
-                            alignment: WrapAlignment.end,
-                            spacing: Sp.x2,
-                            runSpacing: Sp.x2,
-                            children: actions,
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            border: Border(
+                              top: BorderSide(color: c.rule, width: Th.border),
+                            ),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: Sp.x6, vertical: Sp.x4),
+                            child: Wrap(
+                              alignment: WrapAlignment.end,
+                              spacing: Sp.x2,
+                              runSpacing: Sp.x2,
+                              children: actions,
+                            ),
                           ),
                         ),
                     ],

@@ -259,10 +259,42 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('error shows under the group and is announced', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        harness(
+          ThRadioGroup<int>(
+            label: 'Nhịp học',
+            options: options,
+            value: null,
+            error: 'Hãy chọn một nhịp học',
+            onChanged: (_) {},
+          ),
+        ),
+      );
+      final data = tester.getSemantics(find.text('Hãy chọn một nhịp học')).getSemanticsData();
+      expect(data.flagsCollection.isLiveRegion, isTrue);
+      handle.dispose();
+    });
+
     goldenTest('radio_group', () {
-      return Samples(gap: 16, [
-        ThRadioGroup<int>(label: 'Danh sách', options: options, value: 1, onChanged: (_) {}),
-        ThRadioGroup<int>(label: 'Thẻ', options: options, value: 2, layout: ThRadioLayout.cards, onChanged: (_) {}),
+      return Samples(gap: 24, [
+        ThRadioGroup<int>(label: 'Nhịp học mỗi tuần', options: options, value: 1, onChanged: (_) {}),
+        ThRadioGroup<int>(
+          label: 'Chọn gói học',
+          options: options,
+          value: 2,
+          layout: ThRadioLayout.cards,
+          onChanged: (_) {},
+        ),
+        ThRadioGroup<int>(
+          label: 'Chọn gói học',
+          options: options.take(2).toList(),
+          value: null,
+          layout: ThRadioLayout.cards,
+          error: 'Hãy chọn một gói',
+          onChanged: (_) {},
+        ),
       ]);
     });
   });

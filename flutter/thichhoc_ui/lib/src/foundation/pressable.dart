@@ -148,50 +148,65 @@ class _PressableState extends State<Pressable> {
   }
 }
 
-/// Paints the keyboard focus ring — `pollen`, [Th.borderStrong] wide,
+/// Paints the keyboard focus ring — `pollen`, [Th.focusRingWidth] wide,
 /// [Th.focusGap] outside the child — without changing the child's layout.
+/// [inside] draws it just inside the child's edge instead, for full-width
+/// rows whose neighbours would cover an outer ring.
 class FocusRing extends StatelessWidget {
-  const FocusRing({required this.visible, required this.radius, required this.child, this.circle = false, super.key});
+  const FocusRing({
+    required this.visible,
+    required this.radius,
+    required this.child,
+    this.circle = false,
+    this.inside = false,
+    super.key,
+  });
 
   final bool visible;
   final double radius;
   final bool circle;
+  final bool inside;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     if (!visible) return child;
     return CustomPaint(
-      foregroundPainter: _RingPainter(color: context.th.colors.pollen, radius: radius, circle: circle),
+      foregroundPainter: _RingPainter(color: context.th.colors.pollen, radius: radius, circle: circle, inside: inside),
       child: child,
     );
   }
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.color, required this.radius, required this.circle});
+  _RingPainter({required this.color, required this.radius, required this.circle, required this.inside});
 
   final Color color;
   final double radius;
   final bool circle;
+  final bool inside;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const inset = Th.focusGap + Th.borderStrong / 2;
+    final inset = inside ? -Th.focusRingWidth / 2 : Th.focusGap + Th.focusRingWidth / 2;
     final rect = (Offset.zero & size).inflate(inset);
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = Th.borderStrong;
+      ..strokeWidth = Th.focusRingWidth;
     if (circle) {
       canvas.drawOval(rect, paint);
     } else {
-      canvas.drawRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius + inset)), paint);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(rect, Radius.circular((radius + inset).clamp(0, double.infinity))),
+        paint,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(_RingPainter old) => old.color != color || old.radius != radius || old.circle != circle;
+  bool shouldRepaint(_RingPainter old) =>
+      old.color != color || old.radius != radius || old.circle != circle || old.inside != inside;
 }
 
 /// Pads [child] vertically so the hit area is at least [ThSize.hit] tall,

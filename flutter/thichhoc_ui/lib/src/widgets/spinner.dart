@@ -18,23 +18,26 @@ enum ThSpinnerSize {
 /// An indeterminate progress ring.
 ///
 /// Uses the ambient icon colour ("currentColor": the colour of the button or
-/// text it sits in) unless [color] is given. Under reduced motion it stands
-/// still. Announced as [semanticLabel] when given; otherwise decorative
-/// (a loading button already says so).
+/// text it sits in) unless [color] is given. Under reduced motion it rests
+/// as a still arc.
 class ThSpinner extends StatefulWidget {
-  const ThSpinner({this.size = ThSpinnerSize.md, this.color, this.semanticLabel, super.key});
+  const ThSpinner({this.size = ThSpinnerSize.md, this.color, this.label = 'Đang tải', super.key});
 
   final ThSpinnerSize size;
   final Color? color;
-  final String? semanticLabel;
+
+  /// What is loading, read by screen readers. Pass null when the spinner sits
+  /// inside a control that already announces its busy state (a loading
+  /// [ThButton]): it is then decorative.
+  final String? label;
 
   @override
   State<ThSpinner> createState() => _ThSpinnerState();
 }
 
 class _ThSpinnerState extends State<ThSpinner> with SingleTickerProviderStateMixin {
-  // One turn: three slow durations (~1 s), so the ring reads as calm, not busy.
-  late final _turn = AnimationController(vsync: this, duration: ThMotion.durationSlow * 3);
+  // One turn per two and a half slow durations, the same as @thichhoc/ui.
+  late final _turn = AnimationController(vsync: this, duration: ThMotion.durationSlow * 2.5);
 
   @override
   void didChangeDependencies() {
@@ -63,13 +66,14 @@ class _ThSpinnerState extends State<ThSpinner> with SingleTickerProviderStateMix
         child: CustomPaint(painter: _RingPainter(color)),
       ),
     );
-    final label = widget.semanticLabel;
+    final label = widget.label;
     if (label == null) return ExcludeSemantics(child: ring);
     return Semantics(label: label, liveRegion: true, child: ring);
   }
 }
 
-/// A faint full ring and a strong quarter-plus arc.
+/// The left and top quarters of a ring in [color]; the other half is empty
+/// (the CSS ring: `border-current border-r-transparent border-b-transparent`).
 class _RingPainter extends CustomPainter {
   _RingPainter(this.color);
   final Color color;
@@ -77,14 +81,13 @@ class _RingPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const w = Th.borderStrong;
-    final rect = (Offset.zero & size).deflate(w / 2 + Th.border);
+    final rect = (Offset.zero & size).deflate(w / 2);
     final paint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = w;
-    canvas
-      ..drawArc(rect, 0, 2 * math.pi, false, paint..color = color.withValues(alpha: .25))
-      ..drawArc(rect, -math.pi / 2, math.pi * .6, false, paint..color = color);
+      ..strokeWidth = w
+      ..color = color;
+    // From the lower-left diagonal, over the top, to the upper-right one.
+    canvas.drawArc(rect, math.pi * .75, math.pi, false, paint);
   }
 
   @override

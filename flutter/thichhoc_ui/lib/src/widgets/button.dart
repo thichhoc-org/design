@@ -77,10 +77,10 @@ class ThButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final th = context.th;
     final c = th.colors;
-    final (height, padX, iconSize, textSize) = switch (size) {
-      ThButtonSize.sm => (ThSize.controlSm, Sp.x3, ThSize.iconSm, ThText.label.size),
-      ThButtonSize.md => (ThSize.controlMd, Sp.x4, ThSize.icon, ThText.label.size),
-      ThButtonSize.lg => (ThSize.controlLg, Sp.x5, ThSize.icon, ThText.body.size),
+    final (height, padX, iconSize, textSize, radius) = switch (size) {
+      ThButtonSize.sm => (ThSize.controlSm, Sp.x3, ThSize.iconSm, ThText.label.size, ThRadius.md),
+      ThButtonSize.md => (ThSize.controlMd, Sp.x4, ThSize.icon, ThText.label.size, ThRadius.md),
+      ThButtonSize.lg => (ThSize.controlLg, Sp.x6, ThSize.icon, ThText.body.size, ThRadius.lg),
     };
 
     return Pressable(
@@ -95,7 +95,7 @@ class ThButton extends StatelessWidget {
           ThButtonVariant.secondary => (active ? c.paperShade : c.paperCard, c.ink, c.ruleStrong),
           ThButtonVariant.ghost => (active ? c.accentSoft : Th.transparent, c.accent, null),
           ThButtonVariant.danger => (
-            active ? Color.lerp(c.danger, c.scrim, Th.pressedShade)! : c.danger,
+            c.danger.withValues(alpha: s.pressed ? Th.dangerPressedOpacity : (s.hovered ? Th.dangerHoverOpacity : 1)),
             c.onAccent,
             null,
           ),
@@ -126,7 +126,7 @@ class ThButton extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: padX),
           decoration: BoxDecoration(
             color: bg,
-            borderRadius: BorderRadius.circular(ThRadius.md),
+            borderRadius: BorderRadius.circular(radius),
             border: border == null ? null : Border.all(color: border, width: Th.border),
           ),
           child: Center(
@@ -138,7 +138,11 @@ class ThButton extends StatelessWidget {
                     children: [
                       // Invisible label keeps the button's width while loading.
                       Opacity(opacity: 0, child: content),
-                      ThSpinner(size: size == ThButtonSize.sm ? ThSpinnerSize.sm : ThSpinnerSize.md, color: fg),
+                      ThSpinner(
+                        size: size == ThButtonSize.sm ? ThSpinnerSize.sm : ThSpinnerSize.md,
+                        color: fg,
+                        label: null,
+                      ),
                     ],
                   )
                 : content,
@@ -148,7 +152,7 @@ class ThButton extends StatelessWidget {
           height: height,
           child: Opacity(
             opacity: s.enabled ? 1 : Th.disabledOpacity,
-            child: FocusRing(visible: s.focused, radius: ThRadius.md, child: box),
+            child: FocusRing(visible: s.focused, radius: radius, child: box),
           ),
         );
       },

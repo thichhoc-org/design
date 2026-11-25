@@ -104,11 +104,13 @@ void main() {
       expect(tester.hasRunningAnimations, isFalse);
     });
 
-    testWidgets('turns otherwise, and is labelled when asked', (tester) async {
+    testWidgets('turns otherwise, says "Đang tải" by default, and is silent with label null', (tester) async {
       final handle = tester.ensureSemantics();
-      await tester.pumpWidget(harness(const Center(child: ThSpinner(semanticLabel: 'Đang tải'))));
+      await tester.pumpWidget(harness(const Center(child: ThSpinner())));
       expect(tester.hasRunningAnimations, isTrue);
       expect(find.bySemanticsLabel('Đang tải'), findsOneWidget);
+      await tester.pumpWidget(harness(const Center(child: ThSpinner(label: null))));
+      expect(find.bySemanticsLabel('Đang tải'), findsNothing);
       handle.dispose();
     });
 

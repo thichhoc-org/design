@@ -105,17 +105,48 @@ void main() {
   });
 
   group('ThToast', () {
-    testWidgets('shows, auto-dismisses after 4 s, one at a time', (tester) async {
-      await tester.pumpWidget(harness(_opener((context) => ThToast.show(context, message: 'Đã lưu'))));
+    testWidgets('stacks newest at the bottom, keeps three, plain ones leave after 4 s', (tester) async {
+      await tester.pumpWidget(harness(_opener((context) => ThToast.show(context, message: 'Một'))));
       await tester.tap(find.text('Mở'));
       await tester.pump();
-      ThToast.show(tester.element(find.text('Mở')), message: 'Đã lưu lần hai');
+      final context = tester.element(find.text('Mở'));
+      for (final m in ['Hai', 'Ba', 'Bốn']) {
+        ThToast.show(context, message: m);
+      }
       await tester.pumpAndSettle();
-      expect(find.text('Đã lưu'), findsNothing);
-      expect(find.text('Đã lưu lần hai'), findsOneWidget);
+      expect(find.text('Một'), findsNothing);
+      expect(find.byType(ThToast), findsNWidgets(3));
+      expect(tester.getTopLeft(find.text('Hai')).dy, lessThan(tester.getTopLeft(find.text('Bốn')).dy));
       await tester.pump(ThToast.defaultDuration);
       await tester.pumpAndSettle();
-      expect(find.text('Đã lưu lần hai'), findsNothing);
+      expect(find.byType(ThToast), findsNothing);
+    });
+
+    testWidgets('a toast with an action stays 8 s; × closes it', (tester) async {
+      await tester.pumpWidget(
+        harness(
+          _opener(
+            (context) => ThToast.show(
+              context,
+              message: 'Đã xoá bài',
+              action: ThToastAction(label: 'Hoàn tác', onPressed: () {}),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Mở'));
+      await tester.pumpAndSettle();
+      await tester.pump(ThToast.defaultDuration * 1.5);
+      expect(find.text('Đã xoá bài'), findsOneWidget);
+      await tester.pump(ThToast.actionDuration);
+      await tester.pumpAndSettle();
+      expect(find.text('Đã xoá bài'), findsNothing);
+
+      await tester.tap(find.text('Mở'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Đóng'));
+      await tester.pumpAndSettle();
+      expect(find.text('Đã xoá bài'), findsNothing);
     });
 
     testWidgets('the action runs and closes the toast; live region', (tester) async {
@@ -158,7 +189,7 @@ void main() {
       );
       await tester.tap(find.text('Mở'));
       await tester.pumpAndSettle();
-      await tester.pump(ThToast.defaultDuration * 2);
+      await tester.pump(ThToast.actionDuration * 2);
       expect(find.text('Mất kết nối'), findsOneWidget);
       ThToast.hide();
       await tester.pumpAndSettle();
@@ -168,15 +199,18 @@ void main() {
     goldenTest('toast', () {
       return Samples([
         const ThToast(message: 'Đã lưu bài làm'),
+        ThToast(message: 'Đã sao chép liên kết', onClose: () {}),
         ThToast(
           message: 'Đã xoá 3 thẻ',
           action: ThToastAction(label: 'Hoàn tác', onPressed: () {}),
+          onClose: () {},
         ),
-        const ThToast(message: 'Nộp bài thành công', tone: ThToastTone.success),
+        ThToast(message: 'Nộp bài thành công', tone: ThToastTone.success, onClose: () {}),
         ThToast(
           message: 'Không gửi được, kiểm tra mạng',
           tone: ThToastTone.danger,
           action: ThToastAction(label: 'Thử lại', onPressed: () {}),
+          onClose: () {},
         ),
       ]);
     });
@@ -213,6 +247,7 @@ void main() {
             context,
             title: 'Sắp xếp danh sách',
             builder: (context) => ThRadioGroup<int>(
+              label: 'Sắp xếp theo',
               options: const [
                 ThRadioOption(value: 0, label: 'Mới nhất'),
                 ThRadioOption(value: 1, label: 'Tên A–Z'),

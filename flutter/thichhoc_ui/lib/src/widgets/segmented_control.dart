@@ -135,11 +135,9 @@ class _Segment extends StatelessWidget {
               constraints: BoxConstraints(minHeight: ThSize.hit - 2 * inset),
               padding: const EdgeInsets.symmetric(horizontal: Sp.x3),
               decoration: BoxDecoration(
-                // Dark has no shadow to lift the selected segment: an accent
-                // tint and a hairline carry it instead.
-                color: selected
-                    ? (th.isDark ? c.accentSoft : c.paperCard)
-                    : (s.hovered || s.pressed ? c.rule : Th.transparent),
+                // Dark has no shadow to lift the selected segment: a
+                // hairline carries it instead.
+                color: selected ? c.paperCard : Th.transparent,
                 border: selected && th.isDark ? Border.all(color: c.ruleStrong, width: Th.border) : null,
                 borderRadius: BorderRadius.circular(ThRadius.sm),
                 boxShadow: selected ? thShadow(1, dark: th.isDark) : null,
@@ -151,7 +149,10 @@ class _Segment extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: textStyle.copyWith(fontWeight: FontWeight.w600, color: selected ? c.ink : c.inkSoft),
+                  style: textStyle.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: selected || (s.enabled && (s.hovered || s.pressed)) ? c.ink : c.inkSoft,
+                  ),
                 ),
               ),
             ),

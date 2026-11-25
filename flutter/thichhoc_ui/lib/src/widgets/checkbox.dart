@@ -46,30 +46,36 @@ class ThCheckbox extends StatelessWidget {
         label: label,
         hint: description,
       ),
-      builder: (context, s) => Opacity(
-        opacity: s.enabled ? 1 : Th.disabledOpacity,
-        child: ChoiceRow(
-          label: label,
-          description: description,
-          control: FocusRing(
-            visible: s.focused,
-            radius: ThRadius.sm / 2,
-            child: AnimatedContainer(
+      builder: (context, s) {
+        final (Color fill, Color edge) = switch ((s.enabled, on)) {
+          (true, true) => (c.accent, c.accent),
+          (true, false) => (c.paperCard, s.hovered ? c.accent : c.ruleStrong),
+          (false, true) => (c.ruleStrong, c.ruleStrong),
+          (false, false) => (c.paperShade, c.rule),
+        };
+        return FocusRing(
+          visible: s.focused,
+          radius: ThRadius.sm,
+          child: ChoiceRow(
+            label: label,
+            description: description,
+            enabled: s.enabled,
+            control: AnimatedContainer(
               duration: th.duration(ThMotion.durationFast),
               width: ThSize.icon,
               height: ThSize.icon,
               decoration: BoxDecoration(
-                color: on ? (s.pressed || s.hovered ? c.accentStrong : c.accent) : c.paperCard,
-                borderRadius: BorderRadius.circular(ThRadius.sm / 2),
-                border: on ? null : Border.all(color: s.hovered ? c.ink : c.ruleStrong, width: Th.borderStrong),
+                color: fill,
+                borderRadius: BorderRadius.circular(ThRadius.sm),
+                border: Border.all(color: edge, width: Th.borderStrong),
               ),
               child: on
                   ? Icon(indeterminate ? ThIcons.minus : ThIcons.check, size: ThSize.iconSm, color: c.onAccent)
                   : null,
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

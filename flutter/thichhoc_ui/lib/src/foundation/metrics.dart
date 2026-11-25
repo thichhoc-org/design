@@ -25,11 +25,19 @@ abstract final class Th {
   /// Hairline borders (cards, fields, dividers).
   static const border = 1.0;
 
-  /// Selected / focused borders and the focus ring.
+  /// Selected / focused borders.
   static const borderStrong = 2.0;
+
+  /// Width of the `pollen` keyboard focus ring (the same as @thichhoc/ui).
+  static const focusRingWidth = 3.0;
 
   /// Gap between a control's edge and its keyboard focus ring.
   static const focusGap = 2.0;
+
+  /// Danger has no "strong" token: a filled danger control is drawn at
+  /// these opacities on hover and press (the same as @thichhoc/ui).
+  static const dangerHoverOpacity = 0.9;
+  static const dangerPressedOpacity = 0.85;
 
   /// A disabled control is drawn at this opacity (the same value as
   /// @thichhoc/css and @thichhoc/ui).
@@ -37,10 +45,6 @@ abstract final class Th {
 
   /// The scrim behind dialogs and sheets ("about 45%", tokens.json `scrim`).
   static const scrimOpacity = 0.45;
-
-  /// How far a pressed filled control moves toward `scrim` when the scheme
-  /// has no "strong" token for it (danger).
-  static const pressedShade = 0.16;
 
   /// Nothing painted.
   static const transparent = Color(0x00000000);

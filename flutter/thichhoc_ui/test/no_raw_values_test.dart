@@ -14,6 +14,7 @@ void main() {
   const allowed = {
     'Color(0x00000000)', // Th.transparent: "nothing", not a design colour
     'Duration(seconds: 4)', // ThToast.defaultDuration: the contract's 4 s
+    'Duration(seconds: 8)', // ThToast.actionDuration: the contract's 8 s with an action
   };
   final raw = [
     RegExp(r'Color\(0x[0-9A-Fa-f]+\)'),

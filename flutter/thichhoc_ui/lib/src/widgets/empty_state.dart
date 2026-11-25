@@ -45,33 +45,33 @@ class ThEmptyState extends StatelessWidget {
       container: true,
       liveRegion: danger,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Sp.x6, vertical: Sp.x8),
+        padding: const EdgeInsets.symmetric(horizontal: Sp.x4, vertical: Sp.x10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          spacing: Sp.x2,
           children: [
             Container(
               width: Sp.x14,
               height: Sp.x14,
-              decoration: BoxDecoration(color: danger ? c.dangerSoft : c.paperShade, shape: BoxShape.circle),
-              child: Icon(glyph, size: ThSize.icon * 1.4, color: danger ? c.danger : c.inkFaint),
+              margin: const EdgeInsets.only(bottom: Sp.x2),
+              decoration: BoxDecoration(
+                color: danger ? c.dangerSoft : c.paperShade,
+                borderRadius: BorderRadius.circular(ThRadius.lg),
+              ),
+              child: Icon(glyph, size: ThSize.icon, color: danger ? c.danger : c.inkSoft),
             ),
-            const SizedBox(height: Sp.x4),
             Semantics(
               header: true,
               child: Text(title, textAlign: TextAlign.center, style: th.text.title),
             ),
             if (body case final b?)
               ConstrainedBox(
-                // A narrow measure keeps two short lines instead of one long one.
-                constraints: const BoxConstraints(maxWidth: ThSize.appWidth * .75),
-                child: Padding(
-                  padding: const EdgeInsets.only(top: Sp.x1 + Sp.x1 / 2),
-                  child: Text(b, textAlign: TextAlign.center, style: th.text.body),
-                ),
+                constraints: const BoxConstraints(maxWidth: ThSize.appWidth),
+                child: Text(b, textAlign: TextAlign.center, style: th.text.small),
               ),
             if (action case final a?)
               Padding(
-                padding: const EdgeInsets.only(top: Sp.x5),
+                padding: const EdgeInsets.only(top: Sp.x3),
                 child: a,
               ),
           ],
