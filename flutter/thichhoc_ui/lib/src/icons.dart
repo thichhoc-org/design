@@ -110,4 +110,12 @@ abstract final class ThIcons {
   static const IconData filter = LucideIcons.listFilter;
 
   // The table's search field reuses [search] (Data entry I).
+
+  // Data display II (#34)
+
+  /// A Statistic's delta going up.
+  static const IconData increase = LucideIcons.arrowUp;
+
+  /// A Statistic's delta going down. (No change reuses [minus].)
+  static const IconData decrease = LucideIcons.arrowDown;
 }
