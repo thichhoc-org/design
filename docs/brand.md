@@ -93,7 +93,8 @@ Not UI text colours.
 
 **Interface colours** (`color.*`, light scheme shown) — paper `#f6f9f8`, ink
 `#14302e`, accent `#2c6b66` (links, buttons; AA), pollen `#f2b705` (decoration
-and focus ring only, **never text**). Everything is drawn from the logo: the teal
+and the focus ring's outer halo only, **never text**; the ring's contrast comes
+from the ink ring inside it). Everything is drawn from the logo: the teal
 of the tile, the white of the petals, the yellow of the centre.
 
 ## Type

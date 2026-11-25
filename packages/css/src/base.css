@@ -94,11 +94,16 @@
   border-top: 1px solid var(--rule);
 }
 
-/* The keyboard focus ring is the daisy's pollen, everywhere (brand guide).
-   It shows for keyboard focus only; a mouse click on a button draws nothing. */
+/* The focus ring, everywhere, from the focus tokens: an ink ring against the
+   control (the outline: it carries WCAG 1.4.11's 3:1 on every surface and
+   survives forced-colours mode) and the daisy's pollen halo outside it (a
+   box-shadow). :focus-visible: a mouse click on a button draws nothing; a
+   text input shows it on any focus. A component that sets its own
+   box-shadow on a focusable element restates the halo with --focus-shadow. */
 :focus-visible {
-  outline: 3px solid var(--pollen);
-  outline-offset: 2px;
+  outline: var(--focus-inner-width) solid var(--focus-inner);
+  outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-shadow);
 }
 
 ::selection {

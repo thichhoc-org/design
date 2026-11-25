@@ -54,7 +54,7 @@ movement.
 ## Tokens used
 
 `paper-card`, `paper-shade`, `rule`, `ink`, `ink-soft`, `accent`,
-`accent-soft`, `success`, `danger`, `pollen`; `hit`, `control-sm`, `icon`,
+`accent-soft`, `success`, `danger`, `focus`; `hit`, `control-sm`, `icon`,
 `icon-sm`, `app-width`; `text-small`, `text-label`; `radius-lg`,
 `radius-md`, `radius-pill`; `elev-3`; `duration-base`, `ease-enter`,
 `ease-exit`.
