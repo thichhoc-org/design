@@ -32,3 +32,8 @@ export 'src/widgets/tabs.dart';
 export 'src/widgets/text_field.dart';
 export 'src/widgets/text_link.dart';
 export 'src/widgets/toast.dart';
+// Foundations (#28).
+export 'src/widgets/divider.dart';
+export 'src/widgets/icon.dart';
+export 'src/widgets/typography.dart';
+export 'src/widgets/watermark.dart';

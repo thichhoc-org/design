@@ -64,11 +64,11 @@ export function Heading({ children, level = 2, size, className, ...rest }: Headi
 export type TextSize = "lead" | "body" | "reading" | "label" | "small" | "caption";
 
 /**
- * - `default`: Text inherits the surrounding colour; Paragraph is ink-soft (running text).
+ * - `normal`: Text inherits the surrounding colour; Paragraph is ink-soft (running text).
  * - `muted`: ink-faint, for secondary text.
  * - `accent`, `success`, `warning`, `danger`: the status colours, AA on every surface.
  */
-export type TextTone = "default" | "muted" | "accent" | "success" | "warning" | "danger";
+export type TextTone = "normal" | "muted" | "accent" | "success" | "warning" | "danger";
 
 const textSizes: Record<TextSize, string> = {
   lead: "text-lead",
@@ -79,7 +79,7 @@ const textSizes: Record<TextSize, string> = {
   caption: "text-caption",
 };
 
-const textTones: Record<Exclude<TextTone, "default">, string> = {
+const textTones: Record<Exclude<TextTone, "normal">, string> = {
   muted: "text-ink-faint",
   accent: "text-accent",
   success: "text-success",
@@ -152,7 +152,7 @@ export interface TextProps extends Omit<ComponentPropsWithRef<"span">, "children
   /** A step of the type scale. Left out, the text takes the size around it. */
   size?: TextSize;
   tone?: TextTone;
-  /** Semibold; in the default tone also `ink`. */
+  /** Semibold; in the normal tone also `ink`. */
   strong?: boolean;
   /** Highlighted (`<mark>`): a search hit, the word being taught. */
   mark?: boolean;
@@ -170,7 +170,7 @@ export interface TextProps extends Omit<ComponentPropsWithRef<"span">, "children
 export function Text({
   children,
   size,
-  tone = "default",
+  tone = "normal",
   strong = false,
   mark = false,
   code = false,
@@ -189,7 +189,7 @@ export function Text({
       {...rest}
       className={cn(
         size && textSizes[size],
-        tone === "default" ? strong && "text-ink" : textTones[tone],
+        tone === "normal" ? strong && "text-ink" : textTones[tone],
         strong && "font-semibold",
         mark && "rounded-sm bg-warning-soft px-0.5 text-ink",
         code && "rounded-sm bg-paper-shade px-1 font-mono text-[0.9em] text-ink",
@@ -234,7 +234,7 @@ const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : us
 export function Paragraph({
   children,
   size = "body",
-  tone = "default",
+  tone = "normal",
   strong = false,
   maxLines,
   expandable = false,
@@ -275,7 +275,7 @@ export function Paragraph({
         className={cn(
           "text-pretty",
           textSizes[size],
-          tone === "default" ? (strong ? "text-ink" : "text-ink-soft") : textTones[tone],
+          tone === "normal" ? (strong ? "text-ink" : "text-ink-soft") : textTones[tone],
           strong && "font-semibold",
           clamped && "line-clamp-(--th-clamp)",
           className,

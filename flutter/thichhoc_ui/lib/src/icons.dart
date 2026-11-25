@@ -39,4 +39,7 @@ abstract final class ThIcons {
 
   /// Avatar without a name.
   static const IconData user = LucideIcons.user;
+
+  /// Copy button of copyable text.
+  static const IconData copy = LucideIcons.copy;
 }

@@ -5,6 +5,7 @@ import '../foundation/metrics.dart';
 import '../icons.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
+import 'button.dart';
 import 'icon_button.dart';
 
 /// A modal card for a short task that needs full attention: confirm, rename,
@@ -79,6 +80,52 @@ class ThDialog extends StatelessWidget {
           child: ScaleTransition(scale: Tween(begin: .95, end: 1.0).animate(a), child: child),
         );
       },
+    );
+  }
+
+  /// Asks a yes/no question — React's `useDialog().confirm`. Completes
+  /// `true` on the confirming button, `false` on cancel, the scrim, Esc or
+  /// system back. [confirmLabel] / [cancelLabel] default to the theme's
+  /// "Đồng ý" / "Huỷ" (prefer a verb: "Xoá lớp"); [danger] makes the
+  /// confirming button a danger button.
+  static Future<bool> confirm(
+    BuildContext context, {
+    required String title,
+    String? body,
+    String? confirmLabel,
+    String? cancelLabel,
+    bool danger = false,
+  }) async {
+    final t = context.th.strings;
+    final ok = await show<bool>(
+      context,
+      title: title,
+      body: body,
+      actions: (context) => [
+        ThButton(
+          label: cancelLabel ?? t.cancel,
+          variant: ThButtonVariant.secondary,
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+        ThButton(
+          label: confirmLabel ?? t.confirm,
+          variant: danger ? ThButtonVariant.danger : ThButtonVariant.primary,
+          onPressed: () => Navigator.of(context).pop(true),
+        ),
+      ],
+    );
+    return ok ?? false;
+  }
+
+  /// Tells the user something that needs an acknowledgement — React's
+  /// `useDialog().alert`. Completes when it closes.
+  static Future<void> alert(BuildContext context, {required String title, String? body, String? confirmLabel}) async {
+    final t = context.th.strings;
+    await show<void>(
+      context,
+      title: title,
+      body: body,
+      actions: (context) => [ThButton(label: confirmLabel ?? t.confirm, onPressed: () => Navigator.of(context).pop())],
     );
   }
 
