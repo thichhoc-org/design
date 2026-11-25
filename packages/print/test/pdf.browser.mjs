@@ -1,0 +1,91 @@
+/* Prints real documents with Chromium and checks the PDFs: page count and
+   size, metadata, embedded brand fonts, no system-font fallback, running
+   footers, print-ready boxes, and byte-for-byte determinism.
+   Needs Playwright's Chromium, so it is NOT part of `pnpm test`:
+
+     pnpm --filter @thichhoc/print test:pdf                            */
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { PDFDocument, PDFName } from "pdf-lib";
+import { PrintError, openPrinter } from "../src/index.js";
+import { PT_PER_MM } from "../src/finish.js";
+
+const EXAMPLE = readFileSync(new URL("../examples/phieu-hoc-tap.md", import.meta.url), "utf8");
+const latin1 = (pdf) => Buffer.from(pdf).toString("latin1");
+const fontsOf = (pdf) => [...new Set([...latin1(pdf).matchAll(/\/BaseFont \/(?:[A-Z]{6}\+)?([^\s/<>\[\]]+)/g)].map((m) => m[1]))];
+
+let printer;
+before(async () => (printer = await openPrinter()));
+after(() => printer?.close());
+
+test("the example worksheet: A4, metadata, tagged, fonts embedded", async () => {
+  const { pdf, pages, title } = await printer.print({ markdown: EXAMPLE }, { keywords: ["toán", "lớp 12"], subject: "Phiếu học tập" });
+  assert.equal(title, "Phiếu học tập — Hàm số bậc ba");
+  assert.equal(pages, 1);
+
+  const doc = await PDFDocument.load(pdf, { updateMetadata: false });
+  assert.equal(doc.getPageCount(), 1);
+  const { width, height } = doc.getPage(0).getSize();
+  assert.ok(Math.abs(width / PT_PER_MM - 210) < 0.5 && Math.abs(height / PT_PER_MM - 297) < 0.5, `${width} × ${height} pt`);
+  assert.equal(doc.getTitle(), title);
+  assert.equal(doc.getAuthor(), "thichhoc.com");
+  assert.equal(doc.getSubject(), "Phiếu học tập");
+  assert.equal(doc.getKeywords(), "toán lớp 12");
+  assert.match(doc.getProducer(), /^@thichhoc\/print \S+ \(Chromium \d+/);
+  assert.equal(doc.getCreationDate(), undefined);
+  assert.equal(doc.catalog.get(PDFName.of("Lang")).decodeText(), "vi");
+  assert.ok(doc.catalog.get(PDFName.of("StructTreeRoot")), "tagged PDF");
+
+  const fonts = fontsOf(pdf);
+  for (const face of ["BeVietnamPro-Regular", "BeVietnamPro-SemiBold", "KaTeX_Main-Regular", "KaTeX_Math-Italic"]) {
+    assert.ok(fonts.includes(face), `${face} embedded (got ${fonts.join(", ")})`);
+  }
+  // The display face is a variable font: Chromium embeds it as a Type 3 font
+  // (glyph outlines, named in /Name rather than /BaseFont). See docs/print.md.
+  assert.match(latin1(pdf), /\/Subtype \/Type3[\s\S]*?BricolageGrotesque|BricolageGrotesque[\s\S]*?\/Subtype \/Type3/, "display face embedded");
+  for (const f of fonts) assert.match(f, /^(BeVietnamPro|BricolageGrotesque|JetBrainsMono|KaTeX_)/, `only brand and KaTeX fonts: ${f}`);
+  // Every embedded font is a subset.
+  for (const m of latin1(pdf).matchAll(/\/BaseFont \/(\S+)/g)) assert.match(m[1], /^[A-Z]{6}\+/, m[1]);
+});
+
+test("same input → same bytes", async () => {
+  const a = await printer.print({ markdown: EXAMPLE });
+  const b = await printer.print({ markdown: EXAMPLE });
+  assert.equal(Buffer.compare(Buffer.from(a.pdf), Buffer.from(b.pdf)), 0);
+});
+
+test("long documents paginate; a named page changes the page size", async () => {
+  const paras = Array.from({ length: 80 }, (_, i) => `<p>Đoạn ${i + 1}: Nghiêng ngả, người, hưởng, ữ, ặ — những dấu chồng của tiếng Việt.</p>`).join("");
+  const html = `<h1>Tài liệu dài</h1>${paras}<section class="ngang"><h2>Bảng ngang</h2></section>`;
+  const css = "@page ngang { size: 297mm 210mm; } .ngang { page: ngang; }";
+  const { pdf, pages } = await printer.print({ html }, { css, header: { left: "thichhoc.com" }, format: "a5" });
+  assert.ok(pages >= 3, `${pages} pages`);
+  const doc = await PDFDocument.load(pdf);
+  const last = doc.getPage(pages - 1).getSize();
+  assert.ok(last.width > last.height, "the named page is landscape");
+  const first = doc.getPage(0).getSize();
+  assert.ok(Math.abs(first.width / PT_PER_MM - 148) < 0.5, "A5");
+});
+
+test("print-ready: crop marks outside the bleed, boxes set", async () => {
+  const { pdf } = await printer.print({ markdown: EXAMPLE }, { format: "book", printReady: true });
+  const page = (await PDFDocument.load(pdf)).getPage(0);
+  const trim = page.getTrimBox();
+  const bleed = page.getBleedBox();
+  assert.ok(Math.abs(trim.width / PT_PER_MM - 170) < 0.01 && Math.abs(trim.height / PT_PER_MM - 240) < 0.01);
+  assert.ok(Math.abs((trim.x - bleed.x) / PT_PER_MM - 3) < 0.01, "3 mm bleed");
+  assert.ok(page.getMediaBox().width > bleed.width, "slug for the marks");
+});
+
+test("a missing figure fails the print", async () => {
+  await assert.rejects(printer.print("<h1>T</h1><img src='hinh-1.svg' alt='Hình 1'>"), (e) => e instanceof PrintError && /not found: hinh-1.svg/.test(e.message));
+});
+
+test("the network is never reached", async () => {
+  await assert.rejects(printer.print("<h1>T</h1><img src='https://example.com/x.png' alt='x'>"), /never the network/);
+});
+
+test("a character missing from the brand fonts fails instead of falling back", async () => {
+  await assert.rejects(printer.print("<h1>T</h1><p>汉字</p>"), /fell back to the system font/);
+});

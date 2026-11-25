@@ -1,0 +1,5 @@
+/* @thichhoc/print — paged documents (exams, books, handouts, slides) → PDF.
+   Node only: Playwright's Chromium lays out and prints, pdf-lib finishes.
+   See docs/print.md. */
+export { FORMATS, FONT_FAMILIES, PrintError, buildDocument, pageCss, pageGeometry, titleOf } from "./document.js";
+export { openPrinter, renderPdf } from "./render.js";

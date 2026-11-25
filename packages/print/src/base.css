@@ -1,0 +1,193 @@
+/* ============================================================
+   @thichhoc/print — base stylesheet for paged documents.
+
+   Loaded after tokens.css, print.css (from @thichhoc/tokens) and
+   markdown.css (from @thichhoc/markdown), before the template's own
+   CSS. Every selector is wrapped in :where() so it has zero
+   specificity: a template overrides any rule here with a plain
+   selector. Values come from the token variables only.
+
+   The @page rules (size, margins, running heads) are NOT here: the
+   engine writes them from the JS tokens, because @page cannot read
+   custom properties.
+   ============================================================ */
+
+:where(html) {
+  font-family: var(--face-body);
+  font-size: var(--pt-body);
+  line-height: var(--pt-body-lh);
+  font-weight: var(--pt-body-w);
+  color: var(--ink);
+  background: none;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+  /* Rules and marks in accent must print; nothing else has a background. */
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+:where(body) {
+  margin: 0;
+}
+
+/* Vietnamese breaks only between syllables: no hyphenation, ever. */
+:where(:lang(vi)) {
+  hyphens: manual;
+}
+
+/* ---------- text ---------- */
+
+:where(p) {
+  margin: 0 0 0.6em;
+  orphans: 2;
+  widows: 2;
+}
+
+:where(h1, h2, h3, h4) {
+  font-family: var(--face-display);
+  margin: 1.2em 0 0.4em;
+  /* keep-with-next: a heading never ends a page */
+  break-after: avoid;
+  break-inside: avoid;
+}
+:where(h1) {
+  font-size: var(--pt-h1);
+  line-height: var(--pt-h1-lh);
+  font-weight: var(--pt-h1-w);
+  letter-spacing: var(--pt-h1-ls);
+  margin-top: 0;
+}
+:where(h2) {
+  font-size: var(--pt-h2);
+  line-height: var(--pt-h2-lh);
+  font-weight: var(--pt-h2-w);
+  letter-spacing: var(--pt-h2-ls);
+}
+:where(h3) {
+  font-size: var(--pt-h3);
+  line-height: var(--pt-h3-lh);
+  font-weight: var(--pt-h3-w);
+  letter-spacing: var(--pt-h3-ls);
+}
+:where(h4) {
+  font-size: var(--pt-title);
+  line-height: var(--pt-title-lh);
+  font-weight: var(--pt-title-w);
+}
+
+:where(strong, b, th) {
+  font-weight: 600;
+}
+
+:where(small, figcaption, .th-small) {
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+
+:where(code, kbd, pre) {
+  font-family: var(--face-mono);
+  font-size: 0.92em;
+}
+:where(pre) {
+  white-space: pre-wrap;
+  border-left: var(--print-rule) solid var(--rule-strong);
+  padding-left: 1em;
+}
+
+:where(a) {
+  color: inherit;
+}
+
+:where(ul, ol) {
+  margin: 0 0 0.6em;
+  padding-left: 1.5em;
+}
+
+:where(blockquote) {
+  margin: 0 0 0.6em;
+  padding-left: 1em;
+  border-left: var(--print-rule) solid var(--rule-strong);
+}
+
+:where(hr) {
+  border: 0;
+  border-top: var(--print-rule) solid var(--rule-strong);
+  margin: 1em 0;
+}
+
+/* ---------- tables and figures ---------- */
+
+:where(table) {
+  border-collapse: collapse;
+  margin: 0 0 0.8em;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+:where(th, td) {
+  border: var(--print-rule) solid var(--rule-strong);
+  padding: 0.3em 0.6em;
+  vertical-align: top;
+  text-align: left;
+}
+/* A table split over pages repeats its header row. */
+:where(thead) {
+  display: table-header-group;
+}
+:where(tr) {
+  break-inside: avoid;
+}
+
+:where(img, svg, video, canvas) {
+  max-width: 100%;
+}
+:where(figure) {
+  margin: 0 0 0.8em;
+}
+
+/* ---------- page-break control ---------- */
+
+/* Never split these when they fit on one page. */
+:where(figure, img, svg, pre, blockquote, li, .th-math-display, .katex-display, .th-keep) {
+  break-inside: avoid;
+}
+
+/* keep-with-next: the element stays on the page of what follows it. */
+:where(.th-keep-with-next) {
+  break-after: avoid;
+}
+
+/* Start on a new page; start on a right-hand (odd) page. */
+:where(.th-page-break) {
+  break-before: page;
+}
+:where(.th-recto) {
+  break-before: recto;
+}
+
+/* ---------- print-ready ---------- */
+
+/* --th-bleed is 0 unless the document is rendered print-ready; artwork that
+   must reach the trim edge extends by it (margin: calc(-1 * var(--th-bleed))). */
+:where(:root) {
+  --th-bleed: 0mm;
+}
+
+/* ---------- math ---------- */
+
+/* On paper nothing scrolls: a wide formula shows whole (markdown.css lets it
+   scroll on a screen). */
+:where(.th-math-display) {
+  overflow: visible;
+}
+
+/* KaTeX's hidden MathML (for screen readers and the PDF tags) is still drawn,
+   clipped, into the PDF. Chromium would set it in the system math font, which
+   differs per machine: set it in KaTeX's own faces instead. */
+:where(.katex .katex-mathml math) {
+  font-family: KaTeX_Main, KaTeX_Math, KaTeX_AMS, KaTeX_Size1;
+}
+/* Single-letter <mi> are drawn as Mathematical Italic (U+1D400…), which
+   KaTeX's faces do not have; keep the plain letter. */
+:where(.katex .katex-mathml mi) {
+  text-transform: none;
+}

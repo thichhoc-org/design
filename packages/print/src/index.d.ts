@@ -1,0 +1,98 @@
+/* Types for @thichhoc/print. See docs/print.md. */
+
+/** Page formats from @thichhoc/tokens `page`. */
+export type Format = "a4" | "a5" | "book" | "b5" | "slide";
+
+/** Text for the left/center/right margin boxes. `{page}` and `{pages}` become the page counters. */
+export interface MarginSlots {
+  left?: string;
+  center?: string;
+  right?: string;
+}
+
+/** What to print: a body fragment or a full HTML document, or Markdown + $TeX$. A bare string is HTML. */
+export type Source = string | { html: string } | { markdown: string };
+
+export interface PageOptions {
+  /** Default "a4". */
+  format?: Format;
+  /** Override the format's margins, in mm: [top, outside, bottom, inside]. */
+  margin?: [number, number, number, number];
+  /** Running head. Default none. */
+  header?: MarginSlots | null;
+  /** Running footer. Default { right: "Trang {page}/{pages}" } (none for slides); null removes it. */
+  footer?: MarginSlots | null;
+  /** Header/footer on page 1 (e.g. { header: null } under a title block). */
+  firstPage?: { header?: MarginSlots | null; footer?: MarginSlots | null };
+  /** Double-sided: margins mirror on left-hand pages and left/right slots swap, so `right` is always the outside edge. */
+  duplex?: boolean;
+  /** Trimmed product: the page grows by tokens.print.bleed on every side, then crop marks, BleedBox and TrimBox are added. */
+  printReady?: boolean;
+}
+
+export interface PrintOptions extends PageOptions {
+  /** PDF title. Default: the document's <title>, else its first <h1>. Required one way or another. */
+  title?: string;
+  /** Default "thichhoc.com". */
+  author?: string;
+  subject?: string;
+  keywords?: string[];
+  /** Document language (PDF /Lang, <html lang>, Chromium locale). Default: the document's lang, else "vi". */
+  lang?: string;
+  /** Template CSS, loaded after the base styles. */
+  css?: string;
+  /** Directory the document's relative URLs (images, figures) are read from. Nothing is ever fetched from the network. */
+  baseDir?: string;
+  /** Stamp this as CreationDate/ModDate. Default: no dates, so the same input gives the same bytes. */
+  date?: Date;
+  /** Tagged (accessible) PDF. Default true. */
+  tagged?: boolean;
+  /** Bookmarks from the headings. Default true. */
+  outline?: boolean;
+  /** Fail when text falls back to a font outside the brand faces and KaTeX. Default true. */
+  checkFonts?: boolean;
+}
+
+export interface PrintResult {
+  pdf: Uint8Array;
+  pages: number;
+  title: string;
+}
+
+export interface Printer {
+  /** Rejects with PrintError when a file is missing, a font failed, or text fell back to a system font. */
+  print(source: Source, options?: PrintOptions): Promise<PrintResult>;
+  close(): Promise<void>;
+}
+
+/** Open Chromium once for a batch of prints. */
+export function openPrinter(): Promise<Printer>;
+/** Open Chromium, print one document, close. */
+export function renderPdf(source: Source, options?: PrintOptions): Promise<PrintResult>;
+
+/** The full HTML document the engine prints (for tests and debugging). */
+export function buildDocument(source: Source, options?: PrintOptions): { html: string; title: string; lang: string };
+/** The @page rules for a format and its running heads. */
+export function pageCss(options?: PageOptions): string;
+/** The page box Chromium lays out, in mm (trim + bleed when print-ready). */
+export function pageGeometry(
+  format?: Format,
+  options?: Pick<PageOptions, "printReady" | "margin">,
+): {
+  format: Format;
+  trim: { width: number; height: number };
+  bleed: number;
+  width: number;
+  height: number;
+  margin: { top: number; outside: number; bottom: number; inside: number };
+};
+/** The document title: `title`, else <title>, else the first <h1>. */
+export function titleOf(html: string, title?: string): string;
+
+export const FORMATS: Format[];
+/** Font families a document may use besides KaTeX's. */
+export const FONT_FAMILIES: string[];
+
+export class PrintError extends Error {
+  readonly problems: string[];
+}

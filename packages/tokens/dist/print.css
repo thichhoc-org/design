@@ -1,0 +1,87 @@
+/* AUTO-GENERATED from packages/tokens/src/tokens.json by packages/tokens/scripts/build.mjs.
+   Do not edit by hand: change tokens.json and run `pnpm tokens`. Token set 0.1.0. */
+/* Import AFTER @thichhoc/tokens/tokens.css. */
+
+:root {
+  /* page — trimmed size and margins [top, outside, bottom, inside] */
+  --page-a4-width: 210mm;
+  --page-a4-height: 297mm;
+  --page-a4-margin: 18mm 15mm 18mm 15mm;
+  --page-a5-width: 148mm;
+  --page-a5-height: 210mm;
+  --page-a5-margin: 14mm 12mm 16mm 14mm;
+  --page-book-width: 170mm;
+  --page-book-height: 240mm;
+  --page-book-margin: 20mm 16mm 22mm 20mm;
+  --page-b5-width: 176mm;
+  --page-b5-height: 250mm;
+  --page-b5-margin: 20mm 16mm 22mm 20mm;
+  --page-slide-width: 338.67mm;
+  --page-slide-height: 190.5mm;
+  --page-slide-margin: 12.7mm 12.7mm 12.7mm 12.7mm;
+
+  /* print production */
+  --print-bleed: 3mm;
+  --print-safe: 5mm;
+  --print-crop-mark-length: 5mm;
+  --print-crop-mark-offset: 3mm;
+  --print-crop-mark-weight: 0.25pt;
+  --print-rule: 0.5pt;
+
+  /* print type scale: --pt-<name> size, -lh line height, -w weight, -ls letter spacing */
+  --pt-display: 28pt;
+  --pt-display-lh: 1.1;
+  --pt-display-w: 600;
+  --pt-display-ls: -0.02em;
+  --pt-display-face: var(--face-display);
+  --pt-h1: 20pt;
+  --pt-h1-lh: 1.15;
+  --pt-h1-w: 600;
+  --pt-h1-ls: -0.015em;
+  --pt-h1-face: var(--face-display);
+  --pt-h2: 15pt;
+  --pt-h2-lh: 1.2;
+  --pt-h2-w: 600;
+  --pt-h2-ls: -0.01em;
+  --pt-h2-face: var(--face-display);
+  --pt-h3: 12.5pt;
+  --pt-h3-lh: 1.25;
+  --pt-h3-w: 600;
+  --pt-h3-ls: 0em;
+  --pt-h3-face: var(--face-display);
+  --pt-title: 11.5pt;
+  --pt-title-lh: 1.3;
+  --pt-title-w: 600;
+  --pt-title-ls: 0em;
+  --pt-title-face: var(--face-display);
+  --pt-reading: 11pt;
+  --pt-reading-lh: 1.5;
+  --pt-reading-w: 400;
+  --pt-reading-ls: 0em;
+  --pt-reading-face: var(--face-body);
+  --pt-body: 10.5pt;
+  --pt-body-lh: 1.5;
+  --pt-body-w: 400;
+  --pt-body-ls: 0em;
+  --pt-body-face: var(--face-body);
+  --pt-label: 10pt;
+  --pt-label-lh: 1.35;
+  --pt-label-w: 600;
+  --pt-label-ls: 0em;
+  --pt-label-face: var(--face-body);
+  --pt-small: 9.5pt;
+  --pt-small-lh: 1.4;
+  --pt-small-w: 400;
+  --pt-small-ls: 0em;
+  --pt-small-face: var(--face-body);
+  --pt-footnote: 9.5pt;
+  --pt-footnote-lh: 1.35;
+  --pt-footnote-w: 400;
+  --pt-footnote-ls: 0em;
+  --pt-footnote-face: var(--face-body);
+  --pt-running-head: 9.5pt;
+  --pt-running-head-lh: 1.2;
+  --pt-running-head-w: 500;
+  --pt-running-head-ls: 0.02em;
+  --pt-running-head-face: var(--face-body);
+}
