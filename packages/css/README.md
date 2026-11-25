@@ -112,6 +112,7 @@ layer too.
 | `th-muted` | Small secondary text (dates, sources). |
 | `th-sr-only` | Visible to screen readers only. |
 | `th-table`, `th-table-wrap` | The prose table outside prose; a wrapper that scrolls a wide table inside its column. |
+| `th-table--data`, `th-table--sticky`, `th-num`, `th-table__summary` | The Table component's look for a read-only table: frame, shaded header, `row` height and hover; a header (and `<tfoot>`) fixed inside a `.th-table-wrap` with a max height; a numeric cell (end, mono — Be Vietnam Pro has no tabular figures); the totals row. |
 | `th-kbd`, `th-code`, `th-mark` | A keycap, an inline code chip, a highlight (warning-soft behind ink) outside prose. |
 | `th-clamp` | Cut a block after `--th-clamp` lines (default 2) with an ellipsis. |
 | `th-divider` | A hairline: on an `<hr>` or empty element one line; with text inside, a line each side of it. `--dashed`; `--vertical` between items in a row. |

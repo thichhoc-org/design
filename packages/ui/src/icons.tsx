@@ -20,3 +20,12 @@ export {
 
 // Layout (#25): PageHeader's back link, AppShell's side-nav toggle.
 export { ChevronLeft as ChevronLeftIcon, PanelLeftClose as PanelLeftCloseIcon, PanelLeftOpen as PanelLeftOpenIcon } from "lucide-react";
+
+// Table (#26): sort direction, the filter menu, the search field.
+export {
+  ArrowDown as ArrowDownIcon,
+  ArrowUp as ArrowUpIcon,
+  ArrowUpDown as ArrowUpDownIcon,
+  ListFilter as FilterIcon,
+  Search as SearchIcon,
+} from "lucide-react";

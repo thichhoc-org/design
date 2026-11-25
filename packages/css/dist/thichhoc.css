@@ -2021,6 +2021,96 @@
   }
 }
 
+/* ---- src/table.css ---- */
+@layer th.components {
+  /* Table — docs/components/table.md. The read-only data table of a static
+     page; sorting, selection and phone cards need the component.
+
+       <div class="th-table-wrap th-table--sticky" style="max-height: 24rem">
+         <table class="th-table th-table--data">
+           <thead><tr><th scope="col">Họ tên</th><th scope="col" class="th-num">Điểm</th></tr></thead>
+           <tbody><tr><th scope="row">Lan Anh</th><td class="th-num">8.5</td></tr></tbody>
+           <tfoot class="th-table__summary"><tr><th scope="row">Trung bình</th><td class="th-num">8.5</td></tr></tfoot>
+         </table>
+       </div>
+
+     Be Vietnam Pro has no tabular figures (no `tnum`): .th-num sets numbers in
+     the mono face, whose digits share one width. */
+
+  .th-table--data {
+    border: 1px solid var(--rule);
+    border-radius: var(--r-lg);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: clip;
+    background: var(--paper-card);
+  }
+
+  .th-table--data :where(th, td) {
+    height: var(--row);
+    padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3);
+    vertical-align: middle;
+  }
+
+  .th-table--data :where(th:first-child, td:first-child) {
+    padding-inline-start: calc(var(--space-unit) * 3);
+  }
+
+  .th-table--data :where(thead th) {
+    height: var(--hit);
+    background: var(--paper-shade);
+    border-bottom-color: var(--rule);
+    white-space: nowrap;
+  }
+
+  .th-table--data :where(tbody th) {
+    color: var(--ink);
+    font-weight: var(--t-body-w);
+  }
+
+  .th-table--data :where(tbody tr:last-child > *) {
+    border-bottom: 0;
+  }
+
+  .th-table--data :where(tbody tr:hover > *) {
+    background: var(--paper-shade);
+  }
+
+  .th-table .th-num {
+    text-align: end;
+  }
+
+  /* Headers stay in the body face; only the figures change. */
+  .th-table td.th-num {
+    font-family: var(--face-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .th-table__summary :where(th, td) {
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 0;
+    background: var(--paper-shade);
+    color: var(--ink);
+    font-weight: var(--t-label-w);
+  }
+
+  /* On the .th-table-wrap: give it a max-height and the header stays. */
+  .th-table--sticky {
+    overflow: auto;
+  }
+
+  .th-table--sticky :where(thead) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .th-table--sticky :where(tfoot) {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
 /* ---- src/banner.css ---- */
 @layer th.components {
   /* Banner — docs/components/README.md. Inline, not floating.
