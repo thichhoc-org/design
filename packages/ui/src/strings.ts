@@ -177,6 +177,23 @@ export interface Strings {
   tableResize: string;
   /** The rows shown of all: `{from}`, `{to}`, `{total}`. */
   tableRange: string;
+  // Data display II (#34)
+  /** A closable Tag's close button: `{label}` is the tag's text. */
+  removeTag: string;
+  /** AvatarGroup's overflow avatar: `{count}` people not shown. */
+  morePeople: string;
+  /** List's default empty state. */
+  noData: string;
+  /** Statistic's delta, going up. */
+  increase: string;
+  /** Statistic's delta, going down. */
+  decrease: string;
+  /** Statistic's delta of zero. */
+  unchanged: string;
+  /** Countdown's day count: `{count}` days. */
+  days: string;
+  /** Timeline's pending item. */
+  pending: string;
   // Overlays and media (#34)
   /** Default name of a Carousel, and what it is (aria-roledescription). */
   carousel: string;
@@ -322,6 +339,15 @@ export const strings: Record<Locale, Strings> = {
     tableSortDescending: "giảm dần",
     tableResize: "Đổi độ rộng cột {column}",
     tableRange: "{from}–{to} trong {total}",
+    // Data display II (#34)
+    removeTag: "Bỏ {label}",
+    morePeople: "{count} người khác",
+    noData: "Chưa có dữ liệu",
+    increase: "Tăng",
+    decrease: "Giảm",
+    unchanged: "Không đổi",
+    days: "{count} ngày",
+    pending: "Đang tiếp diễn",
     // Overlays and media (#34)
     carousel: "Trình chiếu",
     slide: "Trang chiếu",
@@ -439,6 +465,15 @@ export const strings: Record<Locale, Strings> = {
     tableSortDescending: "descending",
     tableResize: "Resize column {column}",
     tableRange: "{from}–{to} of {total}",
+    // Data display II (#34)
+    removeTag: "Remove {label}",
+    morePeople: "{count} more",
+    noData: "No data yet",
+    increase: "Up",
+    decrease: "Down",
+    unchanged: "No change",
+    days: "{count} d",
+    pending: "In progress",
     // Overlays and media (#34)
     carousel: "Carousel",
     slide: "Slide",

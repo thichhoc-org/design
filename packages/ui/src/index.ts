@@ -227,6 +227,32 @@ export {
   type TableSelection,
 } from "./table.js";
 export { cellValue, filterRows, sortRows, type TableCellValue, type TableSort, type TableValueColumn } from "./table-utils.js";
+// Data display II (#34): count badge, tag, avatar group, accordion, description list, list, statistic, countdown,
+// timeline; Card, ListRow and EmptyState extended.
+export { Accordion, type AccordionItem, type AccordionProps, type AccordionVariant } from "./accordion.js";
+export { AvatarGroup, type AvatarGroupItem, type AvatarGroupProps } from "./avatar.js";
+export { CountBadge, countText, type CountBadgeOverlap, type CountBadgeProps, type CountBadgeTone } from "./count-badge.js";
+export {
+  DescriptionList,
+  type DescriptionItem,
+  type DescriptionLayout,
+  type DescriptionListProps,
+} from "./description-list.js";
+export { type EmptyStateIllustration } from "./empty-state.js";
+export { emptyStateIllustrations } from "./illustrations.g.js";
+export { List, type ListGrid, type ListProps } from "./list.js";
+export {
+  Countdown,
+  formatCountdown,
+  formatStatistic,
+  Statistic,
+  type CountdownProps,
+  type StatisticPositive,
+  type StatisticProps,
+  type StatisticSize,
+} from "./statistic.js";
+export { Tag, type TagProps, type TagTone } from "./tag.js";
+export { Timeline, type TimelineItem, type TimelineMode, type TimelineProps, type TimelineTone } from "./timeline.js";
 // Overlays and media (#34): tooltip, popover, tour, carousel, image, QR code, and the popup surface they share with
 // Popconfirm.
 export { Carousel, CAROUSEL_INTERVAL, type CarouselProps } from "./carousel.js";

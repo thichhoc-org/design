@@ -109,6 +109,15 @@ class ThStrings {
     required this.tableSortDescending,
     required this.tableResize,
     required this.tableRange,
+    // Data display II (#34)
+    required this.removeTag,
+    required this.morePeople,
+    required this.noData,
+    required this.increase,
+    required this.decrease,
+    required this.unchanged,
+    required this.days,
+    required this.pending,
     // Overlays and media (#34)
     required this.carousel,
     required this.slide,
@@ -405,6 +414,32 @@ class ThStrings {
   /// The rows shown of all: `{from}`, `{to}`, `{total}`.
   final String tableRange;
 
+  // Data display II (#34)
+
+  /// A closable tag's close button: `{label}` is the tag's text.
+  final String removeTag;
+
+  /// AvatarGroup's overflow avatar: `{count}` people not shown.
+  final String morePeople;
+
+  /// ThList's default empty state.
+  final String noData;
+
+  /// ThStatistic's delta, going up.
+  final String increase;
+
+  /// ThStatistic's delta, going down.
+  final String decrease;
+
+  /// ThStatistic's delta of zero.
+  final String unchanged;
+
+  /// ThCountdown's day count: `{count}` days.
+  final String days;
+
+  /// ThTimeline's pending item.
+  final String pending;
+
   // Overlays and media (#34)
 
   /// Default name of a [ThCarousel], and what it is (aria-roledescription).
@@ -575,6 +610,15 @@ class ThStrings {
     tableSortDescending: 'giảm dần',
     tableResize: 'Đổi độ rộng cột {column}',
     tableRange: '{from}–{to} trong {total}',
+    // Data display II (#34)
+    removeTag: 'Bỏ {label}',
+    morePeople: '{count} người khác',
+    noData: 'Chưa có dữ liệu',
+    increase: 'Tăng',
+    decrease: 'Giảm',
+    unchanged: 'Không đổi',
+    days: '{count} ngày',
+    pending: 'Đang tiếp diễn',
     // Overlays and media (#34)
     carousel: 'Trình chiếu',
     slide: 'Trang chiếu',
@@ -694,6 +738,15 @@ class ThStrings {
     tableSortDescending: 'descending',
     tableResize: 'Resize column {column}',
     tableRange: '{from}–{to} of {total}',
+    // Data display II (#34)
+    removeTag: 'Remove {label}',
+    morePeople: '{count} more',
+    noData: 'No data yet',
+    increase: 'Up',
+    decrease: 'Down',
+    unchanged: 'No change',
+    days: '{count} d',
+    pending: 'In progress',
     // Overlays and media (#34)
     carousel: 'Carousel',
     slide: 'Slide',
@@ -819,6 +872,15 @@ class ThStrings {
     String? tableSortDescending,
     String? tableResize,
     String? tableRange,
+    // Data display II (#34)
+    String? removeTag,
+    String? morePeople,
+    String? noData,
+    String? increase,
+    String? decrease,
+    String? unchanged,
+    String? days,
+    String? pending,
     // Overlays and media (#34)
     String? carousel,
     String? slide,
@@ -935,6 +997,15 @@ class ThStrings {
     tableSortDescending: tableSortDescending ?? this.tableSortDescending,
     tableResize: tableResize ?? this.tableResize,
     tableRange: tableRange ?? this.tableRange,
+    // Data display II (#34)
+    removeTag: removeTag ?? this.removeTag,
+    morePeople: morePeople ?? this.morePeople,
+    noData: noData ?? this.noData,
+    increase: increase ?? this.increase,
+    decrease: decrease ?? this.decrease,
+    unchanged: unchanged ?? this.unchanged,
+    days: days ?? this.days,
+    pending: pending ?? this.pending,
     // Overlays and media (#34)
     carousel: carousel ?? this.carousel,
     slide: slide ?? this.slide,

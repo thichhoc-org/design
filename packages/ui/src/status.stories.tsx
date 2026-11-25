@@ -102,3 +102,15 @@ function OverlayDemo() {
 }
 
 export const SpinnerOverlay: Story = { render: () => <OverlayDemo /> };
+
+// EmptyState illustrations (#34)
+export const EmptyIllustrations: Story = {
+  render: () => (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <EmptyState illustration="empty" title="Chưa có lớp nào" body="Tạo lớp đầu tiên rồi mời học sinh vào." action={<Button size="sm">Tạo lớp</Button>} />
+      <EmptyState illustration="search" title="Không tìm thấy bài học" body="Thử từ khoá khác, hoặc bỏ bớt bộ lọc." />
+      <EmptyState illustration="inbox" title="Chưa có thông báo" body="Thông báo mới của lớp sẽ hiện ở đây." />
+      <EmptyState illustration="offline" title="Mất kết nối" body="Kiểm tra mạng rồi thử lại." action={<Button size="sm" variant="secondary">Thử lại</Button>} />
+    </div>
+  ),
+};
