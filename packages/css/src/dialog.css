@@ -1,0 +1,92 @@
+/* Dialog — docs/components/README.md. Built on <dialog>: showModal() gives
+   the focus trap, Esc to close, the top layer and the scrim for free.
+
+     <dialog class="th-dialog" aria-labelledby="d-title">
+       <form method="dialog">
+         <h2 class="th-dialog__title" id="d-title">Nộp bài?</h2>
+         <div class="th-dialog__body"><p>…</p></div>
+         <div class="th-dialog__actions">
+           <button class="th-btn th-btn--secondary" value="cancel">Huỷ</button>
+           <button class="th-btn th-btn--primary" value="ok">Nộp bài</button>
+         </div>
+       </form>
+     </dialog>
+
+   Dismissible by tapping the scrim: add closedby="any" (where supported) or
+   a click handler on the dialog. */
+
+.th-dialog {
+  width: min(var(--app-width), 100% - var(--space-gutter) * 2);
+  max-width: none;
+  max-height: calc(100dvh - var(--space-gutter) * 2);
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sheet);
+  padding: calc(var(--space-unit) * 6);
+  background: var(--paper-card);
+  box-shadow: var(--elev-3);
+  color: var(--ink-soft);
+  overscroll-behavior: contain;
+}
+
+.th-dialog[open] {
+  animation: th-dialog-in var(--duration-base) var(--easing-enter);
+}
+
+.th-dialog::backdrop {
+  background: color-mix(in srgb, var(--scrim) 55%, transparent);
+}
+
+.th-dialog[open]::backdrop {
+  animation: th-fade-in var(--duration-base) var(--easing-enter);
+}
+
+.th-dialog__title {
+  padding-inline-end: calc(var(--space-unit) * 8);
+  color: var(--ink);
+  font: var(--t-h3-w) var(--t-h3) / var(--t-h3-lh) var(--t-h3-face);
+  letter-spacing: var(--t-h3-ls);
+}
+
+.th-dialog__body {
+  margin-block-start: calc(var(--space-unit) * 3);
+}
+
+.th-dialog__body > * + * {
+  margin-block-start: calc(var(--space-unit) * 3);
+}
+
+.th-dialog__actions {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  gap: calc(var(--space-unit) * 2);
+  margin-block-start: calc(var(--space-unit) * 6);
+}
+
+/* On a phone the actions stack full width, primary on top. */
+@media (width < --bp-sm) {
+  .th-dialog__actions > * {
+    flex: 1 1 100%;
+  }
+}
+
+.th-dialog__close {
+  position: absolute;
+  inset-block-start: calc(var(--space-unit) * 3);
+  inset-inline-end: calc(var(--space-unit) * 3);
+}
+
+@keyframes th-dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--space-unit) * 2);
+    scale: 0.98;
+  }
+}
+
+@keyframes th-fade-in {
+  from {
+    opacity: 0;
+  }
+}

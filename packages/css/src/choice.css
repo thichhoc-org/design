@@ -1,0 +1,218 @@
+/* Checkbox, RadioGroup and Switch — docs/components/README.md.
+
+     <label class="th-checkbox">
+       <input type="checkbox">
+       <span>Nhận email bài mới <span class="th-hint">Mỗi tuần một lần.</span></span>
+     </label>
+
+     <fieldset class="th-radio-group">
+       <legend class="th-label">Lớp</legend>
+       <label class="th-radio"><input type="radio" name="g" checked><span>Lớp 6</span></label>
+       …
+     </fieldset>
+
+     <label class="th-switch">
+       <span>Chế độ tối</span>
+       <input type="checkbox" role="switch">
+     </label>
+
+   The whole row is the label, so the whole row is the hit target (≥ 44px).
+   The native input stays in the DOM: keyboard, forms and screen readers
+   work with no script. */
+
+.th-checkbox,
+.th-radio,
+.th-switch {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--space-unit) * 3);
+  min-height: var(--hit);
+  padding-block: calc(var(--space-unit) * 2.5);
+  color: var(--ink);
+  font: var(--t-body-w) var(--t-body) / var(--t-body-lh) var(--t-body-face);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.th-checkbox > :not(input),
+.th-radio > :not(input),
+.th-switch > :not(input) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.th-checkbox:has(input:disabled),
+.th-radio:has(input:disabled),
+.th-switch:has(input:disabled) {
+  opacity: 0.45;
+}
+
+/* The box and the circle */
+.th-checkbox > input,
+.th-radio > input {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: var(--icon);
+  height: var(--icon);
+  margin: calc((1lh - var(--icon)) / 2) 0 0;
+  border: 2px solid var(--rule-strong);
+  background: var(--paper-card);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.th-checkbox > input {
+  border-radius: calc(var(--r-sm) / 2);
+}
+
+.th-radio > input {
+  border-radius: var(--r-pill);
+}
+
+.th-checkbox:hover > input:not(:disabled, :checked, :indeterminate),
+.th-radio:hover > input:not(:disabled, :checked) {
+  border-color: var(--ink-faint);
+}
+
+.th-checkbox > input:checked,
+.th-checkbox > input:indeterminate {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.th-checkbox > input::before {
+  content: "";
+  width: calc(var(--icon) - var(--space-unit) * 1.5);
+  height: calc(var(--icon) - var(--space-unit) * 1.5);
+  background: var(--on-accent);
+  scale: 0;
+  transition: scale var(--duration-fast) var(--easing-enter);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 7.4 3 3 6-6.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 7.4 3 3 6-6.4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.th-checkbox > input:checked::before {
+  scale: 1;
+}
+
+.th-checkbox > input:indeterminate::before {
+  height: 2px;
+  border-radius: var(--r-pill);
+  scale: 1;
+  -webkit-mask: none;
+  mask: none;
+}
+
+.th-radio > input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 var(--space-unit) var(--paper-card);
+}
+
+/* RadioGroup: a list by default; --cards turns each option into a tile. */
+.th-radio-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.th-radio-group > legend {
+  margin-block-end: calc(var(--space-unit) * 1);
+  padding: 0;
+}
+
+.th-radio-group--cards {
+  gap: calc(var(--space-unit) * 2);
+}
+
+.th-radio-group--cards > legend {
+  margin-block-end: calc(var(--space-unit) * 2);
+}
+
+.th-radio-group--cards > .th-radio {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  padding: calc(var(--space-unit) * 3.5) calc(var(--space-unit) * 4);
+  background: var(--paper-card);
+  transition:
+    border-color var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard);
+}
+
+.th-radio-group--cards > .th-radio:hover {
+  border-color: var(--ink-faint);
+}
+
+.th-radio-group--cards > .th-radio:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* ink-faint is under 4.5:1 on accent-soft; the hint steps up to ink-soft. */
+.th-radio-group--cards > .th-radio:has(input:checked) .th-hint {
+  color: var(--ink-soft);
+}
+
+/* Switch: a track and a thumb, both from tokens. */
+.th-switch {
+  --th-switch-h: calc(var(--icon) + var(--space-unit));
+  --th-switch-w: calc(var(--icon) * 2.2);
+  --th-switch-thumb: calc(var(--icon) - var(--space-unit));
+  align-items: center;
+  justify-content: space-between;
+}
+
+.th-switch > input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--th-switch-w);
+  height: var(--th-switch-h);
+  margin: 0;
+  border-radius: var(--r-pill);
+  background: var(--rule-strong);
+  transition: background-color var(--duration-base) var(--easing-standard);
+}
+
+.th-switch > input::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc((var(--th-switch-h) - var(--th-switch-thumb)) / 2);
+  inset-inline-start: calc((var(--th-switch-h) - var(--th-switch-thumb)) / 2);
+  width: var(--th-switch-thumb);
+  height: var(--th-switch-thumb);
+  border-radius: var(--r-pill);
+  background: var(--paper-card);
+  box-shadow: var(--elev-1);
+  transition: translate var(--duration-base) var(--easing-standard);
+}
+
+.th-switch > input:checked {
+  background: var(--accent);
+}
+
+.th-switch > input:checked::before {
+  background: var(--on-accent);
+  translate: calc(var(--th-switch-w) - var(--th-switch-h)) 0;
+}
+
+.th-switch > input:checked:dir(rtl)::before {
+  translate: calc(var(--th-switch-h) - var(--th-switch-w)) 0;
+}
+
+.th-switch:hover > input:not(:disabled, :checked) {
+  background: var(--ink-faint);
+}
+
+.th-switch:hover > input:not(:disabled):checked {
+  background: var(--accent-strong);
+}

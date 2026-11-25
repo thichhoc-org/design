@@ -1,0 +1,115 @@
+/* ListRow — docs/components/README.md.
+
+     <ul class="th-list">
+       <li><a class="th-row th-row--chevron" href="…">
+         <span class="th-row__leading"><svg …/></span>
+         <span class="th-row__body">
+           <span class="th-row__title">Bài 1</span>
+           <span class="th-row__subtitle">12 phút</span>
+         </span>
+         <span class="th-row__trailing">Mới</span>
+       </a></li>
+     </ul>
+
+   A row can be a plain element, a link or a button; only links and buttons
+   get the pressed state. Min height 56. */
+
+.th-list {
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper-card);
+  list-style: none;
+}
+
+.th-list > * + * {
+  border-top: 1px solid var(--rule);
+}
+
+.th-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 3);
+  width: 100%;
+  min-height: calc(var(--space-unit) * 14);
+  border: 0;
+  padding: calc(var(--space-unit) * 2.5) calc(var(--space-unit) * 4);
+  background: transparent;
+  color: var(--ink-soft);
+  font: var(--t-body-w) var(--t-body) / var(--t-body-lh) var(--t-body-face);
+  text-align: start;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+:is(a, button).th-row:hover {
+  background: var(--paper-shade);
+  color: var(--ink-soft);
+}
+
+:is(a, button).th-row:active {
+  background: color-mix(in srgb, var(--paper-shade) 70%, var(--rule));
+}
+
+/* The list clips its corners, so the ring is drawn inside the row. */
+.th-row:focus-visible {
+  outline-offset: -3px;
+}
+
+.th-row[aria-disabled="true"],
+.th-row:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.th-row__leading {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--accent);
+}
+
+.th-row__leading :where(svg) {
+  width: var(--icon);
+  height: var(--icon);
+}
+
+.th-row__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.th-row__title {
+  color: var(--ink);
+  font-weight: var(--t-title-w);
+}
+
+.th-row__subtitle {
+  color: var(--ink-faint);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+}
+
+.th-row__trailing {
+  flex: none;
+  color: var(--ink-faint);
+  font-size: var(--t-small);
+}
+
+.th-row--chevron::after {
+  content: "";
+  flex: none;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  background: var(--ink-faint);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 3 5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 3 5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.th-row--chevron:dir(rtl)::after {
+  scale: -1 1;
+}

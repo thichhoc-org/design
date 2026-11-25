@@ -1,0 +1,243 @@
+/* .th-prose — long-form reading: blog posts, explainers, legal text.
+   Put it on the element that holds the article's flowing HTML; pair it with
+   .th-reader for the measure. Children are spaced by an "owl" rule, so any
+   element dropped in (a card, a banner, a widget) gets the same rhythm.
+   Element selectors sit inside :where() so the whole block weighs one class. */
+
+.th-prose {
+  color: var(--ink-soft);
+  font: var(--t-reading-w) var(--t-reading) / var(--t-reading-lh) var(--t-reading-face);
+  letter-spacing: var(--t-reading-ls);
+}
+
+.th-prose > * + * {
+  margin-block-start: calc(var(--space-unit) * 4);
+}
+
+/* Headings. Vietnamese stacks a tone mark on a vowel mark above capitals
+   (Ẩ, Ệ, Ỗ); the display line heights are tuned for one-line hero titles,
+   so a heading that wraps inside running text gets a little more lead. */
+.th-prose :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+  scroll-margin-block-start: calc(var(--space-unit) * 20);
+}
+
+.th-prose :where(h1) {
+  line-height: calc(var(--t-h1-lh) + 0.1);
+}
+
+.th-prose :where(h2) {
+  margin-block-start: calc(var(--space-unit) * 12);
+  line-height: calc(var(--t-h2-lh) + 0.1);
+}
+
+.th-prose :where(h3) {
+  margin-block-start: calc(var(--space-unit) * 8);
+  line-height: calc(var(--t-h3-lh) + 0.1);
+}
+
+.th-prose :where(h4, h5, h6) {
+  margin-block-start: calc(var(--space-unit) * 6);
+}
+
+.th-prose :where(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: calc(var(--space-unit) * 3);
+}
+
+.th-prose > :first-child {
+  margin-block-start: 0;
+}
+
+.th-prose :where(.th-lead) {
+  color: var(--ink);
+  font: var(--t-lead-w) var(--t-lead) / var(--t-lead-lh) var(--t-lead-face);
+}
+
+/* Links in running text are always underlined: colour alone is not enough
+   to find them (WCAG 1.4.1). */
+.th-prose :where(a:not([class])) {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.th-prose :where(a:not([class]):hover) {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+
+/* Lists */
+.th-prose :where(ul, ol) {
+  padding-inline-start: calc(var(--space-unit) * 6);
+}
+
+.th-prose :where(li + li),
+.th-prose :where(li > ul, li > ol) {
+  margin-block-start: calc(var(--space-unit) * 2);
+}
+
+.th-prose :where(li)::marker {
+  color: var(--ink-faint);
+}
+
+.th-prose :where(ol > li)::marker {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--t-label-w);
+}
+
+.th-prose :where(dt) {
+  color: var(--ink);
+  font-weight: var(--t-label-w);
+}
+
+.th-prose :where(dd) {
+  margin-inline-start: 0;
+}
+
+.th-prose :where(dd + dt) {
+  margin-block-start: calc(var(--space-unit) * 3);
+}
+
+/* Quotes: a pollen bar — decoration, never text colour. */
+.th-prose :where(blockquote) {
+  border-inline-start: var(--space-unit) solid var(--pollen);
+  padding-inline-start: calc(var(--space-unit) * 5);
+  color: var(--ink);
+}
+
+.th-prose :where(blockquote > * + *) {
+  margin-block-start: calc(var(--space-unit) * 2);
+}
+
+.th-prose :where(blockquote footer, blockquote cite) {
+  color: var(--ink-faint);
+  font-size: var(--t-small);
+  font-style: normal;
+}
+
+/* Code */
+.th-prose :where(:not(pre) > code, kbd, samp) {
+  border-radius: calc(var(--r-sm) / 2);
+  padding: 0.1em 0.35em;
+  background: var(--paper-shade);
+  color: var(--ink);
+}
+
+.th-prose :where(kbd) {
+  border: 1px solid var(--rule-strong);
+  border-bottom-width: 2px;
+  background: var(--paper-card);
+}
+
+.th-prose :where(pre) {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: calc(var(--space-unit) * 4);
+  background: var(--paper-shade);
+  color: var(--ink);
+  font-size: var(--t-small);
+  line-height: var(--t-body-lh);
+  tab-size: 2;
+}
+
+.th-prose :where(pre code) {
+  font-size: inherit;
+}
+
+.th-prose :where(mark) {
+  border-radius: calc(var(--r-sm) / 4);
+  padding-inline: 0.1em;
+  background: color-mix(in srgb, var(--pollen) 35%, transparent);
+  color: var(--ink);
+}
+
+.th-prose :where(sup, sub) {
+  line-height: 0;
+}
+
+.th-prose :where(abbr[title]) {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+/* Media */
+.th-prose :where(figure) {
+  margin-block: calc(var(--space-unit) * 8);
+}
+
+.th-prose :where(figure img, figure svg, figure video, figure canvas, img) {
+  border-radius: var(--r-md);
+}
+
+.th-prose :where(figcaption) {
+  margin-block-start: calc(var(--space-unit) * 2);
+  color: var(--ink-faint);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+}
+
+.th-prose :where(hr) {
+  margin-block: calc(var(--space-unit) * 12);
+}
+
+.th-prose :where(details) {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: calc(var(--space-unit) * 3) calc(var(--space-unit) * 4);
+  background: var(--paper-card);
+}
+
+.th-prose :where(summary) {
+  color: var(--ink);
+  font-weight: var(--t-label-w);
+}
+
+.th-prose :where(details[open] > summary) {
+  margin-block-end: calc(var(--space-unit) * 2);
+}
+
+/* Tables — inside prose, or anywhere with .th-table. Wrap a wide table in
+   .th-table-wrap so it scrolls inside the column instead of the page. */
+.th-prose :where(table),
+.th-table {
+  width: 100%;
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  font-variant-numeric: tabular-nums;
+}
+
+.th-prose :where(th, td),
+.th-table :where(th, td) {
+  border-bottom: 1px solid var(--rule);
+  padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3);
+  text-align: start;
+  vertical-align: top;
+}
+
+.th-prose :where(th:first-child, td:first-child),
+.th-table :where(th:first-child, td:first-child) {
+  padding-inline-start: 0;
+}
+
+.th-prose :where(thead th),
+.th-table :where(thead th) {
+  border-bottom-color: var(--rule-strong);
+  color: var(--ink);
+  font-size: var(--t-label);
+  font-weight: var(--t-label-w);
+}
+
+.th-prose :where(caption),
+.th-table :where(caption) {
+  caption-side: bottom;
+  margin-block-start: calc(var(--space-unit) * 2);
+  color: var(--ink-faint);
+  font-size: var(--t-small);
+  text-align: start;
+}
+
+.th-table-wrap {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}

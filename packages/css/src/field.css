@@ -1,0 +1,192 @@
+/* TextField and Select — docs/components/README.md.
+
+     <div class="th-field">
+       <label class="th-label" for="email">Email</label>
+       <input class="th-input" id="email" type="email" aria-describedby="email-hint">
+       <p class="th-hint" id="email-hint">Chúng tôi không gửi thư rác.</p>
+     </div>
+
+   Error: set aria-invalid="true" on the control and show .th-error (with
+   role="alert" or referenced by aria-describedby) in place of the hint.
+   Text is 16px or more so iOS does not zoom the page on focus. */
+
+.th-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 1.5);
+  min-width: 0;
+}
+
+.th-label {
+  color: var(--ink);
+  font: var(--t-label-w) var(--t-label) / var(--t-label-lh) var(--t-label-face);
+}
+
+.th-hint,
+.th-error {
+  margin: 0;
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--t-small-face);
+}
+
+.th-hint {
+  color: var(--ink-faint);
+}
+
+.th-error {
+  display: flex;
+  gap: calc(var(--space-unit) * 1.5);
+  color: var(--danger);
+  font-weight: var(--t-caption-w);
+}
+
+/* A leading "!" disc, so an error is not told by colour alone. */
+.th-error::before {
+  content: "!";
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.25em;
+  height: 1.25em;
+  margin-block-start: calc((1lh - 1.25em) / 2);
+  border-radius: var(--r-pill);
+  background: var(--danger);
+  color: var(--paper-card);
+  font-size: 0.85em;
+  font-weight: var(--t-label-w);
+  line-height: 1;
+}
+
+.th-input,
+.th-textarea,
+.th-select,
+.th-input-group {
+  width: 100%;
+  min-height: var(--control-md);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  background-color: var(--paper-card);
+  color: var(--ink);
+  font: var(--t-body-w) var(--t-body) / var(--t-body-lh) var(--t-body-face);
+  transition:
+    border-color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.th-input,
+.th-textarea,
+.th-select {
+  padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3.5);
+}
+
+.th-input::placeholder,
+.th-textarea::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+
+.th-input:hover,
+.th-textarea:hover,
+.th-select:hover,
+.th-input-group:hover {
+  border-color: var(--ink-faint);
+}
+
+/* Focus: the field's border turns accent (any focus, mouse included) and the
+   pollen ring from base.css marks keyboard focus. */
+.th-input:focus,
+.th-textarea:focus,
+.th-select:focus,
+.th-input-group:focus-within {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.th-input[aria-invalid="true"],
+.th-textarea[aria-invalid="true"],
+.th-select[aria-invalid="true"],
+.th-input-group:has([aria-invalid="true"]) {
+  border-color: var(--danger);
+}
+
+.th-input[aria-invalid="true"]:focus,
+.th-textarea[aria-invalid="true"]:focus,
+.th-select[aria-invalid="true"]:focus,
+.th-input-group:has([aria-invalid="true"]):focus-within {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.th-input:read-only:not(:disabled),
+.th-textarea:read-only:not(:disabled) {
+  border-color: var(--rule);
+  background-color: var(--paper);
+}
+
+.th-input:disabled,
+.th-textarea:disabled,
+.th-select:disabled,
+.th-input-group:has(:disabled) {
+  border-color: var(--rule);
+  background-color: var(--paper-shade);
+  color: var(--ink-faint);
+}
+
+.th-textarea {
+  display: block;
+  min-height: calc(var(--space-unit) * 28);
+  padding-block: calc(var(--space-unit) * 3);
+  resize: vertical;
+}
+
+/* Select: native element (keyboard, screen readers and the phone picker for
+   free), with a chevron drawn by two gradients in currentColor. */
+.th-select {
+  appearance: none;
+  padding-inline-end: calc(var(--space-unit) * 10);
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right calc(var(--space-unit) * 4 + 0.3125em) center,
+    right calc(var(--space-unit) * 4) center;
+  background-size: 0.3125em 0.3125em;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+
+.th-select:dir(rtl) {
+  background-position:
+    left calc(var(--space-unit) * 4) center,
+    left calc(var(--space-unit) * 4 + 0.3125em) center;
+}
+
+/* Prefix / suffix: the group draws the border, the input inside does not. */
+.th-input-group {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 2);
+  padding-inline: calc(var(--space-unit) * 3.5);
+}
+
+.th-input-group > .th-input {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--control-md) - 2px);
+  border: 0;
+  padding-inline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.th-input-group > .th-input:focus-visible {
+  outline: none;
+}
+
+.th-input-group:has(.th-input:focus-visible) {
+  outline: 3px solid var(--pollen);
+  outline-offset: 2px;
+}
+
+.th-input-group__affix {
+  flex: none;
+  color: var(--ink-faint);
+}
