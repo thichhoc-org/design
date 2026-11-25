@@ -39,3 +39,9 @@ jobs:
       - name: Example gallery
         working-directory: flutter/thichhoc_ui/example
         run: flutter pub get && flutter analyze && flutter test
+      - name: Exam UI
+        working-directory: flutter/thichhoc_exam
+        run: flutter pub get && flutter analyze && flutter test
+      - name: Exam UI example
+        working-directory: flutter/thichhoc_exam/example
+        run: flutter pub get && flutter analyze && flutter test
