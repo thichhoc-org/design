@@ -27,6 +27,18 @@
     }
   }
 
+  /* Feedback (#35): the indeterminate Progress line, a 40 % bar crossing the track. */
+  --animate-th-progress: th-progress calc(var(--duration-slow) * 5) var(--easing-standard) infinite;
+
+  @keyframes th-progress {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 250% 0;
+    }
+  }
+
   @keyframes th-shimmer {
     from {
       background-position: 100% 0;
@@ -34,5 +46,13 @@
     to {
       background-position: -100% 0;
     }
+  }
+}
+
+/* Feedback (#35): floating overlays (toasts, notifications) clear a fixed bottom navigation bar on phones. A bar
+   marks itself with data-th-bottom-bar (or is a fixed bottom <nav>, as AppShell's is); it shows below lg. */
+:root:has([data-th-bottom-bar], nav.fixed.bottom-0) {
+  @variant max-lg {
+    --th-bottom-bar: var(--bottom-nav-height);
   }
 }

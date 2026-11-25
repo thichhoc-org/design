@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Banner } from "./banner";
+import { Banner, bannerDismissals } from "./banner";
 import { Button } from "./button";
 import { TextLink } from "./text-link";
 
@@ -37,6 +37,27 @@ export const AllTones: Story = {
           </>
         }
       />
+    </div>
+  ),
+};
+
+/** (#35) A page banner at the top, closable with memory (reload: it stays closed; the button brings it back). */
+export const PageBanner: Story = {
+  decorators: [(Story) => <div className="-m-4 sm:-m-6">{Story()}</div>],
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <Banner
+        fullWidth
+        dismissKey="story-maintenance"
+        tone="warning"
+        title="Bảo trì hệ thống 22:00–23:00 tối nay"
+        body="Bài làm đang dở được lưu tự động."
+      />
+      <div className="px-4">
+        <Button variant="ghost" size="sm" onClick={() => bannerDismissals.delete("story-maintenance")}>
+          Hiện lại banner
+        </Button>
+      </div>
     </div>
   ),
 };
