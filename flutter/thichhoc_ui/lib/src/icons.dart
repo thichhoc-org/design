@@ -1,0 +1,42 @@
+import 'package:flutter/widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+/// The glyphs the widgets draw themselves (lucide, the same set as the web).
+/// Pass any [IconData] to `leading`, `icon`… — these are only the defaults.
+abstract final class ThIcons {
+  /// Checkbox tick, selected menu option.
+  static const IconData check = LucideIcons.check;
+
+  /// Indeterminate checkbox.
+  static const IconData minus = LucideIcons.minus;
+
+  /// Close a dialog, banner or sheet.
+  static const IconData close = LucideIcons.x;
+
+  /// Opens a select menu.
+  static const IconData chevronDown = LucideIcons.chevronDown;
+
+  /// A row that opens another screen.
+  static const IconData chevronRight = LucideIcons.chevronRight;
+
+  /// A link that leaves the app.
+  static const IconData external = LucideIcons.externalLink;
+
+  /// Info banner.
+  static const IconData info = LucideIcons.info;
+
+  /// Success banner and toast.
+  static const IconData success = LucideIcons.circleCheck;
+
+  /// Warning banner.
+  static const IconData warning = LucideIcons.triangleAlert;
+
+  /// Danger banner, toast and error state.
+  static const IconData danger = LucideIcons.circleAlert;
+
+  /// Default empty-state glyph.
+  static const IconData empty = LucideIcons.inbox;
+
+  /// Avatar without a name.
+  static const IconData user = LucideIcons.user;
+}
