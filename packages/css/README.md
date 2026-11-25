@@ -1,0 +1,145 @@
+# @thichhoc/css
+
+The thichhoc look for plain HTML pages — blog posts on R2, landing pages,
+one-off explainers — as **one stylesheet with no build step**. It carries the
+token variables from `@thichhoc/tokens`, element defaults, `th-*` classes that
+mirror the React/Flutter component contract (`docs/components/README.md`) and
+`th-prose` for long-form reading.
+
+Open `demo/index.html` in a browser to see every class, light and dark.
+
+## Use
+
+```html
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Fonts: Bricolage Grotesque (display), Be Vietnam Pro (body), JetBrains Mono (code).
+       Google Fonts serves the vietnamese subset (ă, đ, ơ, ư, tone marks) by unicode-range. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600&display=swap">
+
+  <link rel="stylesheet" href="…/@thichhoc/css/dist/thichhoc.min.css">
+</head>
+<body>
+  <main class="th-reader th-prose">
+    <h1>Lực hấp dẫn</h1>
+    <p class="th-lead">…</p>
+    <button class="th-btn th-btn--primary">Bắt đầu</button>
+  </main>
+</body>
+</html>
+```
+
+Without the font `<link>` (offline, or a blocked CDN) every face falls back to
+the system UI font; layout and colours are unchanged. Bold is weight 600: Be
+Vietnam Pro is loaded at 400–600 only, so the stylesheet never asks for 700.
+
+**Blog posts** (thichhoc-v2 `blog/`): the blog build already injects the
+site's `@font-face` rules, so a post links only the stylesheet, not Google
+Fonts. Use `th-reader` for the post column — its 740px measure and 24/16px
+gutters line up with the injected header and byline bar. Do not set
+`html { font-size }` or style `body` as a narrow column; both leak into the
+site chrome.
+
+| File | Size | For |
+|---|---|---|
+| `dist/thichhoc.min.css` | ≈ 36 KB, ≈ 7 KB gzipped | production pages |
+| `dist/thichhoc.css` | ≈ 57 KB | reading and debugging, with comments |
+
+**Size budget:** `thichhoc.min.css` must stay under **48 KB raw and 10 KB
+gzipped** (about one round trip on a slow phone connection; the stylesheet
+blocks first paint). `pnpm check` fails above it.
+
+## Dark mode
+
+Light is the default. Put `data-theme` on `<html>`:
+
+| `data-theme` | Result |
+|---|---|
+| (none) or `"light"` | light |
+| `"dark"` | dark |
+| `"auto"` | follows the OS setting |
+
+Native controls (scrollbars, date pickers, `<select>` popups) follow through
+`color-scheme`. Elevation shadows are `none` in dark; cards and dialogs keep
+their border.
+
+## Cascade layers — your CSS always wins
+
+Everything except the token variables sits in `@layer th` (sub-layers
+`reset, base, prose, layout, components, utilities`). Any unlayered rule a
+page writes beats it regardless of specificity, so `.my-card { padding: 0 }`
+just works. Two `!important`s are deliberate and stay on top: `[hidden]`
+always hides, and `prefers-reduced-motion` stops animations.
+
+Element defaults use `:where()`, so a single class overrides them inside the
+layer too.
+
+## Class reference
+
+### Layout
+| Class | What |
+|---|---|
+| `th-page` | Centred frame at `--page-width` (1160px), 24px gutters (16px under 640px). Matches the site header. |
+| `th-reader` | Same, at `--reader-width` (740px): the measure for long text. |
+| `th-stack` | Vertical flex with gap. |
+| `th-cluster` | Wrapping row, centred vertically. `th-cluster--between` pushes ends apart. |
+| `th-grid` | Auto-fill columns, min `--th-grid-min` (15rem), one column on phones. |
+| `--xs` `--sm` `--lg` `--xl` | Gap modifiers on all three: 8 · 12 · (16) · 24 · 40px. Or set `--th-gap`. |
+
+### Text
+| Class | What |
+|---|---|
+| `th-prose` | Long-form: `--t-reading`, 1.65 line height, spaced children, headings with room for stacked Vietnamese marks, always-underlined links, lists, blockquote (pollen bar), code/pre/kbd, mark, tables, figure + figcaption, hr, dl, details. |
+| `th-lead` | Lead paragraph (`--t-lead`, ink). |
+| `th-muted` | Small secondary text (dates, sources). |
+| `th-sr-only` | Visible to screen readers only. |
+| `th-table`, `th-table-wrap` | The prose table outside prose; a wrapper that scrolls a wide table inside its column. |
+
+### Components
+| Component | Classes |
+|---|---|
+| Button | `th-btn` + `--primary` `--secondary` `--ghost` `--danger` · `--sm` `--lg` · `--expand` · `--loading` (or `aria-busy="true"`). `disabled` / `aria-disabled="true"`. Works on `<a>`. sm keeps a 44px hit area. |
+| IconButton | `th-icon-btn` (ghost) + `--secondary` `--primary` `--ghost` · `--sm`. Always give it `aria-label`. |
+| TextLink | `th-link` + `--ink` · `--external` (adds an arrow; also set `target`/`rel`). |
+| Field | `th-field` wrapping `th-label`, a control, `th-hint` or `th-error`. Controls: `th-input`, `th-textarea`, `th-select`; prefix/suffix with `th-input-group` + `th-input-group__affix`. Error = `aria-invalid="true"` on the control. |
+| Checkbox / Radio | `<label class="th-checkbox"><input type="checkbox"><span>Label <span class="th-hint">…</span></span></label>`; `th-radio` likewise. `th-radio-group` (a `<fieldset>`), `th-radio-group--cards` for tiles. |
+| Switch | `<label class="th-switch"><span>Label</span><input type="checkbox" role="switch"></label>` |
+| SegmentedControl | `th-segmented` (`role="radiogroup"`) of `<label><input type="radio"><span>…</span></label>` · `--sm` · `--expand`. |
+| Tabs | `th-tabs` (`role="tablist"`) of `th-tab` (`aria-selected` or `aria-current="page"`), `th-tab-panel`; `th-tabs--pill`. Switching panels needs a few lines of script (see the demo). |
+| Badge | `th-badge` + `--accent` `--success` `--warning` `--danger` (neutral by default) · `--solid`. |
+| Card | `th-card` + `--lg` · `--shade` · `--interactive` (whole card is a link/button); `th-card__title`. |
+| ListRow | `th-list` of `th-row` (+ `--chevron`) with `th-row__leading`, `th-row__body`, `th-row__title`, `th-row__subtitle`, `th-row__trailing`. |
+| Banner | `th-banner` + `--info` (default) `--success` `--warning` `--danger`; `th-banner__icon`, `th-banner__body`, `th-banner__title`, `th-banner__actions`. Doubles as a callout in posts. |
+| Dialog | `<dialog class="th-dialog">` opened with `showModal()`; `th-dialog__title`, `th-dialog__body`, `th-dialog__actions`, `th-dialog__close`. |
+| Spinner | `th-spinner` (`--sm`), currentColor. Add `role="status"` and `aria-label`. |
+| Skeleton | `th-skeleton` + `--line` `--block` `--circle`. |
+| EmptyState | `th-empty` (+ `--danger`) with `th-empty__icon`, `th-empty__title`, `th-empty__body`, `th-empty__action`. |
+
+Focus: every focusable element gets the pollen ring (3px, brand guide) on
+keyboard focus. Text fields also turn their border accent on any focus.
+
+## Develop
+
+```bash
+pnpm --filter @thichhoc/css build    # src/ + tokens → dist/ (commit dist/)
+pnpm --filter @thichhoc/css check    # fails if dist/ is stale or over budget
+pnpm --filter @thichhoc/css test
+```
+
+- `src/*.css` is hand-written and holds **no design values**: colours, sizes,
+  type and durations all come from the token variables (`calc()` on
+  `--space-unit` for spacing). Only 1–3px stroke widths are literal. The tests
+  enforce it, check that every `var(--x)` exists, and check the colour pairs
+  the components put text on for AA in both schemes.
+- Breakpoints cannot be CSS variables, so `src/` writes
+  `@media (width < --bp-sm)` and the build substitutes the value from
+  `tokens.json`.
+- A new file in `src/` must be added to `SOURCES` in `scripts/build.mjs`
+  (with its layer); a new class must appear in `demo/index.html` (tested).
+- `dist/` is generated. Never edit it by hand.
