@@ -8,6 +8,7 @@ import 'data_entry_text_demo.dart';
 import 'feedback_demo.dart';
 import 'foundations_demo.dart';
 import 'navigation_demo.dart';
+import 'overlays_media_demo.dart';
 import 'table_demo.dart';
 
 /// One scrolling page with a section per widget.
@@ -62,6 +63,8 @@ class GalleryPage extends StatelessWidget {
                 const _Section('Table', TableDemo()),
                 // Data display II (#34)
                 const _Section('Tag · Card · Accordion · List · Statistic · Timeline', DataDisplayDemo()),
+                // Overlays and media (#34)
+                const _Section('Tooltip · Popover · Tour · Carousel · Image · QRCode', OverlaysMediaDemo()),
               ],
             ),
           ),

@@ -253,3 +253,31 @@ export {
 } from "./statistic.js";
 export { Tag, type TagProps, type TagTone } from "./tag.js";
 export { Timeline, type TimelineItem, type TimelineMode, type TimelineProps, type TimelineTone } from "./timeline.js";
+// Overlays and media (#34): tooltip, popover, tour, carousel, image, QR code, and the popup surface they share with
+// Popconfirm.
+export { Carousel, CAROUSEL_INTERVAL, type CarouselProps } from "./carousel.js";
+export {
+  Image,
+  ImageGallery,
+  ImagePreview,
+  type ImageFit,
+  type ImageGalleryProps,
+  type ImageItem,
+  type ImagePreviewProps,
+  type ImageProps,
+} from "./image.js";
+export { useReducedMotion } from "./motion.js";
+export { Popover, type PopoverProps, type PopoverTrigger } from "./popover.js";
+export { popupSurfaceClass, TOOLTIP_DELAY, type PopupSide } from "./popup.js";
+export {
+  downloadQrCode,
+  QR_COLORS,
+  qrCodePng,
+  qrCodeSvg,
+  qrLogoModules,
+  qrMatrix,
+  type DownloadQrCodeOptions,
+} from "./qr.js";
+export { QRCode, type QRCodeProps, type QRCodeStatus } from "./qr-code.js";
+export { Tooltip, type TooltipProps } from "./tooltip.js";
+export { Tour, type TourProps, type TourStep, type TourTarget } from "./tour.js";

@@ -85,3 +85,11 @@ export 'src/widgets/display/list.dart';
 export 'src/widgets/display/statistic.dart';
 export 'src/widgets/display/tag.dart';
 export 'src/widgets/display/timeline.dart';
+// Overlays and media (#34)
+export 'src/foundation/popup.dart' show ThPopup, ThPopupSide;
+export 'src/widgets/carousel.dart';
+export 'src/widgets/image.dart';
+export 'src/widgets/popover.dart';
+export 'src/widgets/qr_code.dart';
+export 'src/widgets/tooltip.dart';
+export 'src/widgets/tour.dart';

@@ -118,4 +118,37 @@ abstract final class ThIcons {
 
   /// A Statistic's delta going down. (No change reuses [minus].)
   static const IconData decrease = LucideIcons.arrowDown;
+
+  // Overlays and media (#34). Carousel and the gallery viewer step with
+  // [chevronLeft] / [chevronRight]; the viewer closes with [close].
+
+  /// An Image that failed to load.
+  static const IconData imageOff = LucideIcons.imageOff;
+
+  /// The expand badge of an Image that opens the viewer.
+  static const IconData expand = LucideIcons.maximize2;
+
+  /// Image viewer: zoom in.
+  static const IconData zoomIn = LucideIcons.zoomIn;
+
+  /// Image viewer: zoom out.
+  static const IconData zoomOut = LucideIcons.zoomOut;
+
+  /// Image viewer: rotate left.
+  static const IconData rotateLeft = LucideIcons.rotateCcw;
+
+  /// Image viewer: rotate right.
+  static const IconData rotateRight = LucideIcons.rotateCw;
+
+  /// Image viewer: back to fit, unrotated.
+  static const IconData resetView = LucideIcons.scan;
+
+  /// Carousel: pause autoplay.
+  static const IconData pause = LucideIcons.pause;
+
+  /// Carousel: resume autoplay.
+  static const IconData play = LucideIcons.play;
+
+  /// Refresh an expired QRCode.
+  static const IconData refresh = LucideIcons.refreshCw;
 }
