@@ -1,0 +1,121 @@
+{
+  "renderer": "playwright 1.65.1 (chromium)",
+  "files": {
+    "examples/bai-giang-luc-hap-dan/bai-giang-luc-hap-dan.pdf": {
+      "input": "31b2d4aacf24268a886123fbf672b5e0445ef5bc689e80f46944580a9d29a96e",
+      "output": "0f02796ef4be4cd704990a5c586e2aa27e0f63df3bd8cecb0a77dade03350d2d"
+    },
+    "examples/bai-giang-luc-hap-dan/png/01.png": {
+      "input": "aa6baa7d2340a2908d5e5d33d593d068658569b61b634210d85589ce633921c5",
+      "output": "66397b87fdfaf476e6379b430de90cf303fbba24cfa168b9c33bb25f914e224a"
+    },
+    "examples/bai-giang-luc-hap-dan/png/02.png": {
+      "input": "aadafdd64cab6960ecb24e54dc21b77020d3a73b5066cbeab32f38a17145060d",
+      "output": "50f22e960b94c7cccce2b161350cdf2127ddd5cd36591cd041d6327f2a5f4df4"
+    },
+    "examples/bai-giang-luc-hap-dan/png/03.png": {
+      "input": "85d72cd64af9c9de8270ed461d639bd8e782634de03b8d008d3952fea5a91ce6",
+      "output": "880e1e2d30d289c21f300fbb9ead00e4fb1d59a66512b8265f2ad37bba0276bc"
+    },
+    "examples/bai-giang-luc-hap-dan/png/04.png": {
+      "input": "0edd48e0b8f89b662cab6562cadbb3b1c0d4d4860dc213e34f6d92f0278cb749",
+      "output": "2778835b9194d41f2328e5f3f4f63bbafbd30dadd89d8797e68c435eec874e19"
+    },
+    "examples/bai-giang-luc-hap-dan/png/05.png": {
+      "input": "d0e9bc84984b73a8d1dbcd0281ac1c8671bc143fae9355f75418eaa8f080de6b",
+      "output": "c3dfb851fa053fa542238273ccd1ecb5b75ae3b8600e8b95f0a257f8f105bfe9"
+    },
+    "examples/bai-giang-luc-hap-dan/png/06.png": {
+      "input": "4191707f0435def1031cf2742ce1be9be376ccb75c471ed6bf4a48269578aa63",
+      "output": "29cc57938c065ae81ef594cae96452ff2df1d74c42bd9d37d78231e96056b8ac"
+    },
+    "examples/bai-giang-luc-hap-dan/png/07.png": {
+      "input": "59b5ffe002d05e2fe4054dff9bc15b6536628d7b52b21f5b62a44f807774f8df",
+      "output": "8db0f264672440a738c4c7294b747ba43cecabe04f7a2694551aeb284733f383"
+    },
+    "examples/bai-giang-luc-hap-dan/png/08.png": {
+      "input": "ca87e8a29c8255bb4431dd972c3103cd13677709b06ab6ee6d6c712a50472d8d",
+      "output": "d4f756b8a2922bdd1ce3fa1579e773703df024911c1bdac2e6223c08dc58fa9f"
+    },
+    "examples/bai-giang-luc-hap-dan/png/09.png": {
+      "input": "99678eb30e96070b348e518cf9f4485c85499c5f7c21d008d8047b30e1d356ff",
+      "output": "176f3072d057e4ca42376709c1bbe95457c7c49d8b8c3e28686cc6b973f49c45"
+    },
+    "examples/bai-giang-luc-hap-dan/png/10.png": {
+      "input": "0a746c43c1543b61980b579106094b2501e32af4c868fe09c09a7a286e397f50",
+      "output": "225db28cba966315399d6337df04062d4ca8f58ab54fc084d05f93eb7783a0e8"
+    },
+    "examples/bai-giang-luc-hap-dan/png/11.png": {
+      "input": "451518a2f675cb19c092c4a505d57243ee682d5ed46e66bf784b1a6301523edb",
+      "output": "037a1f28b070192fd1ad8d9cccccdb062953531aed3a43b0f626fe7f01db1c67"
+    },
+    "examples/bai-giang-luc-hap-dan/png/12.png": {
+      "input": "1efb94c0114031f4e9be82a18e868f757d2a9db275416b33cafd2cdcc389cbfc",
+      "output": "e3045366fdafbec2e3ade025a5d609efcf9a8b2d85e802dc8b86dab01bfe9e5c"
+    },
+    "examples/bai-giang-luc-hap-dan/png/13.png": {
+      "input": "3a48d38898c49d6a466a45a3e3e36ee83e91b75a5740de38226d09c984ba353e",
+      "output": "b08ca4e853a98d0af23d3561a53028f17e0c5a6c979c1130cf89362f29770853"
+    },
+    "examples/bai-giang-luc-hap-dan/png/14.png": {
+      "input": "87bc760daa7317c51f24deff7cf46864f2511b3ba9f9034cb2d9c13815a7a829",
+      "output": "ae1a316bd8e3ebd88c4149f65463b80e8448ebe0fca6953d0961d7085766864d"
+    },
+    "examples/bai-giang-luc-hap-dan/png/15.png": {
+      "input": "c8bd0791b82be1ebd7bc26135ff529f701ce9afef7cc46648a0242004a483eef",
+      "output": "950af98697fc74a0743e22095eecd5923de9abe672f7e856462f4678b26ac4cf"
+    },
+    "examples/gioi-thieu-thichhoc/gioi-thieu-thichhoc.pdf": {
+      "input": "9edbeb6d44ee5febd6dca0902c6beb7828070dc6fc93c173fb8d1507425644d2",
+      "output": "127c5c0331ca8594939d551da8c6096917877585b8d0727bd07f0f551ede36c2"
+    },
+    "examples/gioi-thieu-thichhoc/png/01.png": {
+      "input": "a58bc46760cd0ca2775b1805f38033679616fafe677c3cfe9c1b413d098d7acf",
+      "output": "3577f654c396fbf7b2bae2064f0ba1500e4f7591a8f77c1665cd3a1703311402"
+    },
+    "examples/gioi-thieu-thichhoc/png/02.png": {
+      "input": "58d46d499e7feb0e9ee33b8ef72ddfd05ff4dc10258bcb5f18a9fbbbd16ec10f",
+      "output": "9bdfe059f641d3e43203d34a824c7ed9aa055072492444283309099d8a767a4e"
+    },
+    "examples/gioi-thieu-thichhoc/png/03.png": {
+      "input": "3e1ed96b1b9ce944a6b7f94ec6b9bd1fd404f9285f55903631c627e63575553d",
+      "output": "5c88953a4dea80660b673affa9d67b484be815bb6611a44db831e7f8f7ee3c4e"
+    },
+    "examples/gioi-thieu-thichhoc/png/04.png": {
+      "input": "15fb29ab0ceda484fe82d2a591c64e2cb8ed5fe12edc1d118cd402ae7692f321",
+      "output": "b234f6a205f0f0e15a120d3e3634db99d73f907661cc9e7d30a5cfdc330b8989"
+    },
+    "examples/gioi-thieu-thichhoc/png/05.png": {
+      "input": "a273d7e77162f8121bb24c6d629e3728fa8cedda78b60813e14180e8f3d9b670",
+      "output": "66f7090613955f085b00db7a1c6c42d7e929a6f557e710cad0d38603c5abcded"
+    },
+    "examples/gioi-thieu-thichhoc/png/06.png": {
+      "input": "20aca65f475edc03b4b309fc0bb8eb5a4028709d244d2b700c230da9be09efc6",
+      "output": "8490c264fecfdf0efd5ba4848650fdb22bbb03d41f5e25496e6f2ce76429af70"
+    },
+    "examples/gioi-thieu-thichhoc/png/07.png": {
+      "input": "d87f44685d1ae0b11d04906ad46fd45e2c6af91e1881293d0a5bca1db8af4e94",
+      "output": "bdcceba42c3758c79be63742d35a36f3a05eedeeee5a01406f777066bef9820f"
+    },
+    "examples/gioi-thieu-thichhoc/png/08.png": {
+      "input": "23a36240c4ed4276b9a939c2355e83e755b6d357908fcf5932cff4c6744e51fb",
+      "output": "2336f477e4f61cf82a587990aff0c8953280cb64409c68f49dc01e2cb45d2e3d"
+    },
+    "examples/gioi-thieu-thichhoc/png/09.png": {
+      "input": "036835d4199c332cb0a1d9eb97446331386e4998b94897c393a6ad21d5894411",
+      "output": "b43b7fadfa91c5ce9bbe56a7f4e32a0eded6b9853072cddacb89b90517b75ac4"
+    },
+    "examples/gioi-thieu-thichhoc/png/10.png": {
+      "input": "fca23b6a6f8af49a69cf0eaedb9d281f0e56f57357be363a2678bb1f88da73b6",
+      "output": "b455d7d2c8c9c2e1e3568aaae8c22cee594df79a5eb3520e03cb278ae7e2e95e"
+    },
+    "templates/backgrounds/teal-motif.png": {
+      "input": "92fb3f58530c546988704c2bf0200a7bc2e1fcf36385c76a16e4791eabb564b6",
+      "output": "244b195af88546e2417ad349de76e58e0a9c6dfda62aecf65b3a3420615d7912"
+    },
+    "templates/backgrounds/teal-motif-quote.png": {
+      "input": "a77b3c9da493c0631d045f5508048a68ca5cb290fe8e184fb67016fa371081ac",
+      "output": "ce600c74c7bb904dfb6a4fb35f71a9f48021b38cb803da7a93ada891bc40849e"
+    }
+  }
+}

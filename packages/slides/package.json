@@ -1,0 +1,47 @@
+{
+  "name": "@thichhoc/slides",
+  "version": "0.1.0",
+  "description": "thichhoc slide decks: Markdown (one --- per slide) → an HTML deck with keyboard navigation and a presenter view, a PDF through @thichhoc/print, PNGs of single slides, and a PowerPoint / Google Slides template generated from the tokens.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./slides.css": "./src/slides.css",
+    "./templates/*": "./templates/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "thichhoc-slides": "./bin/slides.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "templates"
+  ],
+  "scripts": {
+    "slides": "node bin/slides.mjs",
+    "examples": "node scripts/examples.mjs",
+    "check": "node scripts/examples.mjs --check",
+    "test": "node --test test/slides.test.mjs",
+    "test:render": "node --test --test-concurrency=1 test/render.browser.mjs",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@thichhoc/brand": "workspace:*",
+    "@thichhoc/markdown": "workspace:*",
+    "@thichhoc/print": "workspace:*",
+    "@thichhoc/tokens": "workspace:*",
+    "jszip": "3.10.1",
+    "pptxgenjs": "4.0.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "pdf-lib": "1.17.1",
+    "typescript": "^7.0.2"
+  }
+}

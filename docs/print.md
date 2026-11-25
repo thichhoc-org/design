@@ -92,11 +92,24 @@ try {
 | `checkFonts` | `true` | fail when text falls back to a system font |
 | `prepare` | — | a layout pass run in the page after the fonts load, before the checks and the print (the document runs no script of its own): a function or expression, e.g. pick column counts from measured widths |
 | `fonts` | — | `[{ family, file, weight?, style? }]`: extra font files a template brings, served by the engine and allowed by the font check — only for a format that prescribes its own typeface (the Nghị định 30 letter of `@thichhoc/documents`, in Times New Roman metrics) |
+| `inspect` | — | a function run in the page before printing; returned strings fail the print |
 
 The source is `{ html }` (a body fragment or a full document — in a full
 document the engine's styles go first in `<head>`, so the document's own win),
 `{ markdown }` (rendered strictly: a formula that does not parse fails the
 print), or a plain string (HTML).
+
+`printer.png(source, options)` (or one-shot `renderPng`) draws the **first
+page as an image**: the page box becomes the viewport (print media, the `@page`
+margins as padding) at the format's `raster` size — 1920 × 1080 for `slide` —
+or at `scale` device pixels per CSS px. It suits pages laid out to the full
+page box: a slide, a cover. Same checks as `print()`; returns `{ png, width,
+height }`.
+
+`inspect` (an option of both) is a template's own check, a self-contained
+function run inside the laid-out page before printing; each string it returns
+is a problem and fails with `PrintError` — slides use it to refuse text that
+overflows its frame or is under the projection minimum.
 
 `buildDocument(source, options)` returns the exact HTML the engine prints, and
 `pageCss(options)` the generated `@page` rules — useful in tests.

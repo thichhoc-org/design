@@ -51,6 +51,10 @@ export interface PrintOptions extends PageOptions {
   outline?: boolean;
   /** Fail when text falls back to a font outside the brand faces, KaTeX and `fonts`. Default true. */
   checkFonts?: boolean;
+  /** The template's own checks, run inside the laid-out page before printing (it must be
+   *  self-contained: it is serialised into the page). Each returned string is a problem
+   *  and fails the print with PrintError. */
+  inspect?: () => string[];
   /** A layout pass evaluated in the page after the fonts load and before the checks and the print
    *  (the document itself runs no script): e.g. choose column counts from measured text widths.
    *  A function (serialised, so it cannot close over variables) or an expression string. */
@@ -72,6 +76,19 @@ export interface FontFile {
   style?: "normal" | "italic";
 }
 
+export interface PngOptions extends PrintOptions {
+  /** Pixel size of the image, [width, height]. Default: the format's `raster` from tokens.page (slide: 1920 × 1080). */
+  raster?: [number, number];
+  /** Device pixels per CSS px when the format has no raster. Default 1. */
+  scale?: number;
+}
+
+export interface PngResult {
+  png: Uint8Array;
+  width: number;
+  height: number;
+}
+
 export interface PrintResult {
   pdf: Uint8Array;
   pages: number;
@@ -81,6 +98,8 @@ export interface PrintResult {
 export interface Printer {
   /** Rejects with PrintError when a file is missing, a font failed, or text fell back to a system font. */
   print(source: Source, options?: PrintOptions): Promise<PrintResult>;
+  /** The first page as a PNG: the page box is the viewport (print media), drawn at the format's raster size. */
+  png(source: Source, options?: PngOptions): Promise<PngResult>;
   close(): Promise<void>;
 }
 
@@ -88,6 +107,9 @@ export interface Printer {
 export function openPrinter(): Promise<Printer>;
 /** Open Chromium, print one document, close. */
 export function renderPdf(source: Source, options?: PrintOptions): Promise<PrintResult>;
+
+/** Open Chromium, draw the first page of one document as a PNG, close. */
+export function renderPng(source: Source, options?: PngOptions): Promise<PngResult>;
 
 /** The full HTML document the engine prints (for tests and debugging). */
 export function buildDocument(source: Source, options?: PrintOptions): { html: string; title: string; lang: string };
