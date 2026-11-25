@@ -4,7 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { useId, useState, type ReactElement, type ReactNode } from "react";
 
-import { focusRing, transitionColors } from "./classes.js";
+import { focusRing, focusRingInset, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 import { frameClass, pageGutter, type FrameWidth } from "./frame.js";
 import { IconButton } from "./icon-button.js";
@@ -206,8 +206,8 @@ export function AppShell({
                   item={item}
                   className={cn(
                     "group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 text-caption no-underline",
-                    focusRing,
-                    "focus-visible:-outline-offset-3",
+                    // inside the item: the bar's edge and its neighbours would clip an outer ring
+                    focusRingInset,
                     item.current ? "text-accent" : "text-ink-soft hover:text-ink",
                   )}
                 >
