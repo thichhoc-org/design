@@ -1,19 +1,26 @@
-import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/metrics.dart';
-import '../../foundation/pressable.dart';
 import '../../icons.dart';
 import '../../theme.dart';
 import '../../tokens.g.dart';
 import '../icon_button.dart';
+import '../navigation/bottom_nav.dart';
+import '../navigation/nav_menu.dart';
 import 'frame.dart';
 
 /// One destination of the app's navigation: the side nav from `lg`, the
 /// bottom bar below it.
 @immutable
 class ThAppShellNavItem {
-  const ThAppShellNavItem({required this.label, required this.icon, required this.onPressed, this.current = false});
+  const ThAppShellNavItem({
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+    this.current = false,
+    this.badge = 0,
+    this.dot = false,
+  });
 
   /// Short, one or two words: it is also the bottom bar's caption.
   final String label;
@@ -22,6 +29,12 @@ class ThAppShellNavItem {
 
   /// The screen being shown: selected for screen readers and drawn selected.
   final bool current;
+
+  /// A count bubble (`99+` above 99); 0 shows nothing.
+  final int badge;
+
+  /// A dot instead of a count: "something new".
+  final bool dot;
 }
 
 /// The frame of an app or site: header, collapsible side nav (from `lg`),
@@ -41,6 +54,8 @@ class ThAppShell extends StatefulWidget {
     this.footer,
     this.scrollable = true,
     this.toggleLabels = const ('Thu gọn thanh bên', 'Mở rộng thanh bên'),
+    this.floatButton,
+    this.scrollController,
     super.key,
   });
 
@@ -77,6 +92,14 @@ class ThAppShell extends StatefulWidget {
 
   /// Names of the side-nav toggle: (collapse, expand).
   final (String, String) toggleLabels;
+
+  /// A [ThFloatButton] (or group): placed at the content's bottom-end corner,
+  /// one gutter in, above the bottom nav and inside the safe area.
+  final Widget? floatButton;
+
+  /// Controls the shell's scrolling when [scrollable] (a [ThBackToTop]
+  /// listens to it).
+  final ScrollController? scrollController;
 
   @override
   State<ThAppShell> createState() => _ThAppShellState();
@@ -163,6 +186,7 @@ class _ThAppShellState extends State<ThAppShell> {
           // the bottom (no intrinsics: the body may hold LayoutBuilders).
           content = LayoutBuilder(
             builder: (context, viewport) => SingleChildScrollView(
+              controller: widget.scrollController,
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: viewport.maxHeight),
                 child: Column(
@@ -202,12 +226,42 @@ class _ThAppShellState extends State<ThAppShell> {
                         toggleLabel: _collapsed ? widget.toggleLabels.$2 : widget.toggleLabels.$1,
                       ),
                     Expanded(
-                      child: MediaQuery.removePadding(context: context, removeTop: true, child: content),
+                      child: MediaQuery.removePadding(
+                        context: context,
+                        removeTop: true,
+                        child: widget.floatButton == null
+                            ? content
+                            : Stack(
+                                children: [
+                                  Positioned.fill(child: content),
+                                  PositionedDirectional(
+                                    end: gutter,
+                                    // the bottom nav already sits on the safe area
+                                    bottom: gutter + (hasNav && !wide ? 0 : padding.bottom),
+                                    child: widget.floatButton!,
+                                  ),
+                                ],
+                              ),
+                      ),
                     ),
                   ],
                 ),
               ),
-              if (hasNav && !wide) _BottomNav(items: widget.nav, label: widget.navLabel),
+              if (hasNav && !wide)
+                ThBottomNav(
+                  label: widget.navLabel,
+                  items: [
+                    for (final item in widget.nav)
+                      ThBottomNavItem(
+                        label: item.label,
+                        icon: item.icon,
+                        onPressed: item.onPressed,
+                        current: item.current,
+                        badge: item.badge,
+                        dot: item.dot,
+                      ),
+                  ],
+                ),
             ],
           ),
         );
@@ -259,7 +313,20 @@ class _SideNav extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: Sp.x1,
           children: [
-            for (final item in items) _SideItem(item: item, collapsed: collapsed),
+            ThNavMenu(
+              collapsed: collapsed,
+              items: [
+                for (final item in items)
+                  ThNavMenuItem(
+                    label: item.label,
+                    icon: item.icon,
+                    onPressed: item.onPressed,
+                    current: item.current,
+                    badge: item.badge,
+                    dot: item.dot,
+                  ),
+              ],
+            ),
             const Spacer(),
             ThIconButton(
               icon: collapsed ? ThIcons.navExpand : ThIcons.navCollapse,
@@ -269,152 +336,6 @@ class _SideNav extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _SideItem extends StatelessWidget {
-  const _SideItem({required this.item, required this.collapsed});
-
-  final ThAppShellNavItem item;
-  final bool collapsed;
-
-  @override
-  Widget build(BuildContext context) {
-    final th = context.th;
-    final c = th.colors;
-    return Pressable(
-      onPressed: item.onPressed,
-      semantics: SemanticsProperties(button: true, selected: item.current, label: item.label),
-      builder: (context, s) {
-        final fg = item.current ? c.accent : (s.hovered || s.pressed ? c.ink : c.inkSoft);
-        final bg = item.current ? c.accentSoft : (s.hovered || s.pressed ? c.paperShade : Th.transparent);
-        final icon = Icon(item.icon, size: ThSize.icon, color: fg);
-        return FocusRing(
-          visible: s.focused,
-          radius: ThRadius.md,
-          child: SizedBox(
-            height: ThSize.controlMd,
-            width: collapsed ? ThSize.hit : double.infinity,
-            child: AnimatedContainer(
-              duration: th.duration(ThMotion.durationFast),
-              padding: collapsed ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: Sp.x3),
-              decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(ThRadius.md)),
-              alignment: collapsed ? Alignment.center : AlignmentDirectional.centerStart,
-              child: collapsed
-                  ? icon
-                  : Row(
-                      children: [
-                        icon,
-                        // the gap lives inside the flexible part, so the row
-                        // never overflows while the nav animates open
-                        Flexible(
-                          child: Padding(
-                            padding: const EdgeInsetsDirectional.only(start: Sp.x3),
-                            child: Text(
-                              item.label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              softWrap: false,
-                              style: th.text.label.copyWith(color: fg),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _BottomNav extends StatelessWidget {
-  const _BottomNav({required this.items, required this.label});
-
-  final List<ThAppShellNavItem> items;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.th.colors;
-    final padding = MediaQuery.paddingOf(context);
-    return Semantics(
-      container: true,
-      explicitChildNodes: true,
-      label: label,
-      child: Container(
-        // the home indicator sits under the bar
-        padding: EdgeInsets.only(bottom: padding.bottom, left: padding.left, right: padding.right),
-        decoration: BoxDecoration(
-          color: c.paperCard,
-          border: Border(
-            top: BorderSide(color: c.rule, width: Th.border),
-          ),
-        ),
-        child: SizedBox(
-          height: ThSize.bottomNavHeight,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [for (final item in items) Expanded(child: _BottomItem(item: item))],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BottomItem extends StatelessWidget {
-  const _BottomItem({required this.item});
-
-  final ThAppShellNavItem item;
-
-  /// The pill behind the icon.
-  static const _pillWidth = Sp.x14;
-  static const _pillHeight = Sp.x6 + Sp.x1;
-
-  @override
-  Widget build(BuildContext context) {
-    final th = context.th;
-    final c = th.colors;
-    return Pressable(
-      onPressed: item.onPressed,
-      semantics: SemanticsProperties(button: true, selected: item.current, label: item.label),
-      builder: (context, s) {
-        final active = s.hovered || s.pressed;
-        final fg = item.current ? c.accent : (active ? c.ink : c.inkSoft);
-        return FocusRing(
-          visible: s.focused,
-          radius: ThRadius.md,
-          inside: true,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: Sp.x1,
-            children: [
-              AnimatedContainer(
-                duration: th.duration(ThMotion.durationFast),
-                width: _pillWidth,
-                height: _pillHeight,
-                decoration: BoxDecoration(
-                  color: item.current ? c.accentSoft : (active ? c.paperShade : Th.transparent),
-                  borderRadius: BorderRadius.circular(ThRadius.pill),
-                ),
-                child: Icon(item.icon, size: ThSize.icon, color: fg),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Sp.x1),
-                child: Text(
-                  item.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: th.text.caption.copyWith(color: fg),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
     );
   }
 }

@@ -94,6 +94,13 @@ try {
 | `fonts` | — | `[{ family, file, weight?, style? }]`: extra font files a template brings, served by the engine and allowed by the font check — only for a format that prescribes its own typeface (the Nghị định 30 letter of `@thichhoc/documents`, in Times New Roman metrics) |
 | `inspect` | — | a function run in the page before printing; returned strings fail the print |
 
+| `pageText` | — | `{ name: [page 1, page 2, …] }`: `{name}` in a header or footer prints that page's entry (see below) |
+| `locate` | — | a CSS selector (`true` = `"[id]"`): the result's `locations` gives each matching element's page and position |
+| `foldMarks` | — | print-ready: fold marks at these x positions (mm from the left trim), e.g. a cover's spine |
+
+`format` may also be a computed size, `{ width, height, margin? }` in mm (a
+book cover is two covers plus a spine whose width depends on the page count).
+
 The source is `{ html }` (a body fragment or a full document — in a full
 document the engine's styles go first in `<head>`, so the document's own win),
 `{ markdown }` (rendered strictly: a formula that does not parse fails the
@@ -113,6 +120,39 @@ overflows its frame or is under the projection minimum.
 
 `buildDocument(source, options)` returns the exact HTML the engine prints, and
 `pageCss(options)` the generated `@page` rules — useful in tests.
+
+### Page numbers a document quotes: `locate`, `pageText`, `printSettled`
+
+Chromium has no `target-counter()` (a TOC's page numbers, "xem trang 12") and
+no `string-set` (running heads that follow the content). Both are done in
+two passes, generically:
+
+- `locate: "[id]"` — the engine adds an empty, zero-size link to every
+  matching element (Chromium writes a PDF named destination only for a link
+  target), and reads the destinations back: `locations[id] = { page, x, y }`,
+  page from 1, x/y in mm from the top-left of the page area (inside the
+  margins). Nothing visible changes and no annotation is added.
+- `pageText: { head: ["", "Chương 1", …] }` with `header: { right: "{head}" }`
+  — text that differs on every page, without named pages: the engine writes
+  one `@counter-style` whose n-th symbol is page n's text and prints
+  `counter(page, …)` in the margin box. An empty string prints nothing.
+- `printSettled(printer, build)` — calls `build(locations, pass)` (null on the
+  first pass) for `{ source, options }`, prints with `locate`, and repeats
+  until no element changes page (rejects after 4 passes). Reserve a fixed
+  width for every page number (tabular figures in a fixed box) and it settles
+  in two passes.
+
+```js
+const result = await printSettled(printer, (found) => ({
+  source: { html: bookHtml({ pageOf: (id) => found?.[id]?.page }) },
+  options: { format: "book", duplex: true, header: { right: "{head}" }, pageText: { head: headsFrom(found) } },
+}));
+```
+
+`@thichhoc/book` builds its contents, index, answer references, running heads
+and folios this way. Footnotes at the foot of the page are still out of reach
+(the text block cannot shrink by a measured amount without a layout engine of
+its own); books use notes at the end of the chapter.
 
 ## Page sizes
 
@@ -229,10 +269,10 @@ Keep text and logos `print.safe` (5 mm) inside the trim.
   of the two faces (fontTools `varLib.instancer`) served by the engine.
 - **Italic is synthesised.** The brand files have no italic Be Vietnam Pro;
   Chromium slants the roman (used for notes only, per docs/exam.md).
-- **No footnotes, cross-reference page numbers or running heads taken from the
-  content** (`float: footnote`, `target-counter()`, `string-set`) — see the
+- **No footnotes at the foot of the page** (`float: footnote`) — see the
   decision in [architecture.md](architecture.md#print-native-chromium-paged-media-not-pagedjs).
-  A book's chapter title in the running head uses one named page per chapter.
+  Cross-reference page numbers and running heads taken from the content are
+  done in two passes instead (`locate`, `pageText`, `printSettled` above).
 
 ## Tests and CI
 

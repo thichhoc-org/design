@@ -54,6 +54,31 @@ class ThStrings {
     required this.customColor,
     required this.hexColor,
     required this.invalidColor,
+    // Navigation (#30)
+    required this.mainNavigation,
+    required this.breadcrumb,
+    required this.showPath,
+    required this.pagination,
+    required this.previousPage,
+    required this.nextPage,
+    required this.page,
+    required this.pageOf,
+    required this.pageSize,
+    required this.pageSizeLabel,
+    required this.jumpTo,
+    required this.range,
+    required this.loadMore,
+    required this.shown,
+    required this.stepWait,
+    required this.stepProcess,
+    required this.stepFinish,
+    required this.stepError,
+    required this.toc,
+    required this.addTab,
+    required this.closeTab,
+    required this.backToTop,
+    required this.badgeCount,
+    required this.badgeDot,
     // Feedback (#35)
     required this.notificationRegion,
     required this.progress,
@@ -63,6 +88,27 @@ class ThStrings {
     required this.notFoundBody,
     required this.serverErrorTitle,
     required this.serverErrorBody,
+    // Table (#26)
+    required this.tableEmpty,
+    required this.tableError,
+    required this.tableRetry,
+    required this.tableSearch,
+    required this.tableSelectRow,
+    required this.tableSelectPage,
+    required this.tableSelectAll,
+    required this.tableSelectedPage,
+    required this.tableSelectedAll,
+    required this.tableClearSelection,
+    required this.tableRowDetails,
+    required this.tableActions,
+    required this.tableFilter,
+    required this.tableClearFilter,
+    required this.tableSortBy,
+    required this.tableSortNone,
+    required this.tableSortAscending,
+    required this.tableSortDescending,
+    required this.tableResize,
+    required this.tableRange,
     // Data entry II (#36)
     required this.monthNames,
     required this.monthShort,
@@ -228,6 +274,79 @@ class ThStrings {
 
   /// ColorPicker's hex field error.
   final String invalidColor;
+  // Navigation (#30). `{name}` placeholders are filled by [thFormat].
+
+  /// Default name of ThBottomNav.
+  final String mainNavigation;
+
+  /// Name of a ThBreadcrumb.
+  final String breadcrumb;
+
+  /// ThBreadcrumb's "⋯" button that lists the hidden pages.
+  final String showPath;
+
+  /// Name of a ThPagination.
+  final String pagination;
+
+  /// Previous-page button.
+  final String previousPage;
+
+  /// Next-page button.
+  final String nextPage;
+
+  /// A page button's name: `{page}`.
+  final String page;
+
+  /// Simple pagination, read as one: `{page}`, `{count}`.
+  final String pageOf;
+
+  /// A page-size option: `{size}`.
+  final String pageSize;
+
+  /// Name of the page-size menu.
+  final String pageSizeLabel;
+
+  /// Label of the page jumper.
+  final String jumpTo;
+
+  /// Rows on this page: `{from}`, `{to}`, `{total}`.
+  final String range;
+
+  /// The loadMore button.
+  final String loadMore;
+
+  /// Under the loadMore button: `{shown}`, `{total}`.
+  final String shown;
+
+  /// Step status, read after its title.
+  final String stepWait;
+
+  /// Step status, read after its title.
+  final String stepProcess;
+
+  /// Step status, read after its title.
+  final String stepFinish;
+
+  /// Step status, read after its title.
+  final String stepError;
+
+  /// Name of a ThAnchor.
+  final String toc;
+
+  /// ThTabs' "+" button.
+  final String addTab;
+
+  /// A closable tab's close action: `{label}`.
+  final String closeTab;
+
+  /// ThBackToTop's name.
+  final String backToTop;
+
+  /// Read after a nav item with a count: `{count}`.
+  final String badgeCount;
+
+  /// Read after a nav item with a dot.
+  final String badgeDot;
   // Feedback (#35)
   /// Name of the notification region (the stacked cards).
   final String notificationRegion;
@@ -253,6 +372,67 @@ class ThStrings {
   /// Default body of a 500 [ThResult].
   final String serverErrorBody;
 
+  // Table (#26). `{name}` slots are filled in by the table.
+
+  /// Body of a table with no rows.
+  final String tableEmpty;
+
+  /// Title of a table whose data failed to load.
+  final String tableError;
+
+  /// Retry button of the table's error state.
+  final String tableRetry;
+
+  /// Default label of the table's search field.
+  final String tableSearch;
+
+  /// Name of a row's checkbox or radio: `{row}` = the row's title.
+  final String tableSelectRow;
+
+  /// Name of the select-all box: every row on this page.
+  final String tableSelectPage;
+
+  /// The offer after a full page is ticked: `{total}` rows in all.
+  final String tableSelectAll;
+
+  /// Status when the page is ticked: `{count}` rows.
+  final String tableSelectedPage;
+
+  /// Status when every row is: `{total}`.
+  final String tableSelectedAll;
+
+  /// Clears the selection.
+  final String tableClearSelection;
+
+  /// Name of a row's expand button: `{row}`.
+  final String tableRowDetails;
+
+  /// Header of the row actions column (read, not shown).
+  final String tableActions;
+
+  /// Name of a column's filter button: `{column}`.
+  final String tableFilter;
+
+  /// Last item of a filter menu.
+  final String tableClearFilter;
+
+  /// Label of the sort field shown with cards.
+  final String tableSortBy;
+
+  /// Sort field option: the app's own order.
+  final String tableSortNone;
+
+  /// Sort direction, read after a column name.
+  final String tableSortAscending;
+
+  /// Sort direction, read after a column name.
+  final String tableSortDescending;
+
+  /// Name of a column's resize handle: `{column}`.
+  final String tableResize;
+
+  /// The rows shown of all: `{from}`, `{to}`, `{total}`.
+  final String tableRange;
   // Data entry II (#36)
 
   /// Month names, January first (calendar headers, year view).
@@ -457,6 +637,30 @@ class ThStrings {
     customColor: 'Màu khác',
     hexColor: 'Mã màu',
     invalidColor: 'Mã màu chưa đúng',
+    mainNavigation: 'Điều hướng chính',
+    breadcrumb: 'Đường dẫn',
+    showPath: 'Hiện các trang trước',
+    pagination: 'Phân trang',
+    previousPage: 'Trang trước',
+    nextPage: 'Trang sau',
+    page: 'Trang {page}',
+    pageOf: 'Trang {page} / {count}',
+    pageSize: '{size} / trang',
+    pageSizeLabel: 'Số mục mỗi trang',
+    jumpTo: 'Đến trang',
+    range: '{from}–{to} trên {total}',
+    loadMore: 'Tải thêm',
+    shown: 'Đã hiện {shown} / {total}',
+    stepWait: 'Chưa bắt đầu',
+    stepProcess: 'Đang thực hiện',
+    stepFinish: 'Đã xong',
+    stepError: 'Có lỗi',
+    toc: 'Mục lục',
+    addTab: 'Thêm thẻ',
+    closeTab: 'Đóng {label}',
+    backToTop: 'Lên đầu trang',
+    badgeCount: '{count} mới',
+    badgeDot: 'Có mục mới',
     // Feedback (#35)
     notificationRegion: 'Bảng thông báo',
     progress: 'Tiến độ',
@@ -466,6 +670,26 @@ class ThStrings {
     notFoundBody: 'Trang này không tồn tại hoặc đã được chuyển đi.',
     serverErrorTitle: 'Đã có lỗi xảy ra',
     serverErrorBody: 'Máy chủ đang gặp sự cố. Thử lại sau ít phút.',
+    tableEmpty: 'Không có dữ liệu',
+    tableError: 'Không tải được dữ liệu',
+    tableRetry: 'Thử lại',
+    tableSearch: 'Tìm kiếm',
+    tableSelectRow: 'Chọn {row}',
+    tableSelectPage: 'Chọn mọi hàng trên trang',
+    tableSelectAll: 'Chọn tất cả {total} hàng',
+    tableSelectedPage: 'Đã chọn {count} hàng trên trang này.',
+    tableSelectedAll: 'Đã chọn tất cả {total} hàng.',
+    tableClearSelection: 'Bỏ chọn',
+    tableRowDetails: 'Chi tiết: {row}',
+    tableActions: 'Thao tác',
+    tableFilter: 'Lọc theo {column}',
+    tableClearFilter: 'Bỏ lọc',
+    tableSortBy: 'Sắp xếp theo',
+    tableSortNone: 'Mặc định',
+    tableSortAscending: 'tăng dần',
+    tableSortDescending: 'giảm dần',
+    tableResize: 'Đổi độ rộng cột {column}',
+    tableRange: '{from}–{to} trong {total}',
     // Data entry II (#36)
     monthNames: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
     monthShort: ['Th1', 'Th2', 'Th3', 'Th4', 'Th5', 'Th6', 'Th7', 'Th8', 'Th9', 'Th10', 'Th11', 'Th12'],
@@ -561,6 +785,30 @@ class ThStrings {
     customColor: 'Custom colour',
     hexColor: 'Hex colour',
     invalidColor: 'Not a valid hex colour',
+    mainNavigation: 'Main navigation',
+    breadcrumb: 'Breadcrumb',
+    showPath: 'Show earlier pages',
+    pagination: 'Pagination',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+    page: 'Page {page}',
+    pageOf: 'Page {page} of {count}',
+    pageSize: '{size} / page',
+    pageSizeLabel: 'Items per page',
+    jumpTo: 'Go to page',
+    range: '{from}–{to} of {total}',
+    loadMore: 'Load more',
+    shown: 'Showing {shown} of {total}',
+    stepWait: 'Not started',
+    stepProcess: 'In progress',
+    stepFinish: 'Done',
+    stepError: 'Error',
+    toc: 'On this page',
+    addTab: 'Add tab',
+    closeTab: 'Close {label}',
+    backToTop: 'Back to top',
+    badgeCount: '{count} new',
+    badgeDot: 'New items',
     // Feedback (#35)
     notificationRegion: 'Notification panel',
     progress: 'Progress',
@@ -570,6 +818,26 @@ class ThStrings {
     notFoundBody: 'This page doesn\'t exist or has moved.',
     serverErrorTitle: 'Something went wrong',
     serverErrorBody: 'The server is having trouble. Try again in a few minutes.',
+    tableEmpty: 'No data',
+    tableError: 'Couldn\'t load the data',
+    tableRetry: 'Try again',
+    tableSearch: 'Search',
+    tableSelectRow: 'Select {row}',
+    tableSelectPage: 'Select all rows on this page',
+    tableSelectAll: 'Select all {total} rows',
+    tableSelectedPage: '{count} rows on this page are selected.',
+    tableSelectedAll: 'All {total} rows are selected.',
+    tableClearSelection: 'Clear selection',
+    tableRowDetails: 'Details: {row}',
+    tableActions: 'Actions',
+    tableFilter: 'Filter by {column}',
+    tableClearFilter: 'Clear filter',
+    tableSortBy: 'Sort by',
+    tableSortNone: 'Default',
+    tableSortAscending: 'ascending',
+    tableSortDescending: 'descending',
+    tableResize: 'Resize column {column}',
+    tableRange: '{from}–{to} of {total}',
     // Data entry II (#36)
     monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     monthShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -671,6 +939,30 @@ class ThStrings {
     String? customColor,
     String? hexColor,
     String? invalidColor,
+    String? mainNavigation,
+    String? breadcrumb,
+    String? showPath,
+    String? pagination,
+    String? previousPage,
+    String? nextPage,
+    String? page,
+    String? pageOf,
+    String? pageSize,
+    String? pageSizeLabel,
+    String? jumpTo,
+    String? range,
+    String? loadMore,
+    String? shown,
+    String? stepWait,
+    String? stepProcess,
+    String? stepFinish,
+    String? stepError,
+    String? toc,
+    String? addTab,
+    String? closeTab,
+    String? backToTop,
+    String? badgeCount,
+    String? badgeDot,
     // Feedback (#35)
     String? notificationRegion,
     String? progress,
@@ -680,6 +972,26 @@ class ThStrings {
     String? notFoundBody,
     String? serverErrorTitle,
     String? serverErrorBody,
+    String? tableEmpty,
+    String? tableError,
+    String? tableRetry,
+    String? tableSearch,
+    String? tableSelectRow,
+    String? tableSelectPage,
+    String? tableSelectAll,
+    String? tableSelectedPage,
+    String? tableSelectedAll,
+    String? tableClearSelection,
+    String? tableRowDetails,
+    String? tableActions,
+    String? tableFilter,
+    String? tableClearFilter,
+    String? tableSortBy,
+    String? tableSortNone,
+    String? tableSortAscending,
+    String? tableSortDescending,
+    String? tableResize,
+    String? tableRange,
     // Data entry II (#36)
     List<String>? monthNames,
     List<String>? monthShort,
@@ -772,6 +1084,30 @@ class ThStrings {
     customColor: customColor ?? this.customColor,
     hexColor: hexColor ?? this.hexColor,
     invalidColor: invalidColor ?? this.invalidColor,
+    mainNavigation: mainNavigation ?? this.mainNavigation,
+    breadcrumb: breadcrumb ?? this.breadcrumb,
+    showPath: showPath ?? this.showPath,
+    pagination: pagination ?? this.pagination,
+    previousPage: previousPage ?? this.previousPage,
+    nextPage: nextPage ?? this.nextPage,
+    page: page ?? this.page,
+    pageOf: pageOf ?? this.pageOf,
+    pageSize: pageSize ?? this.pageSize,
+    pageSizeLabel: pageSizeLabel ?? this.pageSizeLabel,
+    jumpTo: jumpTo ?? this.jumpTo,
+    range: range ?? this.range,
+    loadMore: loadMore ?? this.loadMore,
+    shown: shown ?? this.shown,
+    stepWait: stepWait ?? this.stepWait,
+    stepProcess: stepProcess ?? this.stepProcess,
+    stepFinish: stepFinish ?? this.stepFinish,
+    stepError: stepError ?? this.stepError,
+    toc: toc ?? this.toc,
+    addTab: addTab ?? this.addTab,
+    closeTab: closeTab ?? this.closeTab,
+    backToTop: backToTop ?? this.backToTop,
+    badgeCount: badgeCount ?? this.badgeCount,
+    badgeDot: badgeDot ?? this.badgeDot,
     // Feedback (#35)
     notificationRegion: notificationRegion ?? this.notificationRegion,
     progress: progress ?? this.progress,
@@ -781,6 +1117,26 @@ class ThStrings {
     notFoundBody: notFoundBody ?? this.notFoundBody,
     serverErrorTitle: serverErrorTitle ?? this.serverErrorTitle,
     serverErrorBody: serverErrorBody ?? this.serverErrorBody,
+    tableEmpty: tableEmpty ?? this.tableEmpty,
+    tableError: tableError ?? this.tableError,
+    tableRetry: tableRetry ?? this.tableRetry,
+    tableSearch: tableSearch ?? this.tableSearch,
+    tableSelectRow: tableSelectRow ?? this.tableSelectRow,
+    tableSelectPage: tableSelectPage ?? this.tableSelectPage,
+    tableSelectAll: tableSelectAll ?? this.tableSelectAll,
+    tableSelectedPage: tableSelectedPage ?? this.tableSelectedPage,
+    tableSelectedAll: tableSelectedAll ?? this.tableSelectedAll,
+    tableClearSelection: tableClearSelection ?? this.tableClearSelection,
+    tableRowDetails: tableRowDetails ?? this.tableRowDetails,
+    tableActions: tableActions ?? this.tableActions,
+    tableFilter: tableFilter ?? this.tableFilter,
+    tableClearFilter: tableClearFilter ?? this.tableClearFilter,
+    tableSortBy: tableSortBy ?? this.tableSortBy,
+    tableSortNone: tableSortNone ?? this.tableSortNone,
+    tableSortAscending: tableSortAscending ?? this.tableSortAscending,
+    tableSortDescending: tableSortDescending ?? this.tableSortDescending,
+    tableResize: tableResize ?? this.tableResize,
+    tableRange: tableRange ?? this.tableRange,
     // Data entry II (#36)
     monthNames: monthNames ?? this.monthNames,
     monthShort: monthShort ?? this.monthShort,
@@ -840,7 +1196,9 @@ class ThStrings {
   );
 }
 
-/// Fills `{name}` placeholders of a built-in string:
-/// `thFill(strings.ratingValue, {'value': '3,5', 'max': 5})`.
-String thFill(String template, Map<String, Object> values) =>
-    template.replaceAllMapped(RegExp(r'\{(\w+)\}'), (m) => values.containsKey(m[1]) ? '${values[m[1]]}' : m[0]!);
+/// Fills a string's `{name}` placeholders:
+/// `thFormat(context.th.strings.page, {'page': 3})` → "Trang 3".
+String thFormat(String template, Map<String, Object> values) => template.replaceAllMapped(
+  RegExp(r'\{(\w+)\}'),
+  (m) => values.containsKey(m[1]) ? '${values[m[1]]}' : m[0]!,
+);

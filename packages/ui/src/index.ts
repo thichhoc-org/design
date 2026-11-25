@@ -93,7 +93,7 @@ export {
 } from "./app-provider.js";
 export { Divider, type DividerLabelAlign, type DividerOrientation, type DividerProps } from "./divider.js";
 export { Icon, type IconComponent, type IconProps, type IconSize, type IconTone } from "./icon.js";
-export { fill, strings, type Locale, type Strings } from "./strings.js";
+export { strings, type Locale, type Strings } from "./strings.js";
 export {
   ThemeProvider,
   themeAttributes,
@@ -153,6 +153,43 @@ export {
 } from "./slider.js";
 export { foldText, matchRanges, textMatches, type MatchRange } from "./text-match.js";
 
+// Navigation (#30): nav menu, dropdown menu, breadcrumb, pagination, steps, anchor, float button, bottom nav.
+export { Anchor, type AnchorItem, type AnchorProps } from "./anchor.js";
+export { BottomNav, type BottomNavItem, type BottomNavProps } from "./bottom-nav.js";
+export { Breadcrumb, type BreadcrumbCollapse, type BreadcrumbItem, type BreadcrumbProps } from "./breadcrumb.js";
+export {
+  DropdownMenu,
+  type DropdownMenuAlign,
+  type DropdownMenuDivider,
+  type DropdownMenuEntry,
+  type DropdownMenuGroup,
+  type DropdownMenuItem,
+  type DropdownMenuOpenOn,
+  type DropdownMenuProps,
+  type DropdownMenuSide,
+} from "./dropdown-menu.js";
+export {
+  BackToTop,
+  FloatButton,
+  FloatButtonGroup,
+  type BackToTopProps,
+  type FloatButtonGroupProps,
+  type FloatButtonProps,
+  type FloatButtonVariant,
+} from "./float-button.js";
+export { NavMenu, type NavMenuItem, type NavMenuOrientation, type NavMenuProps } from "./nav-menu.js";
+export { type NavBadgeProps } from "./nav-badge.js";
+export {
+  pageItems,
+  Pagination,
+  type PageItem,
+  type PaginationProps,
+  type PaginationSize,
+  type PaginationVariant,
+} from "./pagination.js";
+export { Steps, type StepItem, type StepsOrientation, type StepsProps, type StepStatus, type StepsVariant } from "./steps.js";
+export { type TabsPanelMount } from "./tabs.js";
+export { formatString } from "./strings.js";
 // Exam (#20): the shared focus ring, motion and hit-area classes, for domain packages built on these components
 // (@thichhoc/exam-react) so their own controls look and behave like ours.
 export { focusRing, focusRingInset, focusRingWithin, hitPad, hitPadY, transitionColors } from "./classes.js";
@@ -176,3 +213,17 @@ export { Result, type ResultProps, type ResultStatus } from "./result.js";
 export { type SheetSize } from "./sheet.js";
 export { type SkeletonPreset } from "./skeleton.js";
 export { type ToastPromiseMessages } from "./toast.js";
+// Data display I (#26): Table.
+export {
+  Table,
+  type TableAlign,
+  type TableColumn,
+  type TableExpandable,
+  type TableFilter,
+  type TableFilterOption,
+  type TableLayout,
+  type TablePage,
+  type TableProps,
+  type TableSelection,
+} from "./table.js";
+export { cellValue, filterRows, sortRows, type TableCellValue, type TableSort, type TableValueColumn } from "./table-utils.js";

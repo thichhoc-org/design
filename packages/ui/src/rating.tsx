@@ -5,7 +5,7 @@ import { useId, useRef, useState, type KeyboardEvent, type MouseEvent, type Reac
 import { fieldError, fieldHint, fieldLabel, focusRing, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 import { StarIcon } from "./icons.js";
-import { fill } from "./strings.js";
+import { formatString } from "./strings.js";
 import { useTheme } from "./theme-provider.js";
 
 /** Star size: `sm` = icon (20), `md` = icon-lg (24), `lg` = 32 (8 space units). */
@@ -95,7 +95,7 @@ export function Rating({
   const number = new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: 1 });
   const word = (v: number) => (v > 0 ? labels?.[Math.ceil(v) - 1] : undefined);
   const valueText = (v: number) => {
-    const base = fill(strings.ratingValue, { value: number.format(v), max: number.format(max) });
+    const base = formatString(strings.ratingValue, { value: number.format(v), max: number.format(max) });
     const w = word(v);
     return w ? `${base}, ${w}` : base;
   };

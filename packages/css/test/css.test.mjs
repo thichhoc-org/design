@@ -104,6 +104,19 @@ test("text pairs chosen by the components meet WCAG AA in both schemes", () => {
   }
 });
 
+test("the extra bundle holds every non-core source, without the tokens", async () => {
+  const { CORE, SOURCES } = await import("../scripts/build.mjs");
+  const core = read("dist/thichhoc.css");
+  const extra = read("dist/thichhoc-extra.css");
+  for (const [file] of SOURCES) {
+    const marker = `/* ---- src/${file} ---- */`;
+    assert.equal(core.includes(marker), CORE.has(file), `${file} in thichhoc.css`);
+    assert.equal(extra.includes(marker), !CORE.has(file), `${file} in thichhoc-extra.css`);
+  }
+  assert.doesNotMatch(extra, /--color-paper:/, "extra must not repeat the tokens");
+  assert.doesNotMatch(read("dist/thichhoc-extra.min.css"), /--bp-/);
+});
+
 test("minify keeps strings and selector spaces intact", () => {
   const css = `a :hover , b{ content: "a  ,  b" ; width: calc(1px + 2px) ;}\n/* gone */`;
   assert.equal(minify(css), `a :hover,b{content:"a  ,  b";width:calc(1px + 2px)}`);

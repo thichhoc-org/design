@@ -73,7 +73,7 @@ class ThRating extends StatefulWidget {
   /// label word when there is one.
   static String describe(BuildContext context, double value, int max, {List<String>? labels}) {
     final th = context.th;
-    final text = thFill(th.strings.ratingValue, {'value': _number(value, th.locale), 'max': max});
+    final text = thFormat(th.strings.ratingValue, {'value': _number(value, th.locale), 'max': max});
     final word = _word(value, labels);
     return word == null ? text : '$text, $word';
   }

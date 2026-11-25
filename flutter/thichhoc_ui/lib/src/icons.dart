@@ -73,6 +73,20 @@ abstract final class ThIcons {
 
   /// Rating star (outline; the fill is painted).
   static const IconData star = LucideIcons.star;
+
+  // Navigation (#30)
+
+  /// Breadcrumb's collapsed pages, "more" menus.
+  static const IconData more = LucideIcons.ellipsis;
+
+  /// Tabs' add button.
+  static const IconData add = LucideIcons.plus;
+
+  /// BackToTop.
+  static const IconData backToTop = LucideIcons.arrowUp;
+
+  /// Previous page, scroll a tab list back.
+  static const IconData chevronLeft = LucideIcons.chevronLeft;
   // Feedback (#35)
 
   /// Popconfirm's question mark.
@@ -81,6 +95,21 @@ abstract final class ThIcons {
   /// A failed Progress (a cross in a circle).
   static const IconData failed = LucideIcons.circleX;
 
+  // Table (#26)
+
+  /// Sorted ascending.
+  static const IconData sortAscending = LucideIcons.arrowUp;
+
+  /// Sorted descending.
+  static const IconData sortDescending = LucideIcons.arrowDown;
+
+  /// Sortable, not sorted.
+  static const IconData sortable = LucideIcons.arrowUpDown;
+
+  /// A column's filter menu.
+  static const IconData filter = LucideIcons.listFilter;
+
+  // The table's search field reuses [search] (Data entry I).
   // Data entry II (#36)
 
   /// Date fields and the calendar button.
@@ -88,9 +117,6 @@ abstract final class ThIcons {
 
   /// Time fields.
   static const IconData clock = LucideIcons.clock;
-
-  /// Calendar header: previous month / year; Cascader's back row.
-  static const IconData chevronLeft = LucideIcons.chevronLeft;
 
   /// Upload button.
   static const IconData upload = LucideIcons.upload;

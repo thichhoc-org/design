@@ -130,6 +130,27 @@ Field props are the same on every field so Form (#33) and Data entry II
 | **[Autocomplete](autocomplete.md)** | `options` (async: replace them), `filter`, `loading`, `highlight` | open, highlighted option | Accent-insensitive matching (`foldText` / `ThTextMatch`). Web: Base UI Autocomplete. |
 | **[Mentions](mentions.md)** | `sources` per trigger (`@`, `#`), `onSearch`, `onMention` | open | Popup under the field. |
 | **[ColorPicker](color-picker.md)** | `presets` (palette first), `allowCustom` | selected, focus | Value `#rrggbb` (Flutter `Color`). |
+
+## Navigation (#30)
+
+Shared rules: every item, page button and link is at least 44 × 44; the
+current destination is `aria-current` (web) / `selected` (Flutter); counts on
+nav items are `badge` (number, `99+` cap) and `dot` (boolean) on both sides.
+Built-in strings (page names, step statuses, "Tải thêm"…) are in the strings
+table; templates use `{name}` placeholders (`formatString` / `thFormat`).
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[NavMenu](nav-menu.md)** | `items` (`label`, `icon`, `href`/`onClick`, `current`, `badge`, `dot`, `children`), `orientation`: vertical · horizontal, `collapsed` (rail), `label` | current, hover, open sub-menu, disabled | Inline sub-menus when vertical; popups when horizontal or collapsed. AppShell's side nav. |
+| **[DropdownMenu](dropdown-menu.md)** | `items`: item (`icon`, `shortcut`, `danger`, `checked`, `disabled`) · group · divider; `openOn`: click · hover · context; `side`, `align` | open, highlighted, disabled | Web: Base UI Menu / ContextMenu, trigger = `children`; Flutter: `builder(context, menu)`. |
+| **[Breadcrumb](breadcrumb.md)** | `items`, `collapse`: auto · always · never, `separator` | — | Collapsed: "⋯" menu + the last two. Goes in PageHeader's `breadcrumb` slot. |
+| **[Pagination](pagination.md)** | `variant`: pages · simple · loadMore; `size`: md · sm; `page`, `pageSize`, `total`, `onPageChange`, `onPageSizeChange`, `pageSizeOptions`, `siblings`, `showTotal`, `showJumper`, `loading` | current, disabled | Controlled (Table plugs it in). `pages` → `simple` below `sm`. |
+| **[Steps](steps.md)** | `items`, `current`, `status`: wait · process · finish · error, `orientation`, `variant`: number · dot, `onChange` | per step status, clickable | Horizontal → vertical below `sm`. |
+| **[Anchor](anchor.md)** | `items` (one nested level), `offset`, `container` / `controller`, `onChange` | current | Scroll spy; click scrolls and focuses the section. |
+| **[Tabs](tabs.md)** (v0.1 +) | adds `variant: card`, `closable` items + `onClose`, `onAdd`, `panelMount`: selected · visited · all | + scroll buttons on overflow | Backward compatible. |
+| **[FloatButton](float-button.md)** · FloatButtonGroup · BackToTop | `icon`, `label`, `variant`: primary · secondary, `extended`; group: collapsible trigger | open (group), shown (back to top) | Bottom-end, above the bottom nav and the safe area. |
+| **[BottomNav](bottom-nav.md)** | `items` (`label`, `icon`, `current`, `badge`, `dot`), `label`, `fixed` (web) | current, hover | AppShell's phone bar. |
+
 ## Feedback (#35)
 
 Extends the v0.1 Banner, Toast, Dialog, Sheet, Skeleton and Spinner (every
@@ -150,6 +171,12 @@ top) clear the safe areas and, below `lg`, the bottom navigation bar
 | **[Result](result.md)** | `status`: success · info · warning · error · forbidden (403) · notFound (404) · serverError (500); `title`, `body`, `actions`, `children`, `illustration` | — | Generated brand illustrations shared by web and Flutter. `th-result`. |
 | **[Skeleton](skeleton.md)** + | `preset`: avatar · card · table; `lines`, `rows`, `columns`, `label` | — | A preset is its own `status` region. |
 | **[Spinner](spinner.md)** + | `children` (overlay a container), `spinning`, `delay` | delayed, spinning | Flutter `ThSpinner.overlay(child:)`. |
+
+## Data display I (#26)
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[Table](table.md)** | `columns` (`header`, `group`, `value`, `cell` slot, `numeric`, `align`, `width`, `minWidth`, `ellipsis`, `sortable`, `filter`, `fixed`: start · end, `resizable`, `card`: title · field · hidden); `sort` + `multiSort`, `filters`, `search`, `toolbar`; `selection` (`mode`: checkbox · radio, `all`); `expandable`; `rowActions`; `summary`; `page` + `pagination` slot; `layout`: auto · table · cards; `density`; `maxHeight`; `virtual` | hover, selected, focus, sorted, filtered, loading, empty, error | Controlled: the app sorts, filters and pages. Cards below `sm`. Real table semantics, `aria-sort`, roving row focus (↑ ↓ Home End, Space, Enter, → ←). Numbers in the mono face: Be Vietnam Pro has no `tnum`. Flutter `ThTable`; rows are merged semantics nodes. |
 
 ## Not in this repo
 

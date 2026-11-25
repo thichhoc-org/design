@@ -10,6 +10,8 @@
     ".": "./dist/thichhoc.css",
     "./thichhoc.css": "./dist/thichhoc.css",
     "./thichhoc.min.css": "./dist/thichhoc.min.css",
+    "./thichhoc-extra.css": "./dist/thichhoc-extra.css",
+    "./thichhoc-extra.min.css": "./dist/thichhoc-extra.min.css",
     "./package.json": "./package.json"
   },
   "files": ["dist", "src", "README.md"],
