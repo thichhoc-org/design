@@ -83,14 +83,7 @@ export function AppShell({
   const hasNav = nav !== undefined && nav.length > 0;
 
   return (
-    <div
-      className={cn(
-        "flex min-h-dvh min-w-0 flex-col bg-paper text-ink-soft",
-        // FloatButton clears the bottom bar by this much
-        hasNav && "max-lg:[--th-float-offset:var(--bottom-nav-height)]",
-        className,
-      )}
-    >
+    <div className={cn("flex min-h-dvh min-w-0 flex-col bg-paper text-ink-soft", className)}>
       <a
         href={`#${mainId}`}
         className={cn(

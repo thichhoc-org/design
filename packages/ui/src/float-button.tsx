@@ -31,11 +31,11 @@ export interface FloatButtonProps {
 const InGroup = createContext(false);
 
 /**
- * The corner: one page gutter in from the end and the bottom, above the safe-area inset and above AppShell's bottom
- * nav (AppShell sets `--th-float-offset` to its height below `lg`).
+ * The corner: one page gutter in from the end and the bottom, above the safe-area inset and above a fixed bottom bar
+ * (`--th-bottom-bar`, set below `lg` while a BottomNav — AppShell's included — is on the page; styles.css).
  */
 const corner =
-  "fixed end-gutter bottom-[calc(var(--th-float-offset,0rem)+env(safe-area-inset-bottom)+var(--space-gutter))] z-30 sm:end-gutter-wide";
+  "fixed end-gutter bottom-[calc(var(--th-bottom-bar,0rem)+env(safe-area-inset-bottom)+var(--space-gutter))] z-30 sm:end-gutter-wide";
 
 const variants: Record<FloatButtonVariant, string> = {
   primary: "border-transparent bg-accent text-on-accent hover:bg-accent-strong",

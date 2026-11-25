@@ -11,9 +11,10 @@ one action a screen is about ("Tạo bài mới"), a small stack of them, or
 
 At the bottom-end corner, one page gutter in from the edges, above the
 safe-area inset — and **above the bottom nav** when there is one:
-- Web: fixed to the viewport. AppShell sets `--th-float-offset` to the bottom
-  nav's height below `lg`; FloatButton adds it, so it clears the bar with no
-  prop. Inside a FloatButtonGroup a FloatButton is not fixed itself.
+- Web: fixed to the viewport, raised by `--th-bottom-bar` — the shared inset
+  toasts use too, set below `lg` while a fixed bottom bar is on the page
+  (BottomNav marks itself `data-th-bottom-bar`; AppShell's bar is one). No
+  prop needed. Inside a FloatButtonGroup a FloatButton is not fixed itself.
 - Flutter: `ThAppShell(floatButton: …)` places it above the bottom nav and
   inside the safe area. Without the shell, put it in a `Stack` /
   `Scaffold.floatingActionButton`.

@@ -23,6 +23,12 @@ AppShell draws its phone bar with it.
 | `fixed` | boolean (web) | `true` | Fixed to the bottom of the viewport. `false`: in flow (a preview, a frame). Flutter is always in flow: put it last in a `Column` or in `Scaffold.bottomNavigationBar`. |
 | `className` | string | — | Layout only, e.g. `lg:hidden` (AppShell). |
 
+**Floating overlays clear it.** Web: a fixed BottomNav carries
+`data-th-bottom-bar`, which sets `--th-bottom-bar` below `lg`; toasts and
+FloatButton add it to their bottom offset. Flutter: `ThAppShell` with `nav` is
+recognised on its own; a screen that puts a `ThBottomNav` at its foot without
+the shell wraps its body in `ThBottomBarInset(height: ThSize.bottomNavHeight)`.
+
 ## Look
 
 `bottom-nav-height` (64) plus the bottom safe-area inset; `paper-card` with a

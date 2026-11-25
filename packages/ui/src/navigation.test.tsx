@@ -47,6 +47,7 @@ describe("BottomNav", () => {
     );
     const nav = screen.getByRole("navigation", { name: "Điều hướng chính" });
     expect(nav).not.toHaveClass("fixed");
+    expect(nav).not.toHaveAttribute("data-th-bottom-bar");
     expect(within(nav).getByRole("link", { name: "Trang chủ" })).toHaveAttribute("aria-current", "page");
     expect(within(nav).getByRole("link", { name: "Thông báo, 99+ mới" })).toBeInTheDocument();
     expect(within(nav).getByText("99+")).toHaveAttribute("aria-hidden", "true");
@@ -54,7 +55,7 @@ describe("BottomNav", () => {
   });
 
   it("is AppShell's phone bar, and AppShell's side nav is a NavMenu", () => {
-    const { container } = render(
+    render(
       <AppShell nav={[{ label: "Trang chủ", icon, href: "/", current: true, badge: 2 }]}>
         <p>x</p>
       </AppShell>,
@@ -63,7 +64,7 @@ describe("BottomNav", () => {
     expect(navs).toHaveLength(2);
     expect(navs[1]).toHaveClass("fixed", "lg:hidden");
     expect(screen.getAllByText("2")).toHaveLength(2);
-    expect(container.firstElementChild?.className).toContain("max-lg:[--th-float-offset:var(--bottom-nav-height)]");
+    expect(navs[1]).toHaveAttribute("data-th-bottom-bar");
   });
 });
 
@@ -370,7 +371,7 @@ describe("FloatButton", () => {
     );
     const fab = screen.getByRole("button", { name: "Tạo bài mới" });
     expect(fab).toHaveClass("fixed", "size-control-lg");
-    expect(fab.className).toContain("var(--th-float-offset,0rem)");
+    expect(fab.className).toContain("var(--th-bottom-bar,0rem)");
     expect(screen.getByRole("link", { name: "Viết" })).toHaveAttribute("href", "/viet");
   });
 

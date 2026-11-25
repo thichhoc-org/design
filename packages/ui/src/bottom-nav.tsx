@@ -36,6 +36,8 @@ export function BottomNav({ items, label, fixed = true, className }: BottomNavPr
   return (
     <nav
       aria-label={label ?? strings.mainNavigation}
+      // floating overlays (toasts, FloatButton) clear a fixed bar through --th-bottom-bar (styles.css)
+      data-th-bottom-bar={fixed ? "" : undefined}
       className={cn(
         "border-t border-rule bg-paper-card pb-[env(safe-area-inset-bottom)]",
         fixed && "fixed inset-x-0 bottom-0 z-40",
