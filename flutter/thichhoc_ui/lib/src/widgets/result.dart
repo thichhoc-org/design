@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
+import '../foundation/illustration.dart';
 import '../foundation/metrics.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
@@ -149,58 +149,9 @@ class ThResultIllustration extends StatelessWidget {
   final ThResultStatus status;
 
   @override
-  Widget build(BuildContext context) {
-    return SvgPicture.asset(
-      status.asset,
-      package: ThFonts.package,
-      width: ThResult.illustrationSize.width,
-      height: ThResult.illustrationSize.height,
-      excludeFromSemantics: true,
-      colorMapper: _SchemeColors(context.th.colors),
-    );
-  }
-}
-
-/// The drawings are stored in the light palette; this maps each light token
-/// colour to the same token in [colors]. Colours that are not tokens (the
-/// daisy from @thichhoc/brand) pass through untouched.
-@immutable
-class _SchemeColors extends ColorMapper {
-  const _SchemeColors(this.colors);
-
-  final ThColors colors;
-
-  static List<Color> _palette(ThColors c) => [
-    c.paperShade,
-    c.paperCard,
-    c.inkSoft,
-    c.accent,
-    c.accentSoft,
-    c.leaf,
-    c.pollen,
-    c.rule,
-    c.ruleStrong,
-    c.success,
-    c.successSoft,
-    c.warning,
-    c.warningSoft,
-    c.danger,
-    c.dangerSoft,
-  ];
-
-  static final _light = {
-    for (final (i, c) in _palette(ThColors.light).indexed) c.toARGB32(): i,
-  };
-
-  @override
-  Color substitute(String? id, String elementName, String attributeName, Color color) {
-    final i = _light[color.toARGB32()];
-    return i == null ? color : _palette(colors)[i];
-  }
-
-  @override
-  bool operator ==(Object other) => other is _SchemeColors && other.colors == colors;
-
-  @override
-  int get hashCode => colors.hashCode;
+  Widget build(BuildContext context) => ThemedIllustration(
+    status.asset,
+    width: ThResult.illustrationSize.width,
+    height: ThResult.illustrationSize.height,
+  );
 }

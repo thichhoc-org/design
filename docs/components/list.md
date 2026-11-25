@@ -37,14 +37,14 @@ grid mode. React `List` ↔ Flutter `ThList`. Rows are usually
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `items` | T[] | — | |
-| `renderItem` (Flutter `itemBuilder`) | (item, index) → node | — | Usually a ListRow; in grid mode a Card. |
+| `renderItem` (Flutter `itemBuilder`) | (item, index) → node (Flutter `(context, item, index)`) | — | Usually a ListRow; in grid mode a Card. |
 | `itemKey` | (item, index) → key | index | Web only. |
 | `header` · `footer` | node / Widget | — | |
 | `bordered` | boolean | `true` | Row mode only. |
 | `grid` | `{ columns?, gap? }` (Flutter `ThListGrid(columns:, gap:)`) | — | Grid mode. |
 | `loading` | boolean | `false` | |
 | `empty` | node / Widget | EmptyState | |
-| `onLoadMore` | () → void | — | Shows the load-more button ("Tải thêm", strings `loadMore`). For cursor-based feeds with no known total; with a total use `Pagination variant="loadMore"` in `pagination`. |
+| `onLoadMore` | () → void | — | Shows the load-more button ("Tải thêm", strings `loadMore`), hidden while `loading`. For cursor-based feeds with no known total; with a total use `Pagination variant="loadMore"` in `pagination`. |
 | `loadingMore` | boolean | `false` | The button shows its spinner. |
 | `hasMore` | boolean | `true` | False hides the button. |
 | `loadMoreLabel` | string | strings `loadMore` | |

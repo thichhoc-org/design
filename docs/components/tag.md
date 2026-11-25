@@ -25,7 +25,7 @@ a 44 hit area.
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `children` (Flutter `label`) | node / String | — | One to three words. |
-| `tone` | `neutral` · `accent` · `success` · `warning` · `danger` | `neutral` | Ignored when checkable. |
+| `tone` | `neutral` · `accent` · `success` · `warning` · `danger` (Flutter `ThTagTone` = `ThBadgeTone`) | `neutral` | Ignored when checkable. |
 | `icon` | node / IconData | — | Before the text. |
 | `onClose` | () → void | — | Shows the close button. |
 | `closeLabel` | string | strings `removeTag` ("Bỏ {label}") | Required on the web when `children` is not plain text. |

@@ -134,7 +134,7 @@ export function List<T>({
           <div className={cn("text-small text-ink-soft", grid ? "" : "border-t border-rule px-inset py-3")}>{footer}</div>
         )}
       </div>
-      {onLoadMore && hasMore && !isEmpty && (
+      {onLoadMore && hasMore && !isEmpty && !loading && (
         <div className="mt-3 flex justify-center">
           <Button variant="secondary" size="sm" loading={loadingMore} onClick={onLoadMore}>
             {loadMoreLabel ?? t.loadMore}

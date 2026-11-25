@@ -36,7 +36,7 @@ schedule. React `Timeline` ↔ Flutter `ThTimeline`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `items` | `{ title?, content?, time?, tone?, dot? }[]` (Flutter `ThTimelineItem(title:, body:, time:, tone:, dot:)`) | — | Web also `key`. |
+| `items` | `{ title?, content?, time?, tone?, dot? }[]` (Flutter `ThTimelineItem(title:, body:, time:, tone:, dot:)`, `dot` an `IconData`) | — | Web also `key`. |
 | `mode` | `start` · `alternate` | `start` | The issue's "left"; logical so it mirrors in RTL. |
 | `pending` | boolean · node (Flutter `bool pending` + `pendingLabel`) | `false` | A last item with a spinner: `true` → "Đang tiếp diễn" (strings `pending`). |
 | `label` | string | — | Accessible name of the list. |

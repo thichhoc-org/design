@@ -24,7 +24,7 @@ grows, and `leading` and `trailing` align to the top instead of the centre.
 | `leading` | node | — | Avatar, icon (sized `icon`), thumbnail. |
 | `trailing` | node | — | Badge, value. |
 | `description` | node / String | — | (#34) A sentence under the title and subtitle: `small` `ink-soft`, wraps. |
-| `meta` | node / Widget | — | (#34) A row under the text — Tags, Badges, a time — wrapping, 2 units apart, 1 unit below. |
+| `meta` | node (Flutter `List<Widget>`) | — | (#34) A row under the text — Tags, Badges, a time — wrapping, 2 units apart, 1 unit below. |
 | `chevron` | boolean | `false` | The row opens another screen. |
 | `onClick` | handler | — | Makes the row a `<button>`. This is the contract's `onPress`. |
 | `href` / `render` | | — | Makes the row a link (`render` for next/link). |
