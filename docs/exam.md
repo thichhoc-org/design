@@ -203,3 +203,95 @@ Common chrome:
 Building an exam (authoring UI), marking essays, proctoring, and the content
 pipeline (OCR/extraction, thichhoc-exam-worker) belong to their own apps.
 This repo owns the format, the look and the renderers.
+
+## 11. Scoring (screen renderers)
+
+The rules the React (`@thichhoc/exam-react/logic`) and Flutter renderers
+both implement, word for word, for practice feedback and review. They follow
+the 2025 format (Quyết định 764/QĐ-BGDĐT). The shared test cases are
+`packages/exam-react/src/logic/logic.test.ts`.
+
+**Answer keys.** An answer is stored under `"<part number>-<n>"` (`"1-3"` =
+Phần I, Câu 3), because a part may restart its numbering at 1. Answers:
+MCQ → the choice key (`"B"`); true/false → an object of the statements
+answered so far (`{ "a": true, "c": false }`, a missing key is unanswered);
+short answer and essay → the text as typed.
+
+**Answered.** MCQ: a key that is one of the choices. True/false: every
+statement answered (some = *partial*, which counts as not answered in the
+"12/40" count and the submit dialog). Text: anything but whitespace.
+
+**Points.** A question's `points`, else the default for its type:
+
+| Type | Default | Earned |
+|---|---|---|
+| `mcq` | 0.25 | all if the pick equals `answer`, else 0 |
+| `true_false` | 1 | with 4 statements, by the number answered the same as the key: 1 → 0.1, 2 → 0.25, 3 → 0.5, 4 → 1 (× `points` / 1 when `points` is set). Any other statement count (not an official format): `correct / total` of the points. An unanswered statement is not correct. |
+| `short_answer` | 0.5 when `subject` is "Toán", else 0.25 | all if it matches `answer` or an `accept` entry, else 0 |
+| `essay` | sum of the subparts' `points` (else 0) | never marked automatically |
+
+A question without a complete key (no `answer`, or a true/false key missing
+a statement) is *ungraded*, like an essay: it counts in neither the score
+nor the maximum; the review lists ungraded points separately ("1 điểm tự
+luận chấm sau"). Part and total scores are sums rounded to 3 decimals (no
+binary noise: 0.1 + 0.25 = 0.35) and shown with a decimal comma.
+
+**Status** of a graded question: *correct* (all points), *partial* (some —
+true/false only), *wrong* (answered, no points), *unanswered*. The "Câu sai"
+filter keeps wrong, partial and unanswered.
+
+**Short-answer matching.** Both the typed text and each key are normalised,
+then compared as strings — not as numbers, so `4` and `4,0` match only when
+the key lists `4,0` in `accept`:
+
+- every charset: Unicode NFC, trimmed;
+- `number`: all whitespace removed; `−` (U+2212), `–` (U+2013) and `‐`
+  (U+2010) become `-`; `.` becomes `,` (a decimal point typed on an English
+  keyboard is a decimal comma); a leading `+` is dropped;
+- `text`: runs of whitespace become one space; lower-cased (Vietnamese rules).
+
+**Short-answer validation** (shown under the field, never blocks typing):
+after normalising, a `number` answer may hold only digits, `-` and `,`
+("Chỉ dùng chữ số, dấu trừ (-) và dấu phẩy (,)."), must read as a number —
+`-` only first, at most one `,`, at least one digit ("Chưa đúng dạng số") —
+and every charset has at most `cells` characters (default 4, "Tối đa 4 ký
+tự."). An invalid answer is still saved and is simply wrong if submitted.
+
+## 12. Screen state
+
+**Navigator.** One group per part, one button per question, labelled with the
+number and the state in words: "Câu 3, đã trả lời, đã đánh dấu". States:
+unanswered (outline), partial (dashed outline), answered (`accent-soft`
+fill), flagged (pollen corner + flag icon), current (inset `ink` ring +
+`aria-current`). In review each button shows its mark instead (✓ `success`,
+– `warning` for partial, ✗ `danger`) and the filter hides the others.
+
+**Clock.** The app persists `startedAt` (epoch ms); a reload resumes from it.
+Exam mode counts down `durationMinutes`; practice counts up from `startedAt`
+when given. Phases by time left: normal (> 10 min), warning (≤ 10 min: the digits turn
+`warning`), final (≤ 1 min: `danger` + the words "Còn 1 phút"), over (0:
+"Hết giờ"). The face is `m:ss`, `h:mm:ss`
+from an hour; a countdown rounds up (never `0:00` with time left), a count-up
+rounds down. A warning is announced (polite live region) and reported once,
+when a reading crosses 10 or 1 minutes left; when one gap crosses both (a
+sleeping tab), only the 1-minute warning fires; the first reading after a
+load never warns. At 0 the answers lock and the attempt is submitted with the
+reason `timeout` (the app may take over that step).
+
+**Submit.** "Nộp bài" opens the dialog: unanswered count (partial counts as
+unanswered) or "Bạn đã trả lời tất cả các câu.", flagged count, and with
+time left "Vẫn còn 12:30. Nộp rồi thì không sửa được nữa." Time running out
+submits without asking.
+
+**Short-answer field.** Phones get the decimal keypad (`inputmode="decimal"`);
+many of those have no minus key, so the field carries a "Đổi dấu" button that
+adds or removes the leading `-`.
+
+**Practice.** "Kiểm tra" reveals that question's marks and key and locks it;
+"Xem lời giải" toggles the solution at any time. Essays have no "Kiểm tra".
+
+**Phone layout (below `lg`).** Exam mode shows one question per screen with
+"Câu trước / Câu sau" and its position (`5/7`); practice and review show the
+continuous paper. The navigator is a bottom sheet behind the grid button in
+the top bar. From `lg` the paper column (`reader-width`) sits beside the
+navigator column (`nav-width`), which stays in view.

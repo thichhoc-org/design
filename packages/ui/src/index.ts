@@ -125,3 +125,6 @@ export {
   type VisuallyHiddenProps,
 } from "./utilities.js";
 export { Watermark, type WatermarkProps } from "./watermark.js";
+// Exam (#20): the shared focus ring, motion and hit-area classes, for domain packages built on these components
+// (@thichhoc/exam-react) so their own controls look and behave like ours.
+export { focusRing, focusRingInset, focusRingWithin, hitPad, hitPadY, transitionColors } from "./classes.js";
