@@ -110,4 +110,12 @@ abstract final class ThIcons {
   static const IconData filter = LucideIcons.listFilter;
 
   // The table's search field reuses [search] (Data entry I).
+
+  // Form (#33). The add button reuses [add], remove reuses [close].
+
+  /// FormList: move a row up.
+  static const IconData moveUp = LucideIcons.arrowUp;
+
+  /// FormList: move a row down.
+  static const IconData moveDown = LucideIcons.arrowDown;
 }

@@ -76,3 +76,7 @@ export 'src/widgets/progress.dart';
 export 'src/widgets/result.dart';
 // Data display I (#26).
 export 'src/widgets/table.dart';
+// Form (#33)
+export 'src/widgets/form/form.dart';
+export 'src/widgets/form/form_controller.dart';
+export 'src/widgets/form/form_list.dart';

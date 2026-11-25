@@ -61,11 +61,16 @@ class ThRadioGroup<T> extends StatelessWidget {
     this.layout = ThRadioLayout.list,
     this.size = ThRadioSize.md,
     this.error,
+    this.hideLabel = false,
     super.key,
   });
 
   /// The question, shown above the options and naming the group.
   final String label;
+
+  /// Keep [label] for screen readers only (a [ThFormField] draws it).
+  final bool hideLabel;
+
   final List<ThRadioOption<T>> options;
   final T? value;
 
@@ -88,12 +93,13 @@ class ThRadioGroup<T> extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         // The group node below carries the label for screen readers.
-        ExcludeSemantics(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: Sp.x1 + Sp.x1 / 2),
-            child: Text(label, style: th.text.label),
+        if (!hideLabel)
+          ExcludeSemantics(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: Sp.x1 + Sp.x1 / 2),
+              child: Text(label, style: th.text.label),
+            ),
           ),
-        ),
         Semantics(
           label: label,
           hint: error,

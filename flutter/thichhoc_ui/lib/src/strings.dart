@@ -109,6 +109,32 @@ class ThStrings {
     required this.tableSortDescending,
     required this.tableResize,
     required this.tableRange,
+    // Form (#33)
+    required this.formRequired,
+    required this.formTooShort,
+    required this.formTooLong,
+    required this.formMinValue,
+    required this.formMaxValue,
+    required this.formMinItems,
+    required this.formMaxItems,
+    required this.formEmail,
+    required this.formUrl,
+    required this.formNumber,
+    required this.formInteger,
+    required this.formPattern,
+    required this.formThisField,
+    required this.formOptional,
+    required this.formValidating,
+    required this.formErrorSummary,
+    required this.formMoreInfo,
+    required this.formListRow,
+    required this.formListAdd,
+    required this.formListRemove,
+    required this.formListMoveUp,
+    required this.formListMoveDown,
+    required this.formListAdded,
+    required this.formListRemoved,
+    required this.formListMoved,
   });
 
   /// Close buttons of dialogs, sheets, banners and toasts; dialog barriers.
@@ -378,6 +404,83 @@ class ThStrings {
   /// The rows shown of all: `{from}`, `{to}`, `{total}`.
   final String tableRange;
 
+  // Form (#33). `{label}` is the field's label (or [formThisField]); `{row}` a [ThFormList] row's name.
+
+  /// Validation: a required field left empty.
+  final String formRequired;
+
+  /// Validation: text shorter than `{min}` characters.
+  final String formTooShort;
+
+  /// Validation: text longer than `{max}` characters.
+  final String formTooLong;
+
+  /// Validation: a number under `{min}`.
+  final String formMinValue;
+
+  /// Validation: a number over `{max}`.
+  final String formMaxValue;
+
+  /// Validation: fewer than `{min}` items chosen.
+  final String formMinItems;
+
+  /// Validation: more than `{max}` items chosen.
+  final String formMaxItems;
+
+  /// Validation: not an e-mail address.
+  final String formEmail;
+
+  /// Validation: not a web link.
+  final String formUrl;
+
+  /// Validation: not a number.
+  final String formNumber;
+
+  /// Validation: not a whole number.
+  final String formInteger;
+
+  /// Validation: does not match the field's pattern.
+  final String formPattern;
+
+  /// Stands in for `{label}` when a field has none.
+  final String formThisField;
+
+  /// Mark after an optional field's label ([ThRequiredMark.optional]).
+  final String formOptional;
+
+  /// Shown while an async rule runs.
+  final String formValidating;
+
+  /// Title of the error summary: `{count}` fields.
+  final String formErrorSummary;
+
+  /// Name of a field's tooltip button: `{label}`.
+  final String formMoreInfo;
+
+  /// Default name of a [ThFormList] row: `{index}` from 1.
+  final String formListRow;
+
+  /// [ThFormList]'s add button.
+  final String formListAdd;
+
+  /// A row's remove button: `{row}`.
+  final String formListRemove;
+
+  /// A row's move-up button.
+  final String formListMoveUp;
+
+  /// A row's move-down button.
+  final String formListMoveDown;
+
+  /// Announced after a row is added.
+  final String formListAdded;
+
+  /// Announced after a row is removed.
+  final String formListRemoved;
+
+  /// Announced after a row moves: `{index}` is its new position from 1.
+  final String formListMoved;
+
   /// Tiếng Việt.
   static const vi = ThStrings(
     close: 'Đóng',
@@ -468,6 +571,32 @@ class ThStrings {
     tableSortDescending: 'giảm dần',
     tableResize: 'Đổi độ rộng cột {column}',
     tableRange: '{from}–{to} trong {total}',
+    // Form (#33)
+    formRequired: '{label} không được để trống',
+    formTooShort: '{label} cần ít nhất {min} ký tự',
+    formTooLong: '{label} chỉ được tối đa {max} ký tự',
+    formMinValue: '{label} phải từ {min} trở lên',
+    formMaxValue: '{label} không được lớn hơn {max}',
+    formMinItems: '{label}: chọn ít nhất {min}',
+    formMaxItems: '{label}: chọn tối đa {max}',
+    formEmail: '{label} chưa đúng dạng email',
+    formUrl: '{label} chưa đúng dạng đường dẫn',
+    formNumber: '{label} phải là số',
+    formInteger: '{label} phải là số nguyên',
+    formPattern: '{label} chưa đúng định dạng',
+    formThisField: 'Mục này',
+    formOptional: '(không bắt buộc)',
+    formValidating: 'Đang kiểm tra…',
+    formErrorSummary: 'Còn {count} mục cần sửa',
+    formMoreInfo: 'Giải thích thêm về {label}',
+    formListRow: 'dòng {index}',
+    formListAdd: 'Thêm dòng',
+    formListRemove: 'Xoá {row}',
+    formListMoveUp: 'Chuyển {row} lên',
+    formListMoveDown: 'Chuyển {row} xuống',
+    formListAdded: 'Đã thêm {row}',
+    formListRemoved: 'Đã xoá {row}',
+    formListMoved: 'Đã chuyển {row} đến vị trí {index}',
   );
 
   /// English.
@@ -560,6 +689,32 @@ class ThStrings {
     tableSortDescending: 'descending',
     tableResize: 'Resize column {column}',
     tableRange: '{from}–{to} of {total}',
+    // Form (#33)
+    formRequired: '{label} is required',
+    formTooShort: '{label} needs at least {min} characters',
+    formTooLong: '{label} can have at most {max} characters',
+    formMinValue: '{label} must be {min} or more',
+    formMaxValue: '{label} must be {max} or less',
+    formMinItems: '{label}: choose at least {min}',
+    formMaxItems: '{label}: choose at most {max}',
+    formEmail: '{label} is not a valid email address',
+    formUrl: '{label} is not a valid link',
+    formNumber: '{label} must be a number',
+    formInteger: '{label} must be a whole number',
+    formPattern: '{label} is not in the right format',
+    formThisField: 'This field',
+    formOptional: '(optional)',
+    formValidating: 'Checking…',
+    formErrorSummary: '{count} fields need fixing',
+    formMoreInfo: 'More about {label}',
+    formListRow: 'row {index}',
+    formListAdd: 'Add row',
+    formListRemove: 'Remove {row}',
+    formListMoveUp: 'Move {row} up',
+    formListMoveDown: 'Move {row} down',
+    formListAdded: 'Added {row}',
+    formListRemoved: 'Removed {row}',
+    formListMoved: 'Moved {row} to position {index}',
   );
 
   /// The built-in table for [locale].
@@ -658,6 +813,32 @@ class ThStrings {
     String? tableSortDescending,
     String? tableResize,
     String? tableRange,
+    // Form (#33)
+    String? formRequired,
+    String? formTooShort,
+    String? formTooLong,
+    String? formMinValue,
+    String? formMaxValue,
+    String? formMinItems,
+    String? formMaxItems,
+    String? formEmail,
+    String? formUrl,
+    String? formNumber,
+    String? formInteger,
+    String? formPattern,
+    String? formThisField,
+    String? formOptional,
+    String? formValidating,
+    String? formErrorSummary,
+    String? formMoreInfo,
+    String? formListRow,
+    String? formListAdd,
+    String? formListRemove,
+    String? formListMoveUp,
+    String? formListMoveDown,
+    String? formListAdded,
+    String? formListRemoved,
+    String? formListMoved,
   }) => ThStrings(
     close: close ?? this.close,
     loading: loading ?? this.loading,
@@ -747,6 +928,32 @@ class ThStrings {
     tableSortDescending: tableSortDescending ?? this.tableSortDescending,
     tableResize: tableResize ?? this.tableResize,
     tableRange: tableRange ?? this.tableRange,
+    // Form (#33)
+    formRequired: formRequired ?? this.formRequired,
+    formTooShort: formTooShort ?? this.formTooShort,
+    formTooLong: formTooLong ?? this.formTooLong,
+    formMinValue: formMinValue ?? this.formMinValue,
+    formMaxValue: formMaxValue ?? this.formMaxValue,
+    formMinItems: formMinItems ?? this.formMinItems,
+    formMaxItems: formMaxItems ?? this.formMaxItems,
+    formEmail: formEmail ?? this.formEmail,
+    formUrl: formUrl ?? this.formUrl,
+    formNumber: formNumber ?? this.formNumber,
+    formInteger: formInteger ?? this.formInteger,
+    formPattern: formPattern ?? this.formPattern,
+    formThisField: formThisField ?? this.formThisField,
+    formOptional: formOptional ?? this.formOptional,
+    formValidating: formValidating ?? this.formValidating,
+    formErrorSummary: formErrorSummary ?? this.formErrorSummary,
+    formMoreInfo: formMoreInfo ?? this.formMoreInfo,
+    formListRow: formListRow ?? this.formListRow,
+    formListAdd: formListAdd ?? this.formListAdd,
+    formListRemove: formListRemove ?? this.formListRemove,
+    formListMoveUp: formListMoveUp ?? this.formListMoveUp,
+    formListMoveDown: formListMoveDown ?? this.formListMoveDown,
+    formListAdded: formListAdded ?? this.formListAdded,
+    formListRemoved: formListRemoved ?? this.formListRemoved,
+    formListMoved: formListMoved ?? this.formListMoved,
   );
 }
 

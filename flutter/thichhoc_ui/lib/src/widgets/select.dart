@@ -47,10 +47,15 @@ class ThSelect<T> extends StatefulWidget {
     this.placeholder,
     this.hint,
     this.error,
+    this.hideLabel = false,
     super.key,
   });
 
   final String label;
+
+  /// Keep [label] for screen readers only (a [ThFormField] draws it).
+  final bool hideLabel;
+
   final List<ThSelectOption<T>> options;
 
   /// The picked value; null shows [placeholder].
@@ -227,15 +232,16 @@ class _ThSelectState<T> extends State<ThSelect<T>> {
       children: [
         // The field already carries the label for screen readers.
         // A tap on the label opens the menu, like a web <label>.
-        ExcludeSemantics(
-          child: GestureDetector(
-            onTap: _enabled ? _show : null,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: Sp.x2),
-              child: Text(widget.label, style: text.label),
+        if (!widget.hideLabel)
+          ExcludeSemantics(
+            child: GestureDetector(
+              onTap: _enabled ? _show : null,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: Sp.x2),
+                child: Text(widget.label, style: text.label),
+              ),
             ),
           ),
-        ),
         field,
         if (below != null)
           Padding(

@@ -37,11 +37,16 @@ class ThCheckboxGroup<T> extends StatelessWidget {
     this.orientation = Axis.vertical,
     this.hint,
     this.error,
+    this.hideLabel = false,
     super.key,
   });
 
   /// The question, shown above the options and naming the group.
   final String label;
+
+  /// Keep [label] for screen readers only (a [ThFormField] draws it).
+  final bool hideLabel;
+
   final List<ThCheckboxOption<T>> options;
 
   /// The ticked values.
@@ -121,12 +126,13 @@ class ThCheckboxGroup<T> extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         // The group node below carries the label for screen readers.
-        ExcludeSemantics(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: Sp.x1 + Sp.x1 / 2),
-            child: Text(label, style: th.text.label),
+        if (!hideLabel)
+          ExcludeSemantics(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: Sp.x1 + Sp.x1 / 2),
+              child: Text(label, style: th.text.label),
+            ),
           ),
-        ),
         Semantics(
           label: label,
           hint: below,

@@ -5,6 +5,7 @@ import 'package:thichhoc_ui/thichhoc_ui.dart';
 import 'data_entry_choice_demo.dart';
 import 'data_entry_text_demo.dart';
 import 'feedback_demo.dart';
+import 'form_demo.dart';
 import 'foundations_demo.dart';
 import 'navigation_demo.dart';
 import 'table_demo.dart';
@@ -59,6 +60,8 @@ class GalleryPage extends StatelessWidget {
                 const _Section('Feedback: Notification · Progress · Result · Popconfirm', FeedbackDemo()),
                 // Data display I (#26)
                 const _Section('Table', TableDemo()),
+                // Form (#33)
+                const _Section('Form · FormField · FormList', FormDemo()),
               ],
             ),
           ),
