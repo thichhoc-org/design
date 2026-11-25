@@ -29,6 +29,8 @@ class ThWatermark extends StatelessWidget {
       label: label,
       container: true,
       child: Stack(
+        // The mark covers exactly what the child covers.
+        fit: StackFit.passthrough,
         children: [
           child,
           Positioned.fill(
