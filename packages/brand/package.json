@@ -1,0 +1,39 @@
+{
+  "name": "@thichhoc/brand",
+  "version": "0.1.0",
+  "description": "The thichhoc daisy logo as code: pure SVG functions, the wordmark as outlines, and every generated icon (iOS, Android, favicon, PWA, OG card).",
+  "type": "module",
+  "license": "UNLICENSED",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./fonts.json": "./fonts/fonts.json",
+    "./fonts/*": "./fonts/*",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "fonts",
+    "assets"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/generate.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@thichhoc/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "fontkit": "3.0.0",
+    "typescript": "^7.0.2"
+  }
+}
