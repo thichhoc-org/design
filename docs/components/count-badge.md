@@ -14,9 +14,9 @@ use [Tag](tag.md).
   ┌────┐•         dot (no number)
 ```
 
-- **Count**: a pill 5 units tall (20), at least 5 units wide, 1.5 units of
-  side padding, `caption` type with tabular figures, the solid tone colours
-  of Badge. Above `max` it shows `max+` ("99+").
+- **Count**: a pill `icon` tall (20), at least `icon` wide, 1 unit of side
+  padding — the nav items' bubble (NavMenu, BottomNav) — in `caption` type
+  with tabular figures and the solid tone colours of Badge. Above `max` it shows `max+` ("99+").
 - **Dot**: a 2.5-unit (10) circle.
 - Both carry a 2-wide `paper` ring (`Th.borderStrong`) so they stand off the
   anchor in both schemes.
@@ -37,13 +37,13 @@ use [Tag](tag.md).
 | `showZero` | boolean | `false` | Keep a `0` pill. |
 | `tone` | `danger` · `accent` · `neutral` | `danger` | Solid colours: `danger` / `on-accent`, `accent` / `on-accent`, `ink` / `paper`. |
 | `overlap` | `rect` · `circle` | `rect` | |
-| `label` | string | strings `newCount` / `newDot` | What a screen reader hears: "3 tin nhắn chưa đọc". |
+| `label` | string | strings `badgeCount` / `badgeDot` (shared with nav items) | What a screen reader hears: "3 tin nhắn chưa đọc". |
 | `children` (Flutter `child`) | node | — | The anchor. |
 
 ## Accessibility
 
-The drawn pill is hidden from assistive tech; `label` (default "{count} mục
-mới", or "Có mục mới" for a dot) is read right after the anchor (web: a
+The drawn pill is hidden from assistive tech; `label` (default "{count} mới",
+or "Có mục mới" for a dot — the nav items' strings) is read right after the anchor (web: a
 visually hidden span after `children`; Flutter: merged into the anchor's
 node as its value). Prefer a specific `label` — "3 thông báo mới" says what
 is counted. Colour never carries the meaning: the number (or the label for a

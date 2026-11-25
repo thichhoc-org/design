@@ -178,6 +178,25 @@ top) clear the safe areas and, below `lg`, the bottom navigation bar
 |---|---|---|---|
 | **[Table](table.md)** | `columns` (`header`, `group`, `value`, `cell` slot, `numeric`, `align`, `width`, `minWidth`, `ellipsis`, `sortable`, `filter`, `fixed`: start · end, `resizable`, `card`: title · field · hidden); `sort` + `multiSort`, `filters`, `search`, `toolbar`; `selection` (`mode`: checkbox · radio, `all`); `expandable`; `rowActions`; `summary`; `page` + `pagination` slot; `layout`: auto · table · cards; `density`; `maxHeight`; `virtual` | hover, selected, focus, sorted, filtered, loading, empty, error | Controlled: the app sorts, filters and pages. Cards below `sm`. Real table semantics, `aria-sort`, roving row focus (↑ ↓ Home End, Space, Enter, → ←). Numbers in the mono face: Be Vietnam Pro has no `tnum`. Flutter `ThTable`; rows are merged semantics nodes. |
 
+## Data display II (#34): tags, lists, statistics
+
+Extends Badge, Card, Avatar, ListRow and EmptyState (every existing prop
+keeps its meaning and default) and adds the rest. Per-breakpoint `columns`
+reuse Grid's span type (`GridSpan` ↔ `ThGridSpan`) against the window width.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[CountBadge](count-badge.md)** | `count`, `max` (99 → "99+"), `dot`, `showZero`, `tone`: danger · accent · neutral; `overlap`: rect · circle; `label` | hidden at 0 | Pinned to an anchor's top-end corner, or inline. |
+| **[Tag](tag.md)** | `tone` (Badge's five); `icon`; `onClose` (closable); `checked` + `onCheckedChange` (checkable) | hover, focus, checked, disabled | A pill with a border, `small` type; Badge stays the non-interactive status label. |
+| **[Card](card.md)** + | `title`, `extra`, `cover`, `tabs` (a Tabs), `actions`, `loading`, `headingLevel` | loading | Without them the v0.1 card is unchanged. |
+| **[AvatarGroup](avatar-group.md)** | `items`, `max` (5), `size`, `label` | — | Overlap a quarter, "+N" for the rest. |
+| **[Accordion](accordion.md)** | `items`, `multiple`, `value` / `defaultValue`, `variant`: bordered · borderless, `headingLevel` | open, hover, focus, disabled | Web: Base UI Accordion. Nested by composition. |
+| **[DescriptionList](description-list.md)** | `items` (`label`, `value`, `span`), `columns` (1 · sm 2 · lg 3), `layout`: vertical · horizontal, `bordered`, `title` | — | `<dl>`. |
+| **[List](list.md)** | `items` + `renderItem`, `header`, `footer`, `bordered`, `grid` (`columns`, `gap`), `loading`, `empty`, `onLoadMore` / `loadingMore` / `hasMore`, `pagination` slot | loading, empty, loading more | Rows are ListRows (+ `description`, `meta`); paging is Pagination's. |
+| **[Statistic](statistic.md)** · Countdown | `label`, `value`, `decimals`, `prefix`, `suffix`, `delta` + `deltaSuffix` + `deltaLabel`, `positive`: up · down, `size`: md · lg, `loading`; Countdown `target`, `onFinish` | loading, finished | Delta = arrow **and** word ("Tăng" / "Giảm"), colour only adds. |
+| **[Timeline](timeline.md)** | `items` (`title`, `content`, `time`, `tone`, `dot`), `mode`: start · alternate, `pending` | pending | Alternate from `sm`. |
+| **[EmptyState](empty-state.md)** + | `illustration`: empty · search · inbox · offline | — | Brand drawings from Result's generator. |
+
 ## Not in this repo
 
 Domain components (gradebook, roll call, attendance, checkout, lesson blocks)

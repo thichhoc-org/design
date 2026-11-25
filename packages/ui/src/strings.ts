@@ -178,16 +178,10 @@ export interface Strings {
   /** The rows shown of all: `{from}`, `{to}`, `{total}`. */
   tableRange: string;
   // Data display II (#34)
-  /** Read with a CountBadge's number: `{count}` (already capped, e.g. "99+"). */
-  newCount: string;
-  /** Read with a CountBadge dot. */
-  newDot: string;
   /** A closable Tag's close button: `{label}` is the tag's text. */
   removeTag: string;
   /** AvatarGroup's overflow avatar: `{count}` people not shown. */
   morePeople: string;
-  /** List's load-more button. */
-  loadMore: string;
   /** List's default empty state. */
   noData: string;
   /** Statistic's delta, going up. */
@@ -293,11 +287,8 @@ export const strings: Record<Locale, Strings> = {
     tableResize: "Đổi độ rộng cột {column}",
     tableRange: "{from}–{to} trong {total}",
     // Data display II (#34)
-    newCount: "{count} mục mới",
-    newDot: "Có mục mới",
     removeTag: "Bỏ {label}",
     morePeople: "{count} người khác",
-    loadMore: "Tải thêm",
     noData: "Chưa có dữ liệu",
     increase: "Tăng",
     decrease: "Giảm",
@@ -395,11 +386,8 @@ export const strings: Record<Locale, Strings> = {
     tableResize: "Resize column {column}",
     tableRange: "{from}–{to} of {total}",
     // Data display II (#34)
-    newCount: "{count} new",
-    newDot: "New",
     removeTag: "Remove {label}",
     morePeople: "{count} more",
-    loadMore: "Load more",
     noData: "No data yet",
     increase: "Up",
     decrease: "Down",
