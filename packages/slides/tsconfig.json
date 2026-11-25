@@ -1,0 +1,12 @@
+{
+  "$comment": "Type-checks the hand-written src/index.d.ts against real usage (test/types.ts). Emits nothing.",
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "types": []
+  },
+  "include": ["src/index.d.ts", "test/types.ts"]
+}
