@@ -4,7 +4,7 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import type { ReactNode } from "react";
 
-import { focusRing, transitionColors } from "./classes.js";
+import { focusRing, hitPadY, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 
 export interface SegmentedOption<T extends string = string> {
@@ -33,8 +33,8 @@ export interface SegmentedControlProps<T extends string = string> {
 }
 
 const segmentSizes: Record<SegmentedControlSize, string> = {
-  sm: "px-3 text-small font-semibold before:absolute before:inset-x-0 before:-inset-y-1",
-  md: "px-4 text-label",
+  sm: cn("px-3 text-small font-semibold", hitPadY),
+  md: cn("px-4 text-label", hitPadY),
 };
 
 /**

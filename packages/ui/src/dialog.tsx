@@ -6,6 +6,7 @@ import type { ReactElement, ReactNode } from "react";
 import { cn } from "./cn.js";
 import { iconButtonClass } from "./icon-button.js";
 import { CloseIcon } from "./icons.js";
+import { useStrings } from "./theme-provider.js";
 
 export interface DialogProps {
   /** Controlled open state. Leave out (with `trigger`) for an uncontrolled dialog. */
@@ -27,7 +28,7 @@ export interface DialogProps {
    * choice that must be answered.
    */
   dismissible?: boolean;
-  /** Accessible name of the close button. */
+  /** Accessible name of the close button. Defaults to the locale's "Đóng". */
   closeLabel?: string;
 }
 
@@ -45,8 +46,10 @@ export function Dialog({
   children,
   actions,
   dismissible = true,
-  closeLabel = "Đóng",
+  closeLabel,
 }: DialogProps) {
+  const t = useStrings();
+  closeLabel ??= t.close;
   return (
     <BaseDialog.Root
       open={open}

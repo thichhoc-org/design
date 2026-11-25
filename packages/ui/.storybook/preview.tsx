@@ -1,22 +1,23 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
-import { useLayoutEffect } from "react";
 
-import { ToastProvider } from "../src/toast";
+import { AppProvider } from "../src/app-provider";
+import type { Density } from "../src/theme-provider";
+import type { Locale } from "../src/strings";
 import "./storybook.css";
 
-/** Light / dark: sets `data-theme` on <html>, exactly as an app does (tokens.css). */
-const withTheme: Decorator = (Story, { globals }) => {
-  const theme = globals.theme === "dark" ? "dark" : "light";
-  useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.lang = "vi";
-  }, [theme]);
-  return (
-    <ToastProvider>
-      <Story />
-    </ToastProvider>
-  );
-};
+/**
+ * Scheme, density and locale from the toolbar, through AppProvider exactly as an app mounts it: it writes
+ * `data-theme` / `data-density` / `lang` on <html> and hosts toasts and useDialog().
+ */
+const withTheme: Decorator = (Story, { globals }) => (
+  <AppProvider
+    scheme={globals.theme === "dark" ? "dark" : "light"}
+    density={(globals.density as Density | undefined) ?? "comfortable"}
+    locale={(globals.locale as Locale | undefined) ?? "vi"}
+  >
+    <Story />
+  </AppProvider>
+);
 
 const preview: Preview = {
   globalTypes: {
@@ -32,8 +33,32 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    density: {
+      description: "Comfortable / compact density",
+      toolbar: {
+        title: "Density",
+        icon: "component",
+        items: [
+          { value: "comfortable", title: "Comfortable" },
+          { value: "compact", title: "Compact" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    locale: {
+      description: "Language of the built-in strings",
+      toolbar: {
+        title: "Locale",
+        icon: "globe",
+        items: [
+          { value: "vi", title: "Tiếng Việt" },
+          { value: "en", title: "English" },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: "light" },
+  initialGlobals: { theme: "light", density: "comfortable", locale: "vi" },
   decorators: [withTheme],
   parameters: {
     layout: "padded",

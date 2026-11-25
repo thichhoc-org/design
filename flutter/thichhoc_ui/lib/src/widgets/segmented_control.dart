@@ -59,7 +59,7 @@ class ThSegmentedControl<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final th = context.th;
     final c = th.colors;
-    final track = size == ThSegmentedControlSize.md ? ThSize.controlMd : ThSize.controlSm;
+    final track = size == ThSegmentedControlSize.md ? th.sizes.controlMd : th.sizes.controlSm;
     final outer = track >= ThSize.hit ? 0.0 : (ThSize.hit - track) / 2;
     final change = onChanged;
     Widget segment(ThSegmentedOption<T> o) => _Segment(

@@ -9,6 +9,7 @@ export {
   ChevronRight as ChevronRightIcon,
   CircleAlert as CircleAlertIcon,
   CircleCheck as CircleCheckIcon,
+  Copy as CopyIcon,
   ExternalLink as ExternalLinkIcon,
   Inbox as InboxIcon,
   Info as InfoIcon,
@@ -16,3 +17,6 @@ export {
   TriangleAlert as TriangleAlertIcon,
   X as CloseIcon,
 } from "lucide-react";
+
+// Layout (#25): PageHeader's back link, AppShell's side-nav toggle.
+export { ChevronLeft as ChevronLeftIcon, PanelLeftClose as PanelLeftCloseIcon, PanelLeftOpen as PanelLeftOpenIcon } from "lucide-react";

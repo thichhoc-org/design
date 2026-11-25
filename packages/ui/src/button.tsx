@@ -5,7 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import type { ComponentPropsWithRef, ReactElement, ReactNode } from "react";
 
-import { focusRing, transitionColors } from "./classes.js";
+import { focusRing, hitPadY, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 import { Spinner } from "./spinner.js";
 
@@ -54,8 +54,8 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-control-sm gap-1.5 rounded-md px-3 text-label before:absolute before:inset-x-0 before:-inset-y-1 [&_svg]:size-icon-sm",
-  md: "h-control-md gap-2 rounded-md px-4 text-label [&_svg]:size-icon",
+  sm: cn("h-control-sm gap-1.5 rounded-md px-3 text-label [&_svg]:size-icon-sm", hitPadY),
+  md: cn("h-control-md gap-2 rounded-md px-inset text-label [&_svg]:size-icon", hitPadY),
   lg: "h-control-lg gap-2 rounded-lg px-6 text-body font-semibold [&_svg]:size-icon",
 };
 

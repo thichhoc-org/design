@@ -1,0 +1,110 @@
+/* Foundations — docs/components/typography.md, divider.md, watermark.md.
+
+     <kbd class="th-kbd">Ctrl</kbd>  <code class="th-code">npm i</code>  <mark class="th-mark">từ khoá</mark>
+     <p class="th-clamp" style="--th-clamp: 3">…</p>             cut after 3 lines
+     <hr class="th-divider">   th-divider--dashed   th-divider--vertical (in a row)
+     <div class="th-divider" role="separator" aria-label="hoặc"><span>hoặc</span></div>
+     <body class="th-watermark" data-watermark="Bản xem thử">     on every printed page */
+
+/* ---------- inline text ---------- */
+
+.th-kbd,
+.th-code {
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-family: var(--face-mono);
+  font-size: 0.85em;
+}
+
+.th-kbd {
+  border: 1px solid var(--rule-strong);
+  border-bottom-width: 2px;
+  padding: 0 calc(var(--space-unit) * 1.5);
+  background: var(--paper-card);
+}
+
+.th-code {
+  padding: 0 var(--space-unit);
+  background: var(--paper-shade);
+  font-size: 0.9em;
+}
+
+.th-mark {
+  border-radius: var(--r-sm);
+  padding: 0 calc(var(--space-unit) / 2);
+  background: var(--warning-soft);
+  color: var(--ink);
+}
+
+/* Cut a block after --th-clamp lines (default 2), with an ellipsis. */
+.th-clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--th-clamp, 2);
+  line-clamp: var(--th-clamp, 2);
+}
+
+/* ---------- divider ---------- */
+
+.th-divider {
+  --th-divider-style: solid;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 3);
+  margin: calc(var(--space-unit) * 4) 0;
+  border: 0;
+  color: var(--ink-faint);
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--t-small-face);
+}
+
+/* An <hr> or an empty divider is one line; a divider with text draws a line on each side. */
+.th-divider:empty,
+hr.th-divider {
+  height: 0;
+  border-top: 1px var(--th-divider-style) var(--rule);
+}
+
+.th-divider:not(:empty)::before,
+.th-divider:not(:empty)::after {
+  content: "";
+  flex: 1;
+  border-top: 1px var(--th-divider-style) var(--rule);
+}
+
+.th-divider--dashed {
+  --th-divider-style: dashed;
+}
+
+.th-divider--vertical {
+  display: inline-block;
+  align-self: stretch;
+  width: 0;
+  min-height: 1em;
+  height: auto;
+  margin: 0 calc(var(--space-unit) * 2);
+  border-top: 0;
+  border-inline-start: 1px var(--th-divider-style) var(--rule);
+}
+
+/* ---------- watermark ---------- */
+
+/* A large diagonal mark, fixed to the viewport so print repeats it on every
+   page. Pointer events pass through; screen readers do not read it (say it
+   in the page instead). */
+.th-watermark::after {
+  content: attr(data-watermark);
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--rule);
+  font: var(--t-display-w) var(--t-display) / 1 var(--t-display-face);
+  letter-spacing: var(--t-display-ls);
+  white-space: nowrap;
+  transform: rotate(-30deg);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}

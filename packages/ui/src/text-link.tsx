@@ -7,6 +7,7 @@ import type { ComponentPropsWithRef, ReactElement, ReactNode } from "react";
 import { focusRing, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 import { ExternalLinkIcon } from "./icons.js";
+import { useStrings } from "./theme-provider.js";
 
 /** `accent` for links in UI and running text; `ink` where accent would compete (footers, legal lines). */
 export type TextLinkTone = "accent" | "ink";
@@ -32,6 +33,7 @@ const tones: Record<TextLinkTone, string> = {
 
 /** An inline link. Takes the size of the text around it. Spec: docs/components/text-link.md. */
 export function TextLink({ children, href, tone = "accent", external = false, render, className, ...rest }: TextLinkProps) {
+  const t = useStrings();
   return useRender({
     defaultTagName: "a",
     render,
@@ -51,7 +53,7 @@ export function TextLink({ children, href, tone = "accent", external = false, re
             {external && (
               <>
                 <ExternalLinkIcon aria-hidden className="ml-1 inline size-[0.875em] align-[-0.1em]" />
-                <span className="sr-only"> (mở trong tab mới)</span>
+                <span className="sr-only">{t.externalLink}</span>
               </>
             )}
           </>

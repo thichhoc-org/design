@@ -49,12 +49,31 @@ export interface PrintOptions extends PageOptions {
   tagged?: boolean;
   /** Bookmarks from the headings. Default true. */
   outline?: boolean;
-  /** Fail when text falls back to a font outside the brand faces and KaTeX. Default true. */
+  /** Fail when text falls back to a font outside the brand faces, KaTeX and `fonts`. Default true. */
   checkFonts?: boolean;
   /** The template's own checks, run inside the laid-out page before printing (it must be
    *  self-contained: it is serialised into the page). Each returned string is a problem
    *  and fails the print with PrintError. */
   inspect?: () => string[];
+  /** A layout pass evaluated in the page after the fonts load and before the checks and the print
+   *  (the document itself runs no script): e.g. choose column counts from measured text widths.
+   *  A function (serialised, so it cannot close over variables) or an expression string. */
+  prepare?: string | (() => unknown);
+  /** Extra font files a template brings, served by the engine and allowed by the font check — for a format
+   *  that prescribes its own typeface (an official letter in Times New Roman metrics). Brand documents never need it. */
+  fonts?: FontFile[];
+}
+
+/** One font file for PrintOptions.fonts. */
+export interface FontFile {
+  /** CSS font-family name the template's CSS uses. */
+  family: string;
+  /** Absolute path of a .ttf/.otf/.woff2 file. */
+  file: string;
+  /** Default 400. */
+  weight?: number;
+  /** Default "normal". */
+  style?: "normal" | "italic";
 }
 
 export interface PngOptions extends PrintOptions {

@@ -109,3 +109,16 @@ test("inspect: the template's own checks fail the print", async () => {
     (e) => e instanceof PrintError && e.problems[0] === "only 1 heading",
   );
 });
+
+test("prepare runs in the page before printing, with the fonts loaded", async () => {
+  // The page has no script of its own; the template's layout pass may still
+  // measure and change it. Here it adds a second page.
+  const prepare = () => {
+    const p = document.createElement("p");
+    p.className = "th-page-break";
+    p.textContent = `Rộng ${document.querySelector("h1").getBoundingClientRect().width > 0 ? "đo được" : "0"}`;
+    document.body.append(p);
+  };
+  const { pages } = await printer.print("<h1>Đề</h1>", { prepare });
+  assert.equal(pages, 2);
+});

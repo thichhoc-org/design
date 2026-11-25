@@ -6,6 +6,7 @@ import { useCallback, type ReactNode } from "react";
 import { focusRing, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 import { CircleAlertIcon, CircleCheckIcon, CloseIcon } from "./icons.js";
+import { useStrings } from "./theme-provider.js";
 
 export type ToastTone = "neutral" | "success" | "danger";
 
@@ -67,14 +68,17 @@ export function useToast(): typeof toast {
 
 export interface ToastProviderProps {
   children?: ReactNode;
-  /** Accessible name of the toast region (F6 jumps to it). */
+  /** Accessible name of the toast region (F6 jumps to it). Defaults to the locale's "Thông báo". */
   label?: string;
-  /** Accessible name of each toast's close button. */
+  /** Accessible name of each toast's close button. Defaults to the locale's "Đóng". */
   closeLabel?: string;
 }
 
 /** Mount once near the root (the app layout). Toasts stack at the bottom centre, above everything. */
-export function ToastProvider({ children, label = "Thông báo", closeLabel = "Đóng" }: ToastProviderProps) {
+export function ToastProvider({ children, label, closeLabel }: ToastProviderProps) {
+  const t = useStrings();
+  label ??= t.notifications;
+  closeLabel ??= t.close;
   return (
     <BaseToast.Provider toastManager={manager} limit={3}>
       {children}

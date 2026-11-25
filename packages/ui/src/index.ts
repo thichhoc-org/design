@@ -43,3 +43,88 @@ export {
   type ToastProviderProps,
   type ToastTone,
 } from "./toast.js";
+
+// Layout (#25)
+export {
+  AppShell,
+  type AppShellNavItem,
+  type AppShellProps,
+} from "./app-shell.js";
+export { frameClass, gapClass, pageGutter, type FrameWidth, type Gap } from "./frame.js";
+export {
+  Grid,
+  GRID_COLUMNS,
+  GridItem,
+  resolveSpan,
+  type GridBreakpoint,
+  type GridGutter,
+  type GridItemProps,
+  type GridProps,
+  type GridSpan,
+} from "./grid.js";
+export { Masonry, type MasonryProps } from "./masonry.js";
+export { PageHeader, type PageHeaderBack, type PageHeaderProps } from "./page-header.js";
+export { Space, type SpaceAlign, type SpaceDirection, type SpaceProps } from "./space.js";
+export { Splitter, type SplitterOrientation, type SplitterProps } from "./splitter.js";
+export {
+  Cluster,
+  Stack,
+  type ClusterAlign,
+  type ClusterJustify,
+  type ClusterProps,
+  type StackAlign,
+  type StackProps,
+} from "./stack.js";
+// Foundations (#28): theme and app providers, built-in strings, icon, typography, divider, affix, watermark, utilities.
+export { Affix, type AffixProps } from "./affix.js";
+export {
+  AppProvider,
+  useDialog,
+  type AlertOptions,
+  type AppProviderProps,
+  type ConfirmOptions,
+  type DialogApi,
+} from "./app-provider.js";
+export { Divider, type DividerLabelAlign, type DividerOrientation, type DividerProps } from "./divider.js";
+export { Icon, type IconComponent, type IconProps, type IconSize, type IconTone } from "./icon.js";
+export { strings, type Locale, type Strings } from "./strings.js";
+export {
+  ThemeProvider,
+  themeAttributes,
+  useStrings,
+  useTheme,
+  type Density,
+  type ReducedMotion,
+  type Scheme,
+  type Theme,
+  type ThemeProviderProps,
+  type ThemeSettings,
+} from "./theme-provider.js";
+export {
+  Heading,
+  Paragraph,
+  Text,
+  type CopyableOptions,
+  type HeadingLevel,
+  type HeadingProps,
+  type HeadingSize,
+  type ParagraphProps,
+  type TextProps,
+  type TextSize,
+  type TextTone,
+} from "./typography.js";
+export {
+  ClientOnly,
+  FocusTrap,
+  Portal,
+  useIsClient,
+  VisuallyHidden,
+  type ClientOnlyProps,
+  type FocusTrapProps,
+  type PortalProps,
+  type VisuallyHiddenProps,
+} from "./utilities.js";
+export { Watermark, type WatermarkProps } from "./watermark.js";
+// Exam (#20): the shared focus ring, motion and hit-area classes, for domain packages built on these components
+// (@thichhoc/exam-react) so their own controls look and behave like ours.
+export { focusRing, focusRingInset, focusRingWithin, hitPad, hitPadY, transitionColors } from "./classes.js";
