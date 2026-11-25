@@ -17,6 +17,12 @@ abstract final class ThBrand {
   static const gold = Color(0xFFEAA41F);
   /// The petals' drop shadow.
   static const shadow = Color(0xFF2F5B59);
+  /// Highlight stop of the radial gradient that fills the daisy's centre (inside the gold rim). Drawing the mark only.
+  static const centerLight = Color(0xFFFFE14D);
+  /// Middle stop of the daisy-centre gradient. Drawing the mark only.
+  static const center = Color(0xFFF8CF28);
+  /// Outer stop of the daisy-centre gradient, where it meets the gold rim. Drawing the mark only.
+  static const centerDeep = Color(0xFFF2BF1C);
 }
 
 /// Semantic UI colours for one scheme. Plain values: lib/src/theme.dart wraps
