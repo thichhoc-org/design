@@ -5,8 +5,14 @@ import type { ReactElement, ReactNode } from "react";
 
 import { cn } from "./cn.js";
 import { iconButtonClass } from "./icon-button.js";
-import { CloseIcon } from "./icons.js";
+import { CircleAlertIcon, CircleCheckIcon, CloseIcon, InfoIcon, TriangleAlertIcon } from "./icons.js";
 import { useStrings } from "./theme-provider.js";
+
+/** (#35) An icon in the tone colour before the title — the status dialogs of `useDialog()`. */
+export type DialogTone = "info" | "success" | "warning" | "danger";
+
+/** (#35) Max width: `sm` app-width (default) · `md` reader-width · `lg` page-width. */
+export type DialogSize = "sm" | "md" | "lg";
 
 export interface DialogProps {
   /** Controlled open state. Leave out (with `trigger`) for an uncontrolled dialog. */
@@ -30,7 +36,21 @@ export interface DialogProps {
   dismissible?: boolean;
   /** Accessible name of the close button. Defaults to the locale's "Đóng". */
   closeLabel?: string;
+  /** An icon in the tone colour before the title. */
+  tone?: DialogTone;
+  size?: DialogSize;
+  /** Below `sm`: fill the screen, square corners, actions pinned at the foot. For forms on phones. */
+  fullScreenOnPhone?: boolean;
 }
+
+const sizes: Record<DialogSize, string> = { sm: "max-w-app", md: "max-w-reader", lg: "max-w-page" };
+
+const toneIcons: Record<DialogTone, ReactNode> = {
+  info: <InfoIcon aria-hidden className="size-icon text-accent" />,
+  success: <CircleCheckIcon aria-hidden className="size-icon text-success" />,
+  warning: <TriangleAlertIcon aria-hidden className="size-icon text-warning" />,
+  danger: <CircleAlertIcon aria-hidden className="size-icon text-danger" />,
+};
 
 /**
  * A modal for a short task or a confirmation: focus trapped inside, Esc closes, scrim behind, focus returns to the
@@ -47,6 +67,9 @@ export function Dialog({
   actions,
   dismissible = true,
   closeLabel,
+  tone,
+  size = "sm",
+  fullScreenOnPhone = false,
 }: DialogProps) {
   const t = useStrings();
   closeLabel ??= t.close;
@@ -76,14 +99,18 @@ export function Dialog({
         />
         <BaseDialog.Popup
           className={cn(
-            "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2*var(--space-gutter))] w-[calc(100%-2*var(--space-gutter))] max-w-app -translate-1/2 flex-col",
+            "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2*var(--space-gutter))] w-[calc(100%-2*var(--space-gutter))] -translate-1/2 flex-col",
+            sizes[size],
             "rounded-sheet border border-rule bg-paper-card font-body text-ink shadow-3 outline-none",
+            fullScreenOnPhone &&
+              "max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:translate-0 max-sm:rounded-none max-sm:border-0 max-sm:pt-[env(safe-area-inset-top)] max-sm:pb-[env(safe-area-inset-bottom)]",
             "transition-[opacity,scale] duration-(--duration-slow) ease-enter",
             "data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:ease-exit",
             "data-starting-style:scale-95 data-starting-style:opacity-0",
           )}
         >
           <div className="flex shrink-0 items-start gap-3 px-6 pt-6 pb-2">
+            {tone && <span className="flex shrink-0 pt-2">{toneIcons[tone]}</span>}
             <BaseDialog.Title className="min-w-0 flex-1 pt-1.5 text-title text-ink">{title}</BaseDialog.Title>
             {dismissible && (
               <BaseDialog.Close aria-label={closeLabel} className={cn(iconButtonClass({ size: "sm" }), "-mt-0.5 -mr-2")}>
