@@ -31,6 +31,8 @@ into code every app can install, so no app has to copy a hex value by hand.
 | `packages/css` | `@thichhoc/css` | One stylesheet with base rules and `th-*` component classes, no build step | standalone HTML, blog posts, emails-in-browser |
 | `packages/brand` | `@thichhoc/brand` | The daisy logo as code: SVG marks, lockups, favicons, iOS/Android icons, OG card | apps, sites, social |
 | `packages/social` | `@thichhoc/social` | Templates for feed posts, stories, reels/TikTok, covers and OG images, rendered to PNG | marketing |
+| `packages/markdown` | `@thichhoc/markdown` | Markdown + KaTeX → sanitised HTML with Vietnamese typesetting; pure, runs in the browser and Node | exam UIs, print |
+| `packages/print` | `@thichhoc/print` | Paged documents → PDF with Chromium: page sizes, running heads, Trang x/y, bleed and crop marks, deterministic output; CLI `thichhoc-print` ([docs/print.md](docs/print.md)) | exams, books, documents, slides |
 | `flutter/thichhoc_ui` | `thichhoc_ui` (Dart) | Theme, bundled fonts and the same core widgets as `@thichhoc/ui` | Flutter apps |
 | `docs/` | — | Principles, component specs shared by React and Flutter | humans and agents |
 

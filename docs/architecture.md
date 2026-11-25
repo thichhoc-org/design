@@ -19,6 +19,7 @@ others, so it lives here and is consumed as versioned packages.
 | `text`, `radius` | The sizes the company site already uses, made into a named scale |
 | `size.control-*`, `hit` | thichhoc-class `metrics.json` (44 px minimum touch target) |
 | `format` | Current platform specs for OG, feed posts, stories, reels/TikTok, covers |
+| `page`, `print`, `print-text` | ISO paper sizes, the Vietnamese 17 × 24 cm book size, the 13.333 × 7.5 in slide; exam margins from docs/exam.md; printers' 3 mm bleed; the screen type scale compressed to pt (see docs/print.md) |
 
 **Not included:** the lesson reader palette (warm paper `#f5f1e8`, Fraunces /
 Spectral). It belongs to the lesson content contract in thichhoc-v2
@@ -60,6 +61,39 @@ updates the spec and the other side in the same PR.
 The starting set is ported from thichhoc-class (`packages/ui` and
 `apps/mobile/lib/ui`), restyled onto these tokens. Domain components stay in
 their app; a component moves here when a second app needs it.
+
+## Print: native Chromium paged media, not Paged.js
+
+Exams, books, documents and slides become PDF through `@thichhoc/print`:
+HTML + CSS paged media printed by Playwright's Chromium, then finished with
+pdf-lib (metadata, no timestamps, bleed and crop marks). Markdown and TeX are
+rendered before printing by `@thichhoc/markdown`, which the browser UIs use
+too.
+
+**Decision: Chromium's own paged media, no Paged.js polyfill.** Chromium (159
+with Playwright 1.65) supports what the publications need: `@page` sizes and
+margins, the 16 margin boxes with `counter(page)` / `counter(pages)` (since
+Chrome 131), `:first` / `:left` / `:right`, named pages with their own size,
+`break-before/after/inside` including `avoid` (LayoutNG fragmentation),
+`orphans` / `widows`, repeated table headers, tagged PDF and an outline. It
+prints a page in a few hundred milliseconds with no script in the page, so the
+output is deterministic and the page needs no JavaScript at all.
+
+Paged.js would add footnotes (`float: footnote`), page numbers of other
+elements (`target-counter()` for cross-references and a TOC), and running
+heads taken from the content (`string-set`). It costs a client-side script
+that re-lays out the whole document (slow on a 300-page book, fragile with
+KaTeX), and its own pagination bugs — for features no current publication
+needs:
+- exams: one running footer, Trang x/y, keep a question whole — native;
+- documents and slides: native;
+- books: chapter titles in running heads work with one named page per
+  chapter; a TOC with page numbers can be done in two passes without
+  Paged.js (print once, read each heading's page from the PDF outline, fill
+  the numbers in, print again — fixed-width numbers keep the layout stable).
+
+Revisit if a book needs real footnotes at the foot of the page. The engine's
+API (`print(source, options)` → PDF) would not change.
 
 ## Distribution (open — see the Distribution issue)
 
