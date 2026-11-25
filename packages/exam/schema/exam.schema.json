@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thichhoc.com/schema/exam.schema.json",
+  "title": "thichhoc exam",
+  "description": "One exam paper: what every exam renderer (print/PDF, static HTML, React, Flutter) reads. Text fields are Markdown (GitHub tables, lists, emphasis) with $…$ / $$…$$ LaTeX for KaTeX. See docs/exam.md for how each part is drawn.",
+  "type": "object",
+  "required": ["version", "title", "subject", "parts"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1, "description": "Format version. Bump on a breaking change." },
+    "id": { "type": "string", "description": "Stable id, e.g. the exam-web exam_id." },
+    "issuer": {
+      "type": "string",
+      "default": "Đề luyện tập",
+      "description": "The line under the lockup in the header: 'Đề luyện tập', 'Đề thi thử', or the school that set it."
+    },
+    "title": { "type": "string", "description": "Exam title, e.g. 'Đề luyện tập giữa kỳ I'. Printed uppercase." },
+    "subject": { "type": "string", "description": "Môn, e.g. 'Toán'." },
+    "grade": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "examType": {
+      "enum": ["hsg", "tuyen_sinh_10", "thi_thu", "minh_hoa", "tot_nghiep_thpt", "giua_ki", "cuoi_ki", "kscl", "on_tap", "kiem_tra", "khac"],
+      "description": "Same keys as thichhoc-exam-web EXAM_TYPES."
+    },
+    "schoolYear": { "type": "string", "pattern": "^\\d{4}-\\d{4}$", "description": "e.g. '2026-2027'." },
+    "durationMinutes": { "type": "integer", "minimum": 1, "description": "Working time; printed as 'Thời gian làm bài: 90 phút'." },
+    "durationNote": { "type": "string", "description": "Printed after the duration, e.g. 'không kể thời gian phát đề'." },
+    "code": { "type": "string", "pattern": "^[0-9A-Za-z-]{1,8}$", "description": "Mã đề, e.g. '101'." },
+    "instructions": { "$ref": "#/$defs/markdown", "description": "The 'Lưu ý' box. Optional." },
+    "print": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidateLine": { "type": "boolean", "default": true, "description": "Họ và tên / Số báo danh on page 1." },
+        "answerSheet": { "type": "boolean", "default": false, "description": "Append a phiếu trả lời page." },
+        "duplex": { "type": "boolean", "default": false, "description": "Pad to an even page count." }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/part" }
+    }
+  },
+  "$defs": {
+    "markdown": { "type": "string", "description": "Markdown + $…$ / $$…$$ LaTeX. Raw HTML is not allowed and is escaped by every renderer." },
+    "part": {
+      "type": "object",
+      "required": ["label", "questions"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "description": "'PHẦN I', 'PHẦN II'… Printed uppercase." },
+        "heading": { "type": "string", "description": "e.g. 'Câu trắc nghiệm nhiều phương án lựa chọn'." },
+        "note": { "$ref": "#/$defs/markdown", "description": "Scoring note, e.g. 'Mỗi câu trả lời đúng được 0,25 điểm.'" },
+        "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "required": ["src", "alt"],
+      "additionalProperties": false,
+      "properties": {
+        "src": { "type": "string", "description": "https URL or a path relative to the exam file. SVG preferred; raster ≥ 300 dpi for print." },
+        "alt": { "type": "string", "minLength": 1, "description": "Required: what the figure shows, for screen readers." },
+        "caption": { "type": "string", "description": "e.g. 'Hình 1'." },
+        "placement": { "enum": ["below", "right"], "default": "below" },
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Share of the text width. 'right' figures max 0.6." }
+      }
+    },
+    "points": { "type": "number", "exclusiveMinimum": 0 },
+    "question": {
+      "type": "object",
+      "required": ["n", "type", "stem"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 1, "description": "Câu number, continuous across parts as on the real exam unless a part restarts at 1." },
+        "type": { "enum": ["mcq", "true_false", "short_answer", "essay"] },
+        "stem": { "$ref": "#/$defs/markdown" },
+        "figures": { "type": "array", "items": { "$ref": "#/$defs/figure" } },
+        "points": { "$ref": "#/$defs/points" },
+        "solution": { "$ref": "#/$defs/markdown", "description": "Lời giải. Shown in the solutions document and in review mode." }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "mcq" } } },
+          "then": {
+            "required": ["choices"],
+            "properties": {
+              "choices": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "required": ["key", "text"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "key": { "enum": ["A", "B", "C", "D", "E", "F"] },
+                    "text": { "$ref": "#/$defs/markdown" }
+                  }
+                }
+              },
+              "answer": { "enum": ["A", "B", "C", "D", "E", "F"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "true_false" } } },
+          "then": {
+            "required": ["statements"],
+            "properties": {
+              "statements": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "required": ["key", "text"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "key": { "enum": ["a", "b", "c", "d", "e", "f"] },
+                    "text": { "$ref": "#/$defs/markdown" }
+                  }
+                }
+              },
+              "answer": {
+                "type": "object",
+                "description": "Statement key → true (Đúng) / false (Sai).",
+                "propertyNames": { "enum": ["a", "b", "c", "d", "e", "f"] },
+                "additionalProperties": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "short_answer" } } },
+          "then": {
+            "properties": {
+              "answer": { "type": "string", "description": "The key, written as the student must write it, e.g. '-2,5'." },
+              "accept": { "type": "array", "items": { "type": "string" }, "description": "Other accepted answers." },
+              "answerFormat": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cells": { "type": "integer", "minimum": 1, "maximum": 10, "default": 4, "description": "Character cells on the sheet." },
+                  "charset": { "enum": ["number", "text"], "default": "number", "description": "number = digits, '-', ','." }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "essay" } } },
+          "then": {
+            "properties": {
+              "subparts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["key", "text"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "key": { "type": "string", "description": "'a', 'b'… printed 'a)'." },
+                    "text": { "$ref": "#/$defs/markdown" },
+                    "points": { "$ref": "#/$defs/points" }
+                  }
+                }
+              },
+              "answerLines": { "type": "integer", "minimum": 0, "description": "Ruled lines printed after the stem for writing on the paper." }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
