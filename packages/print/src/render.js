@@ -1,0 +1,187 @@
+/* ============================================================
+   render.js — HTML document → PDF with Playwright's Chromium.
+
+   The page is served from a private origin through request
+   interception: the document from memory, the engine's assets
+   (fonts, KaTeX) from the packages, the caller's files from
+   `baseDir`, and every other request aborted — a document can never
+   pull something off the network, so two runs print the same thing.
+
+   Before printing, the page is CHECKED:
+     · every requested file existed (a missing figure fails the print);
+     · every font face loaded;
+     · every glyph of the text came from a brand face or KaTeX — a
+       character those fonts lack would silently fall back to whatever
+       the machine has installed, and print differently elsewhere.
+   A failed check throws PrintError; nothing is written.
+   ============================================================ */
+import { readFile } from "node:fs/promises";
+import { extname, resolve, sep } from "node:path";
+import { createRequire } from "node:module";
+import { ASSET_PATH, FONTS_DIR, FONT_FAMILIES, KATEX_DIR, PrintError, buildDocument, pageGeometry } from "./document.js";
+import { finishPdf } from "./finish.js";
+
+const ORIGIN = "https://print.thichhoc.local";
+const VERSION = createRequire(import.meta.url)("../package.json").version;
+
+const TYPES = {
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".webp": "image/webp",
+  ".css": "text/css; charset=utf-8",
+  ".ttf": "font/ttf",
+  ".otf": "font/otf",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+};
+
+/* A file under `root`, or null when the path leaves it. */
+function inside(root, rel) {
+  const base = resolve(root);
+  const file = resolve(base, rel);
+  return file === base || file.startsWith(base + sep) ? file : null;
+}
+
+/* Runs inside the page. */
+function fontProblems() {
+  const problems = [];
+  for (const f of document.fonts) {
+    if (f.status === "error") problems.push(`font ${f.family} ${f.weight} failed to load`);
+  }
+  return problems;
+}
+
+/* Every platform font Chromium used for the text, via the DevTools protocol:
+   anything outside the brand faces and KaTeX is a fallback. */
+async function fallbackFonts(page) {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    await cdp.send("DOM.enable");
+    await cdp.send("CSS.enable");
+    const { root } = await cdp.send("DOM.getDocument", { depth: -1 });
+    const withText = [];
+    const walk = (n) => {
+      if (n.children?.some((c) => c.nodeType === 3 && c.nodeValue.trim())) withText.push(n);
+      for (const c of n.children ?? []) walk(c);
+    };
+    walk(root);
+    // Chromium reports the font's full name ("Be Vietnam Pro SemiBold"), so
+    // match on the family prefix.
+    const allowed = [...FONT_FAMILIES, "KaTeX_"];
+    const found = new Map();
+    for (const n of withText) {
+      if (["STYLE", "SCRIPT", "TITLE"].includes(n.nodeName)) continue;
+      const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId: n.nodeId });
+      for (const f of fonts) {
+        if (allowed.some((a) => f.familyName.startsWith(a))) continue;
+        const text = n.children.filter((c) => c.nodeType === 3).map((c) => c.nodeValue).join("").trim();
+        if (!found.has(f.familyName)) found.set(f.familyName, text.slice(0, 40));
+      }
+    }
+    return [...found].map(
+      ([family, text]) => `text fell back to the system font "${family}" (in "${text}") — a character there is missing from the brand fonts; use math, an SVG, or another character`,
+    );
+  } finally {
+    await cdp.detach();
+  }
+}
+
+/** Open a browser for a batch of prints. Call close() when done. */
+export async function openPrinter() {
+  let chromium;
+  try {
+    ({ chromium } = await import("playwright"));
+  } catch {
+    throw new PrintError("playwright is not installed — run `pnpm install` in the design repo");
+  }
+  let browser;
+  try {
+    browser = await chromium.launch({ args: ["--font-render-hinting=none", "--disable-lcd-text"] });
+  } catch (e) {
+    if (/Executable doesn't exist|install/i.test(String(e.message))) {
+      throw new PrintError("Chromium for Playwright is missing — run `pnpm --filter @thichhoc/print exec playwright install chromium`");
+    }
+    throw e;
+  }
+  const producer = `@thichhoc/print ${VERSION} (Chromium ${browser.version()})`;
+
+  async function print(source, options = {}) {
+    const { baseDir, printReady = false, tagged = true, outline = true } = options;
+    const { html, title, lang } = buildDocument(source, options);
+    const geometry = pageGeometry(options.format ?? "a4", options);
+    const missing = [];
+
+    const context = await browser.newContext({
+      locale: lang,
+      colorScheme: "light",
+      reducedMotion: "reduce",
+      // Documents are static: math and Markdown are rendered before printing.
+      javaScriptEnabled: false,
+    });
+    try {
+      const page = await context.newPage();
+      await page.route("**/*", async (route) => {
+        const url = new URL(route.request().url());
+        if (url.origin !== ORIGIN) {
+          missing.push(`${url.href} (only files beside the document are allowed, never the network)`);
+          return route.abort();
+        }
+        const path = decodeURIComponent(url.pathname);
+        if (path === "/") return route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: html });
+        let file = null;
+        if (path.startsWith(`${ASSET_PATH}fonts/`)) file = inside(FONTS_DIR, path.slice(`${ASSET_PATH}fonts/`.length));
+        else if (path.startsWith(`${ASSET_PATH}katex/`)) file = inside(KATEX_DIR, path.slice(`${ASSET_PATH}katex/`.length));
+        else if (baseDir) file = inside(baseDir, path.slice(1));
+        try {
+          if (!file) throw new Error("outside");
+          const body = await readFile(file);
+          return route.fulfill({ status: 200, contentType: TYPES[extname(file).toLowerCase()] ?? "application/octet-stream", body });
+        } catch {
+          missing.push(path.slice(1) + (baseDir ? "" : " (no baseDir given)"));
+          return route.fulfill({ status: 404, body: "" });
+        }
+      });
+      await page.goto(`${ORIGIN}/`, { waitUntil: "load" });
+      // Load EVERY declared face, not only those the body used: the margin
+      // boxes (running heads, Trang x/y) are laid out while printing, and a
+      // face first requested then is still loading — font-display: block
+      // would leave them blank.
+      await page.evaluate(() => Promise.allSettled([...document.fonts].map((f) => f.load())));
+      await page.evaluate(() => document.fonts.ready);
+
+      const problems = [...missing.map((m) => `not found: ${m}`), ...(await page.evaluate(fontProblems))];
+      if (options.checkFonts !== false) problems.push(...(await fallbackFonts(page)));
+      if (problems.length) throw new PrintError(problems.join("\n"), problems);
+
+      const raw = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged, outline });
+      const { pdf, pages } = await finishPdf(raw, {
+        title,
+        author: options.author,
+        subject: options.subject,
+        keywords: options.keywords,
+        lang,
+        date: options.date,
+        producer,
+        printReady: printReady ? geometry : null,
+      });
+      return { pdf, pages, title };
+    } finally {
+      await context.close();
+    }
+  }
+
+  return { print, close: () => browser.close() };
+}
+
+/** One-shot: open Chromium, print one document, close. */
+export async function renderPdf(source, options = {}) {
+  const printer = await openPrinter();
+  try {
+    return await printer.print(source, options);
+  } finally {
+    await printer.close();
+  }
+}

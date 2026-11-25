@@ -11,6 +11,7 @@
             dist/theme.css       Tailwind 4 bridge (@theme inline)
             dist/index.js/.d.ts  the resolved values for JS/TS
             dist/tokens.json     the same, as plain JSON (scripts, renderers)
+            dist/print.css       print custom properties (pages in mm, type in pt)
             ../../flutter/thichhoc_ui/lib/src/tokens.g.dart
 
    --check exists for CI: it catches an edit to tokens.json that was never
@@ -19,7 +20,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { contrast } from "./contrast.mjs";
+import { contrast, greyContrast } from "./contrast.mjs";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = join(PKG, "..", "..");
@@ -102,6 +103,35 @@ const FOCUS_MIN = 3;
       need(r >= min, `contrast ${s}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
     }
   }
+  // Print: explicit units, sizes on paper never below 9.5 pt, and every
+  // contrast pair of the light scheme (paper is light) must survive a
+  // black-and-white printer: re-checked after converting both colours to grey.
+  const UNITS = { page: ["mm"], print: ["mm", "pt"] };
+  for (const [k, v] of entries(t.page)) {
+    need(UNITS.page.includes(v.unit), `page.${k}: unit must be one of ${UNITS.page.join(", ")}`);
+    need(typeof v.width === "number" && typeof v.height === "number", `page.${k}: width/height must be numbers`);
+    need(Array.isArray(v.margin) && v.margin.length === 4, `page.${k}: margin must be [top, outside, bottom, inside]`);
+    need(v.why, `page.${k}: missing "why"`);
+  }
+  for (const [k, v] of entries(t.print)) {
+    need(typeof v.value === "number", `print.${k}: value must be a number`);
+    need(UNITS.print.includes(v.unit), `print.${k}: unit must be one of ${UNITS.print.join(", ")}`);
+    need(v.why, `print.${k}: missing "why"`);
+  }
+  for (const [k, v] of entries(t["print-text"])) {
+    need(t.font[v.font], `print-text.${k}: font "${v.font}" is not declared under "font"`);
+    need(t.text[v.from], `print-text.${k}: from "${v.from}" is not a step of "text"`);
+    for (const f of ["size", "lineHeight", "weight", "tracking"]) {
+      need(typeof v[f] === "number", `print-text.${k}.${f} must be a number`);
+    }
+    need(v.size >= 9.5, `print-text.${k}: ${v.size} pt is below the 9.5 pt minimum on paper`);
+    need(v.why, `print-text.${k}: missing "why"`);
+  }
+  for (const [fg, bg, min] of t.contrast.pairs) {
+    if (!t.color[fg] || !t.color[bg]) continue;
+    const r = greyContrast(t.color[fg].light, t.color[bg].light);
+    need(r >= min, `contrast in grey (print): ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
+  }
   if (errors.length) {
     console.error(`tokens.json is invalid:\n  - ${errors.join("\n  - ")}`);
     process.exit(1);
@@ -127,6 +157,9 @@ const resolved = {
   motion: strip(t.motion, ({ why, ...v }) => v.value ?? v.bezier),
   breakpoint: strip(t.breakpoint, (v) => v.value),
   format: strip(t.format, ({ why, ...v }) => v),
+  page: strip(t.page, ({ why, ...v }) => v),
+  print: strip(t.print, ({ why, ...v }) => v),
+  printText: strip(t["print-text"], ({ why, ...v }) => v),
 };
 
 const BANNER = (c, close = "", cont = c) =>
@@ -221,6 +254,45 @@ function css() {
 }
 
 /* ============================================================
+   Print. A separate stylesheet so screens never load it: page
+   sizes and margins in mm, print production values, and the print
+   type scale in pt (--pt-<name>, same suffixes as --t-<name>). It
+   reads --face-* from tokens.css, so import that first. @page rules
+   cannot read custom properties; @thichhoc/print writes them with
+   literal values from the JS tokens.
+   ============================================================ */
+function printCss() {
+  const u = (v, unit) => `${v}${unit}`;
+  const lines = [
+    BANNER("/*", " */", "  ").trimEnd(),
+    "/* Import AFTER @thichhoc/tokens/tokens.css. */",
+    "",
+    ":root {",
+    "  /* page — trimmed size and margins [top, outside, bottom, inside] */",
+    ...entries(t.page).flatMap(([k, v]) => [
+      `  --page-${k}-width: ${u(v.width, v.unit)};`,
+      `  --page-${k}-height: ${u(v.height, v.unit)};`,
+      `  --page-${k}-margin: ${v.margin.map((m) => u(m, v.unit)).join(" ")};`,
+    ]),
+    "",
+    "  /* print production */",
+    ...entries(t.print).map(([k, v]) => `  --print-${k}: ${u(v.value, v.unit)};`),
+    "",
+    "  /* print type scale: --pt-<name> size, -lh line height, -w weight, -ls letter spacing */",
+    ...entries(t["print-text"]).flatMap(([k, v]) => [
+      `  --pt-${k}: ${v.size}pt;`,
+      `  --pt-${k}-lh: ${v.lineHeight};`,
+      `  --pt-${k}-w: ${v.weight};`,
+      `  --pt-${k}-ls: ${v.tracking}em;`,
+      `  --pt-${k}-face: var(--face-${v.font});`,
+    ]),
+    "}",
+    "",
+  ];
+  return lines.join("\n");
+}
+
+/* ============================================================
    Tailwind 4. Raw tokens use names outside Tailwind's namespaces
    (--face-*, --t-*, --r-*, --elev-*) so a mapping such as
    `--font-display: var(--face-display)` can never refer to itself.
@@ -274,7 +346,9 @@ const dts = () =>
   "export type Scheme = keyof typeof tokens.color;\n" +
   "export type ColorName = keyof typeof tokens.color.light;\n" +
   "export type TextStyleName = keyof typeof tokens.text;\n" +
-  "export type FormatName = keyof typeof tokens.format;\n";
+  "export type FormatName = keyof typeof tokens.format;\n" +
+  "export type PageName = keyof typeof tokens.page;\n" +
+  "export type PrintTextStyleName = keyof typeof tokens.printText;\n";
 
 /* ============================================================
    Dart. Values only, plus ThColors with copyWith/lerp (copyWith
@@ -435,6 +509,7 @@ const outputs = [
   [join(PKG, "dist", "index.js"), js()],
   [join(PKG, "dist", "index.d.ts"), dts()],
   [join(PKG, "dist", "tokens.json"), json()],
+  [join(PKG, "dist", "print.css"), printCss()],
   [join(REPO, "flutter", "thichhoc_ui", "lib", "src", "tokens.g.dart"), dart()],
 ];
 

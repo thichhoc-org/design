@@ -11,6 +11,7 @@
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./tokens.css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
+    "./print.css": "./dist/print.css",
     "./tokens.json": "./dist/tokens.json",
     "./src/tokens.json": "./src/tokens.json"
   },
