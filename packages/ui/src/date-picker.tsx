@@ -29,6 +29,7 @@ import { controlClass, FieldFrame, fieldButton, type FieldShellProps, type Field
 import { CalendarIcon, ClearIcon } from "./icons.js";
 import { describedBy, PickerShell, useCoarsePointer } from "./picker-shell.js";
 import { formatString, type Strings } from "./strings.js";
+import { POPUP_COLLISION_PADDING } from "./popup.js";
 import { useStrings } from "./theme-provider.js";
 
 /** A custom quick pick: a day (DatePicker) or a range (DateRangePicker). */
@@ -613,7 +614,7 @@ function DateField({
         </div>
         {hidden}
         <Popover.Portal>
-          <Popover.Positioner anchor={frameRef} side="bottom" align="start" sideOffset={tokens.space.unit} className="z-50 outline-none">
+          <Popover.Positioner anchor={frameRef} side="bottom" align="start" sideOffset={tokens.space.unit} collisionPadding={POPUP_COLLISION_PADDING} className="z-50 outline-none">
             <Popover.Popup
               ref={popupRef}
               aria-label={label}
@@ -621,7 +622,7 @@ function DateField({
               className={cn(
                 "max-w-(--available-width) overflow-auto rounded-md border border-rule bg-paper-card font-body text-ink shadow-2 outline-none",
                 "origin-(--transform-origin) transition-[opacity,scale] duration-(--duration-fast) ease-enter",
-                "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+                "data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:ease-exit data-starting-style:scale-95 data-starting-style:opacity-0",
               )}
             >
               <CalendarPanel

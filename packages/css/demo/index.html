@@ -624,6 +624,42 @@
     </div>
   </section>
 
+  <section class="demo-section" id="form">
+    <h2>Biểu mẫu</h2>
+    <div class="th-stack th-stack--lg">
+      <form class="th-form th-form--horizontal" novalidate>
+        <div class="th-banner th-banner--danger" role="alert">
+          <svg class="th-banner__icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div class="th-banner__body">
+            <p class="th-banner__title">Còn 1 mục cần sửa</p>
+            <ul><li><a class="th-link" href="#form-email">Email chưa đúng dạng email</a></li></ul>
+          </div>
+        </div>
+        <div class="th-field">
+          <label class="th-label" for="form-name">Họ và tên<span class="th-required"></span></label>
+          <input class="th-input" id="form-name" required value="Nguyễn Lan Anh">
+        </div>
+        <div class="th-field">
+          <label class="th-label" for="form-email">Email<span class="th-required"></span></label>
+          <input class="th-input" id="form-email" type="email" required aria-invalid="true" aria-describedby="form-email-error" value="lan@">
+          <p class="th-error" id="form-email-error">Email chưa đúng dạng email</p>
+        </div>
+        <div class="th-field">
+          <label class="th-label" for="form-phone">Số điện thoại<span class="th-optional">(không bắt buộc)</span></label>
+          <input class="th-input" id="form-phone" type="tel">
+        </div>
+        <div class="th-form-actions"><button class="th-btn">Gửi</button><button class="th-btn th-btn--ghost" type="reset">Nhập lại</button></div>
+      </form>
+      <form class="th-form th-form--inline" role="search" novalidate>
+        <div class="th-field">
+          <label class="th-label" for="form-q">Tên lớp</label>
+          <input class="th-input" id="form-q">
+        </div>
+        <div class="th-form-actions"><button class="th-btn th-btn--secondary">Lọc</button></div>
+      </form>
+    </div>
+  </section>
+
   <section class="demo-section" id="data-entry-2">
     <h2>Lịch, mục lục, tải tệp</h2>
     <table class="th-calendar">

@@ -74,6 +74,25 @@ class _DateTimeDemoState extends State<DateTimeDemo> {
         ),
         ThTimeRangePicker(label: 'Ca học', value: _shift, step: 30, onChanged: (v) => setState(() => _shift = v)),
         ThCalendar(events: _events, month: DateTime(2025, 11), value: _day, onChanged: (d) => setState(() => _day = d)),
+        // In a form: ThFormField draws the label and the error and binds the value.
+        ThForm(
+          initialValues: const {'exam': null},
+          children: [
+            ThFormField<DateTime>(
+              name: 'exam',
+              label: 'Ngày thi',
+              required: true,
+              builder: (context, f) => ThDatePicker(
+                label: f.label,
+                hideLabel: f.hideLabel,
+                value: f.value,
+                error: f.error,
+                readOnly: f.readOnly,
+                onChanged: f.enabled ? f.onChanged : null,
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }

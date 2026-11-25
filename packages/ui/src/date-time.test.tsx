@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -6,6 +6,8 @@ import {
   Calendar,
   DatePicker,
   DateRangePicker,
+  Form,
+  FormField,
   formatDate,
   isoWeek,
   parseDate,
@@ -114,7 +116,7 @@ describe("DatePicker", () => {
     const heads = within(grid).getAllByRole("columnheader").map((h) => h.textContent);
     expect(heads).toEqual(["T2", "T3", "T4", "T5", "T6", "T7", "CN"]);
     const day = within(grid).getByRole("button", { name: "Thứ Năm, ngày 26 tháng 11 năm 2026" });
-    expect(day).toHaveFocus();
+    await waitFor(() => expect(day).toHaveFocus());
     expect(day.closest("[role=gridcell]")).toHaveAttribute("aria-selected", "true");
     expect(day).toHaveAttribute("aria-current", "date");
     await user.keyboard("{ArrowRight}{ArrowDown}");
@@ -130,7 +132,8 @@ describe("DatePicker", () => {
     const user = userEvent.setup();
     render(<DatePicker label="Ngày" defaultValue={d(2026, 1, 31)} />);
     await user.click(screen.getByRole("button", { name: "Mở lịch" }));
-    expect(await screen.findByRole("button", { name: /ngày 31 tháng 1 năm 2026/ })).toHaveFocus();
+    const start = await screen.findByRole("button", { name: /ngày 31 tháng 1 năm 2026/ });
+    await waitFor(() => expect(start).toHaveFocus());
     await user.keyboard("{PageDown}");
     expect(screen.getByRole("button", { name: /ngày 28 tháng 2 năm 2026/ })).toHaveFocus();
     await user.keyboard("{Shift>}{PageUp}{/Shift}");
@@ -377,5 +380,27 @@ describe("Calendar", () => {
       fireEvent.click(screen.getByRole("button", { name: "Hôm nay" }));
     });
     expect(screen.getByRole("grid", { name: "Tháng 11, 2026" })).toBeInTheDocument();
+  });
+});
+
+describe("pickers in a Form", () => {
+  it("FormField binds a DatePicker: required error on submit, then the picked Date is submitted", async () => {
+    const user = userEvent.setup();
+    const onFinish = vi.fn();
+    render(
+      <Form initialValues={{ day: null }} onFinish={onFinish}>
+        <FormField name="day" required>
+          <DatePicker label="Ngày thi" />
+        </FormField>
+        <button type="submit">Lưu</button>
+      </Form>,
+    );
+    await user.click(screen.getByRole("button", { name: "Lưu" }));
+    expect(onFinish).not.toHaveBeenCalled();
+    const input = screen.getByRole("textbox", { name: /Ngày thi/ });
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    await user.type(input, "01/12/2026{Enter}");
+    await user.click(screen.getByRole("button", { name: "Lưu" }));
+    expect(onFinish).toHaveBeenCalledWith({ day: d(2026, 12, 1) });
   });
 });

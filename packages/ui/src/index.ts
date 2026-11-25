@@ -281,6 +281,36 @@ export {
 export { QRCode, type QRCodeProps, type QRCodeStatus } from "./qr-code.js";
 export { Tooltip, type TooltipProps } from "./tooltip.js";
 export { Tour, type TourProps, type TourStep, type TourTarget } from "./tour.js";
+// Form (#33): layout, validation, dynamic rows. State decision: docs/architecture.md ("Forms").
+export {
+  Form,
+  FormActions,
+  FormErrorSummary,
+  FormField,
+  useForm,
+  useFormInstance,
+  useFormState,
+  useWatch,
+  type FormActionsProps,
+  type FormErrorSummaryProps,
+  type FormFieldProps,
+  type FormFieldRenderProps,
+  type FormLayout,
+  type FormProps,
+  type FormRequiredMark,
+} from "./form.js";
+export { FormList, type FormListProps, type FormListRow } from "./form-list.js";
+export {
+  checkRules,
+  isEmpty,
+  type FormError,
+  type FormInstance,
+  type FormSnapshot,
+  type FormValues,
+  type Rule,
+  type RuleResult,
+  type ValidateOn,
+} from "./form-store.js";
 // Data entry II (#36): tree, tree select, upload
 export { Tree, type TreeCheckState, type TreeItem, type TreeMove, type TreeProps, type TreeSelectionMode } from "./tree.js";
 export {

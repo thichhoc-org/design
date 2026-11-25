@@ -234,6 +234,23 @@ Data display II (#34) but built here on the same primitives.
 | **[Transfer](transfer.md)** | `titles`, `searchable`, `listHeight` | ticked, mixed | Two lists with select-all and search; stacked on phones. |
 | **[Upload](upload.md)** | `variant`: button · dropzone · picture-card; `accept`, `maxSize`, `maxCount`, `multiple`, `camera`; files `uploading` · `done` · `error` + `progress` | drag over, rejected | Upload logic stays in the app (`onSelect`, `onRetry`, `onRemove`); Flutter `onPick` / `onCamera`. Progress (#35) bars. `th-dropzone`. |
 
+## Form (#33)
+
+State: our own on both platforms (decision in
+[architecture.md](../architecture.md#forms)); the visual parts also run under
+react-hook-form and Flutter's `Form` / `FormField`. Inputs plug in through the
+shared field props above plus the value contract (`value` / `onValueChange`,
+Flutter `builder: (context, field)`), so Data entry II needs no change to
+Form. Select, RadioGroup and CheckboxGroup gained `hideLabel` for it.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[Form](form.md)** | `layout`: vertical · horizontal · inline; `requiredMark`: required · optional · hidden; `labelSpan`; `disabled`; `readOnly`; `validateOn`: blur · change · submit; `errorSummary`; `scrollToFirstError`; `initialValues`, `onFinish` (Flutter `onSubmit`) | submitting, summary shown | `useForm()` ↔ `ThFormController`. Submit: `type="submit"` ↔ `controller.submit()`. `th-form`. |
+| **[FormField](form.md#formfield)** | `name`, `label`, `hint`, `extra`, `tooltip`, `required`, `rules`, `dependencies`, `error`, `messages`: control · field | error, validating, disabled, read-only | Web injects props into one input (or a render function); Flutter `builder: (context, field)` or `child:` (layout only). |
+| **Validation** | `Rule` ↔ `ThRule`: `required` (`whitespace`), `type`: email · url · number · integer, `min`, `max`, `pattern`, `validate` (Flutter `validator`, sync or async), `message` | — | Vietnamese messages from the strings table (`form*`). Same rule table tested on both sides. |
+| **[FormList](form.md#formlist)** | `name`, `label`, `min`, `max`, `rules`, `newItem`, `addLabel`, `reorderable`, `rowLabel`; controlled `keys` + `onAdd` / `onRemove` / `onMove` | add, remove, move up / down | Flutter `rowBuilder`. Focus follows the row; changes announced. |
+| **Dependencies** | `dependencies` (re-check); `useWatch(name)` ↔ `ThFormWatch` (show / change) | — | A field that leaves the page stops counting. |
+
 ## Not in this repo
 
 Domain components (gradebook, roll call, attendance, checkout, lesson blocks)

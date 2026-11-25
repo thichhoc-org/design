@@ -30,7 +30,7 @@ export interface SelectOption<T extends string = string> {
 interface SelectCommonProps<T extends string> {
   /** Visible label above the field, also its accessible name. */
   label: string;
-  /** Keep the label as the accessible name only. */
+  /** Keep the label as the accessible name only (a FormField draws it). */
   hideLabel?: boolean;
   options: readonly SelectOption<T>[];
   /** Shown while nothing is chosen ("Chọn lớp"). */

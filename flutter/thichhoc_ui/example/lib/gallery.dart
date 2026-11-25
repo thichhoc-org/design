@@ -7,6 +7,7 @@ import 'data_entry_choice_demo.dart';
 import 'data_entry_text_demo.dart';
 import 'date_time_demo.dart';
 import 'feedback_demo.dart';
+import 'form_demo.dart';
 import 'foundations_demo.dart';
 import 'navigation_demo.dart';
 import 'overlays_media_demo.dart';
@@ -68,6 +69,8 @@ class GalleryPage extends StatelessWidget {
                 const _Section('Tag · Card · Accordion · List · Statistic · Timeline', DataDisplayDemo()),
                 // Overlays and media (#34)
                 const _Section('Tooltip · Popover · Tour · Carousel · Image · QRCode', OverlaysMediaDemo()),
+                // Form (#33)
+                const _Section('Form · FormField · FormList', FormDemo()),
                 // Data entry II (#36): tree, tree select, upload
                 const _Section('Tree · TreeSelect · Upload', TreeUploadDemo()),
                 // Data entry II (#36): select, cascader, transfer

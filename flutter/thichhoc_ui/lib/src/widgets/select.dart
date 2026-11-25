@@ -92,6 +92,10 @@ class ThSelect<T> extends StatefulWidget {
   });
 
   final String label;
+
+  /// Keep [label] for screen readers only (a [ThFormField] draws it).
+  final bool hideLabel;
+
   final List<ThSelectOption<T>> options;
 
   /// The picked value; null shows [placeholder].
@@ -105,8 +109,6 @@ class ThSelect<T> extends StatefulWidget {
   /// Replaces [hint], turns the border danger and is announced.
   final String? error;
 
-  /// Keep [label] as the accessible name only.
-  final bool hideLabel;
   final ThFieldSize size;
   final ThFieldVariant variant;
   final bool readOnly;

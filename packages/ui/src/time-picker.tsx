@@ -9,6 +9,7 @@ import { minutesToTime, parseTime, timeToMinutes, type TimeRange } from "./dates
 import { controlClass, FieldFrame, fieldButton, type FieldShellProps, type FieldSize, type FieldVariant } from "./field.js";
 import { CheckIcon, ClearIcon, ClockIcon } from "./icons.js";
 import { describedBy, PickerShell, useCoarsePointer } from "./picker-shell.js";
+import { POPUP_COLLISION_PADDING } from "./popup.js";
 import { useStrings } from "./theme-provider.js";
 
 interface TimeFieldCommon extends FieldShellProps {
@@ -244,14 +245,14 @@ function TimeInput({
         {name && <input type="hidden" name={name} value={value ?? ""} />}
       </div>
       <Popover.Portal>
-        <Popover.Positioner anchor={frameRef} side="bottom" align="start" sideOffset={tokens.space.unit} className="z-50 outline-none">
+        <Popover.Positioner anchor={frameRef} side="bottom" align="start" sideOffset={tokens.space.unit} collisionPadding={POPUP_COLLISION_PADDING} className="z-50 outline-none">
           <Popover.Popup
             initialFocus={false}
             finalFocus={false}
             className={cn(
               "max-h-[min(var(--available-height),calc(var(--hit)*6.5))] w-(--anchor-width) overflow-y-auto rounded-md border border-rule bg-paper-card p-1 font-body text-ink shadow-2 outline-none",
               "origin-(--transform-origin) transition-[opacity,scale] duration-(--duration-fast) ease-enter",
-              "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+              "data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:ease-exit data-starting-style:scale-95 data-starting-style:opacity-0",
             )}
           >
             <div ref={listRef} id={listId} role="listbox" aria-label={ariaLabel ?? s.chooseTime}>
