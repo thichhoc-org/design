@@ -25,7 +25,7 @@ item is semibold `accent` with a check.
 
 ## States
 
-As TextField: focus and open (border `accent`, pollen ring on keyboard focus), error, read-only,
+As TextField: focus and open (border `accent`; the shared focus ring on keyboard focus only — the trigger is a button, unlike a text field), error, read-only,
 disabled. Menu items: highlighted `paper-shade`, selected `accent` + check,
 disabled 45 %. The chevron turns over while open (`duration-fast`).
 
@@ -40,6 +40,6 @@ disabled 45 %. The chevron turns over while open (`duration-fast`).
 ## Tokens used
 
 `paper-card`, `paper-shade`, `ink`, `ink-faint`, `rule`, `rule-strong`,
-`accent`, `danger`, `pollen`; `control-md`, `hit`, `icon`; `text-label`, `text-body`,
+`accent`, `danger`, `focus`; `control-md`, `hit`, `icon`; `text-label`, `text-body`,
 `text-small`; `radius-md`, `radius-sm`; `elev-2`; `space-unit` (menu offset);
 `duration-fast`, `ease-standard`, `ease-enter`.

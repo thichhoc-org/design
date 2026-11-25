@@ -63,3 +63,9 @@
   transform: translateY(1px);
   box-shadow: var(--elev-1);
 }
+
+/* The ring replaces the elevation while focused: --elev-* is none in dark,
+   and a shadow list cannot hold none. */
+.th-card--interactive:focus-visible {
+  box-shadow: var(--focus-shadow);
+}

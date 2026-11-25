@@ -33,7 +33,7 @@ Hint — or the error in its place       text-small, ink-faint / danger
 | State | Frame | Text |
 |---|---|---|
 | default | `paper-card`, border `rule-strong` | `ink`, placeholder `ink-faint` |
-| focus | border `accent`; keyboard focus adds the shared `pollen` ring around the frame | |
+| focus | border `accent` and the shared focus ring (ink + pollen halo) around the frame — on any focus, tap or click included (see README, Focus ring) | |
 | filled | as default | |
 | error | border `danger` | error text `danger` |
 | read-only | `paper-shade`, border `rule-strong` | `ink` |
@@ -50,5 +50,5 @@ Hint — or the error in its place       text-small, ink-faint / danger
 ## Tokens used
 
 `paper-card`, `paper-shade`, `ink`, `ink-faint`, `rule`, `rule-strong`,
-`accent`, `danger`, `pollen`; `control-md`, `icon`; `text-label`, `text-body`,
+`accent`, `danger`, `focus`; `control-md`, `icon`; `text-label`, `text-body`,
 `text-small`; `radius-md`; `duration-fast`, `ease-standard`.

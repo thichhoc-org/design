@@ -37,7 +37,7 @@ Error                                  text-small, danger
 | selected | border `accent`, `accent` centre | `accent-soft`, border `accent` |
 | disabled | `paper-shade`, border `rule`; text 45 % | not-allowed cursor |
 | error | — | border `danger` |
-| focus | the shared `pollen` ring around the row / card | |
+| focus | the shared focus ring (ink + pollen halo) around the row / card, keyboard only | |
 
 ## Accessibility
 
@@ -51,6 +51,6 @@ Error                                  text-small, danger
 ## Tokens used
 
 `paper-card`, `paper-shade`, `rule`, `rule-strong`, `accent`, `accent-soft`,
-`ink`, `ink-soft`, `danger`, `pollen`; `icon`, `hit`; `text-label`,
+`ink`, `ink-soft`, `danger`, `focus`; `icon`, `hit`; `text-label`,
 `text-body`, `text-small`; `radius-lg`, `radius-pill`; `duration-fast`,
 `ease-standard`.

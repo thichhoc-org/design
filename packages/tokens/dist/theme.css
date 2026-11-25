@@ -31,6 +31,8 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-scrim: var(--scrim);
+  --color-focus-inner: var(--focus-inner);
+  --color-focus-halo: var(--focus-halo);
 
   --font-display: var(--face-display);
   --font-body: var(--face-body);

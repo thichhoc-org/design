@@ -55,9 +55,9 @@ class ThColors {
 
   /// Page background: petal white with a breath of teal. Never pure #fff for a whole page.
   final Color paper;
-  /// Tinted surface one step from the page: featured blocks, footers, table headers, input wells.
+  /// Tinted surface one step from the page: featured blocks, footers, table headers, input wells. Dark: the middle of an evenly spaced ramp paper → paper-shade → paper-card (L* 9.5 → 14.0 → 19.4, about 4.5 and 5.4 apart). With shade at 15.4 and card at 18.1 the two were under 3 L* apart and shade-toned cards and wells vanished on a card.
   final Color paperShade;
-  /// Raised surfaces: cards, sheets, dialogs, menus.
+  /// Raised surfaces: cards, sheets, dialogs, menus. Dark: the top of the surface ramp (L* 19.4), lifted so a card stands clear of paper-shade; no higher, or rule-strong on it drops under 3:1.
   final Color paperCard;
   /// Headings and strong text.
   final Color ink;
@@ -75,11 +75,11 @@ class ThColors {
   final Color onAccent;
   /// The logo's own teal for large areas only (hero panels, the daisy disc). Not a text colour.
   final Color leaf;
-  /// Daisy-centre yellow. Decoration and the keyboard focus ring only — never text.
+  /// Daisy-centre yellow. Decoration and the keyboard focus ring's outer halo only — never text, never a focus indicator on its own (under 2:1 on every light surface).
   final Color pollen;
-  /// Hairlines, dividers, card borders.
+  /// Hairlines, dividers, card borders. Dark has no shadows, so this border is a card's edge: lifted with paper-card to keep the same step above it (about 1.4:1).
   final Color rule;
-  /// Borders that must be seen: text-field outlines, checkbox boxes (WCAG 1.4.11 needs 3:1).
+  /// Borders that must be seen: text-field outlines, checkbox boxes (WCAG 1.4.11 needs 3:1). Dark: lifted with paper-card to keep a margin above 3:1 on it.
   final Color ruleStrong;
   /// Correct answer, completed, paid.
   final Color success;
@@ -121,8 +121,8 @@ class ThColors {
   );
   static const dark = ThColors(
     paper: Color(0xFF0F1D1C),
-    paperShade: Color(0xFF162A28),
-    paperCard: Color(0xFF1B302E),
+    paperShade: Color(0xFF142725),
+    paperCard: Color(0xFF1D3331),
     ink: Color(0xFFE8F1EF),
     inkSoft: Color(0xFFBCCDCA),
     inkFaint: Color(0xFF91A8A4),
@@ -132,8 +132,8 @@ class ThColors {
     onAccent: Color(0xFF0F1D1C),
     leaf: Color(0xFF4A8A84),
     pollen: Color(0xFFF2B705),
-    rule: Color(0xFF2B4643),
-    ruleStrong: Color(0xFF5F7F7B),
+    rule: Color(0xFF2E4A47),
+    ruleStrong: Color(0xFF658581),
     success: Color(0xFF7CCB80),
     successSoft: Color(0xFF1C3A20),
     warning: Color(0xFFF2C14E),
@@ -358,6 +358,18 @@ abstract final class ThShadow {
   static const e2 = <BoxShadow>[BoxShadow(color: Color(0x1414302E), offset: Offset(0.0, 4.0), blurRadius: 12.0), BoxShadow(color: Color(0x0F14302E), offset: Offset(0.0, 2.0), blurRadius: 4.0)];
   /// Dialogs and sheets.
   static const e3 = <BoxShadow>[BoxShadow(color: Color(0x2414302E), offset: Offset(0.0, 16.0), blurRadius: 40.0), BoxShadow(color: Color(0x1414302E), offset: Offset(0.0, 4.0), blurRadius: 12.0)];
+}
+
+/// The keyboard focus ring: the [inner] ring against the control (it carries the contrast), the [halo] outside it.
+abstract final class ThFocus {
+  /// The part of the indicator that carries the contrast: ink is 11:1 or more on every surface in both schemes, where pollen alone is under 2:1 on every light surface. It sits right against the control.
+  static Color inner(ThColors c) => c.ink;
+  static const innerWidth = 2.0;
+  /// The brand's focus colour, the daisy's centre, outside the inner ring: it makes the ring read as thichhoc's. Decorative — the inner ring alone already passes, so a halo lost to clipping or forced-colours mode costs nothing.
+  static Color halo(ThColors c) => c.pollen;
+  static const haloWidth = 3.0;
+  /// Gap between the control's edge and the inner ring. Zero: a gap would show whatever is behind the control — a third colour no contrast check covers — between the control and its ring.
+  static const offset = 0.0;
 }
 
 /// Durations and curves. Honour MediaQuery.disableAnimationsOf(context).

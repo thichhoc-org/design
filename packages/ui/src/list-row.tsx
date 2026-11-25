@@ -4,7 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import type { ComponentPropsWithRef, ReactElement, ReactNode } from "react";
 
-import { transitionColors } from "./classes.js";
+import { focusRingInset, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 import { ChevronRightIcon } from "./icons.js";
 
@@ -57,8 +57,8 @@ export function ListRow({
         className: cn(
           "flex min-h-14 w-full min-w-0 items-center gap-3 px-4 py-2 text-left text-ink no-underline",
           pressable && cn(
-            "cursor-pointer outline-none hover:bg-paper-shade active:bg-paper-shade",
-            "focus-visible:outline-3 focus-visible:outline-solid focus-visible:-outline-offset-3 focus-visible:outline-pollen",
+            "cursor-pointer hover:bg-paper-shade active:bg-paper-shade",
+            focusRingInset,
             transitionColors,
           ),
           disabled && "cursor-not-allowed opacity-45",

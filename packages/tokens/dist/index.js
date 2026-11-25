@@ -37,8 +37,8 @@ export const tokens = {
     },
     "dark": {
       "paper": "#0f1d1c",
-      "paper-shade": "#162a28",
-      "paper-card": "#1b302e",
+      "paper-shade": "#142725",
+      "paper-card": "#1d3331",
       "ink": "#e8f1ef",
       "ink-soft": "#bccdca",
       "ink-faint": "#91a8a4",
@@ -48,8 +48,8 @@ export const tokens = {
       "on-accent": "#0f1d1c",
       "leaf": "#4a8a84",
       "pollen": "#f2b705",
-      "rule": "#2b4643",
-      "rule-strong": "#5f7f7b",
+      "rule": "#2e4a47",
+      "rule-strong": "#658581",
       "success": "#7ccb80",
       "success-soft": "#1c3a20",
       "warning": "#f2c14e",
@@ -204,6 +204,17 @@ export const tokens = {
       "css": "0 16px 40px rgb(20 48 46 / 0.14), 0 4px 12px rgb(20 48 46 / 0.08)",
       "level": 6
     }
+  },
+  "focus": {
+    "inner": {
+      "color": "ink",
+      "width": 2
+    },
+    "halo": {
+      "color": "pollen",
+      "width": 3
+    },
+    "offset": 0
   },
   "motion": {
     "duration-fast": 120,
