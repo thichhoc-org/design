@@ -33,6 +33,7 @@ into code every app can install, so no app has to copy a hex value by hand.
 | `packages/social` | `@thichhoc/social` | Templates for feed posts, stories, reels/TikTok, covers and OG images, rendered to PNG | marketing |
 | `packages/markdown` | `@thichhoc/markdown` | Markdown + KaTeX → sanitised HTML with Vietnamese typesetting; pure, runs in the browser and Node | exam UIs, print |
 | `packages/print` | `@thichhoc/print` | Paged documents → PDF with Chromium: page sizes, running heads, Trang x/y, bleed and crop marks, deterministic output; CLI `thichhoc-print` ([docs/print.md](docs/print.md)) | exams, books, documents, slides |
+| `packages/exam` | `@thichhoc/exam` | The exam format (JSON Schema) and its print/static renderers: paper, answer sheet, key, solutions as PDF, the paper as static HTML; CLI `thichhoc-exam`; adapter from thichhoc-exam-web ([docs/exam.md](docs/exam.md)) | exam apps |
 | `flutter/thichhoc_ui` | `thichhoc_ui` (Dart) | Theme, bundled fonts and the same core widgets as `@thichhoc/ui` | Flutter apps |
 | `docs/` | — | Principles, component specs shared by React and Flutter | humans and agents |
 
