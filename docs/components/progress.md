@@ -20,11 +20,11 @@ dashboard     ◜ 45% ◝  (gap at the bottom)  a 270° arc
 | `max` | number | 100 | |
 | `type` | `line` · `circle` · `dashboard` | `line` | |
 | `size` | `sm` · `md` · `lg` | `md` | line height 1 · 2 · 3 units; circle diameter 10 · 20 · 30 units (40 · 80 · 120). |
-| `status` | `normal` · `success` · `warning` · `danger` | `normal` | Fill `accent` · `success` · `warning` · `danger`. `success` and `danger` show a check / cross instead of the value (circle: `icon-sm` · `icon-lg` · 10 units). |
+| `status` | `normal` · `success` · `warning` · `danger` | `normal` | Fill `accent` · `success` · `warning` · `danger`. `success` and `danger` show a circle-check / circle-x instead of the value (line: `icon-sm`; circle: `icon-sm` · `icon-lg` · 10 units). |
 | `steps` | number | — | Line only: that many segments, filled by `round(value / max × steps)`. |
 | `label` | string | locale "Tiến độ" | Accessible name. Say what is progressing ("Tải tệp lên"). |
 | `showValue` | boolean | `true` | The value text (end of a line, centre of a circle). Not shown when indeterminate. |
-| `valueText` | string | `"45%"` | Replaces the text, and is read as `aria-valuetext` ("3/5 bài"). |
+| `valueText` | string | `"45%"` | Replaces the text (and the status icon), and is read as `aria-valuetext` ("3/5 bài"). Line text is `small` (`label` at lg); circle text `caption` · `label` · `title`. |
 
 ## States
 

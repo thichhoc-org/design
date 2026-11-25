@@ -4,7 +4,7 @@ import { Progress as BaseProgress } from "@base-ui/react/progress";
 import type { ReactNode } from "react";
 
 import { cn } from "./cn.js";
-import { CheckIcon, CircleCheckIcon, CircleXIcon, CloseIcon } from "./icons.js";
+import { CircleCheckIcon, CircleXIcon } from "./icons.js";
 import { useStrings } from "./theme-provider.js";
 
 export type ProgressType = "line" | "circle" | "dashboard";
@@ -110,7 +110,10 @@ export function Progress({
       <>
         {track}
         {showValue && !indeterminate && (
-          <span aria-hidden className="flex min-w-[4ch] shrink-0 justify-end text-small text-ink-soft tabular-nums">
+          <span
+            aria-hidden
+            className={cn("flex min-w-[4ch] shrink-0 justify-end text-ink-soft tabular-nums", size === "lg" ? "text-label" : "text-small")}
+          >
             {mark && valueText === undefined ? (
               status === "success" ? (
                 <CircleCheckIcon className="size-icon-sm text-success" />
@@ -167,9 +170,9 @@ export function Progress({
         <span aria-hidden className={cn("absolute inset-0 grid place-items-center text-ink tabular-nums", s.text)}>
           {mark && valueText === undefined ? (
             status === "success" ? (
-              <CheckIcon className={cn(s.icon, "text-success")} />
+              <CircleCheckIcon className={cn(s.icon, "text-success")} />
             ) : (
-              <CloseIcon className={cn(s.icon, "text-danger")} />
+              <CircleXIcon className={cn(s.icon, "text-danger")} />
             )
           ) : (
             text
