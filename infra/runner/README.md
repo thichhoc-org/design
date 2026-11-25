@@ -60,7 +60,21 @@ Tool caches (Node, pnpm store, Flutter from git, pub) live on the volumes
 ## Notes
 
 - Mac asleep or off → jobs wait in the queue.
-- Flutter goldens are recorded on macOS; on Linux they are compared with a
-  tolerance (see `flutter/thichhoc_ui/test`).
+- Flutter goldens exist per platform (font rasterising differs): `goldens/`
+  from macOS, `goldens/linux/` from this runner image, both compared
+  near-exactly. After a visual change, regenerate both — on the Mac with
+  `flutter test --update-goldens`, and the Linux set inside the image, reusing
+  the Flutter the runner cached on its volume:
+
+  ```bash
+  cd ~/Projects/thichhoc-design
+  container run --rm --cpus 4 --memory 8G --dns 1.1.1.1 \
+    -v design-runner-work-1:/w -v "$PWD":/repo --entrypoint bash gh-runner:latest -c '
+      export PATH=/w/_tool/flutter-git/3.50.1/bin:$PATH PUB_CACHE=/w/_tool/pub-cache
+      git config --global --add safe.directory "*"
+      cd /repo/flutter/thichhoc_ui && flutter pub get && flutter test --update-goldens --tags golden
+      cd example && flutter pub get && flutter test --update-goldens'
+  (cd flutter/thichhoc_ui && flutter pub get && cd example && flutter pub get)  # restore the Mac's package config
+  ```
 - The runner executes code from every branch with sudo inside the container.
   Use it only while the repo is private and every contributor is trusted.
