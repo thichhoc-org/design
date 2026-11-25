@@ -1,0 +1,4 @@
+tags:
+  golden:
+    # Pixel comparisons against test/goldens (rendered on macOS). See
+    # test/flutter_test_config.dart for the cross-platform tolerance.
