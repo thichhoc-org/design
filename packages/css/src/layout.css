@@ -1,0 +1,64 @@
+/* Layout helpers — kept to five. Frames match the company site and the blog
+   chrome: 24px side gutters, 16px below the sm breakpoint, so a post's
+   column lines up with the site header's logo and the byline bar. */
+
+.th-page,
+.th-reader {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: calc(var(--space-unit) * 6);
+}
+
+.th-page {
+  max-width: var(--page-width);
+}
+
+.th-reader {
+  max-width: var(--reader-width);
+}
+
+@media (width < --bp-sm) {
+  .th-page,
+  .th-reader {
+    padding-inline: var(--space-gutter);
+  }
+}
+
+/* Gap scale shared by stack, cluster and grid: --xs 8 · --sm 12 · (md) 16 ·
+   --lg 24 · --xl 40. Or set --th-gap yourself. */
+.th-stack,
+.th-cluster,
+.th-grid {
+  --th-gap: calc(var(--space-unit) * 4);
+  gap: var(--th-gap);
+}
+
+.th-stack--xs, .th-cluster--xs, .th-grid--xs { --th-gap: calc(var(--space-unit) * 2); }
+.th-stack--sm, .th-cluster--sm, .th-grid--sm { --th-gap: calc(var(--space-unit) * 3); }
+.th-stack--lg, .th-cluster--lg, .th-grid--lg { --th-gap: calc(var(--space-unit) * 6); }
+.th-stack--xl, .th-cluster--xl, .th-grid--xl { --th-gap: calc(var(--space-unit) * 10); }
+
+/* Vertical flow. */
+.th-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* A row that wraps: buttons, badges, tags. --between pushes the ends apart. */
+.th-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.th-cluster--between {
+  justify-content: space-between;
+}
+
+/* Responsive columns with no media query: as many as fit at --th-grid-min
+   (default 15rem), one column on a phone. */
+.th-grid {
+  --th-grid-min: calc(var(--space-unit) * 60);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--th-grid-min)), 1fr));
+}

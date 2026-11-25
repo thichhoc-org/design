@@ -1,0 +1,121 @@
+/* Element defaults: the page reads as thichhoc with no class at all.
+   Selectors are wrapped in :where() so a single class always overrides them. */
+
+:where(html) {
+  background: var(--paper);
+}
+
+:where(body) {
+  background: var(--paper);
+  color: var(--ink-soft);
+  font: var(--t-body-w) var(--t-body) / var(--t-body-lh) var(--face-body);
+  letter-spacing: var(--t-body-ls);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings: display face, the token scale. h4–h6 use the title style so a
+   deep outline never looks like a second h3. */
+:where(h1, h2, h3, h4, h5, h6) {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+:where(h1) {
+  font: var(--t-h1-w) var(--t-h1) / var(--t-h1-lh) var(--t-h1-face);
+  letter-spacing: var(--t-h1-ls);
+}
+
+:where(h2) {
+  font: var(--t-h2-w) var(--t-h2) / var(--t-h2-lh) var(--t-h2-face);
+  letter-spacing: var(--t-h2-ls);
+}
+
+:where(h3) {
+  font: var(--t-h3-w) var(--t-h3) / var(--t-h3-lh) var(--t-h3-face);
+  letter-spacing: var(--t-h3-ls);
+}
+
+:where(h4, h5, h6) {
+  font: var(--t-title-w) var(--t-title) / var(--t-title-lh) var(--t-title-face);
+  letter-spacing: var(--t-title-ls);
+}
+
+/* Phones: the display sizes step down one notch so a Vietnamese headline
+   (long words, stacked marks) still fits two or three lines. */
+@media (width < --bp-sm) {
+  :where(h1) {
+    font-size: var(--t-h2);
+  }
+
+  :where(h2) {
+    font-size: var(--t-h3);
+  }
+}
+
+:where(p) {
+  text-wrap: pretty;
+}
+
+:where(strong, b) {
+  /* Be Vietnam Pro is loaded at 400–600: bold is 600, never a faux 700. */
+  font-weight: var(--t-label-w);
+  color: var(--ink);
+}
+
+:where(small) {
+  font-size: var(--t-small);
+}
+
+:where(a) {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+
+:where(a:hover) {
+  color: var(--accent-strong);
+  text-decoration-thickness: 2px;
+}
+
+:where(input, progress) {
+  accent-color: var(--accent);
+}
+
+:where(code, kbd, samp, pre) {
+  font-family: var(--face-mono);
+  font-size: 0.9em;
+}
+
+:where(hr) {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* The keyboard focus ring is the daisy's pollen, everywhere (brand guide).
+   It shows for keyboard focus only; a mouse click on a button draws nothing. */
+:focus-visible {
+  outline: 3px solid var(--pollen);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--pollen) 40%, transparent);
+  color: var(--ink);
+}
+
+/* The token durations already drop to 0 under reduced motion; this also
+   stops animations a page wrote with its own durations. Important inside a
+   layer outranks every normal declaration, layered or not. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

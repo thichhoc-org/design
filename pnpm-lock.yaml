@@ -166,4 +166,10 @@ importers:
 
   .: {}
 
+  packages/css:
+    dependencies:
+      '@thichhoc/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+
   packages/tokens: {}
