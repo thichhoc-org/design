@@ -1,0 +1,29 @@
+name: thichhoc_exam_example
+description: The thichhoc_exam reference exam in practice, exam and review modes, light and dark.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+  thichhoc_exam:
+    path: ../
+  thichhoc_ui:
+    path: ../../thichhoc_ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # The reference exam, read straight from packages/exam/examples so the
+  # demo never drifts from the contract.
+  assets:
+    - ../../../packages/exam/examples/toan-12-giua-ki-1.json
