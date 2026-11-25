@@ -69,6 +69,13 @@ Native controls (scrollbars, date pickers, `<select>` popups) follow through
 `color-scheme`. Elevation shadows are `none` in dark; cards and dialogs keep
 their border.
 
+## Density and motion
+
+`data-density="compact"` (on `<html>` or any element) shrinks control
+heights, list rows and the row inset for a dense view; hit targets stay
+44px. `data-motion="reduce"` sets every duration token to 0, as the
+`prefers-reduced-motion` query does — for an in-page setting.
+
 ## Cascade layers — your CSS always wins
 
 Everything except the token variables sits in `@layer th` (sub-layers
@@ -105,6 +112,10 @@ layer too.
 | `th-muted` | Small secondary text (dates, sources). |
 | `th-sr-only` | Visible to screen readers only. |
 | `th-table`, `th-table-wrap` | The prose table outside prose; a wrapper that scrolls a wide table inside its column. |
+| `th-kbd`, `th-code`, `th-mark` | A keycap, an inline code chip, a highlight (warning-soft behind ink) outside prose. |
+| `th-clamp` | Cut a block after `--th-clamp` lines (default 2) with an ellipsis. |
+| `th-divider` | A hairline: on an `<hr>` or empty element one line; with text inside, a line each side of it. `--dashed`; `--vertical` between items in a row. |
+| `th-watermark` | With `data-watermark="Bản xem thử"`: a large diagonal mark fixed to the viewport, so print repeats it on every page. Say the text once in the page for screen readers. |
 
 ### Components
 | Component | Classes |

@@ -172,8 +172,8 @@ class _ThSelectState<T> extends State<ThSelect<T>> {
           radius: ThRadius.md,
           child: AnimatedContainer(
             duration: th.duration(ThMotion.durationFast),
-            constraints: const BoxConstraints(minHeight: ThSize.controlMd),
-            padding: const EdgeInsets.symmetric(horizontal: Sp.x3, vertical: Sp.x2),
+            constraints: BoxConstraints(minHeight: th.sizes.controlMd),
+            padding: EdgeInsets.symmetric(horizontal: Sp.x3, vertical: thFieldPadY(th)),
             decoration: BoxDecoration(
               color: s.enabled ? c.paperCard : c.paperShade,
               borderRadius: BorderRadius.circular(ThRadius.md),

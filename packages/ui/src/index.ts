@@ -75,3 +75,53 @@ export {
   type StackAlign,
   type StackProps,
 } from "./stack.js";
+// Foundations (#28): theme and app providers, built-in strings, icon, typography, divider, affix, watermark, utilities.
+export { Affix, type AffixProps } from "./affix.js";
+export {
+  AppProvider,
+  useDialog,
+  type AlertOptions,
+  type AppProviderProps,
+  type ConfirmOptions,
+  type DialogApi,
+} from "./app-provider.js";
+export { Divider, type DividerLabelAlign, type DividerOrientation, type DividerProps } from "./divider.js";
+export { Icon, type IconComponent, type IconProps, type IconSize, type IconTone } from "./icon.js";
+export { strings, type Locale, type Strings } from "./strings.js";
+export {
+  ThemeProvider,
+  themeAttributes,
+  useStrings,
+  useTheme,
+  type Density,
+  type ReducedMotion,
+  type Scheme,
+  type Theme,
+  type ThemeProviderProps,
+  type ThemeSettings,
+} from "./theme-provider.js";
+export {
+  Heading,
+  Paragraph,
+  Text,
+  type CopyableOptions,
+  type HeadingLevel,
+  type HeadingProps,
+  type HeadingSize,
+  type ParagraphProps,
+  type TextProps,
+  type TextSize,
+  type TextTone,
+} from "./typography.js";
+export {
+  ClientOnly,
+  FocusTrap,
+  Portal,
+  useIsClient,
+  VisuallyHidden,
+  type ClientOnlyProps,
+  type FocusTrapProps,
+  type PortalProps,
+  type VisuallyHiddenProps,
+} from "./utilities.js";
+export { Watermark, type WatermarkProps } from "./watermark.js";

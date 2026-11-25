@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { cn } from "./cn.js";
 import { IconButton } from "./icon-button.js";
 import { CircleAlertIcon, CircleCheckIcon, CloseIcon, InfoIcon, TriangleAlertIcon } from "./icons.js";
+import { useStrings } from "./theme-provider.js";
 
 export type BannerTone = "info" | "success" | "warning" | "danger";
 
@@ -39,9 +40,11 @@ export function Banner({
   body,
   action,
   onDismiss,
-  dismissLabel = "Đóng",
+  dismissLabel,
   className,
 }: BannerProps) {
+  const strings = useStrings();
+  dismissLabel ??= strings.close;
   const t = tones[tone];
   const Glyph = t.glyph;
   return (

@@ -9,6 +9,7 @@ export {
   ChevronRight as ChevronRightIcon,
   CircleAlert as CircleAlertIcon,
   CircleCheck as CircleCheckIcon,
+  Copy as CopyIcon,
   ExternalLink as ExternalLinkIcon,
   Inbox as InboxIcon,
   Info as InfoIcon,

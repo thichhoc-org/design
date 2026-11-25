@@ -50,4 +50,7 @@ abstract final class ThIcons {
 
   /// Expand AppShell's side nav.
   static const IconData navExpand = LucideIcons.panelLeftOpen;
+
+  /// Copy button of copyable text.
+  static const IconData copy = LucideIcons.copy;
 }

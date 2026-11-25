@@ -8,6 +8,7 @@ library;
 
 export 'src/icons.dart';
 export 'src/licenses.dart';
+export 'src/strings.dart';
 export 'src/theme.dart';
 export 'src/tokens.g.dart';
 export 'src/widgets/avatar.dart';
@@ -40,3 +41,8 @@ export 'src/widgets/layout/page_header.dart';
 export 'src/widgets/layout/space_group.dart';
 export 'src/widgets/layout/splitter.dart';
 export 'src/widgets/layout/stack.dart';
+// Foundations (#28).
+export 'src/widgets/divider.dart';
+export 'src/widgets/icon.dart';
+export 'src/widgets/typography.dart';
+export 'src/widgets/watermark.dart';

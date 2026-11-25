@@ -2,6 +2,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thichhoc_ui/thichhoc_ui.dart';
 
+import 'foundations_demo.dart';
+
 /// One scrolling page with a section per widget.
 class GalleryPage extends StatelessWidget {
   const GalleryPage({required this.dark, required this.onDarkChanged, super.key});
@@ -40,6 +42,7 @@ class GalleryPage extends StatelessWidget {
                 // Layout (#25)
                 const _Section('Stack · Space · Grid · Masonry', _LayoutDemo()),
                 const _Section('Splitter · PageHeader · AppShell', _FrameDemo()),
+                const _Section('Icon · Typography · Divider · Watermark', FoundationsDemo()),
               ],
             ),
           ),

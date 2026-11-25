@@ -6,6 +6,7 @@ import type { ReactElement, ReactNode } from "react";
 import { cn } from "./cn.js";
 import { iconButtonClass } from "./icon-button.js";
 import { CloseIcon } from "./icons.js";
+import { useStrings } from "./theme-provider.js";
 
 /** `bottom`: a bottom sheet (phones). `end`: a side drawer on the inline-end edge (wide screens). */
 export type SheetSide = "bottom" | "end";
@@ -47,8 +48,10 @@ export function Sheet({
   children,
   side = "bottom",
   dismissible = true,
-  closeLabel = "Đóng",
+  closeLabel,
 }: SheetProps) {
+  const t = useStrings();
+  closeLabel ??= t.close;
   return (
     <BaseDialog.Root
       open={open}

@@ -32,7 +32,7 @@ class ThSheet extends StatelessWidget {
     this.side = ThSheetSide.bottom,
     this.actions = const [],
     this.onClose,
-    this.closeLabel = 'Đóng',
+    this.closeLabel,
     super.key,
   });
 
@@ -47,8 +47,8 @@ class ThSheet extends StatelessWidget {
   /// the sheet when it is dismissible.
   final VoidCallback? onClose;
 
-  /// Accessible name of the ×.
-  final String closeLabel;
+  /// Accessible name of the ×; null = the theme's `strings.close`.
+  final String? closeLabel;
 
   /// Tallest a bottom sheet grows, as a share of the screen height.
   static const double _maxHeightFactor = .9;
@@ -61,14 +61,14 @@ class ThSheet extends StatelessWidget {
     ThSheetSide side = ThSheetSide.bottom,
     List<Widget> Function(BuildContext context)? actions,
     bool dismissible = true,
-    String closeLabel = 'Đóng',
-    String barrierLabel = 'Đóng',
+    String? closeLabel,
+    String? barrierLabel,
   }) {
     final th = context.th;
     return showGeneralDialog<T>(
       context: context,
       barrierDismissible: dismissible,
-      barrierLabel: barrierLabel,
+      barrierLabel: barrierLabel ?? th.strings.close,
       barrierColor: th.colors.scrim.withValues(alpha: Th.scrimOpacity),
       transitionDuration: th.duration(ThMotion.durationSlow),
       pageBuilder: (context, _, _) => PopScope(
@@ -157,7 +157,12 @@ class ThSheet extends StatelessWidget {
                         ),
                       ),
                       if (onClose case final close?)
-                        ThIconButton(icon: ThIcons.close, label: closeLabel, tooltip: false, onPressed: close),
+                        ThIconButton(
+                          icon: ThIcons.close,
+                          label: closeLabel ?? context.th.strings.close,
+                          tooltip: false,
+                          onPressed: close,
+                        ),
                     ],
                   ),
                 ),

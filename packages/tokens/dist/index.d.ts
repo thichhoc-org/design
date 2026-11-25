@@ -170,7 +170,8 @@ export declare const tokens: {
     "unit": 4,
     "gutter": 16,
     "gutter-wide": 24,
-    "section": 96
+    "section": 96,
+    "inset": 16
   },
   "size": {
     "control-md": 44,
@@ -179,6 +180,8 @@ export declare const tokens: {
     "hit": 44,
     "icon": 20,
     "icon-sm": 16,
+    "icon-lg": 24,
+    "row": 56,
     "page-width": 1160,
     "reader-width": 740,
     "app-width": 480,
@@ -328,6 +331,19 @@ export declare const tokens: {
         40,
         40
       ]
+    }
+  },
+  "density": {
+    "compact": {
+      "size": {
+        "control-sm": 32,
+        "control-md": 36,
+        "control-lg": 44,
+        "row": 44
+      },
+      "space": {
+        "inset": 12
+      }
     }
   },
   "page": {

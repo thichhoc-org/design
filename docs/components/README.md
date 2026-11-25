@@ -21,7 +21,12 @@ platform has a strong convention, each side follows its own:
 | Value callbacks | `onValueChange`, `onCheckedChange` | `onChanged` |
 | Button label | `children` | `label` (String) |
 | Navigation | `href` / `render={<Link/>}` | the caller's `onPressed` |
-| Built-in Vietnamese strings (close, loading…) | overridable props | overridable parameters |
+| Built-in Vietnamese strings (close, loading…) | overridable props; defaults from `ThemeProvider locale` (`strings.ts`) | overridable parameters; defaults from the theme's `ThStrings` |
+| Theme settings | `ThemeProvider` / `AppProvider` (root on `<html>`, nested on a wrapper) | `ThTheme.light/dark(density:, locale:, …)`, `ThThemeScope` for a subtree |
+| Imperative dialogs and toasts | `useDialog()`, `toast()` / `useToast()` inside `AppProvider` | `ThDialog.confirm/alert(context)`, `ThToast.show(context)` — the Navigator and Overlay are the hosts |
+| Inline text | `Text` (a `<span>`) | `ThTextRun` (`ThText` is the generated type scale), `.span(context)` inside `ThParagraph.rich` |
+| Text tone "normal" | `tone="normal"` | `ThTextTone.normal` |
+| Divider orientation | `orientation="vertical"` | `axis: Axis.vertical` |
 
 Shared interaction values (also used by `@thichhoc/css`): disabled opacity
 0.45; spinner/skeleton timings are multiples of `duration-slow`; plain toast
@@ -87,6 +92,21 @@ header logo; nothing scrolls sideways at 320 px.
 | **[Splitter](splitter.md)** | `start`, `end`; `orientation`: horizontal · vertical; `size` / `defaultSize` (%), `min`, `max`, `step`, `label` | hover, dragging, focus | Arrow keys, Home, End. Web: ARIA `separator`; Flutter: adjustable. 44 hit area on touch. |
 | **[PageHeader](page-header.md)** | `title`, `description`, `breadcrumb` (slot), `back`, `actions` | — | The page's h1. No side padding of its own; back chevron sits on the content edge. |
 | **[AppShell](app-shell.md)** | `brand`, `actions`, `nav` (items: `label`, `icon`, `current`), `navCollapsed`, `width`: page · reader · app, `footer` | side nav expanded / collapsed | Header (`header-height`), side nav from `lg` (`nav-width`, collapses to icons), bottom bar below `lg` (`bottom-nav-height`). |
+
+## Foundations (#28)
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **ThemeProvider** | `scheme`: light · dark · auto; `density`: comfortable · compact; `locale`: vi · en; `reducedMotion`: system · reduce; `strings` overrides | — | Flutter: `ThTheme` + `ThThemeScope`. Density switches the `density` tokens; locale switches the built-in strings. Spec: [theme-provider.md](theme-provider.md). |
+| **AppProvider** | everything ThemeProvider takes | — | Hosts `toast()` and `useDialog()` (`confirm`, `alert`). Flutter: `ThDialog.confirm/alert`, `ThToast.show`. [app-provider.md](app-provider.md) |
+| **Icon** | `icon`, `svg` (brand), `size`: sm · md · lg; `tone`: inherit · soft · faint · accent · success · warning · danger; `label` | — | Lucide on both platforms. Decorative without `label`. [icon.md](icon.md) |
+| **Heading** | `level` 1–6; `size`: display · h1 · h2 · h3 · title | — | Level and look are independent. [typography.md](typography.md) |
+| **Text** | `size`, `tone`: normal · muted · accent · success · warning · danger; `strong`, `mark`, `code`, `kbd`, `ellipsis`, `copyable` | copied | Flutter `ThTextRun`. |
+| **Paragraph** | `size`, `tone`, `strong`, `maxLines`, `expandable`, `copyable` | clamped, expanded, copied | Toggle only when the text is cut. |
+| **Divider** | `orientation`: horizontal · vertical; `dashed`; label text, `labelAlign`: start · center · end | — | `role="separator"`. [divider.md](divider.md) |
+| **Affix** | `top` · `bottom` offset, `onAffixChange` | affixed | Web only; Flutter uses a pinned sliver. [affix.md](affix.md) |
+| **Watermark** | `text` (default "Bản xem thử"), `fixed` (web) | — | Ignores pointers; read once. [watermark.md](watermark.md) |
+| **VisuallyHidden · Portal · FocusTrap · ClientOnly** | see spec | — | Web utilities. [utilities.md](utilities.md) |
 
 ## Not in this repo
 

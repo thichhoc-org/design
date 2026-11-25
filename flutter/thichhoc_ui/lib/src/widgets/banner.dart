@@ -32,7 +32,7 @@ class ThBanner extends StatelessWidget {
     this.body,
     this.action,
     this.onDismiss,
-    this.dismissLabel = 'Đóng',
+    this.dismissLabel,
     super.key,
   }) : assert(title != null || body != null, 'A banner needs a title or a body.');
 
@@ -46,8 +46,8 @@ class ThBanner extends StatelessWidget {
   /// Shows a close button.
   final VoidCallback? onDismiss;
 
-  /// The close button's accessible name.
-  final String dismissLabel;
+  /// The close button's accessible name; null = the theme's `strings.close`.
+  final String? dismissLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +97,12 @@ class ThBanner extends StatelessWidget {
               ),
             ),
             if (onDismiss case final dismiss?)
-              ThIconButton(icon: ThIcons.close, label: dismissLabel, size: ThIconButtonSize.sm, onPressed: dismiss),
+              ThIconButton(
+                icon: ThIcons.close,
+                label: dismissLabel ?? context.th.strings.close,
+                size: ThIconButtonSize.sm,
+                onPressed: dismiss,
+              ),
           ],
         ),
       ),

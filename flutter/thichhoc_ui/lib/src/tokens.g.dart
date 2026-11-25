@@ -288,6 +288,8 @@ abstract final class ThSpace {
   static const gutterWide = 24.0;
   /// Vertical gap between major page sections on desktop.
   static const section = 96.0;
+  /// Inner horizontal padding of list rows and md buttons. Shrinks with density (see `density`).
+  static const inset = 16.0;
 }
 
 /// Fixed sizes in logical pixels.
@@ -304,6 +306,10 @@ abstract final class ThSize {
   static const icon = 20.0;
   /// Icons inline with small text.
   static const iconSm = 16.0;
+  /// Standalone icons (navigation bars, feature rows, empty states): Lucide's native grid, where 20 would look thin.
+  static const iconLg = 24.0;
+  /// Minimum height of a list row: a title and a subtitle line with room to breathe. Shrinks with density.
+  static const row = 56.0;
   /// Max width of the page frame: header, footer, wide pages.
   static const pageWidth = 1160.0;
   /// The measure for long text. Any wider and the eye loses the line on a wrap.
@@ -392,6 +398,42 @@ abstract final class ThMotion {
   static const easeEnter = Cubic(0.0, 0.0, 0.0, 1.0);
   /// Elements leaving.
   static const easeExit = Cubic(0.3, 0.0, 1.0, 1.0);
+}
+
+/// The sizes that change with density (tokens.json `density`). Read the
+/// current ones with `context.th.sizes`; the plain ThSize / ThSpace
+/// constants are the comfortable values.
+@immutable
+class ThDensityValues {
+  const ThDensityValues({required this.controlSm, required this.controlMd, required this.controlLg, required this.row, required this.inset});
+
+  /// Compact control height; the hit area is still padded to 44.
+  final double controlSm;
+  /// Default height of buttons, inputs, selects. Also the minimum hit target.
+  final double controlMd;
+  /// Prominent call to action on landing pages and onboarding.
+  final double controlLg;
+  /// Minimum height of a list row: a title and a subtitle line with room to breathe. Shrinks with density.
+  final double row;
+  /// Inner horizontal padding of list rows and md buttons. Shrinks with density (see `density`).
+  final double inset;
+
+  /// The default density: the ThSize / ThSpace tokens.
+  static const comfortable = ThDensityValues(
+    controlSm: ThSize.controlSm,
+    controlMd: ThSize.controlMd,
+    controlLg: ThSize.controlLg,
+    row: ThSize.row,
+    inset: ThSpace.inset,
+  );
+  /// Density `compact`.
+  static const compact = ThDensityValues(
+    controlSm: 32.0,
+    controlMd: 36.0,
+    controlLg: 44.0,
+    row: 44.0,
+    inset: 12.0,
+  );
 }
 
 /// A canvas for published artwork and the inset platform UI covers.

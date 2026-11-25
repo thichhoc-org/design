@@ -103,6 +103,19 @@ const FOCUS_MIN = 3;
       need(r >= min, `contrast ${s}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
     }
   }
+  // Density: each override names an existing size/space token, and no two
+  // overrides share a short name (Dart exposes them as one flat class).
+  for (const [mode, overrides] of entries(t.density)) {
+    const seen = new Set();
+    for (const [ref, v] of entries(overrides)) {
+      const [g, k, extra] = ref.split(".");
+      need(extra === undefined && (g === "size" || g === "space") && t[g]?.[k], `density.${mode}.${ref}: names no size.* or space.* token`);
+      need(typeof v.value === "number", `density.${mode}.${ref}: value must be a number (px)`);
+      need(v.why, `density.${mode}.${ref}: missing "why"`);
+      need(!seen.has(k), `density.${mode}: two overrides are called "${k}"`);
+      seen.add(k);
+    }
+  }
   // Print: explicit units, sizes on paper never below 9.5 pt, and every
   // contrast pair of the light scheme (paper is light) must survive a
   // black-and-white printer: re-checked after converting both colours to grey.
@@ -157,10 +170,27 @@ const resolved = {
   motion: strip(t.motion, ({ why, ...v }) => v.value ?? v.bezier),
   breakpoint: strip(t.breakpoint, (v) => v.value),
   format: strip(t.format, ({ why, ...v }) => v),
+  density: densityResolved(),
   page: strip(t.page, ({ why, ...v }) => v),
   print: strip(t.print, ({ why, ...v }) => v),
   printText: strip(t["print-text"], ({ why, ...v }) => v),
 };
+
+/** `{ compact: { size: { "control-md": 36 }, space: { inset: 12 } } }`. */
+function densityResolved() {
+  const out = {};
+  for (const [mode, overrides] of entries(t.density)) {
+    out[mode] = {};
+    for (const [ref, v] of entries(overrides)) {
+      const [g, k] = ref.split(".");
+      (out[mode][g] ??= {})[k] = v.value;
+    }
+  }
+  return out;
+}
+
+/** The CSS variable a size/space token is emitted as (see css()). */
+const cssVarOf = (g, k) => (g === "space" ? `--space-${k}` : `--${k}`);
 
 const BANNER = (c, close = "", cont = c) =>
   `${c} AUTO-GENERATED from packages/tokens/src/tokens.json by packages/tokens/scripts/build.mjs.\n` +
@@ -249,8 +279,31 @@ function css() {
     "  }",
     "}",
     "",
+    ...densityAndMotionScopes(),
   ];
   return lines.join("\n");
+}
+
+/* Density and forced reduced motion are attributes, not media queries, and
+   work on <html> or on any element (a dense table inside a comfortable page). */
+function densityAndMotionScopes() {
+  const lines = [];
+  for (const [mode, overrides] of entries(t.density)) {
+    lines.push(`/* density: ${mode} — ThemeProvider density="${mode}" */`, `[data-density="${mode}"] {`);
+    for (const [ref, v] of entries(overrides)) {
+      const [g, k] = ref.split(".");
+      lines.push(`  ${cssVarOf(g, k)}: ${rem(v.value)};`);
+    }
+    lines.push("}", "");
+  }
+  lines.push(
+    '/* motion: ThemeProvider reducedMotion="reduce" forces what the media query does */',
+    '[data-motion="reduce"] {',
+    ...entries(t.motion).filter(([, v]) => !v.bezier).map(([k]) => `  --${k}: 0ms;`),
+    "}",
+    "",
+  );
+  return lines;
 }
 
 /* ============================================================
@@ -482,6 +535,7 @@ function dart() {
           : `  static const ${camel(k)} = Duration(milliseconds: ${v.value});`,
       ]),
     ]),
+    ...densityDart(),
     "/// A canvas for published artwork and the inset platform UI covers.",
     "@immutable",
     "class ThFormatSpec {",
@@ -498,6 +552,42 @@ function dart() {
     ]),
   ];
   return L.join("\n").replace(/\n+$/, "\n");
+}
+
+/* The tokens that change with density, as one value class with a constant
+   per density. Comfortable reads the plain size/space tokens. */
+function densityDart() {
+  const dbl = (n) => (Number.isInteger(n) ? `${n}.0` : String(n));
+  const modes = entries(t.density);
+  const keys = [...new Map(modes.flatMap(([, o]) => entries(o).map(([ref]) => [ref.split(".")[1], ref.split(".")[0]]))).entries()];
+  if (!keys.length) return [];
+  const cls = { size: "ThSize", space: "ThSpace" };
+  const inst = (name, doc, value) => [
+    `  /// ${doc}`,
+    `  static const ${name} = ThDensityValues(`,
+    ...keys.map(([k, g]) => `    ${camel(k)}: ${value(k, g)},`),
+    "  );",
+  ];
+  return [
+    "/// The sizes that change with density (tokens.json `density`). Read the",
+    "/// current ones with `context.th.sizes`; the plain ThSize / ThSpace",
+    "/// constants are the comfortable values.",
+    "@immutable",
+    "class ThDensityValues {",
+    `  const ThDensityValues({${keys.map(([k]) => `required this.${camel(k)}`).join(", ")}});`,
+    "",
+    ...keys.flatMap(([k, g]) => [`  /// ${t[g][k].why}`, `  final double ${camel(k)};`]),
+    "",
+    ...inst("comfortable", "The default density: the ThSize / ThSpace tokens.", (k, g) => `${cls[g]}.${camel(k)}`),
+    ...modes.flatMap(([mode, o]) =>
+      inst(camel(mode), `Density \`${mode}\`.`, (k, g) => {
+        const v = o[`${g}.${k}`];
+        return v ? dbl(v.value) : `${cls[g]}.${camel(k)}`;
+      }),
+    ),
+    "}",
+    "",
+  ];
 }
 
 /* ============================================================

@@ -48,7 +48,7 @@ class ThButton extends StatelessWidget {
     this.trailing,
     this.expand = false,
     this.loading = false,
-    this.loadingLabel = 'Đang xử lý',
+    this.loadingLabel,
     this.focusNode,
     this.autofocus = false,
     super.key,
@@ -69,8 +69,9 @@ class ThButton extends StatelessWidget {
   final bool expand;
   final bool loading;
 
-  /// Read by screen readers after [label] while [loading].
-  final String loadingLabel;
+  /// Read by screen readers after [label] while [loading]; null = the
+  /// theme's `strings.busy`.
+  final String? loadingLabel;
   final FocusNode? focusNode;
   final bool autofocus;
 
@@ -79,16 +80,20 @@ class ThButton extends StatelessWidget {
     final th = context.th;
     final c = th.colors;
     final (height, padX, iconSize, textSize, radius) = switch (size) {
-      ThButtonSize.sm => (ThSize.controlSm, Sp.x3, ThSize.iconSm, ThText.label.size, ThRadius.md),
-      ThButtonSize.md => (ThSize.controlMd, Sp.x4, ThSize.icon, ThText.label.size, ThRadius.md),
-      ThButtonSize.lg => (ThSize.controlLg, Sp.x6, ThSize.icon, ThText.body.size, ThRadius.lg),
+      ThButtonSize.sm => (th.sizes.controlSm, Sp.x3, ThSize.iconSm, ThText.label.size, ThRadius.md),
+      ThButtonSize.md => (th.sizes.controlMd, th.sizes.inset, ThSize.icon, ThText.label.size, ThRadius.md),
+      ThButtonSize.lg => (th.sizes.controlLg, Sp.x6, ThSize.icon, ThText.body.size, ThRadius.lg),
     };
 
     return Pressable(
       onPressed: loading ? (onPressed == null ? null : () {}) : onPressed,
       focusNode: focusNode,
       autofocus: autofocus,
-      semantics: SemanticsProperties(button: true, label: label, value: loading ? loadingLabel : null),
+      semantics: SemanticsProperties(
+        button: true,
+        label: label,
+        value: loading ? (loadingLabel ?? th.strings.busy) : null,
+      ),
       builder: (context, s) {
         final active = s.pressed || s.hovered;
         final (Color bg, Color fg, Color? border) = switch (variant) {
