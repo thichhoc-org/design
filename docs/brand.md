@@ -15,7 +15,7 @@ favicons, avatars).
 |---|---|---|---|
 | Lockup, light | `lockupSvg()` | `assets/svg/lockup-light.svg`, `png/lockup-light.png` | The primary logo on paper or any light surface |
 | Lockup, dark | `lockupSvg({ theme: "dark" })` | `assets/svg/lockup-dark.svg`, `png/lockup-dark.png` | Dark or teal surfaces — the tile would vanish there, so the bare daisy stands on the host colour |
-| Lockup with domain | `lockupSvg({ domain: true })` | `assets/svg/lockup-domain-*.svg` | Where the reader should be able to type the address (print, video end cards) |
+| Lockup, short | `lockupSvg({ domain: false })` | `assets/svg/lockup-short-*.svg` | Only where "thichhoc.com" cannot fit. The brand's one name is thichhoc.com |
 | Rounded tile | `roundedSvg(size)` | `assets/svg/rounded.svg` | Site header, favicon, PWA "any" icons — wherever nothing masks the icon for us |
 | Square (full-bleed) | `squareSvg(size)` | `assets/svg/square.svg` | Where the OS rounds the icon itself: iOS, App Store, Play, PWA maskable |
 | Adaptive foreground | `foregroundSvg(size)` | `assets/svg/foreground.svg` | Android adaptive-icon foreground; stays inside the 66/108 safe circle |

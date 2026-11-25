@@ -78,11 +78,12 @@ test("title makes the drawing an accessible image; without it there are no a11y 
   assert.doesNotMatch(roundedSvg(32), /role=|aria-/);
 });
 
-test("lockup: width follows the aspect ratio; the domain wordmark is wider", () => {
+test("lockup: defaults to thichhoc.com; width follows the aspect ratio; the short wordmark is narrower", () => {
   const plain = lockupBox();
-  const domain = lockupBox({ domain: true });
+  const short = lockupBox({ domain: false });
+  assert.deepEqual(plain, lockupBox({ domain: true }));
   assert.equal(plain.height, 200);
-  assert.ok(domain.width > plain.width);
+  assert.ok(short.width < plain.width);
   const svg = lockupSvg({ height: 50 });
   const [, w, h] = svg.match(/width="([\d.]+)" height="([\d.]+)"/);
   assert.equal(Number(h), 50);

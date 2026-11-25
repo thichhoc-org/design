@@ -32,18 +32,18 @@ function baselineFor(o, scale) {
 }
 
 /** The lockup's native box, for callers that need its aspect ratio. */
-export function lockupBox({ domain = false } = {}) {
+export function lockupBox({ domain = true } = {}) {
   const o = word(domain);
   const s = TYPE / o.size;
   return { width: num(MARK + GAP + (o.ink.x1 - o.ink.x0) * s), height: MARK };
 }
 
-/** The primary logo: the daisy beside "thichhoc" (or "thichhoc.com" with
- *  `domain`). `theme: "light"` puts the rounded teal tile on a light surface
+/** The primary logo: the daisy beside "thichhoc.com", the brand's one name
+ *  (or the short "thichhoc" with `domain: false`, for tight spaces). `theme: "light"` puts the rounded teal tile on a light surface
  *  with ink type; `theme: "dark"` is for dark or teal surfaces — the tile would
  *  disappear there, so the bare daisy stands on the host colour, with petal
  *  type. `height` is in px; the width follows the aspect ratio. */
-export function lockupSvg({ theme = "light", domain = false, height = 64, idSuffix, title } = {}) {
+export function lockupSvg({ theme = "light", domain = true, height = 64, idSuffix, title } = {}) {
   assertSize("height", height);
   if (theme !== "light" && theme !== "dark") throw new TypeError(`[@thichhoc/brand] theme must be "light" or "dark"`);
   const o = word(domain);

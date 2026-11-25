@@ -1,5 +1,5 @@
 {
-  "inputs": "5f950634c21cc26c5c94cc413a7b5c4ed80ab046125407b284da7c9b21b275a7",
+  "inputs": "7f410250358d0ab8d0fb2e40102b8a4457b095b83ed63516f10997b6f7eb9e0c",
   "renderer": "@resvg/resvg-js 2.6.2",
   "outputs": {
     "web/favicon.ico": "3192abad908defbd69ccc50a228644742ff3455535d1490703443f7b06582606",
@@ -8,8 +8,8 @@
     "web/icon-512.png": "bb8ddeac3ad689be80a083341d04bd2097931e7ba2c3ab9fb35998a2711a6332",
     "web/icon-512-maskable.png": "6dfa5cdbdbd387f096ee4e628254d55c34f09bdb313ed15df761523a08038072",
     "web/og-card.png": "899e118792cababd76e7d92bd081eb3aa6321f86df1229eec921222ac0e61097",
-    "png/lockup-light.png": "48b1f5d3297ff52b6722ce7a5573b19044023a3388600147cfd102d45f17c232",
-    "png/lockup-dark.png": "a1a188001576aa437898298c09608fa921a044520361d27c6324d47549e448bd",
+    "png/lockup-light.png": "5b4d99ab168c0fa5e74b161b292f1662f0a7f0bc178a1349f5ea236ec33995a5",
+    "png/lockup-dark.png": "65f4b10195cf8a08b083e4cc109732ca7462b997d2b90a3db36276c1e291aee0",
     "png/rounded-1024.png": "6deaaa6c3fc63590da17ad461f952d4914a00c3364101a0c61782d365c316376",
     "ios/AppIcon.appiconset/Icon-App-20x20@1x.png": "053d5fc9b7eb381f328a5051e0ab603ee09501396f420b7fc683277a1f8882ec",
     "ios/AppIcon.appiconset/Icon-App-20x20@2x.png": "5d08d2b9b199e1843f3dcc16322a812f05aabab1f8c674c67a1f0ad8fe8c8085",

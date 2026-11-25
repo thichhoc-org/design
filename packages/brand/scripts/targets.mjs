@@ -107,8 +107,8 @@ export async function TARGETS() {
     "svg/motif.svg": b.motifSvg(512),
     "svg/lockup-light.svg": b.lockupSvg({ theme: "light", height: 200 }),
     "svg/lockup-dark.svg": b.lockupSvg({ theme: "dark", height: 200 }),
-    "svg/lockup-domain-light.svg": b.lockupSvg({ theme: "light", domain: true, height: 200 }),
-    "svg/lockup-domain-dark.svg": b.lockupSvg({ theme: "dark", domain: true, height: 200 }),
+    "svg/lockup-short-light.svg": b.lockupSvg({ theme: "light", domain: false, height: 200 }),
+    "svg/lockup-short-dark.svg": b.lockupSvg({ theme: "dark", domain: false, height: 200 }),
     "svg/og-card.svg": b.ogCardSvg(),
     // Browsers that take an SVG favicon get the rounded tile, crisp at any size.
     "web/icon.svg": b.roundedSvg(64),

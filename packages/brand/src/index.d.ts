@@ -36,7 +36,8 @@ export interface LockupOptions extends IdOptions {
   /** "light": teal tile + ink type, for light surfaces. "dark": bare daisy +
    *  petal type, for dark or teal surfaces. Default "light". */
   theme?: LockupTheme;
-  /** Wordmark "thichhoc.com" instead of "thichhoc". Default false. */
+  /** true: wordmark "thichhoc.com", the brand name. false: the short
+   *  "thichhoc", only where the full name cannot fit. Default true. */
   domain?: boolean;
   /** Rendered height in px; width follows the aspect ratio. Default 64. */
   height?: number;
