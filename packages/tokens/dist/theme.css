@@ -7,6 +7,9 @@
   --color-brand-petal: var(--brand-petal);
   --color-brand-gold: var(--brand-gold);
   --color-brand-shadow: var(--brand-shadow);
+  --color-brand-center-light: var(--brand-center-light);
+  --color-brand-center: var(--brand-center);
+  --color-brand-center-deep: var(--brand-center-deep);
   --color-paper: var(--paper);
   --color-paper-shade: var(--paper-shade);
   --color-paper-card: var(--paper-card);

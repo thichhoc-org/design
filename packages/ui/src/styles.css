@@ -1,0 +1,38 @@
+/*
+ * @thichhoc/ui — the Tailwind side of the components.
+ *
+ * Import AFTER tailwindcss and the token files:
+ *
+ *   @import "tailwindcss";
+ *   @import "@thichhoc/tokens/tokens.css";
+ *   @import "@thichhoc/tokens/theme.css";
+ *   @import "@thichhoc/ui/styles.css";
+ *
+ * The @source below makes Tailwind scan the compiled components next to this
+ * file, so their utility classes end up in the app's CSS. Tailwind skips
+ * node_modules on its own; this line is what brings the package back in.
+ */
+@source "./";
+
+@theme {
+  /* Durations derive from the motion tokens, so prefers-reduced-motion (which
+     sets them to 0ms) stops both loops: the spinner rests as a still arc and
+     the skeleton as a flat block. */
+  --animate-th-spin: th-spin calc(var(--duration-slow) * 2.5) linear infinite;
+  --animate-th-shimmer: th-shimmer calc(var(--duration-slow) * 5) var(--easing-standard) infinite;
+
+  @keyframes th-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes th-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+}

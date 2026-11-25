@@ -1,0 +1,149 @@
+/* Browser-free tests: they run in CI. The renders themselves are covered by
+   test/render.browser.mjs (`pnpm --filter @thichhoc/social test:render`). */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { tokens } from "@thichhoc/tokens";
+import { FORMATS, LAYOUTS, THEMES, SpecError, buildHtml, expandSpec, parseSpec, validateSpec } from "../src/index.js";
+
+const PKG = new URL("..", import.meta.url);
+const sample = (layout) =>
+  ({
+    tip: { title: "Tự kiểm tra", body: "Gấp sách lại." },
+    quote: { body: "Học thầy không tày học bạn.", attribution: "Tục ngữ" },
+    title: { title: "Ôn cách quãng" },
+    list: { title: "Ba bước", items: ["Một", "Hai", "Ba"] },
+    announcement: { title: "Bài viết mới", cta: "thichhoc.com/blog" },
+    mark: {},
+  })[layout];
+
+test("one template set per tokens.format entry, all eight of them", () => {
+  assert.deepEqual(FORMATS.sort(), Object.keys(tokens.format).sort());
+  assert.ok(["og", "post-square", "post-portrait", "story", "reel", "fb-cover", "avatar", "yt-thumb"].every((f) => FORMATS.includes(f)));
+});
+
+test("every format × layout × theme builds a document at the canvas's exact size", () => {
+  for (const format of FORMATS) {
+    const f = tokens.format[format];
+    for (const layout of LAYOUTS) {
+      for (const theme of THEMES) {
+        const html = buildHtml(validateSpec({ format, layout, theme, ...sample(layout) }));
+        assert.match(html, new RegExp(`--w:${f.width}px;--h:${f.height}px;`));
+        assert.match(html, new RegExp(`data-safe-box="${f.safe.join(" ")}"`));
+        assert.match(html, /<meta charset="utf-8">/);
+        assert.match(html, /<svg/, "the daisy is inlined");
+        assert.doesNotMatch(html, /undefined|NaN/);
+      }
+    }
+  }
+});
+
+test("dark themes get the dark lockup, paper gets the light one; ink flips the token scheme", () => {
+  const paper = buildHtml(validateSpec({ format: "post-square", layout: "tip", theme: "paper", title: "a" }));
+  const ink = buildHtml(validateSpec({ format: "post-square", layout: "tip", theme: "ink", title: "a" }));
+  assert.match(paper, /data-theme="light"/);
+  assert.match(ink, /data-theme="dark"/);
+  assert.match(paper, /clip-path=/, "light lockup has the teal tile");
+});
+
+test("fonts are local @font-face only: every brand file, no local(), no network", () => {
+  const html = buildHtml(validateSpec({ format: "og", layout: "title", title: "a" }), { fontBase: "/fonts/" });
+  const fonts = JSON.parse(readFileSync(new URL(import.meta.resolve("@thichhoc/brand/fonts.json")), "utf8"));
+  for (const f of Object.values(fonts.files)) assert.ok(html.includes(`url("/fonts/${f.file}")`), f.file);
+  assert.doesNotMatch(html, /local\(/);
+  const urls = [...html.matchAll(/https?:\/\/[^\s"')]+/g)].map((m) => m[0]);
+  assert.deepEqual([...new Set(urls)], ["http://www.w3.org/2000/svg"]);
+});
+
+test("text is escaped; *emphasis* becomes <em>", () => {
+  const html = buildHtml(validateSpec({ format: "og", layout: "tip", title: "<b>x</b> *nhớ lâu*" }));
+  assert.match(html, /&lt;b&gt;x&lt;\/b&gt; <em>nhớ lâu<\/em>/);
+});
+
+test("styles.css uses token variables only: no hex colours, no px sizes", () => {
+  const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}\b/);
+  assert.doesNotMatch(css, /\b\d+(\.\d+)?px\b/);
+  assert.doesNotMatch(css, /\b\d+(\.\d+)?m?s\b/);
+});
+
+/* Contrast per theme, read from styles.css: every text colour a theme uses
+   against its background. Every word on a canvas is WCAG large text — the
+   renderer refuses anything smaller — so the floor is 3:1 (AA, large). */
+const lum = (hex) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const [r, g, b] = c.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+test("every theme's text passes contrast on its background", () => {
+  const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  for (const theme of THEMES) {
+    const block = css.match(new RegExp(`\\.theme-${theme} \\{([^}]+)\\}`))[1];
+    const vars = Object.fromEntries([...block.matchAll(/--([\w-]+):\s*var\(--([\w-]+)\)/g)].map((m) => [m[1], m[2]]));
+    const scheme = theme === "ink" ? "dark" : "light";
+    const value = (name) =>
+      name.startsWith("brand-") ? tokens.brand[name.slice(6)] : tokens.color[scheme][name];
+    const bg = value(vars.bg);
+    const pairs = [
+      ["fg", 3],
+      ["fg-soft", 3],
+      ["fg-faint", 3],
+      ["eyebrow", 3],
+      ["em", 3],
+      ["num", 3],
+    ];
+    for (const [k, min] of pairs) {
+      const r = contrast(value(vars[k]), bg);
+      assert.ok(r >= min, `${theme}: --${k} (${vars[k]}) on --bg (${vars.bg}) is ${r.toFixed(2)}:1, needs ${min}`);
+    }
+    const cta = contrast(value(vars["cta-fg"]), value(vars["cta-bg"]));
+    assert.ok(cta >= 4.5, `${theme}: CTA text is ${cta.toFixed(2)}:1`);
+  }
+});
+
+test("spec validation names the problem", () => {
+  const bad = [
+    [{ format: "tiktok", layout: "tip", title: "a" }, /format/],
+    [{ format: "og", layout: "poster", title: "a" }, /layout/],
+    [{ format: "og", layout: "tip" }, /needs "title"/],
+    [{ format: "og", layout: "list", title: "a", items: [] }, /items/],
+    [{ format: "og", layout: "tip", title: "a", colour: "red" }, /unknown field "colour"/],
+    [{ format: "og", layout: "tip", title: "a", theme: "neon" }, /theme/],
+    [{ format: "og", layout: "tip", title: 5 }, /"title" must be a string/],
+  ];
+  for (const [spec, re] of bad) assert.throws(() => validateSpec(spec), (e) => e instanceof SpecError && re.test(e.message));
+});
+
+test("slides expand into a numbered carousel that inherits the top-level fields", () => {
+  const slides = expandSpec({
+    format: "post-portrait",
+    layout: "list",
+    eyebrow: "Từ vựng",
+    title: "3 cách",
+    slides: [{ layout: "title" }, { items: ["Một"] }, { items: ["Hai"], start: 2 }],
+  });
+  assert.equal(slides.length, 3);
+  assert.deepEqual(slides.map((s) => s.slide), [1, 2, 3].map((index) => ({ index, total: 3 })));
+  assert.equal(slides[0].layout, "title");
+  assert.equal(slides[2].eyebrow, "Từ vựng");
+  assert.match(buildHtml(slides[2]), /counter-reset: item 1/);
+  assert.match(buildHtml(slides[1]), /Vuốt để xem tiếp/);
+  assert.match(buildHtml(slides[2]), /03 \/ 03/);
+});
+
+test("Markdown specs: front matter is the fields, the body is the text or the list", async () => {
+  const quote = await parseSpec("---\nformat: og\nlayout: quote\n---\nHọc thầy\nkhông tày học bạn.\n", "q.md");
+  assert.equal(quote.body, "Học thầy không tày học bạn.");
+  const list = await parseSpec("---\nformat: og\nlayout: list\ntitle: Ba bước\n---\n1. Một\n2. Hai\n", "l.md");
+  assert.deepEqual(list.items, ["Một", "Hai"]);
+  await assert.rejects(parseSpec("no front matter", "x.md"), SpecError);
+});
+
+test("committed examples match their specs and the templates (examples --check)", () => {
+  execFileSync(process.execPath, ["scripts/examples.mjs", "--check"], { cwd: PKG, stdio: "pipe" });
+});

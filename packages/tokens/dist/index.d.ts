@@ -6,7 +6,10 @@ export declare const tokens: {
     "teal": "#4a7d7b",
     "petal": "#fbfbf8",
     "gold": "#eaa41f",
-    "shadow": "#2f5b59"
+    "shadow": "#2f5b59",
+    "center-light": "#ffe14d",
+    "center": "#f8cf28",
+    "center-deep": "#f2bf1c"
   },
   "color": {
     "light": {

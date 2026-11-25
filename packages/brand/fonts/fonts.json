@@ -1,0 +1,63 @@
+{
+  "$comment": "The brand faces, committed so a render never depends on what a machine has installed or on a network fetch. All three are SIL Open Font License 1.1 (OFL-*.txt beside them). Downloaded unmodified from github.com/google/fonts at `source.commit`. Families match @thichhoc/tokens `font.*`. Used by @thichhoc/brand (wordmark outlines) and @thichhoc/social (@font-face in the templates).",
+  "source": {
+    "repo": "https://github.com/google/fonts",
+    "commit": "83c62e30d87daa70216dab6b984d00d20d96d585"
+  },
+  "files": {
+    "display": {
+      "family": "Bricolage Grotesque",
+      "file": "BricolageGrotesque.ttf",
+      "from": "ofl/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
+      "weight": [200, 800],
+      "variable": true,
+      "license": "OFL-BricolageGrotesque.txt",
+      "sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682"
+    },
+    "body-regular": {
+      "family": "Be Vietnam Pro",
+      "file": "BeVietnamPro-Regular.ttf",
+      "from": "ofl/bevietnampro/BeVietnamPro-Regular.ttf",
+      "weight": [400, 400],
+      "variable": false,
+      "license": "OFL-BeVietnamPro.txt",
+      "sha256": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3"
+    },
+    "body-medium": {
+      "family": "Be Vietnam Pro",
+      "file": "BeVietnamPro-Medium.ttf",
+      "from": "ofl/bevietnampro/BeVietnamPro-Medium.ttf",
+      "weight": [500, 500],
+      "variable": false,
+      "license": "OFL-BeVietnamPro.txt",
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268"
+    },
+    "body-semibold": {
+      "family": "Be Vietnam Pro",
+      "file": "BeVietnamPro-SemiBold.ttf",
+      "from": "ofl/bevietnampro/BeVietnamPro-SemiBold.ttf",
+      "weight": [600, 600],
+      "variable": false,
+      "license": "OFL-BeVietnamPro.txt",
+      "sha256": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71"
+    },
+    "body-bold": {
+      "family": "Be Vietnam Pro",
+      "file": "BeVietnamPro-Bold.ttf",
+      "from": "ofl/bevietnampro/BeVietnamPro-Bold.ttf",
+      "weight": [700, 700],
+      "variable": false,
+      "license": "OFL-BeVietnamPro.txt",
+      "sha256": "7f738fe5c43c8872807b20e2d30d42163618de8a4daf7f48a939adac32c16847"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "file": "JetBrainsMono.ttf",
+      "from": "ofl/jetbrainsmono/JetBrainsMono[wght].ttf",
+      "weight": [100, 800],
+      "variable": true,
+      "license": "OFL-JetBrainsMono.txt",
+      "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+    }
+  }
+}

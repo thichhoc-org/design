@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "@thichhoc/tokens/tokens.css";
+@import "@thichhoc/tokens/theme.css";
+@import "../src/styles.css";
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face-body);
+}

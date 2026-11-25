@@ -1,0 +1,14 @@
+{
+  "$comment": "A four-slide Instagram/Facebook carousel: a cover, then one point per slide.",
+  "format": "post-portrait",
+  "layout": "list",
+  "theme": "paper",
+  "eyebrow": "Học từ vựng",
+  "title": "3 cách nhớ từ mới",
+  "slides": [
+    { "layout": "title", "theme": "teal", "title": "3 cách nhớ từ mới *lâu hơn*", "body": "Không cần học nhiều giờ hơn — chỉ cần học khác đi." },
+    { "start": 1, "items": ["*Tự kiểm tra:* che nghĩa, nhìn từ, tự nói ra trước khi xem đáp án."] },
+    { "start": 2, "items": ["*Ôn cách quãng:* ôn lại sau 1 ngày, 3 ngày, rồi 1 tuần."] },
+    { "start": 3, "items": ["*Đặt câu của riêng bạn:* dùng từ mới để kể về chính mình."] }
+  ]
+}
