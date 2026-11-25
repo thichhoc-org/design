@@ -37,6 +37,7 @@ into code every app can install, so no app has to copy a hex value by hand.
 | `packages/exam-react` | `@thichhoc/exam-react` | The exam on screen: practice, exam and review modes over the exam format, on `@thichhoc/ui`; framework-free scoring and state in `/logic` ([docs/exam.md](docs/exam.md)) | Next.js exam apps |
 | `packages/documents` | `@thichhoc/documents` | Worksheets, handouts, formula sheets, letters (brand and Nghị định 30), quotations, reports, certificates: Markdown + front matter → PDF; Word templates from tokens; CLI `thichhoc-documents` ([docs/publications/documents.md](docs/publications/documents.md)) | teachers, company staff |
 | `packages/slides` | `@thichhoc/slides` | Markdown decks → HTML deck (presenter view), PDF, slide PNGs; PowerPoint / Google Slides template from the tokens ([docs/publications/slides.md](docs/publications/slides.md)) | lessons, webinars, pitches |
+| `packages/book` | `@thichhoc/book` | Books: Markdown chapters + `book.yaml` → print-ready interior (contents, running heads, notes, answers, index with page numbers) and cover spread (spine from the page count, ISBN barcode, bleed and crop marks); web reader edition; CLI `thichhoc-book` ([docs/publications/book.md](docs/publications/book.md)) | reference books, workbooks |
 | `flutter/thichhoc_ui` | `thichhoc_ui` (Dart) | Theme, bundled fonts and the same core widgets as `@thichhoc/ui` | Flutter apps |
 | `docs/` | — | Principles, component specs shared by React and Flutter | humans and agents |
 

@@ -1,0 +1,64 @@
+# A sample book for @thichhoc/book: two chapters of a short maths reference,
+# every interior element used at least once. The publisher, ISBN and legal
+# lines are SAMPLES (the ISBN has a valid check digit but is not assigned).
+title: Hàm số và đồ thị
+subtitle: Sổ tay Toán 10 — bậc nhất và bậc hai
+series: Sổ tay thichhoc
+authors:
+  - Nhóm tác giả thichhoc.com
+lang: vi
+format: book            # 17 × 24 cm; also a5, a4 (workbook), b5
+keywords: [toán 10, hàm số, đồ thị, sổ tay]
+
+isbn: 978-604-0-00000-2
+publisher:
+  name: Nhà xuất bản Mẫu
+  address: Số 1 phố Mẫu, Hà Nội
+partner: Đối tác liên kết xuất bản — thichhoc.com
+edition: In lần thứ nhất, 2027
+copyright: © 2027 thichhoc.com. Bản quyền nội dung thuộc thichhoc.com.
+rights: Không được sao chép, in lại hay phát tán bất kỳ phần nào của cuốn sách khi chưa có văn bản đồng ý của thichhoc.com.
+cataloguing:
+  - Biên mục trên xuất bản phẩm của Thư viện Quốc gia Việt Nam (mẫu)
+  - Hàm số và đồ thị — Sổ tay Toán 10 / Nhóm tác giả thichhoc.com. — H. Nhà xuất bản Mẫu, 2027. — 24 tr. ; 24 cm.
+  - ISBN 978-604-0-00000-2
+legal:
+  - "Số xác nhận đăng ký xuất bản: 0000-2027/CXBIPH/00-00/MẪU"
+  - "Số quyết định xuất bản: 00/QĐ-MẪU ngày 01 tháng 01 năm 2027"
+  - In xong và nộp lưu chiểu quý I năm 2027.
+
+preface: loi-noi-dau.md
+prefaceSignature: Nhóm tác giả
+parts:
+  - title: Hàm số một biến
+    chapters:
+      - chuong-1-ham-so-bac-nhat.md
+      - chuong-2-ham-so-bac-hai.md
+answers: true
+index: true
+
+colophon:
+  credits:
+    - [Chịu trách nhiệm xuất bản, Giám đốc – Tổng biên tập NGUYỄN VĂN MẪU]
+    - [Biên tập nội dung, TRẦN THỊ MẪU]
+    - [Trình bày và bìa, thichhoc.com]
+    - [Sửa bản in, LÊ VĂN MẪU]
+  lines:
+    - "In 1 000 cuốn, khổ 17 × 24 cm, tại Công ty In Mẫu, số 2 phố Mẫu, Hà Nội."
+    - Chữ Be Vietnam Pro và Bricolage Grotesque; công thức KaTeX. Dàn trang bằng hệ thiết kế thichhoc.
+
+cover:
+  price: "Giá: 68 000 đ"
+  paper:
+    caliper: 0.1          # mm per leaf: 80 g/m² offset
+  blurb: |
+    Hàm số là ngôn ngữ chung của toán học phổ thông. Cuốn sổ tay này gom
+    lại những gì học sinh lớp 10 cần nhớ về hàm số bậc nhất và bậc hai —
+    định nghĩa, định lý, cách vẽ đồ thị — cùng ví dụ có lời giải và bài
+    tập có đáp án.
+
+    ## Trong sách
+
+    - Hai chương, mỗi chương có mục tiêu, kiến thức, ví dụ, bài tập và tóm tắt.
+    - Hình vẽ, bảng giá trị và bảng biến thiên được đánh số.
+    - Đáp án và chỉ mục ở cuối sách.

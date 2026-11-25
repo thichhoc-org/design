@@ -467,6 +467,26 @@ export const tokens = {
     "answer-grid": {
       "value": 5,
       "unit": "mm"
+    },
+    "book-gutter-step": {
+      "value": 2,
+      "unit": "mm"
+    },
+    "paper-caliper": {
+      "value": 0.1,
+      "unit": "mm"
+    },
+    "spine-allowance": {
+      "value": 0.5,
+      "unit": "mm"
+    },
+    "spine-text-min": {
+      "value": 6,
+      "unit": "mm"
+    },
+    "barcode-module": {
+      "value": 0.33,
+      "unit": "mm"
     }
   },
   "printText": {
@@ -565,6 +585,14 @@ export const tokens = {
       "tracking": 0.02,
       "font": "display",
       "from": "h3"
+    },
+    "cover": {
+      "size": 40,
+      "lineHeight": 1.05,
+      "weight": 600,
+      "tracking": -0.025,
+      "font": "display",
+      "from": "display"
     }
   }
 };

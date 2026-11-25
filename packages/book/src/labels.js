@@ -1,0 +1,36 @@
+/* The words a Vietnamese book prints around its content. One place, so a
+   template never hard-codes copy and a future edition in another language
+   swaps this table. */
+export const LABELS = {
+  part: "Phần",
+  partOrdinals: ["một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"],
+  chapter: "Chương",
+  section: "Mục",
+  contents: "Mục lục",
+  preface: "Lời nói đầu",
+  answers: "Đáp án",
+  index: "Chỉ mục",
+  colophon: "Thông tin xuất bản",
+  notes: "Chú thích",
+  page: "trang",
+  pageShort: "tr.",
+  seeAnswers: "Đáp án",
+  back: "quay lại",
+  // Blocks (::: kind). Numbered kinds get "<label> <chapter>.<n>".
+  objectives: "Mục tiêu",
+  summary: "Tóm tắt",
+  note: "Lưu ý",
+  tip: "Mẹo",
+  definition: "Định nghĩa",
+  theorem: "Định lý",
+  example: "Ví dụ",
+  solution: "Lời giải",
+  figure: "Hình",
+  table: "Bảng",
+  listing: "Đoạn mã",
+  exercises: "Bài tập",
+  exercise: "Bài",
+  margin: "Ghi chú lề",
+  copyright: "Bản quyền",
+  isbn: "ISBN",
+};

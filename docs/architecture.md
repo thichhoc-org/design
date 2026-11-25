@@ -87,10 +87,12 @@ KaTeX), and its own pagination bugs — for features no current publication
 needs:
 - exams: one running footer, Trang x/y, keep a question whole — native;
 - documents and slides: native;
-- books: chapter titles in running heads work with one named page per
-  chapter; a TOC with page numbers can be done in two passes without
-  Paged.js (print once, read each heading's page from the PDF outline, fill
-  the numbers in, print again — fixed-width numbers keep the layout stable).
+- books: a TOC, index and "xem trang 12" with page numbers, and running
+  heads that follow the content, are done in two passes without Paged.js
+  (print once with `locate`, read each element's page back from the PDF's
+  named destinations, fill the numbers in and set per-page margin text with
+  `pageText`, print again — `printSettled`; fixed-width numbers keep the
+  layout stable). Notes go at the end of the chapter.
 
 Revisit if a book needs real footnotes at the foot of the page. The engine's
 API (`print(source, options)` → PDF) would not change.
