@@ -20,3 +20,6 @@ export {
 
 // Layout (#25): PageHeader's back link, AppShell's side-nav toggle.
 export { ChevronLeft as ChevronLeftIcon, PanelLeftClose as PanelLeftCloseIcon, PanelLeftOpen as PanelLeftOpenIcon } from "lucide-react";
+
+// Data entry I (#31): clear, password toggle, search, steppers, rating.
+export { CircleX as ClearIcon, Eye as EyeIcon, EyeOff as EyeOffIcon, Plus as PlusIcon, Search as SearchIcon, Star as StarIcon } from "lucide-react";

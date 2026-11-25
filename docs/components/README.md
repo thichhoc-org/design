@@ -108,6 +108,29 @@ header logo; nothing scrolls sideways at 320 px.
 | **Watermark** | `text` (default "Bản xem thử"), `fixed` (web) | — | Ignores pointers; read once. [watermark.md](watermark.md) |
 | **VisuallyHidden · Portal · FocusTrap · ClientOnly** | see spec | — | Web utilities. [utilities.md](utilities.md) |
 
+## Data entry I (#31)
+
+Field props are the same on every field so Form (#33) and Data entry II
+(#36) can build on them: `label`, `hideLabel`, `hint`, `error`, `size`
+(sm · md · lg), `variant` (outlined · filled · borderless), `disabled`
+(Flutter: `enabled` on text fields, `onChanged` null on value controls),
+`readOnly`, `required` (web). Flutter enums: `ThFieldSize`, `ThFieldVariant`.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[TextField](text-field.md)** (extended) | `size`; `variant`; `clearable`; `counter` + `maxLength`; `addonBefore` / `addonAfter`; `multiline` `autosize` `rows`–`maxRows`; `hideLabel` | as v0.1 | Backward compatible: every new prop defaults to the v0.1 look. |
+| **[PasswordField](password-field.md)** | `showStrength`, `measure`; `visible` | revealed, strength weak · fair · good · strong | Show / hide toggle inside the frame. |
+| **[SearchField](search-field.md)** | `onSearch` (Enter), `loading`, `recent` | loading, recent list | Label hidden by default ("Tìm kiếm"); clearable. |
+| **[CodeInput](code-input.md)** | `length` (6), `onComplete` | empty, filled, current, error, disabled | Ported from thichhoc-class: one transparent input over the cells; paste fills the row. |
+| **[NumberField](number-field.md)** | `min`, `max`, `step`, `largeStep`, `decimals`, `currency` (`đ`), `stepper` | as TextField; steppers off at bounds | `1.000.000` and decimal comma in `vi`. Web: Base UI NumberField. |
+| **[CheckboxGroup](checkbox-group.md)** | `options`, `selectAll`, `orientation` | parent checked · mixed · unchecked | Web: Base UI CheckboxGroup. |
+| **[RadioGroup](radio-group.md)** `layout="buttons"` | + `size` sm · md | selected, hover, disabled | Joined buttons (Ant's Radio.Button). |
+| **[Rating](rating.md)** | `max`, `allowHalf`, `labels`, `size`, `readOnly` | hover preview, focus | `role="slider"`; read-only is an image with text. |
+| **[Slider](slider.md)** | single · range (pair value / `ThSlider.range`); `marks`; `step`; `showValue` auto · always · never; `orientation` | drag, focus, disabled | Web: Base UI Slider. 44 hit thumbs. |
+| **[Autocomplete](autocomplete.md)** | `options` (async: replace them), `filter`, `loading`, `highlight` | open, highlighted option | Accent-insensitive matching (`foldText` / `ThTextMatch`). Web: Base UI Autocomplete. |
+| **[Mentions](mentions.md)** | `sources` per trigger (`@`, `#`), `onSearch`, `onMention` | open | Popup under the field. |
+| **[ColorPicker](color-picker.md)** | `presets` (palette first), `allowCustom` | selected, focus | Value `#rrggbb` (Flutter `Color`). |
+
 ## Not in this repo
 
 Domain components (gradebook, roll call, attendance, checkout, lesson blocks)

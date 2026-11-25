@@ -4,7 +4,7 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { useId, type ReactNode } from "react";
 
-import { fieldError, fieldLabel, focusRingWithin, transitionColors } from "./classes.js";
+import { fieldError, fieldLabel, focusRing, focusRingWithin, hitPadY, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 
 export interface RadioOption<T extends string = string> {
@@ -15,14 +15,22 @@ export interface RadioOption<T extends string = string> {
   disabled?: boolean;
 }
 
-/** `list`: plain rows with a dot. `cards`: bordered tiles (the RadioCard look) for choices with consequences. */
-export type RadioGroupLayout = "list" | "cards";
+/**
+ * `list`: plain rows with a dot. `cards`: bordered tiles (the RadioCard look) for choices with consequences.
+ * `buttons`: a row of joined buttons (Ant's Radio.Button) for 2–5 short options; descriptions are not shown.
+ */
+export type RadioGroupLayout = "list" | "cards" | "buttons";
+
+/** Height of the `buttons` layout: `control-sm` (hit area still 44) or `control-md`. */
+export type RadioGroupSize = "sm" | "md";
 
 export interface RadioGroupProps<T extends string = string> {
   /** The question, shown above the options and used as the group's name. */
   label: string;
   options: readonly RadioOption<T>[];
   layout?: RadioGroupLayout;
+  /** Height of the `buttons` layout. */
+  size?: RadioGroupSize;
   value?: T | null;
   defaultValue?: T | null;
   onValueChange?: (value: T) => void;
@@ -44,6 +52,7 @@ export function RadioGroup<T extends string = string>({
   label,
   options,
   layout = "list",
+  size = "md",
   value,
   defaultValue,
   onValueChange,
@@ -56,6 +65,7 @@ export function RadioGroup<T extends string = string>({
 }: RadioGroupProps<T>) {
   const id = useId();
   const cards = layout === "cards";
+  const buttons = layout === "buttons";
   return (
     <div className={cn("flex min-w-0 flex-col", className)}>
       <span id={`${id}-label`} className={cn(fieldLabel, "mb-1.5")}>
@@ -72,9 +82,36 @@ export function RadioGroup<T extends string = string>({
         readOnly={readOnly}
         required={required}
         name={name}
-        className={cn("flex flex-col", cards && "gap-2")}
+        className={cn(buttons ? "flex max-w-full min-w-0 flex-row" : "flex flex-col", cards && "gap-2")}
       >
-        {options.map((o, i) => {
+        {buttons &&
+          options.map((o) => {
+            const off = disabled || o.disabled;
+            return (
+              <Radio.Root
+                key={o.value}
+                value={o.value}
+                disabled={o.disabled}
+                className={cn(
+                  // joined: neighbours overlap their 1 px borders, only the outer corners are round
+                  "relative inline-flex min-w-0 flex-1 items-center justify-center border px-4 text-label whitespace-nowrap",
+                  // -of-type: Base UI puts a hidden <input> after each radio <span>
+                  "not-first-of-type:-ms-px first-of-type:rounded-s-md last-of-type:rounded-e-md",
+                  size === "sm" ? cn("h-control-sm", hitPadY) : "h-control-md",
+                  transitionColors,
+                  focusRing,
+                  "focus-visible:z-20",
+                  error ? "border-danger" : "border-rule-strong",
+                  "bg-paper-card text-ink-soft",
+                  "data-checked:z-10 data-checked:border-accent data-checked:bg-accent data-checked:font-semibold data-checked:text-on-accent",
+                  off ? "cursor-not-allowed opacity-45" : "cursor-pointer hover:not-data-checked:bg-paper-shade hover:not-data-checked:text-ink",
+                )}
+              >
+                {o.label}
+              </Radio.Root>
+            );
+          })}
+        {!buttons && options.map((o, i) => {
           const off = disabled || o.disabled;
           const labelId = `${id}-l${i}`;
           const descriptionId = o.description ? `${id}-d${i}` : undefined;

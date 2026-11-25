@@ -124,6 +124,8 @@ layer too.
 | IconButton | `th-icon-btn` (ghost) + `--secondary` `--primary` `--ghost` · `--sm`. Always give it `aria-label`. |
 | TextLink | `th-link` + `--ink` · `--external` (adds an arrow; also set `target`/`rel`). |
 | Field | `th-field` wrapping `th-label`, a control, `th-hint` or `th-error`. Controls: `th-input`, `th-textarea`, `th-select`; prefix/suffix with `th-input-group` + `th-input-group__affix`. Error = `aria-invalid="true"` on the control. |
+| Field sizes and variants (#31) | On `th-input` / `th-textarea` / `th-input-group`: `th-input--sm` `--lg` · `th-input--filled` `--borderless` (only where the layout already marks the field). Addons: `th-addon-group` of `th-addon` + control (only the outer corners round). `th-counter` under the field ("12/100"). |
+| Range · Rating · Swatch (#31) | `th-range` on a native `<input type="range">`. `th-rating` with `style="--value: 3.5"` (`--max` 5): read-only stars; put the value in `aria-label`. `th-swatch` with `style="--swatch: …"`: a colour dot. |
 | Checkbox / Radio | `<label class="th-checkbox"><input type="checkbox"><span>Label <span class="th-hint">…</span></span></label>`; `th-radio` likewise. `th-radio-group` (a `<fieldset>`), `th-radio-group--cards` for tiles. |
 | Switch | `<label class="th-switch"><span>Label</span><input type="checkbox" role="switch"></label>` |
 | SegmentedControl | `th-segmented` (`role="radiogroup"`) of `<label><input type="radio"><span>…</span></label>` · `--sm` · `--expand`. |

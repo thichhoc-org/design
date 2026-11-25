@@ -187,6 +187,30 @@
         <label class="th-label" for="f-note">Lời nhắn</label>
         <textarea class="th-textarea" id="f-note" placeholder="Em muốn hỏi thầy cô điều gì?"></textarea>
       </div>
+      <!-- Data entry I (#31) -->
+      <div class="th-field">
+        <label class="th-label" for="f-sm">Ô nhỏ, nền tô</label>
+        <input class="th-input th-input--sm th-input--filled" id="f-sm" placeholder="Lọc theo tên">
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-lg">Ô lớn, không viền</label>
+        <input class="th-input th-input--lg th-input--borderless" id="f-lg" value="Tiêu đề bài học">
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-site">Trang của lớp</label>
+        <div class="th-addon-group">
+          <span class="th-addon">https://</span>
+          <input class="th-input" id="f-site" value="toan-7a" maxlength="40" aria-describedby="f-site-count">
+          <span class="th-addon">.thichhoc.com</span>
+        </div>
+        <p class="th-counter" id="f-site-count">7/40</p>
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-volume">Âm lượng</label>
+        <input class="th-range" id="f-volume" type="range" min="0" max="100" value="40">
+      </div>
+      <p><span class="th-rating" style="--value: 3.5" role="img" aria-label="3,5 trên 5 sao"></span></p>
+      <p><span class="th-swatch" style="--swatch: var(--accent)"></span> Lớp 7A</p>
     </div>
   </section>
 
