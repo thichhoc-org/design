@@ -27,3 +27,5 @@ export {
   Ellipsis as EllipsisIcon,
   Plus as PlusIcon,
 } from "lucide-react";
+// Feedback (#35): Popconfirm's question mark.
+export { CircleQuestionMark as CircleHelpIcon, CircleX as CircleXIcon } from "lucide-react";

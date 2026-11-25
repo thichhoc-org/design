@@ -67,4 +67,11 @@ abstract final class ThIcons {
 
   /// Previous page, scroll a tab list back.
   static const IconData chevronLeft = LucideIcons.chevronLeft;
+  // Feedback (#35)
+
+  /// Popconfirm's question mark.
+  static const IconData help = LucideIcons.circleHelp;
+
+  /// A failed Progress (a cross in a circle).
+  static const IconData failed = LucideIcons.circleX;
 }

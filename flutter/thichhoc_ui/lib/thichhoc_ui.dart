@@ -55,3 +55,9 @@ export 'src/widgets/navigation/float_button.dart';
 export 'src/widgets/navigation/nav_menu.dart';
 export 'src/widgets/navigation/pagination.dart';
 export 'src/widgets/navigation/steps.dart';
+// Feedback (#35)
+export 'src/widgets/bottom_bar_inset.dart';
+export 'src/widgets/notification.dart';
+export 'src/widgets/popconfirm.dart';
+export 'src/widgets/progress.dart';
+export 'src/widgets/result.dart';

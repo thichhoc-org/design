@@ -22,6 +22,8 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "check": "node scripts/illustrations.mjs --check",
+    "illustrations": "node scripts/illustrations.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "tsc -p tsconfig.json && vitest run",
     "storybook": "storybook dev -p 6106 --no-open",

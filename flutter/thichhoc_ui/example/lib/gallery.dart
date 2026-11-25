@@ -2,6 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thichhoc_ui/thichhoc_ui.dart';
 
+import 'feedback_demo.dart';
 import 'foundations_demo.dart';
 import 'navigation_demo.dart';
 
@@ -49,6 +50,7 @@ class GalleryPage extends StatelessWidget {
                   'NavMenu · DropdownMenu · Breadcrumb · Pagination · Steps · Anchor · FloatButton · BottomNav',
                   NavigationDemo(),
                 ),
+                const _Section('Feedback: Notification · Progress · Result · Popconfirm', FeedbackDemo()),
               ],
             ),
           ),

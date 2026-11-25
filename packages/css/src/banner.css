@@ -87,3 +87,20 @@
 .th-banner > .th-icon-btn {
   margin: calc(var(--space-unit) * -2) calc(var(--space-unit) * -2) calc(var(--space-unit) * -2) 0;
 }
+
+/* Page banner (#35): edge to edge at the top of a page, the content on the
+   .th-page frame, a rule line under it.
+     <div class="th-banner th-banner--full th-banner--warning" role="status">…</div> */
+.th-banner--full {
+  border-width: 0 0 1px;
+  border-color: var(--rule);
+  border-radius: 0;
+  padding-block: calc(var(--space-unit) * 3);
+  padding-inline: max(var(--space-gutter-wide), (100% - var(--page-width)) / 2 + var(--space-gutter-wide));
+}
+
+@media (width < --bp-sm) {
+  .th-banner--full {
+    padding-inline: var(--space-gutter);
+  }
+}

@@ -1,5 +1,5 @@
 // Compiled by `pnpm build` (tsc --noEmit): fails if the public types drift from how callers use them.
-import { FORMATS, PrintError, openPrinter, pageCss, renderPdf, type Format, type PrintOptions } from "@thichhoc/print";
+import { FORMATS, PrintError, openPrinter, pageCss, renderPdf, renderPng, type Format, type PrintOptions } from "@thichhoc/print";
 
 const options: PrintOptions = {
   format: "book",
@@ -10,6 +10,7 @@ const options: PrintOptions = {
   printReady: true,
   keywords: ["toán", "lớp 12"],
   date: new Date("2026-11-26"),
+  prepare: () => document.body.classList.add("ready"),
 };
 const formats: Format[] = FORMATS;
 const css: string = pageCss({ format: "a5", footer: null });
@@ -23,7 +24,12 @@ async function run() {
   } finally {
     await p.close();
   }
-  return [pdf, pages, formats, css];
+  const { png, width }: { png: Uint8Array; width: number } = await renderPng("<h1>Bìa</h1>", {
+    format: "slide",
+    margin: [0, 0, 0, 0],
+    inspect: () => [...document.querySelectorAll("h1")].filter((h) => !h.textContent).map(() => "empty heading"),
+  });
+  return [pdf, pages, formats, css, png, width];
 }
 export { run };
 // @ts-expect-error not a format

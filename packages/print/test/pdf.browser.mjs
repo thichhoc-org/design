@@ -89,3 +89,36 @@ test("the network is never reached", async () => {
 test("a character missing from the brand fonts fails instead of falling back", async () => {
   await assert.rejects(printer.print("<h1>T</h1><p>汉字</p>"), /fell back to the system font/);
 });
+
+test("png: the first page at the format's raster size", async () => {
+  const html = `<div style="width:100vw;height:100vh;background:var(--accent)"><h1 style="margin:0;color:var(--on-accent)">Bìa</h1></div>`;
+  const { png, width, height } = await printer.png({ html }, { format: "slide", margin: [0, 0, 0, 0] });
+  assert.deepEqual([width, height], [1920, 1080]);
+  const buf = Buffer.from(png);
+  assert.equal(buf.toString("latin1", 1, 4), "PNG");
+  assert.deepEqual([buf.readUInt32BE(16), buf.readUInt32BE(20)], [1920, 1080]);
+});
+
+test("inspect: the template's own checks fail the print", async () => {
+  await assert.rejects(
+    printer.print("<h1>Tràn</h1>", { inspect: () => ["slide 1 overflows"] }),
+    (e) => e instanceof PrintError && e.problems.includes("slide 1 overflows"),
+  );
+  await assert.rejects(
+    printer.png("<h1>Tràn</h1>", { format: "slide", inspect: () => [`only ${document.querySelectorAll("h1").length} heading`] }),
+    (e) => e instanceof PrintError && e.problems[0] === "only 1 heading",
+  );
+});
+
+test("prepare runs in the page before printing, with the fonts loaded", async () => {
+  // The page has no script of its own; the template's layout pass may still
+  // measure and change it. Here it adds a second page.
+  const prepare = () => {
+    const p = document.createElement("p");
+    p.className = "th-page-break";
+    p.textContent = `Rộng ${document.querySelector("h1").getBoundingClientRect().width > 0 ? "đo được" : "0"}`;
+    document.body.append(p);
+  };
+  const { pages } = await printer.print("<h1>Đề</h1>", { prepare });
+  assert.equal(pages, 2);
+});
