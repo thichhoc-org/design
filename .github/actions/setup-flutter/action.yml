@@ -1,0 +1,29 @@
+name: Set up Flutter
+description: Packaged Flutter on x64; Linux arm64 (the Apple container runner) has no packaged SDK, so it comes from git.
+inputs:
+  version:
+    default: 3.50.1
+runs:
+  using: composite
+  steps:
+    - if: runner.arch != 'ARM64' || runner.os != 'Linux'
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: ${{ inputs.version }}
+        channel: stable
+        cache: true
+    - if: runner.arch == 'ARM64' && runner.os == 'Linux'
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        dir="$RUNNER_TOOL_CACHE/flutter-git/$VERSION"
+        if [[ ! -x "$dir/bin/flutter" ]]; then
+          rm -rf "$dir"
+          git clone --depth 1 -b "$VERSION" https://github.com/flutter/flutter.git "$dir"
+        fi
+        git config --global --add safe.directory "$dir"
+        echo "PUB_CACHE=$RUNNER_TOOL_CACHE/pub-cache" >> "$GITHUB_ENV"
+        echo "$dir/bin" >> "$GITHUB_PATH"
+        echo "$RUNNER_TOOL_CACHE/pub-cache/bin" >> "$GITHUB_PATH"
+        "$dir/bin/flutter" --version --suppress-analytics
