@@ -513,7 +513,7 @@ class _FieldCoreState extends State<FieldCore> {
     final count = w.controller.text.characters.length;
     final semanticsHint = [
       ?w.semanticsHint,
-      if (w.counter && w.maxLength != null) thFill(th.strings.maxLength, {'max': w.maxLength!}),
+      if (w.counter && w.maxLength != null) thFormat(th.strings.maxLength, {'max': w.maxLength!}),
     ].join('. ');
 
     return m.Material(

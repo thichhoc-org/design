@@ -166,6 +166,34 @@ importers:
 
   .: {}
 
+  packages/book:
+    dependencies:
+      '@thichhoc/brand':
+        specifier: workspace:*
+        version: link:../brand
+      '@thichhoc/markdown':
+        specifier: workspace:*
+        version: link:../markdown
+      '@thichhoc/print':
+        specifier: workspace:*
+        version: link:../print
+      '@thichhoc/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
+    devDependencies:
+      pdf-lib:
+        specifier: 1.17.1
+        version: 1.17.1
+      playwright:
+        specifier: 1.65.1
+        version: 1.65.1
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
   packages/brand:
     dependencies:
       '@thichhoc/tokens':

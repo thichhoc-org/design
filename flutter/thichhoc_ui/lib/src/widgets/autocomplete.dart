@@ -260,7 +260,7 @@ class _ThAutocompleteState<T> extends State<ThAutocomplete<T>> with FieldMenuHos
       query: _controller.text,
       mark: widget.highlight && widget.filter != null,
       message: _message,
-      announce: widget.loading ? null : thFill(strings.resultCount, {'count': matches.length}),
+      announce: widget.loading ? null : thFormat(strings.resultCount, {'count': matches.length}),
       onPick: (i) => _pick(matches[i]),
       onHighlight: (i) => setState(() => _highlighted = i),
     );

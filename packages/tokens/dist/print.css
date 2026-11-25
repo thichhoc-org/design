@@ -36,6 +36,11 @@
   --print-lockup: 9mm;
   --print-qr: 20mm;
   --print-answer-grid: 5mm;
+  --print-book-gutter-step: 2mm;
+  --print-paper-caliper: 0.1mm;
+  --print-spine-allowance: 0.5mm;
+  --print-spine-text-min: 6mm;
+  --print-barcode-module: 0.33mm;
 
   /* print type scale: --pt-<name> size, -lh line height, -w weight, -ls letter spacing */
   --pt-display: 28pt;
@@ -98,4 +103,9 @@
   --pt-paper-title-w: 600;
   --pt-paper-title-ls: 0.02em;
   --pt-paper-title-face: var(--face-display);
+  --pt-cover: 40pt;
+  --pt-cover-lh: 1.05;
+  --pt-cover-w: 600;
+  --pt-cover-ls: -0.025em;
+  --pt-cover-face: var(--face-display);
 }

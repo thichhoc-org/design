@@ -15,7 +15,7 @@ import {
   type FieldVariant,
 } from "./field.js";
 import { ClearIcon } from "./icons.js";
-import { fill } from "./strings.js";
+import { formatString } from "./strings.js";
 import { useStrings } from "./theme-provider.js";
 
 export type TextFieldType = "text" | "email" | "password" | "number" | "tel";
@@ -161,7 +161,7 @@ export function TextFieldBase({
     ) : null;
 
   const end = trailing || clear || suffix;
-  const limit = counter && maxLength !== undefined ? fill(s.maxLength, { max: maxLength }) : undefined;
+  const limit = counter && maxLength !== undefined ? formatString(s.maxLength, { max: maxLength }) : undefined;
   const description = [limit, srDescription].filter(Boolean).join(". ") || undefined;
 
   return (

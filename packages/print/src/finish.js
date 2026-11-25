@@ -12,7 +12,7 @@
    The page content streams are not touched except to be translated
    for print-ready, so the tagged structure Chromium wrote survives.
    ============================================================ */
-import { PDFDocument, PDFName, cmyk } from "pdf-lib";
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFNumber, cmyk } from "pdf-lib";
 import { tokens } from "@thichhoc/tokens";
 
 export const PT_PER_MM = 72 / 25.4;
@@ -28,11 +28,15 @@ const toPt = (v, unit) => (unit === "pt" ? v : v * PT_PER_MM);
  * @param {string} o.lang
  * @param {Date} [o.date]
  * @param {string} o.producer
- * @param {{ trim: {width:number,height:number}, bleed:number } | null} o.printReady  geometry in mm
+ * @param {{ trim: {width:number,height:number}, bleed:number, folds?: number[] } | null} o.printReady  geometry in mm;
+ *        folds: x of fold marks in mm from the left trim edge
+ * @param {boolean} [o.locate]  the result has `locations` (see readLocations)
  * @returns {Promise<{ pdf: Uint8Array, pages: number }>}
  */
 export async function finishPdf(bytes, o) {
   const doc = await PDFDocument.load(bytes, { updateMetadata: false });
+  // Before anything moves: where Chromium put each named destination.
+  const locations = o.locate ? readLocations(doc) : undefined;
 
   doc.setTitle(o.title, { showInWindowTitleBar: true });
   doc.setAuthor(o.author ?? "thichhoc.com");
@@ -55,12 +59,53 @@ export async function finishPdf(bytes, o) {
   // No object streams: plain objects are what prepress tools read best, and
   // tests can find fonts and boxes in the bytes.
   const pdf = await doc.save({ useObjectStreams: false, addDefaultPage: false, updateFieldAppearances: false });
-  return { pdf, pages: doc.getPageCount() };
+  return { pdf, pages: doc.getPageCount(), locations };
+}
+
+/* PDF names escape bytes as #xx; ids are UTF-8. */
+function decodeName(name) {
+  const raw = name.asString().slice(1);
+  const bytes = [];
+  for (let i = 0; i < raw.length; i++) {
+    if (raw[i] === "#" && /^[0-9a-f]{2}$/i.test(raw.slice(i + 1, i + 3))) {
+      bytes.push(parseInt(raw.slice(i + 1, i + 3), 16));
+      i += 2;
+    } else bytes.push(raw.charCodeAt(i));
+  }
+  return new TextDecoder().decode(new Uint8Array(bytes));
+}
+
+/**
+ * The named destinations Chromium wrote (one per element a link points at):
+ * { [id]: { page, x, y } } — page counted from 1, x and y in mm from the
+ * top-left corner of the page area (the box inside the page margins, which
+ * is where Chromium puts the origin of its destinations), so they do not
+ * change with print-ready.
+ */
+export function readLocations(doc) {
+  const out = {};
+  const dests = doc.catalog.lookupMaybe(PDFName.of("Dests"), PDFDict);
+  if (!dests) return out;
+  const pages = new Map(doc.getPages().map((p, i) => [p.ref.toString(), { index: i + 1, height: p.getHeight() }]));
+  for (const [key, value] of dests.entries()) {
+    const dest = doc.context.lookup(value);
+    const arr = dest instanceof PDFArray ? dest : dest instanceof PDFDict ? dest.lookupMaybe(PDFName.of("D"), PDFArray) : null;
+    if (!arr) continue;
+    const page = pages.get(arr.get(0)?.toString());
+    if (!page) continue;
+    const num = (i) => {
+      const v = arr.lookup(i);
+      return v instanceof PDFNumber ? v.asNumber() : 0;
+    };
+    const mmOf = (pt) => +(pt / PT_PER_MM).toFixed(2);
+    out[decodeName(key)] = { page: page.index, x: mmOf(num(2)), y: mmOf(page.height - num(3)) };
+  }
+  return out;
 }
 
 /* Each page (trim + bleed) is moved onto a larger page with a slug for the
    marks. All boxes in pt, origin bottom-left as PDF has it. */
-function addCropMarks(doc, { trim, bleed }) {
+function addCropMarks(doc, { trim, bleed, folds = [] }) {
   const b = bleed * PT_PER_MM;
   const off = toPt(tokens.print["crop-mark-offset"].value, tokens.print["crop-mark-offset"].unit);
   const len = toPt(tokens.print["crop-mark-length"].value, tokens.print["crop-mark-length"].unit);
@@ -98,6 +143,12 @@ function addCropMarks(doc, { trim, bleed }) {
         // Vertical mark.
         line({ x: cx, y: cy + dy * off }, { x: cx, y: cy + dy * (off + len) });
       }
+    }
+    // Fold marks (a cover's spine edges): vertical, above and below the trim.
+    for (const f of folds) {
+      const fx = slug + f * PT_PER_MM;
+      line({ x: fx, y: y[0] - off }, { x: fx, y: y[0] - off - len });
+      line({ x: fx, y: y[1] + off }, { x: fx, y: y[1] + off + len });
     }
   }
 }

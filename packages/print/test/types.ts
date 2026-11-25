@@ -1,5 +1,5 @@
 // Compiled by `pnpm build` (tsc --noEmit): fails if the public types drift from how callers use them.
-import { FORMATS, PrintError, openPrinter, pageCss, renderPdf, renderPng, type Format, type PrintOptions } from "@thichhoc/print";
+import { FORMATS, PrintError, openPrinter, pageCss, printSettled, renderPdf, renderPng, type Format, type Location, type PrintOptions } from "@thichhoc/print";
 
 const options: PrintOptions = {
   format: "book",
@@ -31,6 +31,16 @@ async function run() {
   });
   return [pdf, pages, formats, css, png, width];
 }
-export { run };
+async function settled() {
+  const p = await openPrinter();
+  const { locations, passes } = await printSettled(p, (found: Record<string, Location> | null) => ({
+    source: `<h1 id="t">Sách</h1><p>Trang ${found?.t?.page ?? "00"}</p>`,
+    options: { format: { width: 352, height: 240 }, pageText: { head: ["", "Chương 1"] }, header: { right: "{head}" }, foldMarks: [170, 182] },
+  }));
+  const page: number = locations.t.page;
+  await p.close();
+  return [page, passes];
+}
+export { run, settled };
 // @ts-expect-error not a format
 renderPdf("x", { format: "letter" });

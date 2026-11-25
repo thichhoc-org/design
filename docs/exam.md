@@ -250,7 +250,9 @@ filter keeps wrong, partial and unanswered.
 then compared as strings — not as numbers, so `4` and `4,0` match only when
 the key lists `4,0` in `accept`:
 
-- every charset: Unicode NFC, trimmed;
+- every charset: Unicode NFC, trimmed (Flutter: no NFC step yet — Dart's core
+  libraries have none; it only matters for `text` answers typed in decomposed
+  form, and phone keyboards produce precomposed Vietnamese);
 - `number`: all whitespace removed; `−` (U+2212), `–` (U+2013) and `‐`
   (U+2010) become `-`; `.` becomes `,` (a decimal point typed on an English
   keyboard is a decimal comma); a leading `+` is dropped;

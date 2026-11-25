@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../dist/thichhoc.css">
+<link rel="stylesheet" href="../dist/thichhoc-extra.css">
 <script>
   /* ?theme=dark|light|auto, so screenshots can pick a scheme. */
   const t = new URLSearchParams(location.search).get("theme");
@@ -588,6 +589,55 @@
         <div class="th-grid th-grid--lg"><span class="demo-box">1</span><span class="demo-box">2</span><span class="demo-box">3</span></div>
         <div class="th-grid th-grid--xl"><span class="demo-box">1</span><span class="demo-box">2</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ Navigation (#30) ============ -->
+  <section class="demo-section" id="navigation">
+    <h2>Điều hướng</h2>
+    <div class="th-stack th-stack--lg">
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-breadcrumb</p>
+        <nav aria-label="Đường dẫn"><ol class="th-breadcrumb"><li><a href="#navigation">Trang chủ</a></li><li><a href="#navigation">Lớp học</a></li><li aria-current="page">Lớp 9A</li></ol></nav>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-pagination</p>
+        <nav aria-label="Phân trang" class="th-pagination"><a href="#navigation" aria-label="Trang 1">1</a><a aria-current="page" aria-label="Trang 2">2</a><a href="#navigation" aria-label="Trang 3">3</a><span aria-hidden="true">…</span><a href="#navigation" aria-label="Trang 12">12</a></nav>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-steps · th-step--finish · --process · --error · th-steps--vertical</p>
+        <ol class="th-steps">
+          <li class="th-step th-step--finish"><span class="th-step__marker">✓</span><span><span class="th-step__title">Tài khoản</span><span class="th-step__desc">Email, mật khẩu</span></span></li>
+          <li class="th-step th-step--process" aria-current="step"><span class="th-step__marker">2</span><span class="th-step__title">Hồ sơ</span></li>
+          <li class="th-step"><span class="th-step__marker">3</span><span class="th-step__title">Thanh toán</span></li>
+        </ol>
+        <ol class="th-steps th-steps--vertical">
+          <li class="th-step th-step--finish"><span class="th-step__marker">✓</span><span class="th-step__title">Nộp bài</span></li>
+          <li class="th-step th-step--error" aria-current="step"><span class="th-step__marker">✕</span><span class="th-step__title">Chấm điểm</span></li>
+        </ol>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-toc · th-fab (nút "lên đầu trang", góc dưới)</p>
+        <nav aria-label="Mục lục"><ul class="th-toc"><li><a href="#vat-nang" aria-current="location">1. Vật nặng có rơi nhanh hơn không?</a><ul class="th-toc"><li><a href="#can-nang">2. Bạn nặng bao nhiêu trên hành tinh khác?</a></li></ul></li></ul></nav>
+        <a class="th-fab" href="#top" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="table">
+    <h2>Bảng dữ liệu</h2>
+    <div class="th-table-wrap th-table--sticky" style="max-height: 16rem">
+      <table class="th-table th-table--data">
+        <caption>Bảng điểm lớp 9A</caption>
+        <thead><tr><th scope="col">Họ tên</th><th scope="col">Lớp</th><th scope="col" class="th-num">Toán</th><th scope="col" class="th-num">Học phí (₫)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nguyễn Lan Anh</th><td>9A</td><td class="th-num">8.5</td><td class="th-num">1.200.000</td></tr>
+          <tr><th scope="row">Trần Minh Khoa</th><td>9A</td><td class="th-num">7</td><td class="th-num">1.350.000</td></tr>
+          <tr><th scope="row">Phạm Thu Hà</th><td>9A</td><td class="th-num">9.25</td><td class="th-num">1.110.000</td></tr>
+          <tr><th scope="row">Lê Đức Huy</th><td>9A</td><td class="th-num">6.75</td><td class="th-num">1.200.000</td></tr>
+        </tbody>
+        <tfoot class="th-table__summary"><tr><th scope="row">Trung bình</th><td></td><td class="th-num">7.88</td><td class="th-num">1.215.000</td></tr></tfoot>
+      </table>
     </div>
   </section>
 </main>
