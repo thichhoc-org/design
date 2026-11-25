@@ -10,6 +10,7 @@ const options: PrintOptions = {
   printReady: true,
   keywords: ["toán", "lớp 12"],
   date: new Date("2026-11-26"),
+  prepare: () => document.body.classList.add("ready"),
 };
 const formats: Format[] = FORMATS;
 const css: string = pageCss({ format: "a5", footer: null });

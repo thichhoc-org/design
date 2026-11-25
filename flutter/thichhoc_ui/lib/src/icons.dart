@@ -73,4 +73,11 @@ abstract final class ThIcons {
 
   /// Rating star (outline; the fill is painted).
   static const IconData star = LucideIcons.star;
+  // Feedback (#35)
+
+  /// Popconfirm's question mark.
+  static const IconData help = LucideIcons.circleHelp;
+
+  /// A failed Progress (a cross in a circle).
+  static const IconData failed = LucideIcons.circleX;
 }

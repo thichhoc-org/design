@@ -37,3 +37,39 @@ export const Tones: Story = {
     </div>
   ),
 };
+
+/** (#35) One toast from loading to its result. */
+export const LoadingToResult: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-3">
+      <Button
+        variant="secondary"
+        onClick={() =>
+          void toast
+            .promise(new Promise((r) => setTimeout(r, 1500)), {
+              loading: "Đang lưu bài làm…",
+              success: "Đã lưu bài làm",
+              error: "Không lưu được",
+            })
+            .catch(() => {})
+        }
+      >
+        Lưu (thành công)
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          void toast
+            .promise(new Promise((_, no) => setTimeout(no, 1500)), {
+              loading: "Đang gửi bài…",
+              success: "Đã gửi",
+              error: "Không gửi được, kiểm tra kết nối mạng",
+            })
+            .catch(() => {})
+        }
+      >
+        Gửi (lỗi)
+      </Button>
+    </div>
+  ),
+};

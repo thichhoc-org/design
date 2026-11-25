@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState, type ReactNode } from "react";
+
 import { cn } from "./cn.js";
 import { useStrings } from "./theme-provider.js";
 
@@ -14,6 +16,33 @@ export interface SpinnerProps {
    */
   label?: string | null;
   className?: string;
+  /**
+   * (#35) Overlay mode: the content stays laid out; while `spinning`, a paper veil covers it with a spinner in the
+   * centre, and the content is aria-busy and inert.
+   */
+  children?: ReactNode;
+  /** (#35) Overlay mode: show the veil. */
+  spinning?: boolean;
+  /** (#35) Show only if still spinning after this many ms — use `duration-slow` (320) so a fast load never flashes. */
+  delay?: number;
+}
+
+/** True once `on` has held for `delay` ms; false as soon as it drops. */
+function useDelayed(on: boolean, delay: number): boolean {
+  const [shown, setShown] = useState(on && delay <= 0);
+  useEffect(() => {
+    if (!on) {
+      setShown(false);
+      return;
+    }
+    if (delay <= 0) {
+      setShown(true);
+      return;
+    }
+    const timer = setTimeout(() => setShown(true), delay);
+    return () => clearTimeout(timer);
+  }, [on, delay]);
+  return on && shown;
 }
 
 const sizes: Record<SpinnerSize, string> = {
@@ -25,9 +54,25 @@ const sizes: Record<SpinnerSize, string> = {
  * An indeterminate loading ring in `currentColor`. Under prefers-reduced-motion the motion tokens are 0 ms and the
  * ring rests as a still arc. Spec: docs/components/spinner.md.
  */
-export function Spinner({ size = "md", label, className }: SpinnerProps) {
+export function Spinner({ size = "md", label, className, children, spinning = true, delay = 0 }: SpinnerProps) {
   const t = useStrings();
+  const shown = useDelayed(spinning, delay);
   if (label === undefined) label = t.loading;
+  if (children !== undefined) {
+    return (
+      <div className={cn("relative", className)}>
+        <div aria-busy={spinning || undefined} inert={shown || undefined}>
+          {children}
+        </div>
+        {shown && (
+          <div className="absolute inset-0 z-10 grid place-items-center rounded-[inherit] bg-paper/70 text-accent">
+            <Spinner label={label} />
+          </div>
+        )}
+      </div>
+    );
+  }
+  if (!shown) return null;
   const ring = (
     <span
       aria-hidden

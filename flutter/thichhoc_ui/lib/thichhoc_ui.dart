@@ -59,3 +59,9 @@ export 'src/widgets/password_field.dart';
 export 'src/widgets/rating.dart';
 export 'src/widgets/search_field.dart';
 export 'src/widgets/slider.dart';
+// Feedback (#35)
+export 'src/widgets/bottom_bar_inset.dart';
+export 'src/widgets/notification.dart';
+export 'src/widgets/popconfirm.dart';
+export 'src/widgets/progress.dart';
+export 'src/widgets/result.dart';

@@ -431,6 +431,42 @@ export const tokens = {
     "rule": {
       "value": 0.5,
       "unit": "pt"
+    },
+    "rule-heavy": {
+      "value": 1.5,
+      "unit": "pt"
+    },
+    "bubble": {
+      "value": 4.5,
+      "unit": "mm"
+    },
+    "bubble-gap": {
+      "value": 1.5,
+      "unit": "mm"
+    },
+    "bubble-label": {
+      "value": 7,
+      "unit": "pt"
+    },
+    "answer-cell": {
+      "value": 7,
+      "unit": "mm"
+    },
+    "answer-line": {
+      "value": 8,
+      "unit": "mm"
+    },
+    "lockup": {
+      "value": 9,
+      "unit": "mm"
+    },
+    "qr": {
+      "value": 20,
+      "unit": "mm"
+    },
+    "answer-grid": {
+      "value": 5,
+      "unit": "mm"
     }
   },
   "printText": {
@@ -521,6 +557,14 @@ export const tokens = {
       "tracking": 0.02,
       "font": "body",
       "from": "caption"
+    },
+    "paper-title": {
+      "size": 14,
+      "lineHeight": 1.2,
+      "weight": 600,
+      "tracking": 0.02,
+      "font": "display",
+      "from": "h3"
     }
   }
 };

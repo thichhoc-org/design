@@ -61,6 +61,11 @@ export function isSafeUrl(url) {
 
 /* ---------- math ---------- */
 
+/* "htmlAndMathml" (default): KaTeX's HTML for the eye, needing its CSS and
+   fonts, plus hidden MathML for screen readers. "mathml": MathML only, which
+   browsers draw natively — for static pages that ship no KaTeX assets. */
+const MATH_OUTPUTS = new Set(["htmlAndMathml", "mathml"]);
+
 const KATEX_OPTIONS = {
   output: "htmlAndMathml",
   throwOnError: true,
@@ -73,11 +78,11 @@ const KATEX_OPTIONS = {
 };
 
 /**
- * One formula → HTML (KaTeX markup + MathML). `display` centres it on its
- * own line. A formula that does not parse throws MarkdownError when `strict`,
+ * One formula → HTML (KaTeX markup + MathML, or MathML only with
+ * `output: "mathml"`). `display` centres it on its own line. A formula that does not parse throws MarkdownError when `strict`,
  * otherwise it is shown as escaped TeX in <code class="th-math-error">.
  */
-export function renderMath(tex, { display = false, strict = false, decimalComma = true } = {}) {
+export function renderMath(tex, { display = false, strict = false, decimalComma = true, output = "htmlAndMathml" } = {}) {
   const src = decimalComma ? decimalCommaTex(tex) : String(tex);
   const refused = [];
   // Never trust a formula: links, images and raw HTML classes/styles are
@@ -87,7 +92,7 @@ export function renderMath(tex, { display = false, strict = false, decimalComma 
     return false;
   };
   try {
-    const html = katex.renderToString(src, { ...KATEX_OPTIONS, trust, displayMode: display });
+    const html = katex.renderToString(src, { ...KATEX_OPTIONS, output: MATH_OUTPUTS.has(output) ? output : KATEX_OPTIONS.output, trust, displayMode: display });
     if (strict && refused.length) throw new Error(`${refused.join(", ")} is not allowed in a formula`);
     return html;
   } catch (e) {
@@ -183,14 +188,14 @@ function mathBlock(state, startLine, endLine, silent) {
 
 /* ---------- the renderer ---------- */
 
-function createRenderer({ strict, decimalComma, typography }) {
+function createRenderer({ strict, decimalComma, typography, mathOutput: output }) {
   const md = new MarkdownIt("default", { html: false, linkify: false, typographer: false, breaks: false });
   md.validateLink = isSafeUrl;
 
   md.inline.ruler.after("escape", "math_inline", mathInline);
   md.block.ruler.after("blockquote", "math_block", mathBlock, { alt: ["paragraph", "reference", "blockquote", "list"] });
 
-  const math = (display) => (tokens, i) => renderMath(tokens[i].content, { display, strict, decimalComma });
+  const math = (display) => (tokens, i) => renderMath(tokens[i].content, { display, strict, decimalComma, output });
   // Punctuation right after an inline formula stays on its line: "… kính $AB$."
   // must not wrap the full stop alone onto the next line.
   md.core.ruler.push("th_math_punctuation", (state) => {
@@ -206,13 +211,13 @@ function createRenderer({ strict, decimalComma, typography }) {
     }
   });
   md.renderer.rules.math_inline = (tokens, i) => {
-    const html = renderMath(tokens[i].content, { strict, decimalComma });
+    const html = renderMath(tokens[i].content, { strict, decimalComma, output });
     const after = tokens[i].meta?.after;
     return after ? `<span class="th-math-nowrap">${html}${escapeHtml(after)}</span>` : html;
   };
   md.renderer.rules.math_inline_display = math(true);
   md.renderer.rules.math_block = (tokens, i) =>
-    `<div class="th-math-display">${renderMath(tokens[i].content, { display: true, strict, decimalComma })}</div>\n`;
+    `<div class="th-math-display">${renderMath(tokens[i].content, { display: true, strict, decimalComma, output })}</div>\n`;
 
   // External links never get the opener; an author's link is not a referral.
   const linkOpen = md.renderer.rules.link_open ?? ((tokens, i, opts, env, self) => self.renderToken(tokens, i, opts));
@@ -238,7 +243,7 @@ function createRenderer({ strict, decimalComma, typography }) {
 
 const cache = new Map();
 function rendererFor(options) {
-  const key = `${options.strict}|${options.decimalComma}|${options.typography}`;
+  const key = `${options.strict}|${options.decimalComma}|${options.typography}|${options.mathOutput}`;
   let md = cache.get(key);
   if (!md) cache.set(key, (md = createRenderer(options)));
   return md;
@@ -249,9 +254,10 @@ function rendererFor(options) {
  *
  * `inline: true` renders one paragraph's content without the <p> (choice
  * text, table cells, titles). Block math is not recognised inline.
+ * `mathOutput: "mathml"` renders formulas as MathML only (see renderMath).
  */
-export function renderMarkdown(source, { inline = false, strict = false, decimalComma = true, typography = true } = {}) {
-  const md = rendererFor({ strict, decimalComma, typography });
+export function renderMarkdown(source, { inline = false, strict = false, decimalComma = true, typography = true, mathOutput = "htmlAndMathml" } = {}) {
+  const md = rendererFor({ strict, decimalComma, typography, mathOutput });
   const src = String(source ?? "");
   return inline ? md.renderInline(src) : md.render(src);
 }

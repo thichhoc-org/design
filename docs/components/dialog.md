@@ -29,6 +29,9 @@ The body scrolls when the dialog would exceed the viewport (minus a gutter).
 | `trigger` | element | — | The element that opens it (uncontrolled use). |
 | `dismissible` | boolean | `true` | `false`: no close button, Esc and scrim do nothing. |
 | `closeLabel` | string | "Đóng" | |
+| `tone` | `info` · `success` · `warning` · `danger` | — | (#35) An icon in the tone colour before the title (the status helpers set it). |
+| `size` | `sm` · `md` · `lg` | `sm` | (#35) Max width `app-width` · `reader-width` · `page-width`, always the viewport minus a gutter at most. |
+| `fullScreenOnPhone` | boolean | `false` | (#35) Below `sm`: fills the screen, square corners, body scrolls, actions pinned at the foot. For forms. |
 
 `DialogClose` (`render={<Button …/>}`) closes the dialog from an action.
 
@@ -51,3 +54,19 @@ reverse with `ease-exit` · reduced motion: instant.
 `space-gutter`, `control-sm`; `text-title`, `text-body`; `radius-sheet`;
 `elev-3`; `duration-base`, `duration-slow`, `ease-standard`, `ease-enter`,
 `ease-exit`.
+
+## Helpers (#35)
+
+`useDialog()` (React, inside `AppProvider`) ↔ `ThDialog.*` (Flutter):
+
+| Helper | Resolves | Buttons |
+|---|---|---|
+| `confirm({ title, body, confirmLabel, cancelLabel, danger, onConfirm })` | `true` / `false` | cancel (secondary) + confirm (primary or danger) |
+| `alert({ title, body, confirmLabel, onConfirm })` | when closed | one primary |
+| `info` · `success` · `warning` · `error` (same options as `alert`) | when closed | one primary; `tone` icon info · success · warning · danger |
+
+**Async OK:** when `onConfirm` returns a promise (Flutter: `Future`), the
+confirm button shows its loading state, cancel is disabled and Esc / scrim /
+back do nothing until it settles. Resolved → the dialog closes and the
+helper resolves `true`. Rejected → the dialog stays open with the buttons
+enabled again (show the error yourself, e.g. a toast in `onConfirm`).

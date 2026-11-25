@@ -153,3 +153,26 @@ export {
 } from "./slider.js";
 export { foldText, matchRanges, textMatches, type MatchRange } from "./text-match.js";
 
+// Exam (#20): the shared focus ring, motion and hit-area classes, for domain packages built on these components
+// (@thichhoc/exam-react) so their own controls look and behave like ours.
+export { focusRing, focusRingInset, focusRingWithin, hitPad, hitPadY, transitionColors } from "./classes.js";
+// Feedback (#35): notification, popconfirm, progress, result; Banner, Toast, Dialog, Sheet, Skeleton, Spinner extended.
+export { bannerDismissals } from "./banner.js";
+export { type DialogSize, type DialogTone } from "./dialog.js";
+export { RESULT_ILLUSTRATION_SIZE, resultIllustrations } from "./illustrations.g.js";
+export {
+  notification,
+  NOTIFICATION_DURATION,
+  NotificationProvider,
+  useNotification,
+  type NotificationAction,
+  type NotificationOptions,
+  type NotificationProviderProps,
+  type NotificationTone,
+} from "./notification.js";
+export { Popconfirm, type PopconfirmProps, type PopconfirmSide } from "./popconfirm.js";
+export { Progress, type ProgressProps, type ProgressSize, type ProgressStatus, type ProgressType } from "./progress.js";
+export { Result, type ResultProps, type ResultStatus } from "./result.js";
+export { type SheetSize } from "./sheet.js";
+export { type SkeletonPreset } from "./skeleton.js";
+export { type ToastPromiseMessages } from "./toast.js";

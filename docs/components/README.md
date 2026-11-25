@@ -130,6 +130,26 @@ Field props are the same on every field so Form (#33) and Data entry II
 | **[Autocomplete](autocomplete.md)** | `options` (async: replace them), `filter`, `loading`, `highlight` | open, highlighted option | Accent-insensitive matching (`foldText` / `ThTextMatch`). Web: Base UI Autocomplete. |
 | **[Mentions](mentions.md)** | `sources` per trigger (`@`, `#`), `onSearch`, `onMention` | open | Popup under the field. |
 | **[ColorPicker](color-picker.md)** | `presets` (palette first), `allowCustom` | selected, focus | Value `#rrggbb` (Flutter `Color`). |
+## Feedback (#35)
+
+Extends the v0.1 Banner, Toast, Dialog, Sheet, Skeleton and Spinner (every
+existing prop keeps its meaning and default) and adds four components.
+Overlays that float on phones (toasts at the bottom, notifications at the
+top) clear the safe areas and, below `lg`, the bottom navigation bar
+(`bottom-nav-height`).
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[Banner](banner.md)** + | `fullWidth` (page banner), `dismissKey` (closable with memory) | dismissed (remembered) | Web: localStorage; Flutter: `ThBanner.dismissals` store. |
+| **[Toast](toast.md)** + | `tone` + `loading`; `toast.update(id, …)`, `toast.promise(p, { loading, success, error })` | loading → success / danger | Flutter: `ThToast.show` returns a controller (`update`, `close`); `ThToast.promise`. |
+| **[Notification](notification.md)** | `title`, `body`, `tone`: neutral · info · success · warning · danger; `actions` (≤ 2), `duration` (8 s; stays with actions); host `limit` 3 | enter/exit, paused on hover | Corner stack (top-end) from `sm`, top on phones. `notification()` / `ThNotification.show`. |
+| **[Dialog](dialog.md)** + | `tone`, `size`: sm · md · lg, `fullScreenOnPhone`; helpers `confirm` · `alert` · `info` · `success` · `warning` · `error` with async `onConfirm` | confirming (loading) | `useDialog()` ↔ `ThDialog.*`. |
+| **[Sheet](sheet.md)** + | `side`: bottom · end · top · start; `size`: sm · md · lg · full; `actions` footer; nested | parent stepped back | |
+| **[Popconfirm](popconfirm.md)** | `title`, `body`, `confirmLabel`, `cancelLabel`, `danger`, `onConfirm` (async), `side`: top · bottom | open, confirming | Base UI Popover; Flutter `ThPopconfirm(builder:)` / `ThPopconfirm.show`. |
+| **[Progress](progress.md)** | `type`: line · circle · dashboard; `size`: sm · md · lg; `status`: normal · success · warning · danger; `value` / `max` (null = indeterminate), `steps`, `label`, `showValue`, `valueText` | determinate, indeterminate | Value scale 0–`max` on both platforms. `th-progress`. |
+| **[Result](result.md)** | `status`: success · info · warning · error · forbidden (403) · notFound (404) · serverError (500); `title`, `body`, `actions`, `children`, `illustration` | — | Generated brand illustrations shared by web and Flutter. `th-result`. |
+| **[Skeleton](skeleton.md)** + | `preset`: avatar · card · table; `lines`, `rows`, `columns`, `label` | — | A preset is its own `status` region. |
+| **[Spinner](spinner.md)** + | `children` (overlay a container), `spinning`, `delay` | delayed, spinning | Flutter `ThSpinner.overlay(child:)`. |
 
 ## Not in this repo
 

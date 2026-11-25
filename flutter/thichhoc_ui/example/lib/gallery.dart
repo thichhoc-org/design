@@ -4,6 +4,7 @@ import 'package:thichhoc_ui/thichhoc_ui.dart';
 
 import 'data_entry_choice_demo.dart';
 import 'data_entry_text_demo.dart';
+import 'feedback_demo.dart';
 import 'foundations_demo.dart';
 
 /// One scrolling page with a section per widget.
@@ -48,6 +49,7 @@ class GalleryPage extends StatelessWidget {
                 // Data entry I (#31)
                 const _Section('Password · Search · Code · Number · Autocomplete · Mentions', DataEntryTextDemo()),
                 const _Section('CheckboxGroup · Rating · Slider · ColorPicker', DataEntryChoiceDemo()),
+                const _Section('Feedback: Notification · Progress · Result · Popconfirm', FeedbackDemo()),
               ],
             ),
           ),

@@ -43,6 +43,12 @@ abstract final class Th {
 
   /// Nothing painted.
   static const transparent = Color(0x00000000);
+
+  // Feedback (#35)
+
+  /// The paper veil over content that `ThSpinner.overlay` covers while it
+  /// loads (the same 70 % as @thichhoc/ui).
+  static const veilOpacity = 0.7;
 }
 
 /// The shadow for elevation [level] (1–3) in the current scheme: the
