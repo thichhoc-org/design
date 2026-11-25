@@ -1,0 +1,89 @@
+/* Banner — docs/components/README.md. Inline, not floating.
+
+     <div class="th-banner th-banner--success" role="status">
+       <svg class="th-banner__icon" …/>
+       <div class="th-banner__body">
+         <p class="th-banner__title">Đã lưu</p>
+         <p>Bài làm của em đã được lưu.</p>
+       </div>
+       <button class="th-icon-btn th-icon-btn--sm" aria-label="Đóng">…</button>
+     </div>
+
+   Tones: info (default, accent-soft) · success · warning · danger. Use
+   role="alert" only for something that needs action now. Works as a
+   callout in a blog post, too. */
+
+.th-banner {
+  --th-tone: var(--accent);
+  --th-tone-soft: var(--accent-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--space-unit) * 3);
+  border: 1px solid color-mix(in srgb, var(--th-tone) 30%, transparent);
+  border-radius: var(--r-md);
+  padding: calc(var(--space-unit) * 4);
+  background: var(--th-tone-soft);
+  color: var(--ink-soft);
+  font: var(--t-body-w) var(--t-body) / var(--t-body-lh) var(--t-body-face);
+}
+
+.th-banner--info {
+  --th-tone: var(--accent);
+  --th-tone-soft: var(--accent-soft);
+}
+
+.th-banner--success {
+  --th-tone: var(--success);
+  --th-tone-soft: var(--success-soft);
+}
+
+.th-banner--warning {
+  --th-tone: var(--warning);
+  --th-tone-soft: var(--warning-soft);
+}
+
+.th-banner--danger {
+  --th-tone: var(--danger);
+  --th-tone-soft: var(--danger-soft);
+}
+
+.th-banner__icon {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  margin-block-start: calc((1lh - var(--icon)) / 2);
+  color: var(--th-tone);
+}
+
+.th-banner__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.th-banner__body > * {
+  margin: 0;
+}
+
+.th-banner__body > * + * {
+  margin-block-start: var(--space-unit);
+}
+
+.th-banner__title {
+  color: var(--ink);
+  font-weight: var(--t-title-w);
+}
+
+.th-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space-unit) * 2);
+}
+
+.th-banner__body > .th-banner__actions {
+  margin-block-start: calc(var(--space-unit) * 3);
+}
+
+/* A dismiss button sits in the corner without growing the banner. */
+.th-banner > .th-icon-btn {
+  margin: calc(var(--space-unit) * -2) calc(var(--space-unit) * -2) calc(var(--space-unit) * -2) 0;
+}

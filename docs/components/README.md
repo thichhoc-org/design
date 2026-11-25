@@ -10,6 +10,24 @@ Naming: React `Button` ↔ Flutter `ThButton`. Props/parameters use the same
 names in camelCase on both sides (`variant`, `size`, `loading`, `leading`…).
 Enums use the same values (`ButtonVariant.primary` ↔ `"primary"`).
 
+## Platform idioms (allowed differences)
+
+Visuals, variants, sizes, states and enum values are identical. Where a
+platform has a strong convention, each side follows its own:
+
+| Concern | React | Flutter |
+|---|---|---|
+| Press callback | `onClick` | `onPressed` |
+| Value callbacks | `onValueChange`, `onCheckedChange` | `onChanged` |
+| Button label | `children` | `label` (String) |
+| Navigation | `href` / `render={<Link/>}` | the caller's `onPressed` |
+| Built-in Vietnamese strings (close, loading…) | overridable props | overridable parameters |
+
+Shared interaction values (also used by `@thichhoc/css`): disabled opacity
+0.45; focus ring = pollen, 3px wide, 2px offset (being revised in #11);
+spinner/skeleton timings are multiples of `duration-slow`; plain toast 4 s,
+toast with an action 8 s.
+
 ## v0.1 core set
 
 | Component | Variants / options | States | Notes |

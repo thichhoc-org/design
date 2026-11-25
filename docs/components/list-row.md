@@ -1,0 +1,45 @@
+# ListRow
+
+One row of a list. React `ListRow` ↔ Flutter `ThListRow`.
+
+## Anatomy
+
+```
+[leading]  Title                       [trailing]  ›
+           Subtitle
+```
+
+Min height 56 (14 units), padding 4 units across and 2 down, gap 3 units.
+Title `body` semibold `ink`, subtitle `small` `ink-faint`, both truncate.
+Rows carry no dividers themselves; the list adds them (`divide-y divide-rule`).
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | node | — | |
+| `subtitle` | node | — | Data, not a sentence. |
+| `leading` | node | — | Avatar, icon (sized `icon`), thumbnail. |
+| `trailing` | node | — | Badge, value. |
+| `chevron` | boolean | `false` | The row opens another screen. |
+| `onClick` | handler | — | Makes the row a `<button>`. This is the contract's `onPress`. |
+| `href` / `render` | | — | Makes the row a link (`render` for next/link). |
+| `disabled` | boolean | `false` | 45 %, ignores presses. |
+| `className` | string | — | Layout only. |
+
+## States
+
+pressable rows: hover and pressed `paper-shade`; focus: the shared `pollen`
+ring drawn inside the row (so it is not clipped by a card). Disabled: 45 %.
+
+## Accessibility
+
+- A plain row is a `<div>`; a pressable row is one `<button>` or `<a>` whose
+  name is its text. Do not put another interactive control in a pressable row
+  — a setting row is a `Switch` (whose row is itself the target).
+- The chevron is decorative (`aria-hidden`).
+
+## Tokens used
+
+`ink`, `ink-soft`, `ink-faint`, `paper-shade`, `pollen`; `icon`;
+`text-body`, `text-small`; `space-unit`; `duration-fast`, `ease-standard`.

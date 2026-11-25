@@ -1,0 +1,92 @@
+/* Tabs — docs/components/README.md (stretch for v0.1). The classes style the
+   WAI-ARIA tabs pattern; the page supplies the few lines of script that swap
+   aria-selected and the panels' hidden attribute (see the demo).
+
+     <div class="th-tabs" role="tablist" aria-label="Nội dung">
+       <button class="th-tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Tổng quan</button>
+       <button class="th-tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Bài tập</button>
+     </div>
+     <div class="th-tab-panel" role="tabpanel" id="p1" aria-labelledby="t1">…</div>
+
+   Navigation links can use the same look: <a class="th-tab" aria-current="page">. */
+
+.th-tabs {
+  display: flex;
+  gap: calc(var(--space-unit) * 6);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--rule);
+  scrollbar-width: none;
+}
+
+.th-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.th-tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--space-unit) * 2);
+  min-height: var(--hit);
+  margin-block-end: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: calc(var(--space-unit) * 2) var(--space-unit);
+  background: none;
+  color: var(--ink-soft);
+  font: var(--t-label-w) var(--t-body) / var(--t-label-lh) var(--face-body);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard);
+}
+
+.th-tab:hover {
+  color: var(--ink);
+}
+
+.th-tab[aria-selected="true"],
+.th-tab[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Inside a scroller an outside ring would be clipped; draw it inside. */
+.th-tab:focus-visible {
+  border-radius: var(--r-sm);
+  outline-offset: -3px;
+}
+
+.th-tabs--pill {
+  gap: var(--space-unit);
+  border-bottom: 0;
+}
+
+.th-tabs--pill > .th-tab {
+  min-height: var(--control-sm);
+  margin: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  padding-inline: calc(var(--space-unit) * 4);
+  font-size: var(--t-label);
+}
+
+.th-tabs--pill > .th-tab:hover {
+  background: var(--paper-shade);
+}
+
+.th-tabs--pill > .th-tab[aria-selected="true"],
+.th-tabs--pill > .th-tab[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.th-tab-panel {
+  padding-block-start: calc(var(--space-unit) * 5);
+}
+
+.th-tab-panel:focus-visible {
+  border-radius: var(--r-sm);
+}

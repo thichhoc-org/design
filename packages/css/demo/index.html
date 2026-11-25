@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@thichhoc/css — demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../dist/thichhoc.css">
+<script>
+  /* ?theme=dark|light|auto, so screenshots can pick a scheme. */
+  const t = new URLSearchParams(location.search).get("theme");
+  if (t) document.documentElement.dataset.theme = t;
+</script>
+<style>
+  /* Demo-only scaffolding, unlayered: it sits on top of the stylesheet. */
+  .demo-header { padding-block: calc(var(--space-unit) * 10) calc(var(--space-unit) * 6); }
+  .demo-section { padding-block: calc(var(--space-unit) * 8); border-top: 1px solid var(--rule); }
+  .demo-section > h2 { margin-bottom: calc(var(--space-unit) * 5); }
+  .demo-label { color: var(--ink-faint); font-size: var(--t-caption); font-weight: var(--t-caption-w); letter-spacing: 0.04em; text-transform: uppercase; }
+  .demo-box { border: 1px dashed var(--rule-strong); border-radius: var(--r-sm); padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3); background: var(--paper-card); font-size: var(--t-small); }
+  .demo-cols { display: grid; gap: calc(var(--space-unit) * 6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; }
+  .demo-icon { display: inline-block; width: var(--icon); height: var(--icon); }
+  .demo-swatches { display: flex; flex-wrap: wrap; gap: calc(var(--space-unit) * 2); }
+  .demo-swatches span { width: calc(var(--space-unit) * 10); height: calc(var(--space-unit) * 10); border-radius: var(--r-sm); border: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+</svg>
+
+<header class="th-page demo-header th-stack">
+  <p class="demo-label">@thichhoc/css · demo</p>
+  <h1>Hệ thống thiết kế thichhoc cho trang HTML thuần</h1>
+  <p class="th-lead">Một tệp CSS, không cần build. Mọi màu, cỡ chữ, khoảng cách đều đọc từ token. Đổi giao diện sáng/tối ngay bên dưới.</p>
+  <div class="th-cluster th-cluster--between">
+    <div class="th-segmented" role="radiogroup" aria-label="Giao diện" id="theme-switch">
+      <label><input type="radio" name="theme" value="light"><span>Sáng</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Tối</span></label>
+      <label><input type="radio" name="theme" value="auto"><span>Theo máy</span></label>
+    </div>
+    <div class="demo-swatches" aria-hidden="true">
+      <span style="background:var(--paper)"></span><span style="background:var(--paper-shade)"></span><span style="background:var(--paper-card)"></span><span style="background:var(--accent)"></span><span style="background:var(--accent-soft)"></span><span style="background:var(--pollen)"></span><span style="background:var(--ink)"></span>
+    </div>
+  </div>
+</header>
+
+<main class="th-page">
+
+  <!-- ============ Base ============ -->
+  <section class="demo-section" id="base">
+    <h2>Chữ và phần tử gốc</h2>
+    <div class="demo-cols">
+      <div class="th-stack th-stack--sm">
+        <h1>Tiêu đề h1 — Học mà vui</h1>
+        <h2>Tiêu đề h2 — Ước mơ ở trường</h2>
+        <h3>Tiêu đề h3 — Bài tập về nhà</h3>
+        <h4>Tiêu đề h4 — Ghi chú nhỏ</h4>
+        <p>Đoạn văn thân bài dùng Be Vietnam Pro, cỡ <code>--t-body</code>. Chữ <strong>đậm là 600</strong>, có <a href="#base">liên kết mặc định</a> và <small>chữ nhỏ</small>.</p>
+        <p class="th-muted">Cập nhật ngày 25 tháng 11 năm 2026 · 6 phút đọc</p>
+      </div>
+      <div class="th-stack th-stack--sm">
+        <p class="demo-label">Vòng focus (bấm Tab)</p>
+        <div class="th-cluster">
+          <button class="th-btn th-btn--primary">Nút một</button>
+          <a href="#base">Liên kết</a>
+          <input class="th-input" style="max-width: 12rem" placeholder="Ô nhập">
+        </div>
+        <p class="demo-label">Bôi đen chữ này để thấy màu chọn</p>
+        <p>Những chữ có dấu như Ẩ, Ệ, Ỗ, ượng, nghiêng vẫn đủ chỗ thở giữa các dòng.</p>
+        <p class="th-sr-only">Dòng này chỉ trình đọc màn hình đọc được (th-sr-only).</p>
+        <p class="demo-label">Ô trượt và thanh tiến độ dùng màu nhấn</p>
+        <input type="range" aria-label="Âm lượng" value="60">
+        <progress value="40" max="100">40%</progress>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Buttons ============ -->
+  <section class="demo-section" id="buttons">
+    <h2>Nút bấm</h2>
+    <div class="th-stack">
+      <div class="th-cluster">
+        <button class="th-btn th-btn--primary">Bắt đầu học</button>
+        <button class="th-btn th-btn--secondary">Xem trước</button>
+        <button class="th-btn">Mặc định</button>
+        <button class="th-btn th-btn--ghost">Bỏ qua</button>
+        <button class="th-btn th-btn--danger">Xoá bài</button>
+      </div>
+      <div class="th-cluster">
+        <button class="th-btn th-btn--primary th-btn--sm">Nhỏ</button>
+        <button class="th-btn th-btn--primary">Vừa</button>
+        <button class="th-btn th-btn--primary th-btn--lg">Lớn <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="th-btn th-btn--secondary"><svg aria-hidden="true"><use href="#i-plus"/></svg> Thêm bài</button>
+        <a class="th-btn th-btn--secondary" href="#buttons">Là liên kết</a>
+      </div>
+      <div class="th-cluster">
+        <button class="th-btn th-btn--primary th-btn--loading">Đang lưu</button>
+        <button class="th-btn th-btn--secondary" aria-busy="true">Đang tải</button>
+        <button class="th-btn th-btn--primary" disabled>Đã tắt</button>
+        <button class="th-btn th-btn--secondary" disabled>Đã tắt</button>
+        <button class="th-btn th-btn--primary" id="load-demo">Bấm để thử tải</button>
+      </div>
+      <button class="th-btn th-btn--primary th-btn--expand">Nút rộng hết chiều ngang</button>
+      <p class="demo-label">Nút biểu tượng</p>
+      <div class="th-cluster">
+        <button class="th-icon-btn" aria-label="Tìm kiếm"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button class="th-icon-btn th-icon-btn--ghost" aria-label="Yêu thích"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        <button class="th-icon-btn th-icon-btn--secondary" aria-label="Thêm"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <button class="th-icon-btn th-icon-btn--primary" aria-label="Tiếp"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="th-icon-btn th-icon-btn--sm" aria-label="Đóng"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button class="th-icon-btn th-icon-btn--secondary th-icon-btn--sm" aria-label="Thêm"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <button class="th-icon-btn th-icon-btn--secondary" aria-label="Đã tắt" disabled><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Links ============ -->
+  <section class="demo-section" id="links">
+    <h2>Liên kết</h2>
+    <div class="th-cluster th-cluster--lg">
+      <a class="th-link" href="#links">Xem tất cả bài viết</a>
+      <a class="th-link th-link--ink" href="#links">Chính sách bảo mật</a>
+      <a class="th-link th-link--external" href="https://thichhoc.com" target="_blank" rel="noopener">thichhoc.com</a>
+      <a class="th-link th-link--ink th-link--external" href="https://thichhoc.com/branding" target="_blank" rel="noopener">Bộ nhận diện</a>
+    </div>
+  </section>
+
+  <!-- ============ Fields ============ -->
+  <section class="demo-section" id="fields">
+    <h2>Ô nhập liệu</h2>
+    <div class="th-grid th-grid--lg">
+      <div class="th-field">
+        <label class="th-label" for="f-name">Họ và tên</label>
+        <input class="th-input" id="f-name" placeholder="Nguyễn Văn An" aria-describedby="f-name-hint">
+        <p class="th-hint" id="f-name-hint">Tên sẽ in trên giấy chứng nhận.</p>
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-email">Email</label>
+        <input class="th-input" id="f-email" type="email" value="an@vidu" aria-invalid="true" aria-describedby="f-email-err">
+        <p class="th-error" id="f-email-err">Email chưa đúng, thiếu phần tên miền.</p>
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-grade">Lớp</label>
+        <select class="th-select" id="f-grade">
+          <option>Chọn lớp…</option>
+          <option>Lớp 6</option>
+          <option>Lớp 7</option>
+          <option>Lớp 8</option>
+        </select>
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-price">Học phí</label>
+        <div class="th-input-group">
+          <input class="th-input" id="f-price" inputmode="numeric" value="199.000">
+          <span class="th-input-group__affix">đ/tháng</span>
+        </div>
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-search">Tìm bài học</label>
+        <div class="th-input-group">
+          <svg class="demo-icon th-input-group__affix" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="th-input" id="f-search" type="search" placeholder="Phân số, lực hấp dẫn…">
+        </div>
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-ro">Mã học viên</label>
+        <input class="th-input" id="f-ro" value="TH-2026-0042" readonly>
+        <p class="th-hint">Chỉ đọc.</p>
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-dis">Trường</label>
+        <input class="th-input" id="f-dis" value="THCS Lê Lợi" disabled>
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-note">Lời nhắn</label>
+        <textarea class="th-textarea" id="f-note" placeholder="Em muốn hỏi thầy cô điều gì?"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Choices ============ -->
+  <section class="demo-section" id="choices">
+    <h2>Lựa chọn</h2>
+    <div class="demo-cols">
+      <div>
+        <p class="demo-label">Ô đánh dấu</p>
+        <label class="th-checkbox"><input type="checkbox" checked><span>Nhận email khi có bài mới <span class="th-hint">Mỗi tuần một lần, huỷ bất cứ lúc nào.</span></span></label>
+        <label class="th-checkbox"><input type="checkbox"><span>Ghi nhớ đăng nhập</span></label>
+        <label class="th-checkbox"><input type="checkbox" id="indeterminate"><span>Chọn một phần</span></label>
+        <label class="th-checkbox"><input type="checkbox" disabled><span>Không chọn được</span></label>
+      </div>
+      <fieldset class="th-radio-group">
+        <legend class="th-label">Hình thức học</legend>
+        <label class="th-radio"><input type="radio" name="mode" checked><span>Tự học</span></label>
+        <label class="th-radio"><input type="radio" name="mode"><span>Có giáo viên kèm <span class="th-hint">Hai buổi mỗi tuần.</span></span></label>
+        <label class="th-radio"><input type="radio" name="mode" disabled><span>Học nhóm (sắp có)</span></label>
+      </fieldset>
+      <fieldset class="th-radio-group th-radio-group--cards">
+        <legend class="th-label">Gói học</legend>
+        <label class="th-radio"><input type="radio" name="plan"><span>Gói tháng <span class="th-hint">199.000 đ mỗi tháng</span></span></label>
+        <label class="th-radio"><input type="radio" name="plan" checked><span>Gói năm <span class="th-hint">1.590.000 đ, tiết kiệm 33%</span></span></label>
+      </fieldset>
+      <div>
+        <p class="demo-label">Công tắc</p>
+        <label class="th-switch"><span>Âm thanh khi trả lời đúng</span><input type="checkbox" role="switch" checked></label>
+        <label class="th-switch"><span>Nhắc học mỗi tối <span class="th-hint">Lúc 20:00</span></span><input type="checkbox" role="switch"></label>
+        <label class="th-switch"><span>Tải bài để học ngoại tuyến</span><input type="checkbox" role="switch" disabled></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Segmented + Tabs ============ -->
+  <section class="demo-section" id="segmented">
+    <h2>Chuyển chế độ xem</h2>
+    <div class="th-stack th-stack--lg">
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">Segmented</p>
+        <div class="th-segmented" role="radiogroup" aria-label="Khoảng thời gian">
+          <label><input type="radio" name="range" checked><span>Ngày</span></label>
+          <label><input type="radio" name="range"><span>Tuần</span></label>
+          <label><input type="radio" name="range"><span>Tháng</span></label>
+        </div>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">Segmented nhỏ, có ô tắt</p>
+        <div class="th-segmented th-segmented--sm" role="radiogroup" aria-label="Đơn vị">
+          <label><input type="radio" name="unit" checked><span>Mét</span></label>
+          <label><input type="radio" name="unit"><span>Ki-lô-mét</span></label>
+          <label><input type="radio" name="unit" disabled><span>Dặm</span></label>
+        </div>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">Segmented rộng hết cột</p>
+        <div class="th-segmented th-segmented--expand" role="radiogroup" aria-label="Hành tinh">
+          <label><input type="radio" name="planet" checked><span>Trái Đất</span></label>
+          <label><input type="radio" name="planet"><span>Mặt Trăng</span></label>
+          <label><input type="radio" name="planet"><span>Sao Hoả</span></label>
+        </div>
+      </div>
+
+      <div>
+        <p class="demo-label">Tabs gạch chân</p>
+        <div class="th-tabs" role="tablist" aria-label="Nội dung khoá học" data-tabs>
+          <button class="th-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Tổng quan</button>
+          <button class="th-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Bài học</button>
+          <button class="th-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Bài tập</button>
+          <button class="th-tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Hỏi đáp</button>
+        </div>
+        <div class="th-tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0"><p>Khoá học gồm 12 bài, mỗi bài khoảng 15 phút.</p></div>
+        <div class="th-tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden><p>Danh sách bài học sẽ hiện ở đây.</p></div>
+        <div class="th-tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden><p>Chưa có bài tập nào.</p></div>
+        <div class="th-tab-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden><p>Gửi câu hỏi cho giáo viên.</p></div>
+      </div>
+      <div>
+        <p class="demo-label">Tabs dạng viên (liên kết điều hướng)</p>
+        <nav class="th-tabs th-tabs--pill" aria-label="Chuyên mục">
+          <a class="th-tab" href="#segmented" aria-current="page">Tất cả</a>
+          <a class="th-tab" href="#segmented">Khoa học</a>
+          <a class="th-tab" href="#segmented">Toán</a>
+          <a class="th-tab" href="#segmented">Tiếng Trung</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Badges ============ -->
+  <section class="demo-section" id="badges">
+    <h2>Nhãn</h2>
+    <div class="th-stack th-stack--sm">
+      <div class="th-cluster th-cluster--xs">
+        <span class="th-badge">Nháp</span>
+        <span class="th-badge th-badge--accent">Mới</span>
+        <span class="th-badge th-badge--success">Đã nộp</span>
+        <span class="th-badge th-badge--warning">Sắp hết hạn</span>
+        <span class="th-badge th-badge--danger">Trễ hạn</span>
+      </div>
+      <div class="th-cluster th-cluster--xs">
+        <span class="th-badge th-badge--solid">Nháp</span>
+        <span class="th-badge th-badge--accent th-badge--solid">Mới</span>
+        <span class="th-badge th-badge--success th-badge--solid"><svg aria-hidden="true"><use href="#i-check"/></svg> Đã nộp</span>
+        <span class="th-badge th-badge--warning th-badge--solid">Sắp hết hạn</span>
+        <span class="th-badge th-badge--danger th-badge--solid">Trễ hạn</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Cards + list ============ -->
+  <section class="demo-section" id="cards">
+    <h2>Thẻ và danh sách</h2>
+    <div class="th-grid">
+      <article class="th-card">
+        <h3 class="th-card__title">Thẻ thường</h3>
+        <p>Nền giấy trắng, viền mảnh, bóng nhẹ ở giao diện sáng.</p>
+      </article>
+      <a class="th-card th-card--interactive" href="#cards">
+        <h3 class="th-card__title">Thẻ bấm được</h3>
+        <p>Cả thẻ là một liên kết. Di chuột để thấy trạng thái.</p>
+      </a>
+      <div class="th-card th-card--shade">
+        <h3 class="th-card__title">Thẻ nền xám</h3>
+        <p>Dùng cho khối phụ, không cần nổi lên.</p>
+      </div>
+    </div>
+    <div class="th-card th-card--lg" style="margin-top: calc(var(--space-unit) * 6)">
+      <h3 class="th-card__title">Thẻ đệm lớn</h3>
+      <p>Khoảng đệm 32px trên máy tính, 24px trên điện thoại.</p>
+    </div>
+    <ul class="th-list" style="margin-top: calc(var(--space-unit) * 6)">
+      <li><a class="th-row th-row--chevron" href="#cards">
+        <span class="th-row__leading"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span class="th-row__body"><span class="th-row__title">Bài 1: Vật nặng có rơi nhanh hơn?</span><span class="th-row__subtitle">12 phút · Thí nghiệm</span></span>
+        <span class="th-row__trailing"><span class="th-badge th-badge--accent">Mới</span></span>
+      </a></li>
+      <li><button class="th-row th-row--chevron">
+        <span class="th-row__leading"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span class="th-row__body"><span class="th-row__title">Bài 2: Định luật vạn vật hấp dẫn</span><span class="th-row__subtitle">18 phút</span></span>
+        <span class="th-row__trailing">Đã học</span>
+      </button></li>
+      <li><div class="th-row">
+        <span class="th-row__body"><span class="th-row__title">Hàng không bấm được</span><span class="th-row__subtitle">Chỉ hiển thị thông tin</span></span>
+        <span class="th-row__trailing">3/12</span>
+      </div></li>
+      <li><a class="th-row th-row--chevron" aria-disabled="true">
+        <span class="th-row__body"><span class="th-row__title">Bài 3: Khẩu pháo của Newton</span><span class="th-row__subtitle">Mở khoá sau bài 2</span></span>
+      </a></li>
+    </ul>
+  </section>
+
+  <!-- ============ Banners ============ -->
+  <section class="demo-section" id="banners">
+    <h2>Thông báo</h2>
+    <div class="th-stack th-stack--sm">
+      <div class="th-banner" role="status">
+        <svg class="th-banner__icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <div class="th-banner__body"><p>Bài học mới được cập nhật mỗi thứ Hai.</p></div>
+      </div>
+      <div class="th-banner th-banner--info" role="status">
+        <svg class="th-banner__icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <div class="th-banner__body">
+          <p class="th-banner__title">Mẹo nhỏ</p>
+          <p>Kéo thanh trượt để đổi khối lượng của hành tinh.</p>
+        </div>
+        <button class="th-icon-btn th-icon-btn--sm" aria-label="Đóng"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="th-banner th-banner--success" role="status">
+        <svg class="th-banner__icon" aria-hidden="true"><use href="#i-check"/></svg>
+        <div class="th-banner__body"><p class="th-banner__title">Đã lưu bài làm</p><p>Em có thể quay lại làm tiếp bất cứ lúc nào.</p></div>
+      </div>
+      <div class="th-banner th-banner--warning" role="status">
+        <svg class="th-banner__icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div class="th-banner__body">
+          <p class="th-banner__title">Gói học sắp hết hạn</p>
+          <p>Còn 3 ngày. Gia hạn để không mất tiến độ.</p>
+          <div class="th-banner__actions"><button class="th-btn th-btn--secondary th-btn--sm">Gia hạn</button><button class="th-btn th-btn--ghost th-btn--sm">Để sau</button></div>
+        </div>
+      </div>
+      <div class="th-banner th-banner--danger" role="alert">
+        <svg class="th-banner__icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div class="th-banner__body"><p class="th-banner__title">Không gửi được</p><p>Mất kết nối mạng. Kiểm tra Wi-Fi rồi thử lại.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Dialog ============ -->
+  <section class="demo-section" id="dialog">
+    <h2>Hộp thoại</h2>
+    <button class="th-btn th-btn--secondary" id="open-dialog">Mở hộp thoại</button>
+    <dialog class="th-dialog" id="demo-dialog" aria-labelledby="dialog-title" closedby="any">
+      <form method="dialog">
+        <h2 class="th-dialog__title" id="dialog-title">Nộp bài kiểm tra?</h2>
+        <button class="th-icon-btn th-icon-btn--sm th-dialog__close" value="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        <div class="th-dialog__body">
+          <p>Em còn 2 câu chưa trả lời. Sau khi nộp sẽ không sửa được nữa.</p>
+        </div>
+        <div class="th-dialog__actions">
+          <button class="th-btn th-btn--secondary" value="cancel">Làm tiếp</button>
+          <button class="th-btn th-btn--primary" value="ok">Nộp bài</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <!-- ============ Feedback ============ -->
+  <section class="demo-section" id="feedback">
+    <h2>Đang tải và trạng thái trống</h2>
+    <div class="demo-cols">
+      <div class="th-stack">
+        <div class="th-cluster">
+          <span class="th-spinner" role="status" aria-label="Đang tải"></span>
+          <span class="th-spinner th-spinner--sm" role="status" aria-label="Đang tải"></span>
+          <span class="th-spinner" style="color: var(--accent)" role="status" aria-label="Đang tải"></span>
+          <span class="th-muted">Vòng xoay lấy màu chữ bao quanh.</span>
+        </div>
+        <div class="th-card" aria-hidden="true">
+          <div class="th-cluster th-cluster--sm" style="margin-bottom: calc(var(--space-unit) * 4)">
+            <span class="th-skeleton th-skeleton--circle"></span>
+            <span class="th-skeleton th-skeleton--line" style="width: 40%"></span>
+          </div>
+          <span class="th-skeleton th-skeleton--block"></span>
+          <div style="margin-top: calc(var(--space-unit) * 4)">
+            <span class="th-skeleton th-skeleton--line"></span>
+            <span class="th-skeleton th-skeleton--line"></span>
+            <span class="th-skeleton th-skeleton--line"></span>
+          </div>
+        </div>
+        <span class="th-skeleton" style="height: calc(var(--space-unit) * 6)" aria-hidden="true"></span>
+      </div>
+      <div class="th-stack">
+        <div class="th-card th-empty">
+          <span class="th-empty__icon"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
+          <h3 class="th-empty__title">Chưa có bài nào</h3>
+          <p class="th-empty__body">Khi em lưu một bài học, bài đó sẽ hiện ở đây để học lại.</p>
+          <div class="th-empty__action"><a class="th-btn th-btn--primary" href="#feedback">Tìm bài học</a></div>
+        </div>
+        <div class="th-card th-empty th-empty--danger">
+          <span class="th-empty__icon"><svg aria-hidden="true"><use href="#i-alert"/></svg></span>
+          <h3 class="th-empty__title">Không tải được</h3>
+          <p class="th-empty__body">Có lỗi khi kết nối máy chủ.</p>
+          <div class="th-empty__action"><button class="th-btn th-btn--secondary">Thử lại</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Layout ============ -->
+  <section class="demo-section" id="layout">
+    <h2>Bố cục</h2>
+    <div class="th-stack th-stack--lg">
+      <p><code>th-page</code> (1160px) là khung của trang này; <code>th-reader</code> (740px) là khung của bài đọc bên dưới. Lề hai bên 24px, còn 16px trên điện thoại.</p>
+      <div>
+        <p class="demo-label">th-stack: --xs · --sm · (mặc định) · --lg · --xl</p>
+        <div class="th-cluster th-cluster--xl" style="align-items: flex-start">
+          <div class="th-stack th-stack--xs"><span class="demo-box">xs</span><span class="demo-box">xs</span></div>
+          <div class="th-stack th-stack--sm"><span class="demo-box">sm</span><span class="demo-box">sm</span></div>
+          <div class="th-stack"><span class="demo-box">md</span><span class="demo-box">md</span></div>
+          <div class="th-stack th-stack--lg"><span class="demo-box">lg</span><span class="demo-box">lg</span></div>
+          <div class="th-stack th-stack--xl"><span class="demo-box">xl</span><span class="demo-box">xl</span></div>
+        </div>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-cluster: --xs · --sm · --lg · --xl · --between</p>
+        <div class="th-cluster th-cluster--xs"><span class="demo-box">Toán</span><span class="demo-box">Lý</span><span class="demo-box">Hoá</span></div>
+        <div class="th-cluster th-cluster--sm"><span class="demo-box">Toán</span><span class="demo-box">Lý</span><span class="demo-box">Hoá</span></div>
+        <div class="th-cluster th-cluster--lg"><span class="demo-box">Toán</span><span class="demo-box">Lý</span><span class="demo-box">Hoá</span></div>
+        <div class="th-cluster th-cluster--between"><span class="demo-box">Bên trái</span><span class="demo-box">Bên phải</span></div>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-grid: tự chia cột, tối thiểu 15rem (--xs · --sm · --lg · --xl)</p>
+        <div class="th-grid th-grid--xs"><span class="demo-box">1</span><span class="demo-box">2</span><span class="demo-box">3</span><span class="demo-box">4</span></div>
+        <div class="th-grid th-grid--sm" style="--th-grid-min: 8rem"><span class="demo-box">1</span><span class="demo-box">2</span><span class="demo-box">3</span><span class="demo-box">4</span><span class="demo-box">5</span></div>
+        <div class="th-grid th-grid--lg"><span class="demo-box">1</span><span class="demo-box">2</span><span class="demo-box">3</span></div>
+        <div class="th-grid th-grid--xl"><span class="demo-box">1</span><span class="demo-box">2</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Prose ============ -->
+<article class="th-reader th-prose demo-section" id="prose">
+  <h1>Lực hấp dẫn: vì sao Mặt Trăng không rơi xuống đất?</h1>
+  <p class="th-lead">Quả táo rời cành thì rơi xuống đất. Mặt Trăng thì treo lơ lửng trên trời hàng tỉ năm nay. Isaac Newton nhận ra hai chuyện ấy là <strong>cùng một chuyện</strong>.</p>
+  <p>Đây là khối <code>th-prose</code> trong khung <code>th-reader</code>: cỡ chữ đọc <code>--t-reading</code>, dòng cao 1,65 để dấu tiếng Việt không chạm nhau. Liên kết trong bài <a href="#prose">luôn có gạch chân</a>, chữ <mark>được đánh dấu</mark> dùng màu nhuỵ hoa, phím tắt như <kbd>Ctrl</kbd> + <kbd>K</kbd>, và chỉ số như H<sub>2</sub>O hay 10<sup>24</sup>.</p>
+
+  <h2 id="vat-nang">1. Vật nặng có rơi nhanh hơn không?</h2>
+  <p>Hãy thả cùng lúc một hòn đá và một chiếc lông chim. Hòn đá chạm đất trước, nhưng đó là do không khí cản chiếc lông.</p>
+  <ul>
+    <li>Trong chân không, mọi vật rơi như nhau.</li>
+    <li>Gia tốc rơi gần mặt đất khoảng 9,8 m/s².
+      <ul><li>Ở xích đạo hơi nhỏ hơn ở hai cực.</li></ul>
+    </li>
+    <li>Galileo đã thử điều này từ thế kỷ 17.</li>
+  </ul>
+  <ol>
+    <li>Thả hai vật cùng độ cao.</li>
+    <li>Đo thời gian chạm đất.</li>
+    <li>So sánh và ghi lại kết quả.</li>
+  </ol>
+
+  <blockquote>
+    <p>Nếu tôi nhìn xa hơn người khác, đó là nhờ đứng trên vai những người khổng lồ.</p>
+    <footer>— Isaac Newton, 1675</footer>
+  </blockquote>
+
+  <h3>Công thức</h3>
+  <p>Lực hút giữa hai vật tỉ lệ với tích khối lượng và tỉ lệ nghịch với bình phương khoảng cách.</p>
+  <pre><code>const F = G * (m1 * m2) / (r * r);
+// G = 6,674 × 10⁻¹¹ N·m²/kg²</code></pre>
+
+  <div class="th-banner th-banner--warning">
+    <svg class="th-banner__icon" aria-hidden="true"><use href="#i-alert"/></svg>
+    <div class="th-banner__body"><p class="th-banner__title">Lưu ý</p><p>Banner cũng dùng làm hộp ghi chú trong bài viết.</p></div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 640 240" role="img" aria-label="Quỹ đạo Mặt Trăng quanh Trái Đất" style="width:100%;height:auto;background:var(--paper-shade)">
+      <ellipse cx="320" cy="120" rx="250" ry="90" fill="none" stroke="var(--rule-strong)" stroke-dasharray="6 6"/>
+      <circle cx="320" cy="120" r="34" fill="var(--accent)"/>
+      <circle cx="570" cy="120" r="12" fill="var(--pollen)"/>
+    </svg>
+    <figcaption>Hình 1. Mặt Trăng luôn "rơi" về phía Trái Đất nhưng cũng bay ngang đủ nhanh để không bao giờ chạm đất.</figcaption>
+  </figure>
+
+  <h2 id="can-nang">2. Bạn nặng bao nhiêu trên hành tinh khác?</h2>
+  <div class="th-table-wrap">
+    <table>
+      <caption>Bảng 1. Cân nặng của một người 40 kg trên Trái Đất.</caption>
+      <thead><tr><th>Nơi</th><th>Gia tốc (m/s²)</th><th>Cân nặng tương đương</th></tr></thead>
+      <tbody>
+        <tr><td>Trái Đất</td><td>9,81</td><td>40,0 kg</td></tr>
+        <tr><td>Mặt Trăng</td><td>1,62</td><td>6,6 kg</td></tr>
+        <tr><td>Sao Hoả</td><td>3,71</td><td>15,1 kg</td></tr>
+        <tr><td>Sao Mộc</td><td>24,79</td><td>101,1 kg</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <dl>
+    <dt>Khối lượng</dt><dd>Lượng vật chất, không đổi ở bất cứ đâu.</dd>
+    <dt>Trọng lượng</dt><dd>Lực hút của hành tinh lên vật, đổi theo nơi đứng.</dd>
+  </dl>
+
+  <details>
+    <summary>Vì sao phi hành gia "lơ lửng"?</summary>
+    <p>Vì họ và trạm vũ trụ cùng rơi quanh Trái Đất với cùng tốc độ.</p>
+  </details>
+
+  <hr>
+  <p class="th-muted">Nguồn: NASA Planetary Fact Sheet. Bảng ngoài bài viết dùng lớp <code>th-table</code>:</p>
+  <table class="th-table">
+    <thead><tr><th>Lớp</th><th>Số bài</th></tr></thead>
+    <tbody><tr><td>Lớp 6</td><td>24</td></tr><tr><td>Lớp 7</td><td>30</td></tr></tbody>
+  </table>
+  <p><button class="th-btn th-btn--primary">Nút trong bài vẫn là nút</button></p>
+</article>
+
+<script>
+  // Theme switch
+  const root = document.documentElement;
+  for (const input of document.querySelectorAll('#theme-switch input')) {
+    input.checked = input.value === (root.dataset.theme || "light");
+    input.addEventListener("change", () => { root.dataset.theme = input.value; });
+  }
+  // Indeterminate can only be set from script
+  document.getElementById("indeterminate").indeterminate = true;
+  // Loading demo
+  const load = document.getElementById("load-demo");
+  load.addEventListener("click", () => {
+    load.setAttribute("aria-busy", "true");
+    setTimeout(() => load.removeAttribute("aria-busy"), 1600);
+  });
+  // Dialog
+  const dialog = document.getElementById("demo-dialog");
+  document.getElementById("open-dialog").addEventListener("click", () => dialog.showModal());
+  // Tap on the scrim closes it (closedby="any" does this natively where supported).
+  dialog.addEventListener("click", (e) => {
+    const r = dialog.getBoundingClientRect();
+    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (e.target === dialog && !inside) dialog.close();
+  });
+  // Tabs: the WAI-ARIA pattern, arrow keys included
+  for (const list of document.querySelectorAll("[data-tabs]")) {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const select = (tab) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      }
+      tab.focus();
+    };
+    list.addEventListener("click", (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(t); });
+    list.addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(document.activeElement);
+      if (e.key === "ArrowRight") select(tabs[(i + 1) % tabs.length]);
+      if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  }
+</script>
+</body>
+</html>

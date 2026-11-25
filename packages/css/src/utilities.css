@@ -1,0 +1,27 @@
+/* A handful of utilities — this is not a utility framework. */
+
+/* Lead paragraph under a page title. */
+.th-lead {
+  color: var(--ink);
+  font: var(--t-lead-w) var(--t-lead) / var(--t-lead-lh) var(--t-lead-face);
+}
+
+/* Small secondary text: dates, sources, footnotes. */
+.th-muted {
+  color: var(--ink-faint);
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+}
+
+/* Visible to screen readers only (e.g. a label for an icon-only control). */
+.th-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}

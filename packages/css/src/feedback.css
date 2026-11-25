@@ -1,0 +1,123 @@
+/* Spinner, Skeleton and EmptyState — docs/components/README.md. */
+
+/* Spinner: currentColor, so it takes the colour of whatever holds it.
+     <span class="th-spinner" role="status" aria-label="Đang tải"></span> */
+.th-spinner {
+  display: inline-block;
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--r-pill);
+  vertical-align: middle;
+  animation: th-spin calc(var(--duration-slow) * 2.5) linear infinite;
+}
+
+.th-spinner--sm {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+/* Skeleton: a placeholder with the shape of what is loading.
+     <span class="th-skeleton th-skeleton--line"></span> */
+.th-skeleton {
+  display: block;
+  border-radius: var(--r-sm);
+  background: var(--paper-shade);
+  animation: th-pulse calc(var(--duration-slow) * 5) var(--easing-standard) infinite alternate;
+}
+
+.th-skeleton--line {
+  width: 100%;
+  height: 1em;
+  border-radius: calc(var(--r-sm) / 2);
+}
+
+.th-skeleton--line + .th-skeleton--line {
+  margin-block-start: calc(var(--space-unit) * 2.5);
+}
+
+.th-skeleton--line:last-child:not(:only-child) {
+  width: 60%;
+}
+
+.th-skeleton--block {
+  width: 100%;
+  height: calc(var(--space-unit) * 30);
+  border-radius: var(--r-md);
+}
+
+.th-skeleton--circle {
+  width: var(--control-md);
+  height: var(--control-md);
+  border-radius: var(--r-pill);
+}
+
+@keyframes th-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* EmptyState — also the error state with --danger.
+     <div class="th-empty">
+       <span class="th-empty__icon"><svg …/></span>
+       <h3 class="th-empty__title">Chưa có bài nào</h3>
+       <p class="th-empty__body">…</p>
+       <div class="th-empty__action"><button class="th-btn th-btn--primary">…</button></div>
+     </div> */
+.th-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space-unit) * 2);
+  padding: calc(var(--space-unit) * 10) calc(var(--space-unit) * 6);
+  text-align: center;
+}
+
+.th-empty__icon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-unit) * 14);
+  height: calc(var(--space-unit) * 14);
+  margin-block-end: calc(var(--space-unit) * 2);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.th-empty__icon :where(svg) {
+  width: calc(var(--icon) * 1.4);
+  height: calc(var(--icon) * 1.4);
+}
+
+.th-empty__title {
+  color: var(--ink);
+  font: var(--t-title-w) var(--t-title) / var(--t-title-lh) var(--t-title-face);
+  letter-spacing: var(--t-title-ls);
+}
+
+.th-empty__body {
+  max-width: calc(var(--space-unit) * 100);
+  color: var(--ink-soft);
+}
+
+.th-empty__action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space-unit) * 2);
+  margin-block-start: calc(var(--space-unit) * 3);
+}
+
+.th-empty--danger .th-empty__icon {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-skeleton {
+    animation: none;
+  }
+}
