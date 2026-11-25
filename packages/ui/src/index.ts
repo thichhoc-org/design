@@ -43,3 +43,35 @@ export {
   type ToastProviderProps,
   type ToastTone,
 } from "./toast.js";
+
+// Layout (#25)
+export {
+  AppShell,
+  type AppShellNavItem,
+  type AppShellProps,
+} from "./app-shell.js";
+export { frameClass, gapClass, pageGutter, type FrameWidth, type Gap } from "./frame.js";
+export {
+  Grid,
+  GRID_COLUMNS,
+  GridItem,
+  resolveSpan,
+  type GridBreakpoint,
+  type GridGutter,
+  type GridItemProps,
+  type GridProps,
+  type GridSpan,
+} from "./grid.js";
+export { Masonry, type MasonryProps } from "./masonry.js";
+export { PageHeader, type PageHeaderBack, type PageHeaderProps } from "./page-header.js";
+export { Space, type SpaceAlign, type SpaceDirection, type SpaceProps } from "./space.js";
+export { Splitter, type SplitterOrientation, type SplitterProps } from "./splitter.js";
+export {
+  Cluster,
+  Stack,
+  type ClusterAlign,
+  type ClusterJustify,
+  type ClusterProps,
+  type StackAlign,
+  type StackProps,
+} from "./stack.js";
