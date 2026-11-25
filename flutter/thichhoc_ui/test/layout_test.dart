@@ -335,13 +335,13 @@ void main() {
     });
 
     goldenTest('splitter', () {
-      return Samples(
+      return const Samples(
         [
-          const SizedBox(
+          SizedBox(
             height: 120,
             child: ThSplitter(start: _Box('Soạn', height: 120), end: _Box('Xem trước', height: 120)),
           ),
-          const SizedBox(
+          SizedBox(
             height: 160,
             child: ThSplitter(
               orientation: ThSplitterOrientation.vertical,
