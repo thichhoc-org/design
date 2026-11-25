@@ -32,6 +32,9 @@ const entries = (group) => Object.entries(group ?? {}).filter(([k]) => !k.starts
 const camel = (s) => s.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 const rem = (px) => `${+(px / 16).toFixed(4)}rem`;
 const HEX = /^#[0-9a-f]{6}$/;
+// Every surface a focusable control sits on, and WCAG 1.4.11's minimum.
+const FOCUS_SURFACES = ["paper", "paper-shade", "paper-card"];
+const FOCUS_MIN = 3;
 
 /* ============================================================
    Validate first: a bad value should fail here with a clear
@@ -62,6 +65,26 @@ const HEX = /^#[0-9a-f]{6}$/;
     for (const [k, v] of entries(t[g])) {
       need(typeof v.value === "number", `${g}.${k}: value must be a number (px)`);
       need(v.why, `${g}.${k}: missing "why"`);
+    }
+  }
+  // Focus ring: colours name a `color` key; the inner ring is the part that
+  // must meet WCAG 1.4.11 (non-text contrast, 3:1) on every surface a
+  // focusable control sits on, in every scheme. The halo is decoration.
+  for (const k of ["inner", "halo"]) {
+    const v = t.focus?.[k];
+    need(v && t.color[v.color], `focus.${k}.color: "${v?.color}" is not a key of "color"`);
+    need(v && typeof v.width === "number" && v.width > 0, `focus.${k}.width must be a positive number (px)`);
+    need(v?.why, `focus.${k}: missing "why"`);
+  }
+  need(typeof t.focus?.offset?.value === "number" && t.focus.offset.value >= 0, "focus.offset.value must be a number ≥ 0 (px)");
+  need(t.focus?.offset?.why, `focus.offset: missing "why"`);
+  const inner = t.color[t.focus?.inner?.color];
+  if (inner) {
+    for (const bg of FOCUS_SURFACES) {
+      for (const s of SCHEMES) {
+        const r = contrast(inner[s], t.color[bg][s]);
+        need(r >= FOCUS_MIN, `focus ${s}: inner ring ${t.focus.inner.color} on ${bg} is ${r.toFixed(2)}:1, needs ${FOCUS_MIN}:1`);
+      }
     }
   }
   for (const [k, v] of entries(t.format)) {
@@ -101,6 +124,7 @@ const HEX = /^#[0-9a-f]{6}$/;
 /* ============================================================
    Resolved values — what JS, JSON and every renderer reads.
    ============================================================ */
+const noWhy = ({ why, ...v }) => v;
 const strip = (group, pick) => Object.fromEntries(entries(group).map(([k, v]) => [k, pick(v)]));
 const resolved = {
   version: t.version,
@@ -112,6 +136,7 @@ const resolved = {
   size: strip(t.size, (v) => v.value),
   radius: strip(t.radius, (v) => v.value),
   elevation: strip(t.elevation, ({ why, ...v }) => v),
+  focus: { inner: noWhy(t.focus.inner), halo: noWhy(t.focus.halo), offset: t.focus.offset.value },
   motion: strip(t.motion, ({ why, ...v }) => v.value ?? v.bezier),
   breakpoint: strip(t.breakpoint, (v) => v.value),
   format: strip(t.format, ({ why, ...v }) => v),
@@ -184,6 +209,21 @@ function css() {
     "  /* elevation */",
     elev("  ", false),
     "",
+    "  /* focus ring: the inner ring (it carries the contrast) against the control,",
+    "     the halo outside it: the inner ring is the outline, the halo a box-shadow",
+    "     (--focus-shadow, spread --focus-spread from the control's edge). The",
+    "     -inset variants draw the halo inside the edge, for rings that would be",
+    "     clipped. */",
+    `  --focus-inner: var(--${t.focus.inner.color});`,
+    `  --focus-halo: var(--${t.focus.halo.color});`,
+    `  --focus-inner-width: ${t.focus.inner.width}px;`,
+    `  --focus-halo-width: ${t.focus.halo.width}px;`,
+    `  --focus-offset: ${t.focus.offset.value}px;`,
+    "  --focus-spread: calc(var(--focus-offset) + var(--focus-inner-width) + var(--focus-halo-width));",
+    "  --focus-inset-spread: calc(var(--focus-inner-width) + var(--focus-halo-width));",
+    "  --focus-shadow: 0 0 0 var(--focus-spread) var(--focus-halo);",
+    "  --focus-shadow-inset: inset 0 0 0 var(--focus-inset-spread) var(--focus-halo);",
+    "",
     "  /* motion */",
     ...entries(t.motion).map(([k, v]) =>
       v.bezier ? `  --${k.replace(/^ease-/, "easing-")}: cubic-bezier(${v.bezier.join(", ")});` : `  --${k}: ${v.value}ms;`,
@@ -246,6 +286,8 @@ function theme() {
     "@theme inline {",
     ...entries(t.brand).map(([k]) => `  --color-brand-${k}: var(--brand-${k});`),
     ...entries(t.color).map(([k]) => `  --color-${k}: var(--${k});`),
+    "  --color-focus-inner: var(--focus-inner);",
+    "  --color-focus-halo: var(--focus-halo);",
     "",
     ...entries(t.font).map(([k]) => `  --font-${k}: var(--face-${k});`),
     "  --font-sans: var(--face-body);",
@@ -400,6 +442,16 @@ function dart() {
     ]),
     ...cls("ThShadow", "The elevation tokens' `css` shadows as BoxShadows, for widgets that draw their own surface. Light scheme only: dark uses borders and paper-card instead, so it gets none.", [
       ...entries(t.elevation).flatMap(([k, v]) => [doc(v.why), `  static const e${k} = <BoxShadow>[${boxShadows(v.css).join(", ")}];`]),
+    ]),
+    ...cls("ThFocus", "The keyboard focus ring: the [inner] ring against the control (it carries the contrast), the [halo] outside it.", [
+      doc(t.focus.inner.why),
+      `  static Color inner(ThColors c) => c.${camel(t.focus.inner.color)};`,
+      `  static const innerWidth = ${dbl(t.focus.inner.width)};`,
+      doc(t.focus.halo.why),
+      `  static Color halo(ThColors c) => c.${camel(t.focus.halo.color)};`,
+      `  static const haloWidth = ${dbl(t.focus.halo.width)};`,
+      doc(t.focus.offset.why),
+      `  static const offset = ${dbl(t.focus.offset.value)};`,
     ]),
     ...cls("ThMotion", "Durations and curves. Honour MediaQuery.disableAnimationsOf(context).", [
       ...entries(t.motion).flatMap(([k, v]) => [

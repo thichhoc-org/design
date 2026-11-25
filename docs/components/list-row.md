@@ -29,8 +29,9 @@ Rows carry no dividers themselves; the list adds them (`divide-y divide-rule`).
 
 ## States
 
-pressable rows: hover and pressed `paper-shade`; focus: the shared `pollen`
-ring drawn inside the row (so it is not clipped by a card). Disabled: 45 %.
+pressable rows: hover and pressed `paper-shade`; focus (keyboard only): the
+shared focus ring drawn inside the row — ink on the edge, pollen inside — so a
+card does not clip it. Disabled: 45 %.
 
 ## Accessibility
 
@@ -41,5 +42,5 @@ ring drawn inside the row (so it is not clipped by a card). Disabled: 45 %.
 
 ## Tokens used
 
-`ink`, `ink-soft`, `ink-faint`, `paper-shade`, `pollen`; `icon`;
+`ink`, `ink-soft`, `ink-faint`, `paper-shade`, `focus`; `icon`;
 `text-body`, `text-small`; `space-unit`; `duration-fast`, `ease-standard`.

@@ -26,7 +26,7 @@ A tab list (scrolls sideways when it overflows) and, when items carry
 ## States
 
 selected (as above), unselected `ink-soft` (hover `ink`), disabled 45 %,
-focus: the shared `pollen` ring (inset on tabs so the list can scroll).
+focus: the shared focus ring, keyboard only (drawn inside the tab — ink on the edge, pollen inside — so the list can scroll).
 
 ## Accessibility
 
@@ -36,5 +36,5 @@ focus: the shared `pollen` ring (inset on tabs so the list can scroll).
 
 ## Tokens used
 
-`accent`, `accent-soft`, `ink`, `ink-soft`, `rule`, `pollen`; `control-md`,
+`accent`, `accent-soft`, `ink`, `ink-soft`, `rule`, `focus`; `control-md`,
 `control-sm`; `text-label`; `radius-pill`; `duration-fast`, `ease-standard`.

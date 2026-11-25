@@ -89,8 +89,9 @@
 }
 
 .th-segmented > label > input:focus-visible + span {
-  outline: 3px solid var(--pollen);
-  outline-offset: 0;
+  outline: var(--focus-inner-width) solid var(--focus-inner);
+  outline-offset: var(--focus-offset);
+  box-shadow: var(--focus-shadow);
 }
 
 .th-segmented > label > input:disabled + span {

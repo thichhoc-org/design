@@ -56,7 +56,8 @@
 /* Inside a scroller an outside ring would be clipped; draw it inside. */
 .th-tab:focus-visible {
   border-radius: var(--r-sm);
-  outline-offset: -3px;
+  outline-offset: calc(var(--focus-inner-width) * -1);
+  box-shadow: var(--focus-shadow-inset);
 }
 
 .th-tabs--pill {

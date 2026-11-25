@@ -29,8 +29,8 @@ enum ThTextFieldType {
 ///
 /// Anatomy: [label] above, the field (optional [prefix] / [suffix]), and
 /// below it either [hint] or — replacing it, in danger and announced —
-/// [error]. Border `ruleStrong`; focus turns it `accent` (plus the `pollen`
-/// ring under keyboard navigation), error turns it `danger`. Disabled fields
+/// [error]. Border `ruleStrong`; focus — any focus, tap included, as on the
+/// web — turns it `accent` and draws the focus ring, error turns it `danger`. Disabled fields
 /// sit on `paperShade` with faint text; [readOnly] ones on `paperShade` with
 /// ink text.
 class ThTextField extends StatefulWidget {
@@ -145,7 +145,6 @@ class _ThTextFieldState extends State<ThTextField> {
     final enabled = widget.enabled;
     final muted = !enabled || widget.readOnly;
     final edge = !enabled ? c.rule : (hasError ? c.danger : (focused ? c.accent : c.ruleStrong));
-    final keyboardFocus = focused && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
 
     final (keyboard, obscure, autocorrect) = switch (widget.type) {
       ThTextFieldType.text => (widget.multiline ? TextInputType.multiline : TextInputType.text, false, true),
@@ -227,7 +226,10 @@ class _ThTextFieldState extends State<ThTextField> {
                   padding: const EdgeInsets.only(bottom: Sp.x2),
                   child: Text(widget.label, style: text.label),
                 ),
-                FocusRing(visible: keyboardFocus, radius: ThRadius.md, child: field),
+                // Any focus, not only keyboard: the field takes typing however it
+                // was focused, so where the typing goes must show (the web's
+                // :focus-visible matches a text input on click too).
+                FocusRing(visible: focused, radius: ThRadius.md, child: field),
               ],
             ),
           ),

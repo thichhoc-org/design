@@ -132,6 +132,21 @@
   --elev-2: 0 4px 12px rgb(20 48 46 / 0.08), 0 2px 4px rgb(20 48 46 / 0.06);
   --elev-3: 0 16px 40px rgb(20 48 46 / 0.14), 0 4px 12px rgb(20 48 46 / 0.08);
 
+  /* focus ring: the inner ring (it carries the contrast) against the control,
+     the halo outside it: the inner ring is the outline, the halo a box-shadow
+     (--focus-shadow, spread --focus-spread from the control's edge). The
+     -inset variants draw the halo inside the edge, for rings that would be
+     clipped. */
+  --focus-inner: var(--ink);
+  --focus-halo: var(--pollen);
+  --focus-inner-width: 2px;
+  --focus-halo-width: 3px;
+  --focus-offset: 0px;
+  --focus-spread: calc(var(--focus-offset) + var(--focus-inner-width) + var(--focus-halo-width));
+  --focus-inset-spread: calc(var(--focus-inner-width) + var(--focus-halo-width));
+  --focus-shadow: 0 0 0 var(--focus-spread) var(--focus-halo);
+  --focus-shadow-inset: inset 0 0 0 var(--focus-inset-spread) var(--focus-halo);
+
   /* motion */
   --duration-fast: 120ms;
   --duration-base: 200ms;
@@ -143,8 +158,8 @@
 
 :root[data-theme="dark"] {
   --paper: #0f1d1c;
-  --paper-shade: #162a28;
-  --paper-card: #1b302e;
+  --paper-shade: #142725;
+  --paper-card: #1d3331;
   --ink: #e8f1ef;
   --ink-soft: #bccdca;
   --ink-faint: #91a8a4;
@@ -154,8 +169,8 @@
   --on-accent: #0f1d1c;
   --leaf: #4a8a84;
   --pollen: #f2b705;
-  --rule: #2b4643;
-  --rule-strong: #5f7f7b;
+  --rule: #2e4a47;
+  --rule-strong: #658581;
   --success: #7ccb80;
   --success-soft: #1c3a20;
   --warning: #f2c14e;
@@ -172,8 +187,8 @@
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] {
     --paper: #0f1d1c;
-    --paper-shade: #162a28;
-    --paper-card: #1b302e;
+    --paper-shade: #142725;
+    --paper-card: #1d3331;
     --ink: #e8f1ef;
     --ink-soft: #bccdca;
     --ink-faint: #91a8a4;
@@ -183,8 +198,8 @@
     --on-accent: #0f1d1c;
     --leaf: #4a8a84;
     --pollen: #f2b705;
-    --rule: #2b4643;
-    --rule-strong: #5f7f7b;
+    --rule: #2e4a47;
+    --rule-strong: #658581;
     --success: #7ccb80;
     --success-soft: #1c3a20;
     --warning: #f2c14e;
