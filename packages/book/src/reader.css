@@ -165,13 +165,13 @@ body:has(.bk-reader) {
   font-size: var(--t-small);
   line-height: var(--t-small-lh);
 }
-@media (min-width: 64rem) {
+@media (min-width: 82rem) {
   /* A wide screen has a margin: the note hangs in it. */
   .bk-reader .bk-margin {
     float: right;
     clear: right;
-    width: 14rem;
-    margin: 0 -16rem 0 var(--bk-gap);
+    width: 12rem;
+    margin: 0 -14rem 0 var(--bk-gap);
   }
 }
 .bk-reader :is(.bk-figure, .bk-table, .bk-listing) {
@@ -182,7 +182,9 @@ body:has(.bk-reader) {
 }
 .bk-reader .bk-figure img {
   max-width: 100%;
-  background: var(--paper-card);
+  /* Figures are drawn for paper (ink on white): keep them on a light plate
+     in the dark theme too. */
+  background: var(--brand-petal);
   border-radius: var(--r-sm);
 }
 .bk-reader figcaption {

@@ -39,6 +39,8 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "pdf-lib": "1.17.1",
+    "playwright": "1.65.1"
   }
 }
