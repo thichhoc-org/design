@@ -46,3 +46,12 @@ export 'src/widgets/divider.dart';
 export 'src/widgets/icon.dart';
 export 'src/widgets/typography.dart';
 export 'src/widgets/watermark.dart';
+// Navigation (#30)
+export 'src/widgets/navigation/anchor.dart';
+export 'src/widgets/navigation/bottom_nav.dart';
+export 'src/widgets/navigation/breadcrumb.dart';
+export 'src/widgets/navigation/dropdown_menu.dart';
+export 'src/widgets/navigation/float_button.dart';
+export 'src/widgets/navigation/nav_menu.dart';
+export 'src/widgets/navigation/pagination.dart';
+export 'src/widgets/navigation/steps.dart';

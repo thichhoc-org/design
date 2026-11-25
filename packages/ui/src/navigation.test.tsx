@@ -199,12 +199,13 @@ describe("Breadcrumb", () => {
 });
 
 describe("Pagination", () => {
-  it("pageItems keeps first, last and siblings, with gaps", () => {
+  it("pageItems keeps first, last and siblings in a fixed number of slots", () => {
     expect(pageItems(1, 1)).toEqual([1]);
-    expect(pageItems(1, 5)).toEqual([1, 2, "ellipsis", 5]);
+    expect(pageItems(1, 5)).toEqual([1, 2, 3, 4, 5]);
     expect(pageItems(5, 12)).toEqual([1, "ellipsis", 4, 5, 6, "ellipsis", 12]);
-    expect(pageItems(3, 12)).toEqual([1, 2, 3, 4, "ellipsis", 12]);
-    expect(pageItems(10, 12, 2)).toEqual([1, "ellipsis", 8, 9, 10, 11, 12]);
+    expect(pageItems(3, 12)).toEqual([1, 2, 3, 4, 5, "ellipsis", 12]);
+    expect(pageItems(11, 12)).toEqual([1, "ellipsis", 8, 9, 10, 11, 12]);
+    expect(pageItems(6, 20, 2)).toEqual([1, "ellipsis", 4, 5, 6, 7, 8, "ellipsis", 20]);
   });
 
   it("pages: named buttons, the current one marked; prev disabled on the first page", async () => {

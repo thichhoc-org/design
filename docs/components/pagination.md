@@ -27,7 +27,7 @@ loadMore              Đã hiện 40 / 230
 | `pageSizeOptions` | number[] | `[10, 20, 50, 100]` | |
 | `variant` | `pages` · `simple` · `loadMore` | `pages` | `pages` becomes `simple` below `sm` (web: viewport; Flutter: own width). |
 | `size` | `md` · `sm` | `md` | `sm`: `control-sm` buttons, still 44 hit. |
-| `siblings` | number | 1 | Page buttons each side of the current one. First and last always show; gaps become "…". |
+| `siblings` | number | 1 | Page buttons each side of the current one. First and last always show; gaps become "…". Near either end the window widens instead, so the row keeps 2 × siblings + 5 slots and buttons do not jump while paging (`pageItems` / `ThPagination.pageItems`). |
 | `showTotal` | boolean | `false` | "21–40 trên 230" (strings `range`). |
 | `showJumper` | boolean | `false` | "Đến trang" number field; Enter goes (clamped to 1…count). |
 | `loading` | boolean | `false` | `loadMore`: the button shows a spinner and ignores presses. |

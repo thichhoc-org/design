@@ -49,16 +49,25 @@ export type PageItem = number | "ellipsis";
 
 /**
  * The buttons of the `pages` variant: the first and last page always, `siblings` each side of `page`, and "…" for a
- * gap — a gap of one page shows that page instead.
+ * gap. Near either end the window widens instead, so the row always has the same number of slots (2 × siblings + 5)
+ * and the buttons do not jump around while paging. Flutter: `ThPagination.pageItems`.
  */
 export function pageItems(page: number, count: number, siblings = 1): PageItem[] {
-  if (count <= 1) return [1];
-  const start = Math.max(2, page - siblings);
-  const end = Math.min(count - 1, page + siblings);
+  if (count <= 2 * siblings + 5) return Array.from({ length: count }, (_, i) => i + 1);
+  let left = Math.max(2, page - siblings);
+  let right = Math.min(count - 1, page + siblings);
+  if (page - siblings <= 3) {
+    left = 2;
+    right = 3 + 2 * siblings;
+  }
+  if (page + siblings >= count - 2) {
+    right = count - 1;
+    left = count - 2 - 2 * siblings;
+  }
   const items: PageItem[] = [1];
-  if (start > 2) items.push(start === 3 ? 2 : "ellipsis");
-  for (let i = start; i <= end; i++) items.push(i);
-  if (end < count - 1) items.push(end === count - 2 ? count - 1 : "ellipsis");
+  if (left > 2) items.push("ellipsis");
+  for (let i = left; i <= right; i++) items.push(i);
+  if (right < count - 1) items.push("ellipsis");
   items.push(count);
   return items;
 }
