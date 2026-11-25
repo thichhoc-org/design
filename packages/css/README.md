@@ -48,12 +48,26 @@ site chrome.
 
 | File | Size | For |
 |---|---|---|
-| `dist/thichhoc.min.css` | ≈ 36 KB, ≈ 7 KB gzipped | production pages |
-| `dist/thichhoc.css` | ≈ 57 KB | reading and debugging, with comments |
+| `dist/thichhoc.min.css` | ≈ 39 KB, ≈ 8 KB gzipped | every page: tokens, base, prose, layout and the everyday components |
+| `dist/thichhoc.css` | ≈ 63 KB | the same, readable, with comments |
+| `dist/thichhoc-extra.min.css` | ≈ 10 KB, ≈ 2.5 KB gzipped (grows with the library) | only pages that use tables, navigation, feedback or the extended data-entry classes |
+| `dist/thichhoc-extra.css` | | the same, readable |
+
+The stylesheet is split in two so a new component never slows the first paint
+of every blog post. `CORE` in `scripts/build.mjs` lists the core files;
+everything else lands in `thichhoc-extra`. Load the extra file **after** the
+core one — it has no tokens of its own:
+
+```html
+<link rel="stylesheet" href="…/@thichhoc/css/dist/thichhoc.min.css">
+<link rel="stylesheet" href="…/@thichhoc/css/dist/thichhoc-extra.min.css">
+```
 
 **Size budget:** `thichhoc.min.css` must stay under **48 KB raw and 10 KB
 gzipped** (about one round trip on a slow phone connection; the stylesheet
-blocks first paint). `pnpm check` fails above it.
+blocks first paint); `thichhoc-extra.min.css` under 64 KB / 12 KB.
+`pnpm check` fails above either. Raise a budget, or move a file into `CORE`,
+deliberately and in review — never to make a build pass.
 
 ## Dark mode
 
@@ -138,6 +152,11 @@ layer too.
 | Spinner | `th-spinner` (`--sm`), currentColor. Add `role="status"` and `aria-label`. |
 | Skeleton | `th-skeleton` + `--line` `--block` `--circle`. |
 | EmptyState | `th-empty` (+ `--danger`) with `th-empty__icon`, `th-empty__title`, `th-empty__body`, `th-empty__action`. |
+| Breadcrumb | `<nav aria-label="Đường dẫn"><ol class="th-breadcrumb">` of `<li><a>`, the last `<li aria-current="page">`; chevrons are drawn. |
+| Pagination | `<nav aria-label="Phân trang" class="th-pagination">` of `<a aria-label="Trang 2">2</a>`; the current one `aria-current="page"`; `…` as a `<span aria-hidden="true">`. |
+| Steps | `<ol class="th-steps">` of `th-step` (+ `--finish` `--process` `--error`; wait by default) with `th-step__marker`, `th-step__title`, `th-step__desc`; `th-steps--vertical` (always vertical below 640px). Mark the current one `aria-current="step"`. |
+| Table of contents | `<nav aria-label="Mục lục"><ul class="th-toc">`, nested `th-toc` for sub-sections; mark the current link `aria-current`. No scroll spy without script. |
+| Back to top | `<a class="th-fab" href="#top" aria-label="Lên đầu trang"><svg/></a>`: a round button fixed at the bottom-end corner, above the safe area. |
 
 Focus: every focusable element gets the focus ring from the `focus` tokens on
 `:focus-visible` — a 2px ink ring against the control (the outline, 3:1 or
@@ -164,6 +183,6 @@ pnpm --filter @thichhoc/css test
 - Breakpoints cannot be CSS variables, so `src/` writes
   `@media (width < --bp-sm)` and the build substitutes the value from
   `tokens.json`.
-- A new file in `src/` must be added to `SOURCES` in `scripts/build.mjs`
+- A new file in `src/` must be added to `SOURCES` in `scripts/build.mjs` (it goes to `thichhoc-extra` unless listed in `CORE`)
   (with its layer); a new class must appear in `demo/index.html` (tested).
 - `dist/` is generated. Never edit it by hand.

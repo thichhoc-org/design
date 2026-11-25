@@ -8,7 +8,7 @@ import { cn } from "./cn.js";
 import { controlClass, FieldFrame, fieldButton, FieldShell, type FieldShellProps, type FieldSize, type FieldVariant } from "./field.js";
 import { ClearIcon } from "./icons.js";
 import { Spinner } from "./spinner.js";
-import { fill } from "./strings.js";
+import { formatString } from "./strings.js";
 import { matchRanges, textMatches } from "./text-match.js";
 import { useStrings } from "./theme-provider.js";
 
@@ -182,7 +182,7 @@ export function Autocomplete({
           <BaseAutocomplete.Input ref={ref} placeholder={placeholder} className={controlClass()} />
         </FieldFrame>
         <span aria-live="polite" className="sr-only">
-          {query && !loading ? fill(s.resultCount, { count: items.length }) : ""}
+          {query && !loading ? formatString(s.resultCount, { count: items.length }) : ""}
         </span>
         <BaseAutocomplete.Portal>
           <BaseAutocomplete.Positioner sideOffset={tokens.space.unit} className="z-50 outline-none">

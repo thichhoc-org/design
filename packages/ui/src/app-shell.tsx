@@ -1,17 +1,18 @@
 "use client";
 
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { useId, useState, type ReactElement, type ReactNode } from "react";
 
-import { focusRing, focusRingInset, transitionColors } from "./classes.js";
+import { BottomNav } from "./bottom-nav.js";
+import { focusRing } from "./classes.js";
 import { cn } from "./cn.js";
 import { frameClass, pageGutter, type FrameWidth } from "./frame.js";
 import { IconButton } from "./icon-button.js";
 import { PanelLeftCloseIcon, PanelLeftOpenIcon } from "./icons.js";
+import type { NavBadgeProps } from "./nav-badge.js";
+import { NavMenu } from "./nav-menu.js";
 
 /** One destination of the app's navigation: the side nav from `lg`, the bottom bar below it. */
-export interface AppShellNavItem {
+export interface AppShellNavItem extends NavBadgeProps {
   /** Short, one or two words: it is also the bottom bar's caption. */
   label: string;
   /** A lucide icon; sized by the shell. */
@@ -50,28 +51,6 @@ export interface AppShellProps {
   toggleLabels?: readonly [collapse: string, expand: string];
   /** Layout only. */
   className?: string;
-}
-
-function NavLink({
-  item,
-  className,
-  children,
-}: {
-  item: AppShellNavItem;
-  className: string;
-  children: ReactNode;
-}) {
-  const link = item.href !== undefined || item.render !== undefined;
-  return useRender({
-    defaultTagName: link ? "a" : "button",
-    render: item.render,
-    props: mergeProps<"a">(
-      { className, children, onClick: item.onClick },
-      link ? {} : ({ type: "button" } as object),
-      item.href === undefined ? {} : { href: item.href },
-      item.current ? { "aria-current": "page" } : {},
-    ),
-  });
 }
 
 /**
@@ -141,30 +120,7 @@ export function AppShell({
               collapsed ? "w-[calc(var(--hit)+var(--spacing)*6)]" : "w-nav",
             )}
           >
-            <ul className="flex flex-col gap-1">
-              {nav.map((item, i) => (
-                <li key={i}>
-                  <NavLink
-                    item={item}
-                    className={cn(
-                      "flex h-control-md min-w-0 cursor-pointer items-center gap-3 rounded-md text-label no-underline",
-                      "[&_svg]:size-icon [&_svg]:shrink-0",
-                      collapsed ? "w-hit justify-center" : "w-full px-3",
-                      transitionColors,
-                      focusRing,
-                      item.current
-                        ? "bg-accent-soft text-accent"
-                        : "text-ink-soft hover:bg-paper-shade hover:text-ink",
-                    )}
-                  >
-                    <span aria-hidden className="inline-flex">
-                      {item.icon}
-                    </span>
-                    <span className={collapsed ? "sr-only" : "truncate"}>{item.label}</span>
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
+            <NavMenu items={nav} collapsed={collapsed} />
             <IconButton
               className="mt-auto"
               icon={collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
@@ -194,40 +150,7 @@ export function AppShell({
         </div>
       </div>
 
-      {hasNav && (
-        <nav
-          aria-label={navLabel}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper-card pb-[env(safe-area-inset-bottom)] lg:hidden"
-        >
-          <ul className="flex h-bottom-nav-height">
-            {nav.map((item, i) => (
-              <li key={i} className="flex min-w-0 flex-1">
-                <NavLink
-                  item={item}
-                  className={cn(
-                    "group flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 text-caption no-underline",
-                    // inside the item: the bar's edge and its neighbours would clip an outer ring
-                    focusRingInset,
-                    item.current ? "text-accent" : "text-ink-soft hover:text-ink",
-                  )}
-                >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "inline-grid h-7 w-14 place-items-center rounded-pill [&_svg]:size-icon",
-                      transitionColors,
-                      item.current ? "bg-accent-soft" : "group-hover:bg-paper-shade",
-                    )}
-                  >
-                    {item.icon}
-                  </span>
-                  <span className="max-w-full truncate px-1">{item.label}</span>
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      {hasNav && <BottomNav items={nav} label={navLabel} className="lg:hidden" />}
     </div>
   );
 }

@@ -104,6 +104,8 @@ class _PressableState extends State<Pressable> {
         selected: props.selected,
         inMutuallyExclusiveGroup: props.inMutuallyExclusiveGroup,
         link: props.link,
+        expanded: props.expanded,
+        onDismiss: props.onDismiss,
         label: props.label,
         value: props.value,
         hint: props.hint,

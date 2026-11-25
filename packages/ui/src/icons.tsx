@@ -23,5 +23,8 @@ export { ChevronLeft as ChevronLeftIcon, PanelLeftClose as PanelLeftCloseIcon, P
 
 // Data entry I (#31): clear, password toggle, search, steppers, rating.
 export { CircleX as ClearIcon, Eye as EyeIcon, EyeOff as EyeOffIcon, Plus as PlusIcon, Search as SearchIcon, Star as StarIcon } from "lucide-react";
+// Navigation (#30): Breadcrumb's "⋯", Tabs' "+", BackToTop, Pagination's next.
+// PlusIcon (Tabs' "+") is exported in the Data entry I block above.
+export { ArrowUp as ArrowUpIcon, Ellipsis as EllipsisIcon } from "lucide-react";
 // Feedback (#35): Popconfirm's question mark.
 export { CircleQuestionMark as CircleHelpIcon, CircleX as CircleXIcon } from "lucide-react";

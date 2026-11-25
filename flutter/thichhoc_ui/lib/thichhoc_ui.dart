@@ -59,6 +59,15 @@ export 'src/widgets/password_field.dart';
 export 'src/widgets/rating.dart';
 export 'src/widgets/search_field.dart';
 export 'src/widgets/slider.dart';
+// Navigation (#30)
+export 'src/widgets/navigation/anchor.dart';
+export 'src/widgets/navigation/bottom_nav.dart';
+export 'src/widgets/navigation/breadcrumb.dart';
+export 'src/widgets/navigation/dropdown_menu.dart';
+export 'src/widgets/navigation/float_button.dart';
+export 'src/widgets/navigation/nav_menu.dart';
+export 'src/widgets/navigation/pagination.dart';
+export 'src/widgets/navigation/steps.dart';
 // Feedback (#35)
 export 'src/widgets/bottom_bar_inset.dart';
 export 'src/widgets/notification.dart';
