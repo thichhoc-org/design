@@ -178,6 +178,28 @@ top) clear the safe areas and, below `lg`, the bottom navigation bar
 |---|---|---|---|
 | **[Table](table.md)** | `columns` (`header`, `group`, `value`, `cell` slot, `numeric`, `align`, `width`, `minWidth`, `ellipsis`, `sortable`, `filter`, `fixed`: start · end, `resizable`, `card`: title · field · hidden); `sort` + `multiSort`, `filters`, `search`, `toolbar`; `selection` (`mode`: checkbox · radio, `all`); `expandable`; `rowActions`; `summary`; `page` + `pagination` slot; `layout`: auto · table · cards; `density`; `maxHeight`; `virtual` | hover, selected, focus, sorted, filtered, loading, empty, error | Controlled: the app sorts, filters and pages. Cards below `sm`. Real table semantics, `aria-sort`, roving row focus (↑ ↓ Home End, Space, Enter, → ←). Numbers in the mono face: Be Vietnam Pro has no `tnum`. Flutter `ThTable`; rows are merged semantics nodes. |
 
+## Data entry II (#36)
+
+Same field props as Data entry I. Every input is controlled or uncontrolled
+with `value` / `defaultValue` / `onValueChange` (web) and `value` /
+`onChanged` (Flutter). A multi-value variant is its own Flutter class
+(`ThMultiSelect`, `ThMultiTreeSelect`) — a Dart field has one type. Dates are
+`Date` / `DateTime` at local midnight, written `dd/mm/yyyy`, weeks start on
+Monday; times are `"HH:mm"` strings on both. Tree and Calendar are listed in
+Data display II (#34) but built here on the same primitives.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[DatePicker](date-picker.md)** · DateRangePicker | `type`: date · week · month · quarter · year; `min`, `max`, `isDateDisabled`; `presets` (`today`, `last7Days`… or custom); `native` auto | typed, open, error, disabled day, in range | Shared calendar grid; dd/mm/yyyy typing; native input on phones (web), bottom sheet below `sm` (Flutter). |
+| **[TimePicker](time-picker.md)** · TimeRangePicker | `step` (15), `min`, `max`; `native` auto | typed, open, error | 24 h `"HH:mm"`; a list of slots. |
+| **[Calendar](calendar.md)** | `view`: month · year; `events` (tone), `maxEvents`, `renderCell`; `month` | today, picked day | Month grid with event cells; dots on phones. `th-calendar`. |
+| **[Select](select.md)** + | `multiple`, `searchable`, `creatable` (tags = multiple + creatable), `onSearch` + `loading`, option `group`, `virtualized`, `clearable`, `maxTags` | chips, creating, loading | Backward compatible. Web: Base UI Combobox for the extended modes. Flutter `ThMultiSelect`. |
+| **[Cascader](cascader.md)** | `options` tree, `onLoadChildren`, `changeOnSelect`, `searchable` | open column, loading branch | Columns from `sm`, one level with "‹ back" on phones; search across levels. App supplies the data. |
+| **[Tree](tree.md)** | `selectionMode`: none · single · multiple; `checkable` (cascade); `draggable` + `onMove`; `onLoadChildren`; `height` (virtual); `query` | expanded, selected, checked · mixed, loading, drop target | ARIA tree with roving focus. `th-tree` (details / summary). |
+| **[TreeSelect](tree-select.md)** | `multiple`, `checkable`, `showCheckedStrategy`, `searchable`, `onLoadChildren` | as Select | A Tree in the menu. Flutter `ThMultiTreeSelect`. |
+| **[Transfer](transfer.md)** | `titles`, `searchable`, `listHeight` | ticked, mixed | Two lists with select-all and search; stacked on phones. |
+| **[Upload](upload.md)** | `variant`: button · dropzone · picture-card; `accept`, `maxSize`, `maxCount`, `multiple`, `camera`; files `uploading` · `done` · `error` + `progress` | drag over, rejected | Upload logic stays in the app (`onSelect`, `onRetry`, `onRemove`); Flutter `onPick` / `onCamera`. Progress (#35) bars. `th-dropzone`. |
+
 ## Not in this repo
 
 Domain components (gradebook, roll call, attendance, checkout, lesson blocks)
