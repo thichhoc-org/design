@@ -151,6 +151,12 @@ export async function openPrinter() {
       // would leave them blank.
       await page.evaluate(() => Promise.allSettled([...document.fonts].map((f) => f.load())));
       await page.evaluate(() => document.fonts.ready);
+      // The template's layout pass: runs in the page (which has no script of
+      // its own) once the fonts are in, so it can measure rendered text.
+      if (options.prepare) {
+        await page.evaluate(options.prepare);
+        await page.evaluate(() => document.fonts.ready);
+      }
 
       const problems = [...missing.map((m) => `not found: ${m}`), ...(await page.evaluate(fontProblems))];
       if (options.checkFonts !== false) problems.push(...(await fallbackFonts(page)));

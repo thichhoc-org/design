@@ -2,7 +2,7 @@
 import { renderMarkdown, renderMath, typeset, formatNumber, isSafeUrl, MarkdownError, NBSP } from "@thichhoc/markdown";
 
 const html: string = renderMarkdown("**Câu 1.** Tính $x^2$.", { inline: true, strict: true });
-const math: string = renderMath("\\frac{1}{2}", { display: true });
+const math: string = renderMath("\\frac{1}{2}", { display: true }) + renderMarkdown("$x$", { mathOutput: "mathml" });
 const text: string = typeset("Hình 2") + NBSP + formatNumber(2.5, { fractionDigits: 2 });
 const ok: boolean = isSafeUrl("https://thichhoc.com");
 try {
