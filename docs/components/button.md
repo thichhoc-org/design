@@ -60,6 +60,8 @@ element another primitive renders (a `DialogClose`, a router link).
   name do not change) and a `Spinner` sits on top. The button stays focusable
   (`aria-disabled`, `aria-busy="true"`) and ignores presses. Links ignore `loading`.
 
+Inside a compact `Space` / `ThSpaceGroup` the button squares the corners it shares with its neighbours.
+
 ## Accessibility
 
 - Native `<button type="button">` (Base UI `Button`), Enter and Space press it.

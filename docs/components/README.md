@@ -69,6 +69,25 @@ was focused, so where the typing goes must show, and browsers already match
 | **Skeleton** | `shape`: line · block · circle | — | Stretch for v0.1. |
 | **EmptyState** | `icon`, `title`, `body`, `action` | — | Also used for error states with `tone: danger`. |
 
+## Layout (#25)
+
+Flutter names are `Th` + the React name, except `Space` ↔ `ThSpaceGroup`
+(`ThSpace` is the spacing token class). Shared rule: **one page gutter**
+(`gutter` 16 below `sm`, `gutter-wide` 24 from `sm`) frames the shell header,
+the content and the footer, so every page's content edge lines up with the
+header logo; nothing scrolls sideways at 320 px.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[Stack](stack.md)** | `gap`: none · xs 8 · sm 12 · md 16 · lg 24 · xl 40; `align`: start · center · end · stretch | — | Vertical flow. Same gap scale as `.th-stack--*`. |
+| **[Cluster](stack.md)** | `gap`; `align`: start · center · end · baseline · stretch; `justify`: start · center · end · between; `wrap` | — | A row that wraps (buttons, badges, tags). |
+| **[Space](space.md)** | `direction`: horizontal · vertical; `gap`; `align`; `wrap`; `compact`; `label` | hover/focus raise the joined control | Inline control spacing. `compact` joins Button / TextField (shared borders, outer corners only) as a named group. |
+| **[Grid](grid.md)** · GridItem | `gutter`: page · gutter · none; item `span` 1–12, per breakpoint (`base` · `sm` · `md` · `lg` · `xl`) | — | 12 columns, breakpoints from tokens against the window width. Row items share the row height. |
+| **[Masonry](masonry.md)** | `minColumnWidth` (240), `maxColumns`, `gap` | — | Card wall: balanced columns, flowing down then across (CSS multi-column); order = children's order. |
+| **[Splitter](splitter.md)** | `start`, `end`; `orientation`: horizontal · vertical; `size` / `defaultSize` (%), `min`, `max`, `step`, `label` | hover, dragging, focus | Arrow keys, Home, End. Web: ARIA `separator`; Flutter: adjustable. 44 hit area on touch. |
+| **[PageHeader](page-header.md)** | `title`, `description`, `breadcrumb` (slot), `back`, `actions` | — | The page's h1. No side padding of its own; back chevron sits on the content edge. |
+| **[AppShell](app-shell.md)** | `brand`, `actions`, `nav` (items: `label`, `icon`, `current`), `navCollapsed`, `width`: page · reader · app, `footer` | side nav expanded / collapsed | Header (`header-height`), side nav from `lg` (`nav-width`, collapses to icons), bottom bar below `lg` (`bottom-nav-height`). |
+
 ## Not in this repo
 
 Domain components (gradebook, roll call, attendance, checkout, lesson blocks)

@@ -85,12 +85,17 @@ layer too.
 ### Layout
 | Class | What |
 |---|---|
-| `th-page` | Centred frame at `--page-width` (1160px), 24px gutters (16px under 640px). Matches the site header. |
+| `th-page` | Centred frame at `--page-width` (1160px), `--space-gutter-wide` (24px) gutters, `--space-gutter` (16px) under 640px. Matches the site header. |
 | `th-reader` | Same, at `--reader-width` (740px): the measure for long text. |
 | `th-stack` | Vertical flex with gap. |
 | `th-cluster` | Wrapping row, centred vertically. `th-cluster--between` pushes ends apart. |
 | `th-grid` | Auto-fill columns, min `--th-grid-min` (15rem), one column on phones. |
 | `--xs` `--sm` `--lg` `--xl` | Gap modifiers on all three: 8 · 12 · (16) · 24 · 40px. Or set `--th-gap`. |
+| `th-header` | Sticky site header bar; put `th-page` on its inner element so the logo sits on the content edge. |
+| `th-footer` | Footer band on `--paper-shade` with a rule above; `th-page` inside. |
+| `th-page-header` | Top of a page (no side padding): `__row` holds the title block and `__actions`, which wrap under it on a phone. |
+| `th-space` | Inline row of controls, 12px apart. `th-space--compact` joins them (shared borders, outer corners only). |
+| `th-masonry` | Card wall: as many columns as fit `--th-masonry-min` (15rem), cards never split. |
 
 ### Text
 | Class | What |
