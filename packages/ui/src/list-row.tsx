@@ -55,7 +55,7 @@ export function ListRow({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex min-h-14 w-full min-w-0 items-center gap-3 px-4 py-2 text-left text-ink no-underline",
+          "flex min-h-row w-full min-w-0 items-center gap-3 px-inset py-2 text-left text-ink no-underline",
           pressable && cn(
             "cursor-pointer hover:bg-paper-shade active:bg-paper-shade",
             focusRingInset,

@@ -27,6 +27,15 @@
   --print-crop-mark-offset: 3mm;
   --print-crop-mark-weight: 0.25pt;
   --print-rule: 0.5pt;
+  --print-rule-heavy: 1.5pt;
+  --print-bubble: 4.5mm;
+  --print-bubble-gap: 1.5mm;
+  --print-bubble-label: 7pt;
+  --print-answer-cell: 7mm;
+  --print-answer-line: 8mm;
+  --print-lockup: 9mm;
+  --print-qr: 20mm;
+  --print-answer-grid: 5mm;
   --print-book-gutter-step: 2mm;
   --print-paper-caliper: 0.1mm;
   --print-spine-allowance: 0.5mm;
@@ -89,6 +98,11 @@
   --pt-running-head-w: 500;
   --pt-running-head-ls: 0.02em;
   --pt-running-head-face: var(--face-body);
+  --pt-paper-title: 14pt;
+  --pt-paper-title-lh: 1.2;
+  --pt-paper-title-w: 600;
+  --pt-paper-title-ls: 0.02em;
+  --pt-paper-title-face: var(--face-display);
   --pt-cover: 40pt;
   --pt-cover-lh: 1.05;
   --pt-cover-w: 600;

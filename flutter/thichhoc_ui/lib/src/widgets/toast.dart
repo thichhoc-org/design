@@ -45,7 +45,7 @@ class ThToast extends StatelessWidget {
     this.tone = ThToastTone.neutral,
     this.action,
     this.onClose,
-    this.closeLabel = 'Đóng',
+    this.closeLabel,
     super.key,
   });
 
@@ -58,8 +58,8 @@ class ThToast extends StatelessWidget {
   /// The × button; null hides it. [ThToast.show] wires it to close the toast.
   final VoidCallback? onClose;
 
-  /// Accessible name of the × button.
-  final String closeLabel;
+  /// Accessible name of the × button; null = the theme's `strings.close`.
+  final String? closeLabel;
 
   /// How long a plain toast stays (docs/components/README.md: 4 s).
   static const defaultDuration = Duration(seconds: 4);
@@ -79,7 +79,7 @@ class ThToast extends StatelessWidget {
     ThToastTone tone = ThToastTone.neutral,
     ThToastAction? action,
     Duration? duration,
-    String closeLabel = 'Đóng',
+    String? closeLabel,
   }) {
     _ToastStack.add(
       Overlay.of(context, rootOverlay: true),
@@ -145,7 +145,7 @@ class ThToast extends StatelessWidget {
                     },
                   ),
                 ),
-              if (close != null) _CloseButton(label: closeLabel, onPressed: close),
+              if (close != null) _CloseButton(label: closeLabel ?? th.strings.close, onPressed: close),
             ],
           ),
         ),
@@ -244,7 +244,7 @@ class _ToastData {
   final ThToastTone tone;
   final ThToastAction? action;
   final Duration duration;
-  final String closeLabel;
+  final String? closeLabel;
 }
 
 /// The one overlay entry that holds every toast on screen.

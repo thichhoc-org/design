@@ -70,6 +70,19 @@ test("document: Markdown is rendered server-side, sanitised, strict about math",
   assert.throws(() => buildDocument({ markdown: "# T\n\n$\\frac{$" }), /math/);
 });
 
+test("document: a template's extra fonts are declared and served by the engine", () => {
+  const { html } = buildDocument("<h1>Công văn</h1>", {
+    fonts: [
+      { family: "Tinos", file: "/x/Tinos-Regular.ttf" },
+      { family: "Tinos", file: "/x/Tinos-Bold.ttf", weight: 700, style: "italic" },
+    ],
+  });
+  assert.match(html, /@font-face \{ font-family: "Tinos"; src: url\("\/_thichhoc-print\/extra-fonts\/0\/Tinos-Regular\.ttf"\); font-weight: 400; font-style: normal;/);
+  assert.match(html, /extra-fonts\/1\/Tinos-Bold\.ttf"\); font-weight: 700; font-style: italic;/);
+  assert.doesNotMatch(buildDocument("<h1>x</h1>").html, /extra-fonts/);
+  assert.throws(() => buildDocument("<h1>x</h1>", { fonts: [{ family: "X" }] }), PrintError);
+});
+
 test("document: a PDF needs a title", () => {
   assert.throws(() => buildDocument("<p>x</p>"), PrintError);
   assert.equal(titleOf("<p>x</p>", "Given"), "Given");

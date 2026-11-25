@@ -62,7 +62,7 @@ body {
   text-transform: uppercase;
   margin: 0 0 calc(var(--pt-cover) * 0.8);
   padding-top: 0.6em;
-  border-top: calc(var(--print-rule) * 4) solid var(--pollen);
+  border-top: var(--print-rule-heavy) solid var(--pollen);
   width: max-content;
 }
 .cv-title {

@@ -103,3 +103,16 @@ test("locate + printSettled: a contents line quotes the page its chapter starts 
   assert.ok(c2.page > c1.page && c3.page > c2.page);
   assert.ok(c1.y < 10 && c1.x === 0, `near the top-left of the page area: ${JSON.stringify(c1)}`);
 });
+
+test("prepare runs in the page before printing, with the fonts loaded", async () => {
+  // The page has no script of its own; the template's layout pass may still
+  // measure and change it. Here it adds a second page.
+  const prepare = () => {
+    const p = document.createElement("p");
+    p.className = "th-page-break";
+    p.textContent = `Rộng ${document.querySelector("h1").getBoundingClientRect().width > 0 ? "đo được" : "0"}`;
+    document.body.append(p);
+  };
+  const { pages } = await printer.print("<h1>Đề</h1>", { prepare });
+  assert.equal(pages, 2);
+});

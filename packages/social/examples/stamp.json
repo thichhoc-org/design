@@ -2,71 +2,71 @@
   "renderer": "playwright 1.65.1 (chromium)",
   "files": {
     "avatar.png": {
-      "input": "415ad8f6ff5681e03a806413b5f899e0bff1ba3ac547d59f44b04d616c1dc595",
+      "input": "857e6c4c5e78a9ead07b5da1f87586bf432774370cb18a21f4b8d1c21f663728",
       "png": "01ff78c3fb6d3f0580ba2438aca05f6755d9eaf87da99374c7b6da5561ef0340"
     },
     "avatar.safe.png": {
-      "input": "4d2293807b5da657ac03fced31ced25f5ca0b87714559097cbeac36618d6b52e",
+      "input": "3705eb01fa1a519cf8813e0f3bd0bdc96bbe87ca3b4cbedb92a3818cf55b00a1",
       "png": "fa8b73632ec165a03eb17a0d70204a4e398e140e80cdc6da6f2736d058813131"
     },
     "carousel-tu-vung-1.png": {
-      "input": "60859d06887ac5460f5d9de4a6e8d16bebe076b8b95ea1a6fb56a1b52f5d435a",
+      "input": "26da96e68fc2517391cc84c206bbacd29c91097579fc3772615f727c2bf8e1b7",
       "png": "c81d7bd907d24f47d15d748da3b1df09a428e71c6df18b8ab6bc0af639396427"
     },
     "carousel-tu-vung-2.png": {
-      "input": "be283bce023802e502e203f7d51dae69442f2d61a1d430ab1b52751ee3538686",
+      "input": "466358984151c2f20438f30a8bd58fa5f49ff33e78e6fb0a06e764ea982d68b3",
       "png": "bf5bc06922e27ec4442ef12fd13a82f5385a8eef66b1b9756f6b9d02303c808c"
     },
     "carousel-tu-vung-3.png": {
-      "input": "2165d60dea2c92bd6a843b34fa5a9222db2056699d4dff2bb98664c657e1c997",
+      "input": "887eb6a02a7e380148052773764575f27dd57be7d036f2c8116fd76b07e9ec98",
       "png": "dae7ca249c0e959b3058c6b6d05d2834f633948bce5fa7adbb6fa96d999f44f6"
     },
     "carousel-tu-vung-4.png": {
-      "input": "9f397891a3c59839b059567d3fd98c5d5caed922af82765dffcf36c0254699c2",
+      "input": "534124dc95d07d1863e698a6fd6bc14ccdbed75f6a93eee976c38c2f1abf37d9",
       "png": "7230b3805e9ee4284260a77f9de44f5b7f2ad52c5d597b043c1bacea896d9933"
     },
     "fb-cover.png": {
-      "input": "b852b8995caa889c019871594cfadb043994d44d9337fa70967abb3f350e870d",
+      "input": "42d39f80507e8200c2d71e6641a20917ea6ddd6d3d73fe9ef4dba7ba8e7cb33b",
       "png": "526a776ef7910b39be3c28aadc56124ddaa7e2d8984fb8a39c00b14b37e837d5"
     },
     "fb-cover.safe.png": {
-      "input": "7d8fd6525e1e5c2122a6ea2e7e05220fd53ec022563ac1107266a9a0c1cc3c27",
+      "input": "cabce21c8139aafaf98783f887b8a93cf743dc2b58dfbb6a657968e63f48ce74",
       "png": "f579dc4edaf95870c32c60eb0968876602d3f048d2f70b93f48002bd965df626"
     },
     "og-blog-luc-hap-dan.png": {
-      "input": "31b504e7599d85ea5c74851fd9edbd892a1010799568b025dde4ebda83f62a6a",
+      "input": "7b32eb57aac3f76f62e3b437baa109b7e043a8ce25457ecd195bdec2641d8a68",
       "png": "2ba1d90e3b8104757974b0645003e0104401d30e795d2cd090dd3eddcae3464a"
     },
     "post-square-list.png": {
-      "input": "17f823bc5b4b8fe9862a3a8a2a9b1ad4b816ba6bb31cd7ebce2a62633489819c",
+      "input": "4aa8633f216e4094f1b222e2a9da792136ef0605f1c06e2be7df42f913923c78",
       "png": "ed5e67223d48e9e1324412dba21c557f461a915a6e4f7beccd24269a8a949206"
     },
     "post-square-quote.png": {
-      "input": "7c7f22dd2fd3a245ac6c28c71b0d722d351a2df0a3fd28eaca0bc70bfcc85cc2",
+      "input": "8d3bbc549a70369ef2273f7de5c94dad6bdfaf2b175807f3bd03aea76c0b5e2e",
       "png": "d87bb63d0fc0fcd33debe184e3a207117f50e62566a07d1f2cd5b8de2158a449"
     },
     "post-square-tip.png": {
-      "input": "297f7477e94284e24432a10488c350ecf3ce7a766c18acc2f05d4991a89c4808",
+      "input": "31f4f655e0f0398cb433b4b9388fcc09a49791e5110a5d65b9b68d3cc69bec71",
       "png": "90f0c413d286eece6e6f352f69226face73d1070c79b1f366e038d80cf7a0783"
     },
     "reel-cover.png": {
-      "input": "7bafe6f3dfc8be702fdad0dbbf906e0871c3e5d82550ab076e7a0843051296b0",
+      "input": "92aa01a7d884cac83bba947bb53567190e249266f90a18e7c8844da139aef5d0",
       "png": "1a3c1e09edc63ff2a320c2ec38e66661fc373c94be1bd769bb8adf7677f1db1f"
     },
     "reel-cover.safe.png": {
-      "input": "5b26a46077715a39c4e8f90b7c8df41975f82e378ec4da014ac7bca9c601dc85",
+      "input": "ebaffe8d9559df63a40fac1b6296e533245ada05931919b8770f998d8dbb07db",
       "png": "df60b8c5c3803aeae1f5a30b6f26313940a3423ce94ed0239004d0502bf54cc5"
     },
     "story-blog.png": {
-      "input": "18b416605d73b661da5c2bbd125125801955a4ab5f28e207bfb6c77a7774cee0",
+      "input": "466a4aad00158452c80b10cba407d4e1954376ff67df90e7f22b3366c4cea5ae",
       "png": "4b7a7fc26629ccb8929c56153b0db0774032e846cb48a96fb91a4584b155185c"
     },
     "story-blog.safe.png": {
-      "input": "e806ed80fcc6a0a96d4c3fa9d7189844c773168cdcc06b8c46a6368a4c8cb07b",
+      "input": "a8b0f71ec6c4ce25e3d37d0d77b4bcaa3d3c4b0be5e1f8b13c011f77f88d54c0",
       "png": "286eac1f303ce79875ee3f0562a4a52f3268b58527f39b96407df3d19fc83401"
     },
     "yt-thumb.png": {
-      "input": "acb5fe42c8e5e13bd945c793673b86ee02738a028b1a0796fbb9ac01de484fe1",
+      "input": "044d7cf406230a6c51dc4936058990c010e45c0cf67288b002b2dbf040f60888",
       "png": "1f1fe1ba8fb6f836d06704b466eead7e9d2ec3fe0727f3ea9afa7e98cbb445d6"
     }
   }

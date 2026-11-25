@@ -45,7 +45,7 @@
             { "key": "D", "text": "$3$" }
           ],
           "answer": "A",
-          "solution": "Hàm số đạt cực đại tại $x = -1$, giá trị cực đại $y_{CĐ} = f(-1) = 4$."
+          "solution": "Hàm số đạt cực đại tại $x = -1$, giá trị cực đại $y_{\\text{CĐ}} = f(-1) = 4$."
         },
         {
           "n": 3,

@@ -68,6 +68,16 @@ test("inline and display math render to KaTeX HTML + MathML, no script", () => {
   assert.doesNotMatch(html, /<script/);
 });
 
+test("mathOutput: mathml gives MathML only, for pages without KaTeX's CSS", () => {
+  const html = renderMarkdown("Cho $x = 2,5$.", { mathOutput: "mathml" });
+  assert.match(html, /<math xmlns="http:\/\/www.w3.org\/1998\/Math\/MathML">/);
+  assert.match(html, /<mn>2,5<\/mn>/);
+  assert.doesNotMatch(html, /katex-html/);
+  // The default renderer is unaffected (separate cache entry).
+  assert.match(renderMarkdown("Cho $x$."), /katex-html/);
+  assert.doesNotMatch(renderMath("x", { output: "mathml" }), /katex-html/);
+});
+
 test("dollar signs that are not math stay literal", () => {
   assert.equal(prose(renderMarkdown("giá 50$ và 30$", { inline: true })), "giá 50$ và 30$");
   assert.equal(renderMarkdown("\\$5 và \\$6", { inline: true }), "$5 và $6");

@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' as m;
 
+import '../foundation/join.dart';
 import '../foundation/metrics.dart';
 import '../foundation/pressable.dart';
 import '../theme.dart';
@@ -190,11 +191,12 @@ class _ThTextFieldState extends State<ThTextField> {
 
     final field = AnimatedContainer(
       duration: th.duration(ThMotion.durationFast),
-      constraints: const BoxConstraints(minHeight: ThSize.controlMd),
-      padding: const EdgeInsets.symmetric(horizontal: Sp.x3, vertical: Sp.x2),
+      constraints: BoxConstraints(minHeight: th.sizes.controlMd),
+      padding: EdgeInsets.symmetric(horizontal: Sp.x3, vertical: thFieldPadY(th)),
       decoration: BoxDecoration(
         color: muted ? c.paperShade : c.paperCard,
-        borderRadius: BorderRadius.circular(ThRadius.md),
+        // inner corners square inside a compact ThSpaceGroup
+        borderRadius: ThJoin.radius(context, ThRadius.md),
         border: Border.all(color: edge, width: Th.border),
       ),
       child: Row(

@@ -169,8 +169,9 @@ export declare const tokens: {
   "space": {
     "unit": 4,
     "gutter": 16,
-    "gutter-wide": 32,
-    "section": 96
+    "gutter-wide": 24,
+    "section": 96,
+    "inset": 16
   },
   "size": {
     "control-md": 44,
@@ -179,9 +180,14 @@ export declare const tokens: {
     "hit": 44,
     "icon": 20,
     "icon-sm": 16,
+    "icon-lg": 24,
+    "row": 56,
     "page-width": 1160,
     "reader-width": 740,
-    "app-width": 480
+    "app-width": 480,
+    "header-height": 64,
+    "bottom-nav-height": 64,
+    "nav-width": 256
   },
   "radius": {
     "sm": 8,
@@ -327,6 +333,19 @@ export declare const tokens: {
       ]
     }
   },
+  "density": {
+    "compact": {
+      "size": {
+        "control-sm": 32,
+        "control-md": 36,
+        "control-lg": 44,
+        "row": 44
+      },
+      "space": {
+        "inset": 12
+      }
+    }
+  },
   "page": {
     "a4": {
       "width": 210,
@@ -412,6 +431,42 @@ export declare const tokens: {
     "rule": {
       "value": 0.5,
       "unit": "pt"
+    },
+    "rule-heavy": {
+      "value": 1.5,
+      "unit": "pt"
+    },
+    "bubble": {
+      "value": 4.5,
+      "unit": "mm"
+    },
+    "bubble-gap": {
+      "value": 1.5,
+      "unit": "mm"
+    },
+    "bubble-label": {
+      "value": 7,
+      "unit": "pt"
+    },
+    "answer-cell": {
+      "value": 7,
+      "unit": "mm"
+    },
+    "answer-line": {
+      "value": 8,
+      "unit": "mm"
+    },
+    "lockup": {
+      "value": 9,
+      "unit": "mm"
+    },
+    "qr": {
+      "value": 20,
+      "unit": "mm"
+    },
+    "answer-grid": {
+      "value": 5,
+      "unit": "mm"
     },
     "book-gutter-step": {
       "value": 2,
@@ -522,6 +577,14 @@ export declare const tokens: {
       "tracking": 0.02,
       "font": "body",
       "from": "caption"
+    },
+    "paper-title": {
+      "size": 14,
+      "lineHeight": 1.2,
+      "weight": 600,
+      "tracking": 0.02,
+      "font": "display",
+      "from": "h3"
     },
     "cover": {
       "size": 40,

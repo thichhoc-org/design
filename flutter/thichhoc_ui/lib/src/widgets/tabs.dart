@@ -118,40 +118,45 @@ class _Tab extends StatelessWidget {
         Widget ring(Widget w, double radius) => FocusRing(visible: s.focused, radius: radius, child: w);
         final Widget tab;
         if (underline) {
-          tab = ring(
-            ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: ThSize.controlMd),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Sp.x3),
-                    child: text,
-                  ),
-                  // The selected bar: 2 px, as wide as the label.
-                  Positioned(
-                    left: Sp.x3,
-                    right: Sp.x3,
-                    bottom: 0,
-                    height: Th.borderStrong,
-                    child: AnimatedOpacity(
-                      duration: duration,
-                      opacity: selected ? 1 : 0,
-                      child: ColoredBox(color: c.accent),
+          final height = context.th.sizes.controlMd;
+          tab = HitPad(
+            height: height,
+            child: ring(
+              ConstrainedBox(
+                constraints: BoxConstraints(minHeight: height),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Sp.x3),
+                      child: text,
                     ),
-                  ),
-                ],
+                    // The selected bar: 2 px, as wide as the label.
+                    Positioned(
+                      left: Sp.x3,
+                      right: Sp.x3,
+                      bottom: 0,
+                      height: Th.borderStrong,
+                      child: AnimatedOpacity(
+                        duration: duration,
+                        opacity: selected ? 1 : 0,
+                        child: ColoredBox(color: c.accent),
+                      ),
+                    ),
+                  ],
+                ),
               ),
+              ThRadius.sm,
             ),
-            ThRadius.sm,
           );
         } else {
+          final height = context.th.sizes.controlSm;
           tab = HitPad(
-            height: ThSize.controlSm,
+            height: height,
             child: ring(
               AnimatedContainer(
                 duration: duration,
-                constraints: const BoxConstraints(minHeight: ThSize.controlSm),
+                constraints: BoxConstraints(minHeight: height),
                 padding: const EdgeInsets.symmetric(horizontal: Sp.x4),
                 decoration: BoxDecoration(
                   color: selected ? c.accentSoft : Th.transparent,

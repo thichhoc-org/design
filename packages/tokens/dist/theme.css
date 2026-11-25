@@ -88,15 +88,21 @@
   --spacing-gutter: var(--space-gutter);
   --spacing-gutter-wide: var(--space-gutter-wide);
   --spacing-section: var(--space-section);
+  --spacing-inset: var(--space-inset);
   --spacing-control-md: var(--control-md);
   --spacing-control-sm: var(--control-sm);
   --spacing-control-lg: var(--control-lg);
   --spacing-hit: var(--hit);
   --spacing-icon: var(--icon);
   --spacing-icon-sm: var(--icon-sm);
+  --spacing-icon-lg: var(--icon-lg);
+  --spacing-row: var(--row);
   --spacing-page: var(--page-width);
   --spacing-reader: var(--reader-width);
   --spacing-app: var(--app-width);
+  --spacing-header-height: var(--header-height);
+  --spacing-bottom-nav-height: var(--bottom-nav-height);
+  --spacing-nav: var(--nav-width);
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);

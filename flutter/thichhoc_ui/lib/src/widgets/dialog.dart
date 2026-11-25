@@ -5,6 +5,7 @@ import '../foundation/metrics.dart';
 import '../icons.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
+import 'button.dart';
 import 'icon_button.dart';
 
 /// A modal card for a short task that needs full attention: confirm, rename,
@@ -21,7 +22,7 @@ class ThDialog extends StatelessWidget {
     this.content,
     this.actions = const [],
     this.onClose,
-    this.closeLabel = 'Đóng',
+    this.closeLabel,
     super.key,
   });
 
@@ -36,8 +37,8 @@ class ThDialog extends StatelessWidget {
   /// the dialog when it is dismissible.
   final VoidCallback? onClose;
 
-  /// Accessible name of the ×.
-  final String closeLabel;
+  /// Accessible name of the ×; null = the theme's `strings.close`.
+  final String? closeLabel;
 
   /// Opens a dialog above everything and completes with the value passed to
   /// `Navigator.pop` (e.g. `true` from the confirm button).
@@ -51,14 +52,14 @@ class ThDialog extends StatelessWidget {
     Widget? content,
     List<Widget> Function(BuildContext context)? actions,
     bool dismissible = true,
-    String closeLabel = 'Đóng',
-    String barrierLabel = 'Đóng',
+    String? closeLabel,
+    String? barrierLabel,
   }) {
     final th = context.th;
     return showGeneralDialog<T>(
       context: context,
       barrierDismissible: dismissible,
-      barrierLabel: barrierLabel,
+      barrierLabel: barrierLabel ?? th.strings.close,
       barrierColor: th.colors.scrim.withValues(alpha: Th.scrimOpacity),
       transitionDuration: th.duration(ThMotion.durationSlow),
       pageBuilder: (context, _, _) => PopScope(
@@ -79,6 +80,52 @@ class ThDialog extends StatelessWidget {
           child: ScaleTransition(scale: Tween(begin: .95, end: 1.0).animate(a), child: child),
         );
       },
+    );
+  }
+
+  /// Asks a yes/no question — React's `useDialog().confirm`. Completes
+  /// `true` on the confirming button, `false` on cancel, the scrim, Esc or
+  /// system back. [confirmLabel] / [cancelLabel] default to the theme's
+  /// "Đồng ý" / "Huỷ" (prefer a verb: "Xoá lớp"); [danger] makes the
+  /// confirming button a danger button.
+  static Future<bool> confirm(
+    BuildContext context, {
+    required String title,
+    String? body,
+    String? confirmLabel,
+    String? cancelLabel,
+    bool danger = false,
+  }) async {
+    final t = context.th.strings;
+    final ok = await show<bool>(
+      context,
+      title: title,
+      body: body,
+      actions: (context) => [
+        ThButton(
+          label: cancelLabel ?? t.cancel,
+          variant: ThButtonVariant.secondary,
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+        ThButton(
+          label: confirmLabel ?? t.confirm,
+          variant: danger ? ThButtonVariant.danger : ThButtonVariant.primary,
+          onPressed: () => Navigator.of(context).pop(true),
+        ),
+      ],
+    );
+    return ok ?? false;
+  }
+
+  /// Tells the user something that needs an acknowledgement — React's
+  /// `useDialog().alert`. Completes when it closes.
+  static Future<void> alert(BuildContext context, {required String title, String? body, String? confirmLabel}) async {
+    final t = context.th.strings;
+    await show<void>(
+      context,
+      title: title,
+      body: body,
+      actions: (context) => [ThButton(label: confirmLabel ?? t.confirm, onPressed: () => Navigator.of(context).pop())],
     );
   }
 
@@ -133,7 +180,7 @@ class ThDialog extends StatelessWidget {
                             if (onClose case final close?)
                               ThIconButton(
                                 icon: ThIcons.close,
-                                label: closeLabel,
+                                label: closeLabel ?? th.strings.close,
                                 size: ThIconButtonSize.sm,
                                 tooltip: false,
                                 onPressed: close,

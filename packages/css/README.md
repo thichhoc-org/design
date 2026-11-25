@@ -69,6 +69,13 @@ Native controls (scrollbars, date pickers, `<select>` popups) follow through
 `color-scheme`. Elevation shadows are `none` in dark; cards and dialogs keep
 their border.
 
+## Density and motion
+
+`data-density="compact"` (on `<html>` or any element) shrinks control
+heights, list rows and the row inset for a dense view; hit targets stay
+44px. `data-motion="reduce"` sets every duration token to 0, as the
+`prefers-reduced-motion` query does — for an in-page setting.
+
 ## Cascade layers — your CSS always wins
 
 Everything except the token variables sits in `@layer th` (sub-layers
@@ -85,12 +92,17 @@ layer too.
 ### Layout
 | Class | What |
 |---|---|
-| `th-page` | Centred frame at `--page-width` (1160px), 24px gutters (16px under 640px). Matches the site header. |
+| `th-page` | Centred frame at `--page-width` (1160px), `--space-gutter-wide` (24px) gutters, `--space-gutter` (16px) under 640px. Matches the site header. |
 | `th-reader` | Same, at `--reader-width` (740px): the measure for long text. |
 | `th-stack` | Vertical flex with gap. |
 | `th-cluster` | Wrapping row, centred vertically. `th-cluster--between` pushes ends apart. |
 | `th-grid` | Auto-fill columns, min `--th-grid-min` (15rem), one column on phones. |
 | `--xs` `--sm` `--lg` `--xl` | Gap modifiers on all three: 8 · 12 · (16) · 24 · 40px. Or set `--th-gap`. |
+| `th-header` | Sticky site header bar; put `th-page` on its inner element so the logo sits on the content edge. |
+| `th-footer` | Footer band on `--paper-shade` with a rule above; `th-page` inside. |
+| `th-page-header` | Top of a page (no side padding): `__row` holds the title block and `__actions`, which wrap under it on a phone. |
+| `th-space` | Inline row of controls, 12px apart. `th-space--compact` joins them (shared borders, outer corners only). |
+| `th-masonry` | Card wall: as many columns as fit `--th-masonry-min` (15rem), cards never split. |
 
 ### Text
 | Class | What |
@@ -100,6 +112,10 @@ layer too.
 | `th-muted` | Small secondary text (dates, sources). |
 | `th-sr-only` | Visible to screen readers only. |
 | `th-table`, `th-table-wrap` | The prose table outside prose; a wrapper that scrolls a wide table inside its column. |
+| `th-kbd`, `th-code`, `th-mark` | A keycap, an inline code chip, a highlight (warning-soft behind ink) outside prose. |
+| `th-clamp` | Cut a block after `--th-clamp` lines (default 2) with an ellipsis. |
+| `th-divider` | A hairline: on an `<hr>` or empty element one line; with text inside, a line each side of it. `--dashed`; `--vertical` between items in a row. |
+| `th-watermark` | With `data-watermark="Bản xem thử"`: a large diagonal mark fixed to the viewport, so print repeats it on every page. Say the text once in the page for screen readers. |
 
 ### Components
 | Component | Classes |

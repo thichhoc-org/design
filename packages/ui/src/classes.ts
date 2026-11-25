@@ -31,10 +31,16 @@ export const transitionColors =
   "transition-[color,background-color,border-color,box-shadow,opacity] duration-(--duration-fast) ease-standard";
 
 /**
- * Invisible hit area that pads a compact control (36) to the 44 minimum: 4 units (0.25 rem × 1) on each side.
- * The control must be `relative`.
+ * Invisible hit area that pads a square control drawn under 44 (control-sm, any density) to the `hit` minimum on
+ * every side. The control must be `relative`.
  */
-export const hitPad = "before:absolute before:-inset-1";
+export const hitPad = "before:absolute before:inset-[calc((100%_-_var(--hit))/2)]";
+
+/**
+ * The same, vertically only, for controls whose width is already a target (buttons, segments). Zero for a control at
+ * least `hit` tall, so it can sit on every size: compact density shrinks md too.
+ */
+export const hitPadY = "before:absolute before:inset-x-0 before:inset-y-[calc((100%_-_var(--hit))/2)]";
 
 /** Label above a form control. */
 export const fieldLabel = "text-label text-ink";

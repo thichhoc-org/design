@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../theme.dart';
 import '../tokens.g.dart';
 
 // Component-level values shared by the widgets. Every size here is a token or
@@ -54,3 +55,8 @@ List<BoxShadow>? thShadow(int level, {required bool dark}) {
     _ => ThShadow.e3,
   };
 }
+
+/// Vertical padding of a single-line field (text field, select): 8 at the
+/// comfortable height, shrunk by as much as the density shrinks the control,
+/// so a compact field is control-md tall like the web's.
+double thFieldPadY(ThThemeData th) => Sp.x2 - (ThSize.controlMd - th.sizes.controlMd) / 2;

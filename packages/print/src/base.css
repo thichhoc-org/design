@@ -194,6 +194,11 @@
      before. Transparent ink keeps the text (tags, copy, search) unseen. */
   color: transparent;
 }
+/* \text{…} becomes <mtext>: Vietnamese prose (\text{CĐ}) that KaTeX's faces
+   cannot set — use the body face, as markdown.css does for the visible text. */
+:where(.katex .katex-mathml mtext) {
+  font-family: var(--face-body);
+}
 /* Single-letter <mi> are drawn as Mathematical Italic (U+1D400…), which
    KaTeX's faces do not have; keep the plain letter. */
 :where(.katex .katex-mathml mi) {

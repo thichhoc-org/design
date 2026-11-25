@@ -13,7 +13,7 @@
 :root {
   --bk-line: calc(var(--pt-body) * var(--pt-body-lh));
   --bk-rule: var(--print-rule) solid var(--rule-strong);
-  --bk-bar: calc(var(--print-rule) * 4) solid var(--accent);
+  --bk-bar: var(--print-rule-heavy) solid var(--accent);
 }
 
 .bk-book a {

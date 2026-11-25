@@ -2,6 +2,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thichhoc_ui/thichhoc_ui.dart';
 
+import 'foundations_demo.dart';
+
 /// One scrolling page with a section per widget.
 class GalleryPage extends StatelessWidget {
   const GalleryPage({required this.dark, required this.onDarkChanged, super.key});
@@ -37,6 +39,10 @@ class GalleryPage extends StatelessWidget {
                 const _Section('Banner', _BannerDemo()),
                 const _Section('Toast · Dialog · Sheet', _OverlayDemo()),
                 const _Section('EmptyState · Skeleton', _StatesDemo()),
+                // Layout (#25)
+                const _Section('Stack · Space · Grid · Masonry', _LayoutDemo()),
+                const _Section('Splitter · PageHeader · AppShell', _FrameDemo()),
+                const _Section('Icon · Typography · Divider · Watermark', FoundationsDemo()),
               ],
             ),
           ),
@@ -185,7 +191,13 @@ class _SmallActionsDemo extends StatelessWidget {
             ThTextLink(label: 'Điều khoản', external: true, onPressed: noop),
           ],
         ),
-        const Row(spacing: ThSpace.unit * 4, children: [ThSpinner(size: ThSpinnerSize.sm), ThSpinner()]),
+        const Row(
+          spacing: ThSpace.unit * 4,
+          children: [
+            ThSpinner(size: ThSpinnerSize.sm),
+            ThSpinner(),
+          ],
+        ),
       ],
     );
   }
@@ -279,11 +291,7 @@ class _TogglesDemoState extends State<_TogglesDemo> {
         for (var i = 0; i < _days.length; i++)
           Padding(
             padding: const EdgeInsetsDirectional.only(start: ThSpace.unit * 8),
-            child: ThCheckbox(
-              label: names[i],
-              value: _days[i],
-              onChanged: (v) => setState(() => _days[i] = v),
-            ),
+            child: ThCheckbox(label: names[i], value: _days[i], onChanged: (v) => setState(() => _days[i] = v)),
           ),
         ThSwitch(
           label: 'Âm thanh',
@@ -537,11 +545,7 @@ class _OverlayDemo extends StatelessWidget {
               title: 'Xoá lớp Toán 9A?',
               body: 'Học sinh sẽ không còn thấy lớp này. Không hoàn tác được.',
               actions: (context) => [
-                ThButton(
-                  label: 'Huỷ',
-                  variant: ThButtonVariant.ghost,
-                  onPressed: () => Navigator.pop(context, false),
-                ),
+                ThButton(label: 'Huỷ', variant: ThButtonVariant.ghost, onPressed: () => Navigator.pop(context, false)),
                 ThButton(
                   label: 'Xoá lớp',
                   variant: ThButtonVariant.danger,
@@ -616,6 +620,113 @@ class _StatesDemo extends StatelessWidget {
         ),
         _gap,
         const ThSkeleton(shape: ThSkeletonShape.block),
+      ],
+    );
+  }
+}
+
+// ---- Layout (#25) ----
+
+class _LayoutDemo extends StatelessWidget {
+  const _LayoutDemo();
+
+  @override
+  Widget build(BuildContext context) {
+    final th = context.th;
+    Widget cell(String label, {double height = ThSize.controlMd}) => Container(
+      height: height,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: th.colors.paperShade, borderRadius: BorderRadius.circular(ThRadius.sm)),
+      child: Text(label, style: th.text.small),
+    );
+    return ThStack(
+      gap: ThGap.lg,
+      children: [
+        ThCluster(
+          gap: ThGap.xs,
+          children: [
+            for (final t in ['Đại số', 'Hình học', 'Xác suất', 'Thống kê', 'Hàm số']) ThBadge(t),
+          ],
+        ),
+        ThSpaceGroup(
+          compact: true,
+          label: 'Chế độ xem',
+          children: [
+            for (final l in ['Ngày', 'Tuần', 'Tháng'])
+              ThButton(label: l, onPressed: () {}, variant: ThButtonVariant.secondary),
+          ],
+        ),
+        ThSpaceGroup(
+          compact: true,
+          label: 'Tìm bài học',
+          children: [
+            const Expanded(
+              child: ThTextField(label: 'Tìm bài học', placeholder: 'Ví dụ: phân số'),
+            ),
+            ThButton(label: 'Tìm', onPressed: () {}, leading: const Icon(LucideIcons.search)),
+          ],
+        ),
+        ThGrid(
+          children: [
+            for (var i = 1; i <= 4; i++) ThGridItem(span: const ThGridSpan(base: 3), child: cell('3')),
+            ThGridItem(span: const ThGridSpan(base: 8), child: cell('8')),
+            ThGridItem(span: const ThGridSpan(base: 4), child: cell('4')),
+          ],
+        ),
+        ThMasonry(
+          minColumnWidth: ThSpace.unit * 40,
+          gap: ThGap.sm,
+          children: [
+            for (final (t, h) in [('Toán', 2.0), ('Văn', 1.0), ('Anh', 1.5), ('Lý', 1.0), ('Hoá', 2.5)])
+              cell(t, height: ThSize.controlMd * h),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _FrameDemo extends StatelessWidget {
+  const _FrameDemo();
+
+  @override
+  Widget build(BuildContext context) {
+    final th = context.th;
+    Widget pane(String label) => ColoredBox(
+      color: th.colors.paperCard,
+      child: Center(child: Text(label, style: th.text.small)),
+    );
+    return ThStack(
+      gap: ThGap.lg,
+      children: [
+        SizedBox(
+          height: ThSpace.unit * 32,
+          child: DecoratedBox(
+            decoration: BoxDecoration(border: Border.all(color: th.colors.rule)),
+            child: ThSplitter(start: pane('Soạn'), end: pane('Xem trước')),
+          ),
+        ),
+        ThPageHeader(
+          title: 'Lớp 9A',
+          description: '32 học sinh',
+          onBack: () {},
+          actions: [ThButton(label: 'Thêm học sinh', onPressed: () {})],
+        ),
+        SizedBox(
+          height: ThSpace.unit * 90,
+          child: DecoratedBox(
+            decoration: BoxDecoration(border: Border.all(color: th.colors.rule)),
+            child: ThAppShell(
+              brand: Text('thichhoc', style: th.text.title),
+              nav: [
+                ThAppShellNavItem(label: 'Trang chủ', icon: LucideIcons.house, onPressed: () {}, current: true),
+                ThAppShellNavItem(label: 'Lớp học', icon: LucideIcons.users, onPressed: () {}),
+                ThAppShellNavItem(label: 'Cài đặt', icon: LucideIcons.settings, onPressed: () {}),
+              ],
+              body: const ThPageHeader(title: 'Lớp học'),
+            ),
+          ),
+        ),
       ],
     );
   }
