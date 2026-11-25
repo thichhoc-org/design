@@ -18,7 +18,13 @@ export {
   type IconButtonVariant,
 } from "./icon-button.js";
 export { ListRow, type ListRowProps } from "./list-row.js";
-export { RadioGroup, type RadioGroupLayout, type RadioGroupProps, type RadioOption } from "./radio-group.js";
+export {
+  RadioGroup,
+  type RadioGroupLayout,
+  type RadioGroupProps,
+  type RadioGroupSize,
+  type RadioOption,
+} from "./radio-group.js";
 export {
   SegmentedControl,
   type SegmentedControlProps,
@@ -87,7 +93,7 @@ export {
 } from "./app-provider.js";
 export { Divider, type DividerLabelAlign, type DividerOrientation, type DividerProps } from "./divider.js";
 export { Icon, type IconComponent, type IconProps, type IconSize, type IconTone } from "./icon.js";
-export { strings, type Locale, type Strings } from "./strings.js";
+export { fill, strings, type Locale, type Strings } from "./strings.js";
 export {
   ThemeProvider,
   themeAttributes,
@@ -125,6 +131,28 @@ export {
   type VisuallyHiddenProps,
 } from "./utilities.js";
 export { Watermark, type WatermarkProps } from "./watermark.js";
+// Data entry I (#31): field sizes and variants, password, search, code, number, checkbox group, rating, slider,
+// autocomplete, mentions, colour, and the accent-insensitive text matching they share.
+export { Autocomplete, type AutocompleteOption, type AutocompleteProps } from "./autocomplete.js";
+export { CheckboxGroup, type CheckboxGroupProps, type CheckboxOption } from "./checkbox-group.js";
+export { CodeInput, normalizeCode, type CodeInputProps } from "./code-input.js";
+export { ColorPicker, colorPresets, type ColorPickerProps, type ColorPreset } from "./color-picker.js";
+export { type FieldSize, type FieldVariant } from "./field.js";
+export { Mentions, type MentionOption, type MentionsProps } from "./mentions.js";
+export { NumberField, type NumberFieldProps } from "./number-field.js";
+export { PasswordField, passwordStrength, type PasswordFieldProps, type PasswordStrength } from "./password-field.js";
+export { Rating, type RatingProps, type RatingSize } from "./rating.js";
+export { SearchField, type SearchFieldProps } from "./search-field.js";
+export {
+  Slider,
+  type SliderMark,
+  type SliderOrientation,
+  type SliderProps,
+  type SliderShowValue,
+  type SliderValue,
+} from "./slider.js";
+export { foldText, matchRanges, textMatches, type MatchRange } from "./text-match.js";
+
 // Exam (#20): the shared focus ring, motion and hit-area classes, for domain packages built on these components
 // (@thichhoc/exam-react) so their own controls look and behave like ours.
 export { focusRing, focusRingInset, focusRingWithin, hitPad, hitPadY, transitionColors } from "./classes.js";

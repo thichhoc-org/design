@@ -1,12 +1,33 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' as m;
 
-import '../foundation/join.dart';
-import '../foundation/metrics.dart';
-import '../foundation/pressable.dart';
-import '../theme.dart';
-import '../tokens.g.dart';
+import '../foundation/field.dart';
+
+/// Height of a field (text field and the fields built on it): sm
+/// `controlSm`, md `controlMd`, lg `controlLg`, following density. The text
+/// stays `body`; sm keeps a 44 hit area. React `FieldSize`.
+enum ThFieldSize {
+  /// 36 drawn (32 compact), 44 hit area.
+  sm,
+
+  /// 44 (36 compact). The default.
+  md,
+
+  /// 52 (44 compact).
+  lg,
+}
+
+/// How a field's frame is drawn. React `FieldVariant`.
+enum ThFieldVariant {
+  /// `paperCard` with a `ruleStrong` border: forms. The default.
+  outlined,
+
+  /// `paperShade`, border invisible until hover.
+  filled,
+
+  /// Transparent, border invisible: inline editing, toolbars.
+  borderless,
+}
 
 /// What a [ThTextField] holds: picks the keyboard, autocorrect and masking.
 enum ThTextFieldType {
@@ -26,14 +47,17 @@ enum ThTextFieldType {
   tel,
 }
 
-/// A labelled text input.
+/// A labelled text input. Spec: docs/components/text-field.md.
 ///
-/// Anatomy: [label] above, the field (optional [prefix] / [suffix]), and
-/// below it either [hint] or — replacing it, in danger and announced —
-/// [error]. Border `ruleStrong`; focus — any focus, tap included, as on the
-/// web — turns it `accent` and draws the focus ring, error turns it `danger`. Disabled fields
-/// sit on `paperShade` with faint text; [readOnly] ones on `paperShade` with
-/// ink text.
+/// Anatomy: [label] above (or only read, with [hideLabel]), the frame —
+/// optional [addonBefore] / [addonAfter] joined outside it, [prefix] /
+/// [suffix] and the [clearable] button inside — and below it either [hint]
+/// or, replacing it, in danger and announced, [error]; [counter] at the end.
+/// Border `ruleStrong` ([variant] outlined); focus — any focus, tap
+/// included, as on the web — turns it `accent` and draws the focus ring,
+/// error turns it `danger`. Disabled fields sit on `paperShade` with faint
+/// text; [readOnly] ones on `paperShade` with ink text. Every parameter
+/// added after v0.1 defaults to the v0.1 look.
 class ThTextField extends StatefulWidget {
   const ThTextField({
     required this.label,
@@ -56,6 +80,17 @@ class ThTextField extends StatefulWidget {
     this.autofillHints,
     this.onChanged,
     this.onSubmitted,
+    this.hideLabel = false,
+    this.size = ThFieldSize.md,
+    this.variant = ThFieldVariant.outlined,
+    this.addonBefore,
+    this.addonAfter,
+    this.clearable = false,
+    this.onClear,
+    this.clearLabel,
+    this.counter = false,
+    this.autosize = false,
+    this.maxRows,
     super.key,
   }) : assert(controller == null || initialValue == null, 'Pass the initial text through the controller.');
 
@@ -75,13 +110,13 @@ class ThTextField extends StatefulWidget {
   /// Replaces [hint], turns the border danger and is announced.
   final String? error;
 
-  /// Widget before the text (icon, "+84"…).
+  /// Widget before the text, inside the frame (icon, "+84"…).
   final Widget? prefix;
 
-  /// Widget after the text (unit, icon button…).
+  /// Widget after the text, inside the frame (unit, icon button…).
   final Widget? suffix;
 
-  /// Several lines; grows with the text from [rows] lines.
+  /// Several lines; grows with the text from [rows] lines (up to [maxRows]).
   final bool multiline;
 
   /// Starting height of a [multiline] field, in lines.
@@ -91,12 +126,48 @@ class ThTextField extends StatefulWidget {
   final bool readOnly;
   final bool autofocus;
 
-  /// Cuts input at this many characters (no counter shown).
+  /// Cuts input at this many characters. With [counter], shown as `12/100`
+  /// and read as the field's limit.
   final int? maxLength;
   final TextInputAction? textInputAction;
   final Iterable<String>? autofillHints;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
+
+  /// Keep [label] as the accessible name only, not drawn.
+  final bool hideLabel;
+
+  /// Height: sm `controlSm`, md `controlMd`, lg `controlLg`.
+  final ThFieldSize size;
+
+  /// outlined (forms), filled, borderless.
+  final ThFieldVariant variant;
+
+  /// A shaded box joined to the frame's start ("https://").
+  final Widget? addonBefore;
+
+  /// A shaded box joined to the frame's end (".thichhoc.com").
+  final Widget? addonAfter;
+
+  /// A clear button while there is text (not disabled or read-only).
+  final bool clearable;
+
+  /// After the clear button emptied the field ([onChanged] gets '' first).
+  final VoidCallback? onClear;
+
+  /// The clear button's name; null = the theme's `strings.clear`.
+  final String? clearLabel;
+
+  /// Character count under the field, end-aligned.
+  final bool counter;
+
+  /// Grow with the text from [rows] to [maxRows] lines. A Flutter field has
+  /// no resize handle, so a [multiline] field grows either way; kept for
+  /// parity with the web, where it removes the handle.
+  final bool autosize;
+
+  /// Most lines a [multiline] field grows to before it scrolls.
+  final int? maxRows;
 
   @override
   State<ThTextField> createState() => _ThTextFieldState();
@@ -111,25 +182,7 @@ class _ThTextFieldState extends State<ThTextField> {
       widget.controller ?? (_ownController ??= TextEditingController(text: widget.initialValue));
 
   @override
-  void initState() {
-    super.initState();
-    _focus.addListener(_onFocus);
-  }
-
-  @override
-  void didUpdateWidget(ThTextField old) {
-    super.didUpdateWidget(old);
-    if (old.focusNode != widget.focusNode) {
-      (old.focusNode ?? _ownFocus)?.removeListener(_onFocus);
-      _focus.addListener(_onFocus);
-    }
-  }
-
-  void _onFocus() => setState(() {});
-
-  @override
   void dispose() {
-    _focus.removeListener(_onFocus);
     _ownFocus?.dispose();
     _ownController?.dispose();
     super.dispose();
@@ -137,114 +190,47 @@ class _ThTextFieldState extends State<ThTextField> {
 
   @override
   Widget build(BuildContext context) {
-    final th = context.th;
-    final c = th.colors;
-    final text = th.text;
-    final error = widget.error;
-    final hasError = error != null;
-    final focused = _focus.hasFocus;
-    final enabled = widget.enabled;
-    final muted = !enabled || widget.readOnly;
-    final edge = !enabled ? c.rule : (hasError ? c.danger : (focused ? c.accent : c.ruleStrong));
-
-    final (keyboard, obscure, autocorrect) = switch (widget.type) {
-      ThTextFieldType.text => (widget.multiline ? TextInputType.multiline : TextInputType.text, false, true),
+    final w = widget;
+    final (keyboard, obscure, autocorrect) = switch (w.type) {
+      ThTextFieldType.text => (w.multiline ? TextInputType.multiline : TextInputType.text, false, true),
       ThTextFieldType.email => (TextInputType.emailAddress, false, false),
       ThTextFieldType.password => (TextInputType.visiblePassword, true, false),
       ThTextFieldType.number => (const TextInputType.numberWithOptions(decimal: true), false, false),
       ThTextFieldType.tel => (TextInputType.phone, false, false),
     };
-    final multiline = widget.multiline && !obscure;
-
-    final input = m.TextField(
+    return FieldCore(
+      label: w.label,
       controller: _controller,
       focusNode: _focus,
-      enabled: widget.enabled,
-      readOnly: widget.readOnly,
-      autofocus: widget.autofocus,
+      hideLabel: w.hideLabel,
+      placeholder: w.placeholder,
+      hint: w.hint,
+      error: w.error,
+      size: w.size,
+      variant: w.variant,
+      prefix: w.prefix,
+      suffix: w.suffix,
+      addonBefore: w.addonBefore,
+      addonAfter: w.addonAfter,
+      clearable: w.clearable,
+      clearLabel: w.clearLabel,
+      onClear: w.onClear,
+      counter: w.counter,
+      maxLength: w.maxLength,
+      multiline: w.multiline,
+      rows: w.rows,
+      maxRows: w.maxRows,
+      enabled: w.enabled,
+      readOnly: w.readOnly,
+      autofocus: w.autofocus,
       obscureText: obscure,
+      keyboardType: keyboard,
       autocorrect: autocorrect,
       enableSuggestions: !obscure,
-      keyboardType: keyboard,
-      textInputAction: multiline ? TextInputAction.newline : widget.textInputAction,
-      minLines: multiline ? widget.rows : 1,
-      maxLines: multiline ? null : 1,
-      autofillHints: widget.autofillHints,
-      onChanged: widget.onChanged,
-      onSubmitted: widget.onSubmitted,
-      inputFormatters: [if (widget.maxLength case final n?) LengthLimitingTextInputFormatter(n)],
-      style: text.body.copyWith(color: enabled ? c.ink : c.inkFaint),
-      cursorColor: c.accent,
-      decoration: m.InputDecoration.collapsed(
-        hintText: widget.placeholder,
-        hintStyle: text.body.copyWith(color: c.inkFaint),
-      ),
-    );
-
-    Widget adorn(Widget w) => IconTheme(
-      data: IconThemeData(color: c.inkFaint, size: ThSize.icon),
-      child: DefaultTextStyle(
-        style: text.body.copyWith(color: c.inkFaint),
-        child: w,
-      ),
-    );
-
-    final field = AnimatedContainer(
-      duration: th.duration(ThMotion.durationFast),
-      constraints: BoxConstraints(minHeight: th.sizes.controlMd),
-      padding: EdgeInsets.symmetric(horizontal: Sp.x3, vertical: thFieldPadY(th)),
-      decoration: BoxDecoration(
-        color: muted ? c.paperShade : c.paperCard,
-        // inner corners square inside a compact ThSpaceGroup
-        borderRadius: ThJoin.radius(context, ThRadius.md),
-        border: Border.all(color: edge, width: Th.border),
-      ),
-      child: Row(
-        crossAxisAlignment: multiline ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-        spacing: Sp.x2,
-        children: [
-          if (widget.prefix case final p?) adorn(p),
-          Expanded(child: input),
-          if (widget.suffix case final s?) adorn(s),
-        ],
-      ),
-    );
-
-    final below = error ?? widget.hint;
-    return m.Material(
-      type: m.MaterialType.transparency,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // The visible label and the field form one node: screen readers
-          // announce "label, text field".
-          MergeSemantics(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: Sp.x2),
-                  child: Text(widget.label, style: text.label),
-                ),
-                // Any focus, not only keyboard: the field takes typing however it
-                // was focused, so where the typing goes must show (the web's
-                // :focus-visible matches a text input on click too).
-                FocusRing(visible: focused, radius: ThRadius.md, child: field),
-              ],
-            ),
-          ),
-          if (below != null)
-            Padding(
-              padding: const EdgeInsets.only(top: Sp.x1 + Sp.x1 / 2),
-              child: Semantics(
-                liveRegion: hasError,
-                child: Text(below, style: text.small.copyWith(color: hasError ? c.danger : c.inkFaint)),
-              ),
-            ),
-        ],
-      ),
+      textInputAction: w.textInputAction,
+      autofillHints: w.autofillHints,
+      onChanged: w.onChanged,
+      onSubmitted: w.onSubmitted,
     );
   }
 }

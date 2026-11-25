@@ -40,6 +40,7 @@ export const SOURCES = [
   ["link.css", "components"],
   ["field.css", "components"],
   ["choice.css", "components"],
+  ["entry.css", "components"],
   ["segmented.css", "components"],
   ["tabs.css", "components"],
   ["badge.css", "components"],

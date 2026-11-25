@@ -2,6 +2,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thichhoc_ui/thichhoc_ui.dart';
 
+import 'data_entry_choice_demo.dart';
+import 'data_entry_text_demo.dart';
 import 'feedback_demo.dart';
 import 'foundations_demo.dart';
 
@@ -44,6 +46,9 @@ class GalleryPage extends StatelessWidget {
                 const _Section('Stack · Space · Grid · Masonry', _LayoutDemo()),
                 const _Section('Splitter · PageHeader · AppShell', _FrameDemo()),
                 const _Section('Icon · Typography · Divider · Watermark', FoundationsDemo()),
+                // Data entry I (#31)
+                const _Section('Password · Search · Code · Number · Autocomplete · Mentions', DataEntryTextDemo()),
+                const _Section('CheckboxGroup · Rating · Slider · ColorPicker', DataEntryChoiceDemo()),
                 const _Section('Feedback: Notification · Progress · Result · Popconfirm', FeedbackDemo()),
               ],
             ),
