@@ -178,6 +178,40 @@ top) clear the safe areas and, below `lg`, the bottom navigation bar
 |---|---|---|---|
 | **[Table](table.md)** | `columns` (`header`, `group`, `value`, `cell` slot, `numeric`, `align`, `width`, `minWidth`, `ellipsis`, `sortable`, `filter`, `fixed`: start · end, `resizable`, `card`: title · field · hidden); `sort` + `multiSort`, `filters`, `search`, `toolbar`; `selection` (`mode`: checkbox · radio, `all`); `expandable`; `rowActions`; `summary`; `page` + `pagination` slot; `layout`: auto · table · cards; `density`; `maxHeight`; `virtual` | hover, selected, focus, sorted, filtered, loading, empty, error | Controlled: the app sorts, filters and pages. Cards below `sm`. Real table semantics, `aria-sort`, roving row focus (↑ ↓ Home End, Space, Enter, → ←). Numbers in the mono face: Be Vietnam Pro has no `tnum`. Flutter `ThTable`; rows are merged semantics nodes. |
 
+## Data display II (#34): tags, lists, statistics
+
+Extends Badge, Card, Avatar, ListRow and EmptyState (every existing prop
+keeps its meaning and default) and adds the rest. Per-breakpoint `columns`
+reuse Grid's span type (`GridSpan` ↔ `ThGridSpan`) against the window width.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[CountBadge](count-badge.md)** | `count`, `max` (99 → "99+"), `dot`, `showZero`, `tone`: danger · accent · neutral; `overlap`: rect · circle; `label` | hidden at 0 | Pinned to an anchor's top-end corner, or inline. |
+| **[Tag](tag.md)** | `tone` (Badge's five); `icon`; `onClose` (closable); `checked` + `onCheckedChange` (checkable) | hover, focus, checked, disabled | A pill with a border, `small` type; Badge stays the non-interactive status label. |
+| **[Card](card.md)** + | `title`, `extra`, `cover`, `tabs` (a Tabs), `actions`, `loading`, `headingLevel` | loading | Without them the v0.1 card is unchanged. |
+| **[AvatarGroup](avatar-group.md)** | `items`, `max` (5), `size`, `label` | — | Overlap a quarter, "+N" for the rest. |
+| **[Accordion](accordion.md)** | `items`, `multiple`, `value` / `defaultValue`, `variant`: bordered · borderless, `headingLevel` | open, hover, focus, disabled | Web: Base UI Accordion. Nested by composition. |
+| **[DescriptionList](description-list.md)** | `items` (`label`, `value`, `span`), `columns` (1 · sm 2 · lg 3), `layout`: vertical · horizontal, `bordered`, `title` | — | `<dl>`. |
+| **[List](list.md)** | `items` + `renderItem`, `header`, `footer`, `bordered`, `grid` (`columns`, `gap`), `loading`, `empty`, `onLoadMore` / `loadingMore` / `hasMore`, `pagination` slot | loading, empty, loading more | Rows are ListRows (+ `description`, `meta`); paging is Pagination's. |
+| **[Statistic](statistic.md)** · Countdown | `label`, `value`, `decimals`, `prefix`, `suffix`, `delta` + `deltaSuffix` + `deltaLabel`, `positive`: up · down, `size`: md · lg, `loading`; Countdown `target`, `onFinish` | loading, finished | Delta = arrow **and** word ("Tăng" / "Giảm"), colour only adds. |
+| **[Timeline](timeline.md)** | `items` (`title`, `content`, `time`, `tone`, `dot`), `mode`: start · alternate, `pending` | pending | Alternate from `sm`. |
+| **[EmptyState](empty-state.md)** + | `illustration`: empty · search · inbox · offline | — | Brand drawings from Result's generator. |
+
+## Overlays and media (#34)
+
+Part of Data display II. Tooltip, Popover, Popconfirm and Tour share one popup
+surface and placement (web `popupSurfaceClass` in `popup.ts`, Flutter
+`foundation/popup.dart`). Shared timings: tooltip / hover-popover delay
+500 ms; carousel interval 5 s.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[Tooltip](tooltip.md)** | `content` (Flutter `message`), `side`: top · bottom · start · end, `delay` (500 ms), `disabled` | hidden, open | Hover after the delay, keyboard focus at once; Esc closes. Never the only place information lives. Web: Base UI Tooltip; Flutter: `RawTooltip`. |
+| **[Popover](popover.md)** | `title`, `content`, `label`, `trigger`: click · hover, `side` (bottom), `open` / `onOpenChange` | closed, open | Non-modal dialog; hover still opens on click/tap and keyboard. Flutter `ThPopover(builder:)` / `ThPopover.show`. |
+| **[Tour](tour.md)** | `steps` (`target`, `title`, `body`, `side`), `current`, `spotlight`, labels | step n of N, last step | Modal; ← / → / Esc; always skippable; spotlight jumps under reduced motion. Flutter `ThTour.show → Future<bool>`. |
+| **[Carousel](carousel.md)** | `label`, `aspectRatio`, `autoplay`, `interval` (5 s), `loop`, `dots`, `arrows`, `index` | autoplaying, paused | Swipe; autoplay pauses on hover, focus, the pause button, and never runs under reduced motion. |
+| **[Image](image.md)** · ImageGallery · ImagePreview | `src` (Flutter `image`), `alt`, `ratio`, `fit`: cover · contain, `placeholder`, `fallback`, `preview` | loading, loaded, error; viewer zoom / rotate | Viewer: zoom ×1.5 (1–4), rotate 90°, reset, gallery ‹ ›. |
+| **[QRCode](qr-code.md)** | `value`, `size` (160), `logo` (daisy), `status`: active · loading · expired, `onRefresh`, `label` | active, loading, expired | ECC H, same matrix on both platforms, dark-on-light in both schemes; SVG / PNG export. |
 ## Data entry II (#36)
 
 Same field props as Data entry I. Every input is controlled or uncontrolled

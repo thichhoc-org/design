@@ -76,6 +76,23 @@ export 'src/widgets/progress.dart';
 export 'src/widgets/result.dart';
 // Data display I (#26).
 export 'src/widgets/table.dart';
+// Data display II (#34)
+export 'src/widgets/display/accordion.dart';
+export 'src/widgets/display/avatar_group.dart';
+export 'src/widgets/display/count_badge.dart';
+export 'src/widgets/display/description_list.dart';
+export 'src/widgets/display/list.dart';
+export 'src/widgets/display/statistic.dart';
+export 'src/widgets/display/tag.dart';
+export 'src/widgets/display/timeline.dart';
+// Overlays and media (#34)
+export 'src/foundation/popup.dart' show ThPopup, ThPopupSide;
+export 'src/widgets/carousel.dart';
+export 'src/widgets/image.dart';
+export 'src/widgets/popover.dart';
+export 'src/widgets/qr_code.dart';
+export 'src/widgets/tooltip.dart';
+export 'src/widgets/tour.dart';
 // Data entry II (#36): tree, tree select, upload
 export 'src/widgets/tree.dart';
 export 'src/widgets/tree_select.dart';

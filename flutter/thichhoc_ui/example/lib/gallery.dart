@@ -2,12 +2,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thichhoc_ui/thichhoc_ui.dart';
 
+import 'data_display_demo.dart';
 import 'data_entry_choice_demo.dart';
 import 'data_entry_text_demo.dart';
 import 'date_time_demo.dart';
 import 'feedback_demo.dart';
 import 'foundations_demo.dart';
 import 'navigation_demo.dart';
+import 'overlays_media_demo.dart';
 import 'select_cascader_demo.dart';
 import 'table_demo.dart';
 import 'tree_upload_demo.dart';
@@ -62,6 +64,10 @@ class GalleryPage extends StatelessWidget {
                 const _Section('Feedback: Notification · Progress · Result · Popconfirm', FeedbackDemo()),
                 // Data display I (#26)
                 const _Section('Table', TableDemo()),
+                // Data display II (#34)
+                const _Section('Tag · Card · Accordion · List · Statistic · Timeline', DataDisplayDemo()),
+                // Overlays and media (#34)
+                const _Section('Tooltip · Popover · Tour · Carousel · Image · QRCode', OverlaysMediaDemo()),
                 // Data entry II (#36): tree, tree select, upload
                 const _Section('Tree · TreeSelect · Upload', TreeUploadDemo()),
                 // Data entry II (#36): select, cascader, transfer

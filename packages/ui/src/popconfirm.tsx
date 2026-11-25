@@ -4,8 +4,8 @@ import { Popover } from "@base-ui/react/popover";
 import { useRef, useState, type ReactElement, type ReactNode } from "react";
 
 import { Button } from "./button.js";
-import { cn } from "./cn.js";
 import { CircleHelpIcon, TriangleAlertIcon } from "./icons.js";
+import { POPUP_COLLISION_PADDING, POPUP_OFFSET, popupSurfaceClass } from "./popup.js";
 import { useStrings } from "./theme-provider.js";
 
 export type PopconfirmSide = "top" | "bottom";
@@ -88,15 +88,10 @@ export function Popconfirm({
     >
       <Popover.Trigger render={children} />
       <Popover.Portal>
-        <Popover.Positioner side={side} sideOffset={8} collisionPadding={16} className="z-50">
+        <Popover.Positioner side={side} sideOffset={POPUP_OFFSET} collisionPadding={POPUP_COLLISION_PADDING} className="z-50">
           <Popover.Popup
             initialFocus={danger ? cancelRef : confirmRef}
-            className={cn(
-              "flex w-[min(calc(var(--space-unit)*80),calc(100vw-2*var(--space-gutter)))] flex-col gap-3 rounded-lg border border-rule bg-paper-card p-4 font-body text-ink shadow-2 outline-none",
-              "origin-(--transform-origin) transition-[opacity,scale] duration-(--duration-fast) ease-enter",
-              "data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:ease-exit",
-              "data-starting-style:scale-95 data-starting-style:opacity-0",
-            )}
+            className={popupSurfaceClass}
           >
             <div className="flex items-start gap-3">
               <span className="flex h-[1lh] items-center text-label">

@@ -49,6 +49,12 @@ abstract final class Th {
   /// The paper veil over content that `ThSpinner.overlay` covers while it
   /// loads (the same 70 % as @thichhoc/ui).
   static const veilOpacity = 0.7;
+
+  // Overlays and media (#34)
+
+  /// The near-opaque scrim behind the image viewer, so the picture reads
+  /// without the page showing through (the same 90 % as @thichhoc/ui).
+  static const viewerScrimOpacity = 0.9;
 }
 
 /// The shadow for elevation [level] (1–3) in the current scheme: the
