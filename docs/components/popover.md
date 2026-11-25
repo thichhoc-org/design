@@ -45,6 +45,7 @@ ThPopover(
 | `label` | string | — | Accessible name when there is no `title`. |
 | `trigger` | `click` · `hover` | `click` | `hover` opens after `TOOLTIP_DELAY` (500 ms) and stays while the pointer is over the trigger or the popup; a click/tap and keyboard (Enter/Space) still open it, so touch and keyboard users reach it. |
 | `side` | `top` · `bottom` · `start` · `end` | `bottom` | Flips when there is no room. |
+| `closeLabel` | string | locale "Đóng" | The close button's name. |
 | `open` / `onOpenChange` | | — | Controlled use (Flutter: `ThPopover.show(context, …)` returns a Future that completes on close). |
 | trigger element | React: `children` (one element) · Flutter: `builder: (context, open) => …` | — | |
 

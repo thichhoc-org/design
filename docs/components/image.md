@@ -41,7 +41,7 @@ ThImageGallery(images: [ThImageItem(image: a, alt: '…'), ThImageItem(image: b,
 | `width` / `height` | number | — | |
 | `ratio` (Flutter `aspectRatio`) | number | — | Reserves the box before the image arrives (no layout shift). |
 | `fit` | `cover` · `contain` | `cover` | |
-| `placeholder` | `true` (shimmer) · a low-res src / `ImageProvider` · `false` | `true` | |
+| `placeholder` | `true` (shimmer) · a low-res src · `false` | `true` | Flutter: `shimmer` (bool, `true`) and `placeholder` (a low-res `ImageProvider`). |
 | `fallback` | src · `ImageProvider` | — | Shown on error; without it the error box. |
 | `preview` | boolean | `false` | Opens the viewer on click / tap / Enter. |
 | ImageGallery `images` | `{ src, alt }[]` (Flutter `ThImageItem(image, alt)`) | — | A wrapping grid of square thumbnails (min 24 units = 96), each opens the viewer at itself. |
@@ -51,7 +51,7 @@ ThImageGallery(images: [ThImageItem(image: a, alt: '…'), ThImageItem(image: b,
 
 - Zoom steps ×1.5 between 1 and 4; the wheel (web) and pinch (Flutter,
   trackpads) zoom too; drag pans a zoomed image.
-- Rotate turns 90°. Reset returns to fit, unrotated.
+- Rotate turns 90° (Flutter re-fits the turned picture without animating the turn). Reset returns to fit, unrotated. Zoom out is disabled at 1×, zoom in at 4×, reset when nothing changed.
 - Keyboard: + / − zoom, R rotates right, 0 resets, ← / → previous / next in a
   gallery, Esc closes.
 - Transforms animate with `duration-base`, `ease-standard`; instantly under

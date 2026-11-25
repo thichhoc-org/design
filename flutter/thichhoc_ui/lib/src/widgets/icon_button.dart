@@ -1,12 +1,12 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' as m;
 
 import '../foundation/metrics.dart';
 import '../foundation/pressable.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
 import 'spinner.dart';
+import 'tooltip.dart';
 
 /// [ThIconButton] variants.
 enum ThIconButtonVariant {
@@ -120,6 +120,6 @@ class ThIconButton extends StatelessWidget {
       },
     );
     if (!tooltip) return button;
-    return m.Tooltip(message: label, excludeFromSemantics: true, child: button);
+    return ThTooltip(message: label, excludeFromSemantics: true, child: button);
   }
 }

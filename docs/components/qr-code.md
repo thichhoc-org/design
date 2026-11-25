@@ -24,8 +24,8 @@ with uqr's mask choice, checked against shared fixtures).
 cleared, a square of `k` modules in the middle, with
 `k = 2·round((n·0.24 − 1)/2) + 1` for an `n`-module code (odd, so it centres);
 the tile is drawn `k − 1` modules wide, half a module of ground around it.
-That clears **about 6 % of the modules**, far inside what ECC H restores (up
-to 30 % of the codewords). `qr-code.test.tsx` renders each fixture with the
+That clears **at most 8 % of the modules** (7.8 % at version 2, about 6 % from
+version 3 up), far inside what ECC H restores (up to 30 % of the codewords). `qr-code.test.tsx` renders each fixture with the
 daisy and decodes it (jsQR) to prove it still scans.
 
 ## API
@@ -38,7 +38,7 @@ daisy and decodes it (jsQR) to prove it still scans.
 ```dart
 ThQRCode(value: 'https://thichhoc.com/lop/7a');
 final png = await ThQRCode.png('https://thichhoc.com/lop/7a', size: 1024);  // Uint8List, the app saves it
-final svg = ThQRCode.svg('https://thichhoc.com/lop/7a');                      // String
+final svg = await ThQRCode.svg('https://thichhoc.com/lop/7a');                // String (the logo is read from the asset bundle)
 ```
 
 | Prop | Type | Default | Notes |
@@ -54,7 +54,7 @@ Helpers, the same drawing as the component: React `qrMatrix(value)`,
 `qrCodeSvg(value, { logo, title })` (a standalone SVG string), `qrCodePng(value,
 { size, logo }) → Promise<Blob>`, `downloadQrCode(value, { format: "png" | "svg",
 size, logo, filename })` (default `ma-qr.png` / `.svg`, PNG 1024 px). Flutter
-`ThQRCode.matrix(value)`, `ThQRCode.svg(value, logo:)`, `ThQRCode.png(value,
+`ThQRCode.matrix(value)`, `ThQRCode.svg(value, logo:)` (a Future), `ThQRCode.png(value,
 size:, logo:)` — saving or sharing the bytes is the app's job.
 
 ## Accessibility

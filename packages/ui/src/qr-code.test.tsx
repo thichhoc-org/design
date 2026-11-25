@@ -45,12 +45,11 @@ describe("QR code", () => {
     expect(decode(svg, 300)).toBe(value);
   });
 
-  it("clears about 6 % of the modules for the daisy, well inside level H's 30 %", () => {
-    for (const { rows } of fixtures) {
-      const n = rows.length;
+  it("clears at most 8 % of the modules for the daisy, well inside level H's 30 %", () => {
+    for (const n of [21, 25, 29, 37, 61, 89, 177]) {
       const k = qrLogoModules(n);
       expect(k % 2).toBe(1);
-      expect((k * k) / (n * n)).toBeLessThan(0.07);
+      expect((k * k) / (n * n)).toBeLessThanOrEqual(0.08);
     }
   });
 

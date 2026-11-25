@@ -19,7 +19,8 @@ export function qrMatrix(value: string): boolean[][] {
 
 /**
  * Side, in modules, of the square cleared for the daisy in an `n`-module code: about 24 % of the side, odd so it
- * centres — about 6 % of the modules, far inside what level H restores (30 % of the codewords).
+ * centres — at most 8 % of the modules (version 2), about 6 % from version 3 up; far inside what level H restores
+ * (30 % of the codewords).
  */
 export function qrLogoModules(n: number): number {
   return 2 * Math.round((n * 0.24 - 1) / 2) + 1;

@@ -76,3 +76,11 @@ export 'src/widgets/progress.dart';
 export 'src/widgets/result.dart';
 // Data display I (#26).
 export 'src/widgets/table.dart';
+// Overlays and media (#34)
+export 'src/foundation/popup.dart' show ThPopup, ThPopupSide;
+export 'src/widgets/carousel.dart';
+export 'src/widgets/image.dart';
+export 'src/widgets/popover.dart';
+export 'src/widgets/qr_code.dart';
+export 'src/widgets/tooltip.dart';
+export 'src/widgets/tour.dart';
