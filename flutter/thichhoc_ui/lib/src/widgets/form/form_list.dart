@@ -280,14 +280,14 @@ class _ThFormListState extends State<ThFormList> {
             final actions = [
               if (widget.reorderable) ...[
                 ThIconButton(
-                  icon: ThIcons.moveUp,
+                  icon: ThIcons.sortAscending,
                   label: thFormat(s.formListMoveUp, {'row': name}),
                   size: ThIconButtonSize.sm,
                   focusNode: _button(key, _Action.up),
                   onPressed: i == 0 ? null : () => move(i, i - 1, _Action.up),
                 ),
                 ThIconButton(
-                  icon: ThIcons.moveDown,
+                  icon: ThIcons.sortDescending,
                   label: thFormat(s.formListMoveDown, {'row': name}),
                   size: ThIconButtonSize.sm,
                   focusNode: _button(key, _Action.down),

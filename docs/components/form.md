@@ -64,7 +64,7 @@ Flutter — `ThForm.controllerOf(context)!.submit()` or your controller's
 |---|---|---|
 | `name` | string | The value's path (`"email"`, `"students.0.name"`). Binds the input in a Form that keeps state. |
 | `label` | string | Drawn by the FormField with the mark and tooltip; the input keeps it as its accessible name (`hideLabel`). Web default: the input's own `label` (`<FormField name="email"><TextField label="Email" /></FormField>`), except a Checkbox / Switch, whose label is the option. |
-| `hint`, `extra`, `tooltip` | | `hint` is replaced by the error; `extra` stays; `tooltip` opens from an (i) after the label (hover, tap, Enter). |
+| `hint`, `extra`, `tooltip` | | `hint` is replaced by the error; `extra` stays; `tooltip` opens a Popover from an (i) after the label (hover, tap, Enter). |
 | `required` | boolean | The mark and a `required` rule (a rule with `required` marks too). |
 | `rules` | `Rule[]` | See Validation. |
 | `validateOn` | | Overrides the Form's. |
@@ -168,8 +168,9 @@ submit button shows `loading`); summary shown / updated / gone.
   hidden from screen readers. "(không bắt buộc)" is plain text.
 - Errors are in live regions and describe the control; the summary is a
   danger Banner (`role="alert"`), each error a link to its field.
-- The tooltip trigger is a button named "Giải thích thêm về {label}"
-  (Flutter: its hint is the text).
+- The tooltip is a Popover (`trigger="hover"`: hover, tap or Enter opens
+  it, so touch and screen-reader users reach it — unlike Tooltip) on a
+  button named "Giải thích thêm về {label}".
 - FormList is a `fieldset` / `legend` (Flutter: a group node named by the
   label). After add, focus goes to the new row's first field; after
   remove, to the next row's remove button (or the add button); after a
@@ -179,7 +180,7 @@ submit button shows `loading`); summary shown / updated / gone.
 ## Tokens used
 
 `text-label`, `text-small`, `ink`, `ink-faint`, `danger` (mark, errors),
-`paper-card` / `rule` / `radius-lg` (list rows), `ink` / `paper` (tooltip),
+`paper-card` / `rule` / `radius-lg` (list rows), Popover's (the tooltip),
 `control-md` (label alignment in horizontal and inline layouts), the grid
 breakpoints, `space-unit`, `duration-slow` + `ease-standard` (Flutter's
 scroll to an error), and Banner's danger tokens.

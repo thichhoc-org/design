@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' as m;
 
 import '../../foundation/field.dart' show FieldBelow, HitInflate;
 import '../../foundation/metrics.dart';
@@ -12,9 +11,11 @@ import '../../strings.dart';
 import '../../theme.dart';
 import '../../tokens.g.dart';
 import '../banner.dart';
+import '../../foundation/popup.dart' show ThPopupSide;
 import '../checkbox.dart';
 import '../layout/frame.dart';
 import '../layout/grid.dart' show thGridColumns;
+import '../popover.dart';
 import '../spinner.dart';
 import '../switch.dart';
 import '../text_link.dart';
@@ -644,40 +645,28 @@ class _ThFormFieldState<T> extends State<ThFormField<T>> {
   }
 }
 
-/// The (i) after a label: a tap, long press or hover shows the explanation.
-class _FieldTooltip extends StatefulWidget {
+/// The (i) after a label: a [ThPopover] (hover, tap, Enter) with the
+/// explanation, so touch users reach it too.
+class _FieldTooltip extends StatelessWidget {
   const _FieldTooltip({required this.label, required this.message});
 
   final String label;
   final String message;
 
   @override
-  State<_FieldTooltip> createState() => _FieldTooltipState();
-}
-
-class _FieldTooltipState extends State<_FieldTooltip> {
-  final _tip = GlobalKey<m.TooltipState>();
-
-  @override
   Widget build(BuildContext context) {
     final th = context.th;
     final c = th.colors;
-    return m.Tooltip(
-      key: _tip,
-      message: widget.message,
-      excludeFromSemantics: true,
-      triggerMode: m.TooltipTriggerMode.manual,
-      decoration: BoxDecoration(color: c.ink, borderRadius: BorderRadius.circular(ThRadius.md)),
-      textStyle: th.text.small.copyWith(color: c.paper),
-      padding: const EdgeInsets.symmetric(horizontal: Sp.x3, vertical: Sp.x2),
-      child: HitInflate(
+    final name = thFormat(th.strings.formMoreInfo, {'label': label});
+    return ThPopover(
+      trigger: ThPopoverTrigger.hover,
+      side: ThPopupSide.top,
+      label: name,
+      content: Text(message),
+      builder: (context, open) => HitInflate(
         child: Pressable(
-          onPressed: () => _tip.currentState?.ensureTooltipVisible(),
-          semantics: SemanticsProperties(
-            button: true,
-            label: thFormat(th.strings.formMoreInfo, {'label': widget.label}),
-            hint: widget.message,
-          ),
+          onPressed: open,
+          semantics: SemanticsProperties(button: true, label: name),
           builder: (context, s) => FocusRing(
             visible: s.focused,
             radius: ThRadius.pill,

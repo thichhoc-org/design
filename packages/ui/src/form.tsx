@@ -21,7 +21,6 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { Popover } from "@base-ui/react/popover";
 
 import { Banner } from "./banner.js";
 import { Checkbox } from "./checkbox.js";
@@ -40,6 +39,7 @@ import {
 } from "./form-store.js";
 import { Grid, GridItem } from "./grid.js";
 import { InfoIcon } from "./icons.js";
+import { Popover } from "./popover.js";
 import { Spinner } from "./spinner.js";
 import { formatString } from "./strings.js";
 import { Switch } from "./switch.js";
@@ -668,15 +668,15 @@ export function FormField({
   );
 }
 
-/** The (i) after a label: hover or press opens the explanation. */
+/** The (i) after a label: a Popover (hover or press) with the explanation, so touch users reach it too. */
 function FieldTooltip({ label, content }: { label: string; content: ReactNode }) {
   const s = useStrings();
+  const name = formatString(s.formMoreInfo, { label });
   return (
-    <Popover.Root>
-      <Popover.Trigger
-        openOnHover
-        delay={300}
-        aria-label={formatString(s.formMoreInfo, { label })}
+    <Popover trigger="hover" side="top" label={name} content={content}>
+      <button
+        type="button"
+        aria-label={name}
         className={cn(
           "relative grid size-5 shrink-0 cursor-pointer place-items-center rounded-pill text-ink-faint hover:text-ink",
           hitPad,
@@ -685,21 +685,8 @@ function FieldTooltip({ label, content }: { label: string; content: ReactNode })
         )}
       >
         <InfoIcon aria-hidden className="size-icon-sm" />
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner side="top" sideOffset={8} collisionPadding={16} className="z-50">
-          <Popover.Popup
-            className={cn(
-              "max-w-[min(calc(var(--space-unit)*72),calc(100vw-2*var(--space-gutter)))] rounded-md bg-ink px-3 py-2 text-small text-paper shadow-2 outline-none",
-              "origin-(--transform-origin) transition-[opacity,scale] duration-(--duration-fast) ease-enter",
-              "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
-            )}
-          >
-            <Popover.Description render={<div />}>{content}</Popover.Description>
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
+      </button>
+    </Popover>
   );
 }
 

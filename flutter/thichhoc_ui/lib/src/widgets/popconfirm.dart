@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' as m;
 
 import '../foundation/metrics.dart';
+import '../foundation/popup.dart';
 import '../icons.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
@@ -75,7 +76,7 @@ class ThPopconfirm extends StatelessWidget {
   final Widget Function(BuildContext context, VoidCallback open) builder;
 
   /// The widest a popconfirm grows.
-  static const maxWidth = Sp.x10 * 8;
+  static const maxWidth = ThPopup.maxWidth;
 
   /// Opens a popconfirm anchored to [context]'s box (the trigger) and
   /// completes `true` once confirmed, `false` on cancel, Esc or a tap
@@ -91,35 +92,17 @@ class ThPopconfirm extends StatelessWidget {
     VoidCallback? onCancel,
     ThPopconfirmSide side = ThPopconfirmSide.top,
   }) async {
-    final th = context.th;
-    final navigator = Navigator.of(context);
-    final box = context.findRenderObject()! as RenderBox;
-    final overlay = navigator.overlay!.context.findRenderObject()! as RenderBox;
-    final anchor = MatrixUtils.transformRect(box.getTransformTo(overlay), Offset.zero & box.size);
-    final ok = await showGeneralDialog<bool>(
-      context: context,
-      barrierDismissible: true,
-      barrierLabel: th.strings.close,
-      barrierColor: Th.transparent,
-      transitionDuration: th.duration(ThMotion.durationFast),
-      pageBuilder: (context, _, _) => CustomSingleChildLayout(
-        delegate: _AnchorLayout(anchor: anchor, side: side, safe: MediaQuery.paddingOf(context)),
-        child: _Popup(
-          title: title,
-          body: body,
-          confirmLabel: confirmLabel,
-          cancelLabel: cancelLabel,
-          danger: danger,
-          onConfirm: onConfirm,
-        ),
+    final ok = await showThPopup<bool>(
+      context,
+      side: side == ThPopconfirmSide.top ? ThPopupSide.top : ThPopupSide.bottom,
+      builder: (context) => _Popup(
+        title: title,
+        body: body,
+        confirmLabel: confirmLabel,
+        cancelLabel: cancelLabel,
+        danger: danger,
+        onConfirm: onConfirm,
       ),
-      transitionBuilder: (context, animation, _, child) {
-        final a = CurvedAnimation(parent: animation, curve: ThMotion.easeEnter, reverseCurve: ThMotion.easeExit);
-        return FadeTransition(
-          opacity: a,
-          child: ScaleTransition(scale: Tween(begin: .95, end: 1.0).animate(a), child: child),
-        );
-      },
     );
     if (ok != true) onCancel?.call();
     return ok ?? false;
@@ -142,38 +125,6 @@ class ThPopconfirm extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// Places the popup above (or below) the [anchor], centred on it, inside the
-/// screen's gutters; flips to the other side when it does not fit.
-class _AnchorLayout extends SingleChildLayoutDelegate {
-  _AnchorLayout({required this.anchor, required this.side, required this.safe});
-
-  final Rect anchor;
-  final ThPopconfirmSide side;
-  final EdgeInsets safe;
-
-  @override
-  BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
-    final room = constraints.biggest.width - 2 * ThSpace.gutter - safe.horizontal;
-    return BoxConstraints(maxWidth: room.clamp(0, ThPopconfirm.maxWidth), maxHeight: constraints.biggest.height);
-  }
-
-  @override
-  Offset getPositionForChild(Size size, Size child) {
-    final minX = safe.left + ThSpace.gutter;
-    final maxX = size.width - safe.right - ThSpace.gutter - child.width;
-    final x = (anchor.center.dx - child.width / 2).clamp(minX, maxX < minX ? minX : maxX);
-    final above = anchor.top - Sp.x2 - child.height;
-    final below = anchor.bottom + Sp.x2;
-    final fitsAbove = above >= safe.top + ThSpace.gutter;
-    final fitsBelow = below + child.height <= size.height - safe.bottom - ThSpace.gutter;
-    final up = side == ThPopconfirmSide.top ? (fitsAbove || !fitsBelow) : (!fitsBelow && fitsAbove);
-    return Offset(x, up ? above : below);
-  }
-
-  @override
-  bool shouldRelayout(_AnchorLayout old) => old.anchor != anchor || old.side != side || old.safe != safe;
 }
 
 class _Popup extends StatefulWidget {
@@ -229,14 +180,7 @@ class _PopupState extends State<_Popup> {
           namesRoute: true,
           explicitChildNodes: true,
           label: widget.title,
-          child: Container(
-            padding: const EdgeInsets.all(Sp.x4),
-            decoration: BoxDecoration(
-              color: c.paperCard,
-              borderRadius: BorderRadius.circular(ThRadius.lg),
-              border: Border.all(color: c.rule, width: Th.border),
-              boxShadow: thShadow(2, dark: th.isDark),
-            ),
+          child: ThPopupSurface(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,

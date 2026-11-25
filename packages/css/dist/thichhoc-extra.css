@@ -714,6 +714,448 @@
   }
 }
 
+/* ---- src/display.css ---- */
+@layer th.components {
+  /* Data display II (#34) — docs/components/count-badge.md, tag.md, card.md,
+     accordion.md, description-list.md, statistic.md, timeline.md. */
+
+  /* CountBadge: a count pinned to an anchor's top-end corner; empty = a dot.
+       <span class="th-count-anchor"><svg …/><span class="th-count">12</span></span> */
+  .th-count-anchor {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .th-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--icon);
+    height: var(--icon);
+    border-radius: var(--r-pill);
+    padding: 0 var(--space-unit);
+    background: var(--danger);
+    box-shadow: 0 0 0 2px var(--paper);
+    color: var(--on-accent);
+    font: var(--t-caption-w) var(--t-caption) / 1 var(--t-caption-face);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .th-count:empty {
+    min-width: 0;
+    width: calc(var(--space-unit) * 2.5);
+    height: calc(var(--space-unit) * 2.5);
+    padding: 0;
+  }
+
+  .th-count-anchor > .th-count {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    translate: 50% -50%;
+  }
+
+  .th-count-anchor > .th-count:dir(rtl) {
+    translate: -50% -50%;
+  }
+
+  /* Tag: a pill with a border. Tones reuse Badge's --th-tone pair.
+       <span class="th-tag th-tag--accent">Lớp 6</span>
+       <button class="th-tag" aria-pressed="false">Miễn phí</button> */
+  .th-tag {
+    --th-tone: var(--ink-soft);
+    --th-tone-soft: var(--paper-shade);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--space-unit) * 1.5);
+    max-width: 100%;
+    height: calc(var(--space-unit) * 7);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-pill);
+    padding: 0 calc(var(--space-unit) * 3);
+    background: var(--th-tone-soft);
+    color: var(--th-tone);
+    font: 500 var(--t-small) / var(--t-small-lh) var(--t-small-face);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .th-tag:is(.th-tag--accent, .th-tag--success, .th-tag--warning, .th-tag--danger) {
+    border-color: transparent;
+  }
+
+  .th-tag--accent {
+    --th-tone: var(--accent);
+    --th-tone-soft: var(--accent-soft);
+  }
+
+  .th-tag--success {
+    --th-tone: var(--success);
+    --th-tone-soft: var(--success-soft);
+  }
+
+  .th-tag--warning {
+    --th-tone: var(--warning);
+    --th-tone-soft: var(--warning-soft);
+  }
+
+  .th-tag--danger {
+    --th-tone: var(--danger);
+    --th-tone-soft: var(--danger-soft);
+  }
+
+  button.th-tag {
+    border-color: var(--rule-strong);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  button.th-tag:hover {
+    background: var(--paper-shade);
+  }
+
+  button.th-tag[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  button.th-tag[aria-pressed="true"]::before {
+    content: "✓";
+  }
+
+  .th-tag__close {
+    display: inline-grid;
+    place-items: center;
+    width: calc(var(--space-unit) * 6);
+    height: calc(var(--space-unit) * 6);
+    margin-inline-end: calc(var(--space-unit) * -2);
+    border: 0;
+    border-radius: var(--r-pill);
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .th-tag__close:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  /* Card sections: a cover that bleeds to the edges, an actions footer. */
+  .th-card__cover {
+    display: block;
+    width: calc(100% + var(--space-unit) * 10);
+    max-width: none;
+    margin: calc(var(--space-unit) * -5) calc(var(--space-unit) * -5) calc(var(--space-unit) * 4);
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+
+  .th-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: calc(var(--space-unit) * 2);
+    margin: calc(var(--space-unit) * 4) calc(var(--space-unit) * -5) calc(var(--space-unit) * -2);
+    border-top: 1px solid var(--rule);
+    padding: calc(var(--space-unit) * 3) calc(var(--space-unit) * 5) 0;
+  }
+
+  /* Accordion on <details>: no script.
+       <div class="th-accordion"><details><summary>…</summary><p>…</p></details></div> */
+  .th-accordion {
+    border: 1px solid var(--rule);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--paper-card);
+  }
+
+  .th-accordion > details + details {
+    border-top: 1px solid var(--rule);
+  }
+
+  .th-accordion > details > :not(summary) {
+    margin: 0;
+    padding: 0 var(--space-inset) calc(var(--space-unit) * 4);
+    color: var(--ink-soft);
+  }
+
+  .th-accordion summary {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-unit) * 3);
+    min-height: var(--row);
+    padding: calc(var(--space-unit) * 3) var(--space-inset);
+    color: var(--ink);
+    font-weight: var(--t-title-w);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .th-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .th-accordion summary:hover {
+    background: var(--paper-shade);
+  }
+
+  .th-accordion summary:focus-visible {
+    outline-offset: calc(var(--focus-inner-width) * -1);
+    box-shadow: var(--focus-shadow-inset);
+  }
+
+  .th-accordion summary::after {
+    content: "";
+    flex: none;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    margin-inline-start: auto;
+    background: var(--ink-faint);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate var(--duration-base) var(--easing-standard);
+  }
+
+  .th-accordion details[open] > summary::after {
+    rotate: 180deg;
+  }
+
+  .th-accordion--borderless {
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .th-accordion--borderless :is(summary, details > :not(summary)) {
+    padding-inline: 0;
+  }
+
+  /* DescriptionList: label/value pairs filling the width.
+       <dl class="th-dl"><div><dt>Họ tên</dt><dd>Nguyễn Lan Anh</dd></div></dl> */
+  .th-dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--space-unit) * 56)), 1fr));
+    gap: calc(var(--space-unit) * 4) calc(var(--space-unit) * 6);
+    margin: 0;
+  }
+
+  .th-dl dt {
+    color: var(--ink-faint);
+    font-size: var(--t-small);
+    line-height: var(--t-small-lh);
+  }
+
+  .th-dl dd {
+    margin: var(--space-unit) 0 0;
+    color: var(--ink);
+  }
+
+  .th-dl--bordered {
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+
+  .th-dl--bordered > div {
+    margin: 0 -1px -1px 0;
+    border: solid var(--rule);
+    border-width: 0 1px 1px 0;
+    padding: calc(var(--space-unit) * 3) calc(var(--space-unit) * 4);
+  }
+
+  /* Statistic: label, value, and a delta that says its direction in words.
+       <div class="th-stat"><div class="th-stat__label">…</div><div class="th-stat__value">1.248</div>
+         <div class="th-stat__delta th-stat__delta--up">↑ Tăng 12 %</div></div> */
+  .th-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-unit);
+  }
+
+  .th-stat__label {
+    color: var(--ink-soft);
+    font-size: var(--t-small);
+  }
+
+  .th-stat__value {
+    color: var(--ink);
+    font: var(--t-h2-w) var(--t-h2) / var(--t-h2-lh) var(--t-h2-face);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .th-stat__delta {
+    color: var(--ink-soft);
+    font-size: var(--t-small);
+  }
+
+  .th-stat__delta--up {
+    color: var(--success);
+  }
+
+  .th-stat__delta--down {
+    color: var(--danger);
+  }
+
+  /* Timeline: dots on a rail.
+       <ol class="th-timeline"><li><time>08:30</time> <strong>…</strong><p>…</p></li></ol> */
+  .th-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .th-timeline > li {
+    --th-tone: var(--accent);
+    position: relative;
+    padding: 0 0 calc(var(--space-unit) * 6) calc(var(--icon) + var(--space-unit) * 3);
+  }
+
+  .th-timeline > li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--icon) / 2 - var(--space-unit) * 1.5);
+    inset-block-start: calc(0.8em - var(--space-unit) * 1.5);
+    width: calc(var(--space-unit) * 3);
+    height: calc(var(--space-unit) * 3);
+    box-sizing: border-box;
+    border: 2px solid var(--th-tone);
+    border-radius: var(--r-pill);
+    background: var(--paper);
+  }
+
+  .th-timeline > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(0.8em + var(--space-unit) * 1.5) 0;
+    inset-inline-start: calc(var(--icon) / 2 - 1px);
+    border-inline-start: 2px solid var(--rule);
+  }
+
+  .th-timeline :is(time, p) {
+    display: block;
+    margin: 0;
+    color: var(--ink-faint);
+    font-size: var(--t-small);
+  }
+
+  .th-timeline p {
+    color: var(--ink-soft);
+  }
+
+  .th-timeline strong {
+    display: block;
+    color: var(--ink);
+  }
+
+  .th-timeline > .th-timeline--success {
+    --th-tone: var(--success);
+  }
+
+  .th-timeline > .th-timeline--warning {
+    --th-tone: var(--warning);
+  }
+
+  .th-timeline > .th-timeline--danger {
+    --th-tone: var(--danger);
+  }
+}
+
+/* ---- src/media.css ---- */
+@layer th.components {
+  /* Overlays and media (#34) — docs/components/tooltip.md, carousel.md, image.md.
+     Static versions: the tooltip shows on hover and keyboard focus with no
+     script; the carousel swipes with scroll snapping (no autoplay, no dots);
+     the image box reserves its space and shows the paper-shade ground until
+     the picture arrives. Popover, Tour and QR codes need script.
+
+       <span class="th-tooltip">
+         <button class="th-btn th-btn--ghost" aria-label="Sao chép">…</button>
+         <span class="th-tooltip__tip" role="tooltip">Sao chép</span></span>
+       <section class="th-carousel" aria-roledescription="Trình chiếu" aria-label="Hoạt động">
+         <div class="th-carousel__slide" role="group" aria-label="1 trên 3"><img …></div> …</section>
+       <figure class="th-image"><img src="…" alt="…" style="aspect-ratio: 4 / 3">
+         <figcaption>Chú thích</figcaption></figure> */
+
+  /* Tooltip: the trigger must already carry the same words. */
+  .th-tooltip {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .th-tooltip__tip {
+    position: absolute;
+    bottom: calc(100% + var(--space-unit) * 2);
+    left: 50%;
+    z-index: 10;
+    width: max-content;
+    max-width: calc(var(--space-unit) * 60);
+    padding: calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 2);
+    border-radius: var(--r-sm);
+    background: var(--ink);
+    color: var(--paper);
+    font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--face-body);
+    pointer-events: none;
+    opacity: 0;
+    translate: -50% 0;
+    transition: opacity var(--duration-fast) var(--easing-exit);
+  }
+
+  .th-tooltip:hover > .th-tooltip__tip,
+  .th-tooltip:has(:focus-visible) > .th-tooltip__tip {
+    opacity: 1;
+    transition-timing-function: var(--easing-enter);
+  }
+
+  /* Carousel: one slide per view; touch and trackpads swipe natively. */
+  .th-carousel {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--r-lg);
+  }
+
+  .th-carousel__slide {
+    flex: none;
+    width: 100%;
+    overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .th-carousel__slide > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Image: the ground shows until the picture arrives (and if it never does). */
+  .th-image {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-unit) * 2);
+    margin: 0;
+  }
+
+  .th-image > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--r-md);
+    background: var(--paper-shade);
+  }
+
+  .th-image > figcaption {
+    font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--face-body);
+    color: var(--ink-soft);
+  }
+}
+
 /* ---- src/form.css ---- */
 @layer th.components {
   /* Form — docs/components/form.md. Lays out .th-field blocks; the fields

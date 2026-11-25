@@ -31,3 +31,15 @@ export { CircleQuestionMark as CircleHelpIcon, CircleX as CircleXIcon } from "lu
 // Table (#26): sort direction and the filter menu. ArrowUpIcon (Navigation) and SearchIcon (Data entry I)
 // are exported above and reused.
 export { ArrowDown as ArrowDownIcon, ArrowUpDown as ArrowUpDownIcon, ListFilter as FilterIcon } from "lucide-react";
+// Overlays and media (#34): Carousel's pause/play, Image's error and viewer tools, QRCode's refresh.
+export {
+  ImageOff as ImageOffIcon,
+  Maximize2 as ExpandIcon,
+  Pause as PauseIcon,
+  Play as PlayIcon,
+  RefreshCw as RefreshIcon,
+  RotateCcw as RotateLeftIcon,
+  RotateCw as RotateRightIcon,
+  ZoomIn as ZoomInIcon,
+  ZoomOut as ZoomOutIcon,
+} from "lucide-react";

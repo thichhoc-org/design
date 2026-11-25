@@ -177,6 +177,76 @@ export interface Strings {
   tableResize: string;
   /** The rows shown of all: `{from}`, `{to}`, `{total}`. */
   tableRange: string;
+  // Data display II (#34)
+  /** A closable Tag's close button: `{label}` is the tag's text. */
+  removeTag: string;
+  /** AvatarGroup's overflow avatar: `{count}` people not shown. */
+  morePeople: string;
+  /** List's default empty state. */
+  noData: string;
+  /** Statistic's delta, going up. */
+  increase: string;
+  /** Statistic's delta, going down. */
+  decrease: string;
+  /** Statistic's delta of zero. */
+  unchanged: string;
+  /** Countdown's day count: `{count}` days. */
+  days: string;
+  /** Timeline's pending item. */
+  pending: string;
+  // Overlays and media (#34)
+  /** Default name of a Carousel, and what it is (aria-roledescription). */
+  carousel: string;
+  /** What one slide is (aria-roledescription). */
+  slide: string;
+  /** Names a slide: `{index}` of `{total}`. */
+  slidePosition: string;
+  /** Carousel's previous arrow. */
+  previousSlide: string;
+  /** Carousel's next arrow. */
+  nextSlide: string;
+  /** A Carousel dot: `{index}`. */
+  goToSlide: string;
+  /** Stops a Carousel's autoplay. */
+  pauseAutoplay: string;
+  /** Resumes it. */
+  playAutoplay: string;
+  /** An Image that failed to load. */
+  imageError: string;
+  /** Names an Image that opens the viewer: `{alt}`. */
+  openPreview: string;
+  /** Image viewer toolbar. */
+  zoomIn: string;
+  /** Image viewer toolbar. */
+  zoomOut: string;
+  /** Image viewer toolbar. */
+  rotateLeft: string;
+  /** Image viewer toolbar. */
+  rotateRight: string;
+  /** Image viewer toolbar: back to fit, unrotated. */
+  resetView: string;
+  /** Gallery viewer's previous arrow. */
+  previousImage: string;
+  /** Gallery viewer's next arrow. */
+  nextImage: string;
+  /** Gallery viewer's counter: `{index}` of `{total}`. */
+  imagePosition: string;
+  /** Default name of a QRCode: `{value}`. */
+  qrCode: string;
+  /** An expired QRCode. */
+  qrExpired: string;
+  /** Refreshes an expired QRCode. */
+  refresh: string;
+  /** Ends a Tour early. */
+  tourSkip: string;
+  /** Tour's back button. */
+  tourPrevious: string;
+  /** Tour's next button. */
+  tourNext: string;
+  /** Tour's last button. */
+  tourFinish: string;
+  /** Tour's step counter: `{current}` of `{total}`. */
+  tourProgress: string;
   // Form (#33). `{label}` is the field's label (or `formThisField`); `{row}` a FormList row's name.
   /** Validation: a required field left empty. */
   formRequired: string;
@@ -320,6 +390,42 @@ export const strings: Record<Locale, Strings> = {
     tableSortDescending: "giảm dần",
     tableResize: "Đổi độ rộng cột {column}",
     tableRange: "{from}–{to} trong {total}",
+    // Data display II (#34)
+    removeTag: "Bỏ {label}",
+    morePeople: "{count} người khác",
+    noData: "Chưa có dữ liệu",
+    increase: "Tăng",
+    decrease: "Giảm",
+    unchanged: "Không đổi",
+    days: "{count} ngày",
+    pending: "Đang tiếp diễn",
+    // Overlays and media (#34)
+    carousel: "Trình chiếu",
+    slide: "Trang chiếu",
+    slidePosition: "{index} trên {total}",
+    previousSlide: "Trang trước",
+    nextSlide: "Trang sau",
+    goToSlide: "Đến trang {index}",
+    pauseAutoplay: "Tạm dừng tự chạy",
+    playAutoplay: "Tiếp tục tự chạy",
+    imageError: "Không tải được ảnh",
+    openPreview: "Xem ảnh lớn: {alt}",
+    zoomIn: "Phóng to",
+    zoomOut: "Thu nhỏ",
+    rotateLeft: "Xoay trái",
+    rotateRight: "Xoay phải",
+    resetView: "Đặt lại",
+    previousImage: "Ảnh trước",
+    nextImage: "Ảnh sau",
+    imagePosition: "Ảnh {index} trên {total}",
+    qrCode: "Mã QR: {value}",
+    qrExpired: "Mã QR đã hết hạn",
+    refresh: "Làm mới",
+    tourSkip: "Bỏ qua",
+    tourPrevious: "Quay lại",
+    tourNext: "Tiếp",
+    tourFinish: "Xong",
+    tourProgress: "Bước {current}/{total}",
     // Form (#33)
     formRequired: "{label} không được để trống",
     formTooShort: "{label} cần ít nhất {min} ký tự",
@@ -436,6 +542,42 @@ export const strings: Record<Locale, Strings> = {
     tableSortDescending: "descending",
     tableResize: "Resize column {column}",
     tableRange: "{from}–{to} of {total}",
+    // Data display II (#34)
+    removeTag: "Remove {label}",
+    morePeople: "{count} more",
+    noData: "No data yet",
+    increase: "Up",
+    decrease: "Down",
+    unchanged: "No change",
+    days: "{count} d",
+    pending: "In progress",
+    // Overlays and media (#34)
+    carousel: "Carousel",
+    slide: "Slide",
+    slidePosition: "{index} of {total}",
+    previousSlide: "Previous slide",
+    nextSlide: "Next slide",
+    goToSlide: "Go to slide {index}",
+    pauseAutoplay: "Pause autoplay",
+    playAutoplay: "Resume autoplay",
+    imageError: "Couldn't load the image",
+    openPreview: "View larger: {alt}",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    rotateLeft: "Rotate left",
+    rotateRight: "Rotate right",
+    resetView: "Reset view",
+    previousImage: "Previous image",
+    nextImage: "Next image",
+    imagePosition: "Image {index} of {total}",
+    qrCode: "QR code: {value}",
+    qrExpired: "QR code expired",
+    refresh: "Refresh",
+    tourSkip: "Skip",
+    tourPrevious: "Back",
+    tourNext: "Next",
+    tourFinish: "Done",
+    tourProgress: "Step {current} of {total}",
     // Form (#33)
     formRequired: "{label} is required",
     formTooShort: "{label} needs at least {min} characters",

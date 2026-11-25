@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* ============================================================
-   illustrations.mjs — the Result illustrations, drawn once for web and Flutter.
+   illustrations.mjs — the Result and EmptyState illustrations, drawn once
+   for web and Flutter.
 
      node scripts/illustrations.mjs          write the outputs
      node scripts/illustrations.mjs --check  write nothing; fail on drift
@@ -8,13 +9,16 @@
    Each drawing is plain SVG in palette tokens, so it follows the colour
    scheme, and reads in greyscale: every status has its own shape (check,
    "i", triangle, cross, padlock, magnifier, server), drawn in the strong tone
-   on the soft tone. The daisy is never drawn here: it comes from
-   @thichhoc/brand, unrecoloured.
+   on the soft tone; so does every EmptyState drawing (open box, stacked
+   cards under a lens, envelope, struck-out cloud). The daisy is never drawn
+   here: it comes from @thichhoc/brand, unrecoloured.
 
    Outputs (generated, never edited by hand):
      ../../flutter/thichhoc_ui/assets/illustrations/result_<status>.svg
          standalone SVG files in the light palette; ThResult maps each light
          token colour to the current scheme's (flutter_svg ColorMapper)
+     ../../flutter/thichhoc_ui/assets/illustrations/empty_<name>.svg
+         the EmptyState drawings, the same way (ThEmptyState)
      src/illustrations.g.ts
          the same drawings with every colour as var(--token), for inline use
    ============================================================ */
@@ -149,7 +153,50 @@ const DRAWINGS = {
   },
 };
 
+/** EmptyState drawing → SVG body. Names are the contract's (docs/components/empty-state.md). */
+const EMPTY_DRAWINGS = {
+  /** Nothing here yet: an open box with the daisy in it. */
+  empty: () =>
+    ground +
+    disc("accent-soft") +
+    `<path d="M56 78 L100 62 L90 40 L46 56 Z M144 78 L100 62 L110 40 L154 56 Z" fill="${c("paper-card")}" stroke="${c("rule-strong")}" stroke-width="2" stroke-linejoin="round"/>` +
+    `<path d="M56 78 L100 62 L144 78 L100 94 Z" fill="${c("rule")}"/>` +
+    daisy(100, 72, 30, "empty-empty") +
+    `<path d="M56 78 L100 94 L100 138 L56 122 Z" fill="${c("paper-card")}" stroke="${c("rule-strong")}" stroke-width="2" stroke-linejoin="round"/>` +
+    `<path d="M144 78 L100 94 L100 138 L144 122 Z" fill="${c("paper-shade")}" stroke="${c("rule-strong")}" stroke-width="2" stroke-linejoin="round"/>` +
+    dot(160, 44, 4, "pollen") +
+    dot(40, 40, 2.5, "pollen"),
+  /** No search results: two cards under a lens with a dash in it. */
+  search: () =>
+    ground +
+    disc("accent-soft") +
+    `<rect x="50" y="40" width="70" height="88" rx="10" fill="${c("paper-shade")}" stroke="${c("rule-strong")}" stroke-width="2" transform="rotate(-8 85 84)"/>` +
+    `<rect x="66" y="34" width="70" height="92" rx="10" fill="${c("paper-card")}" stroke="${c("rule-strong")}" stroke-width="2"/>` +
+    `<rect x="78" y="50" width="34" height="6" rx="3" fill="${c("rule")}"/><rect x="78" y="64" width="46" height="6" rx="3" fill="${c("rule")}"/>` +
+    `<path d="M142 114 l18 18" fill="none" stroke="${c("ink-soft")}" stroke-width="9" stroke-linecap="round"/>` +
+    `<circle cx="126" cy="98" r="22" fill="${c("paper-card")}" stroke="${c("ink-soft")}" stroke-width="6"/>` +
+    `<path d="M116 98 h20" fill="none" stroke="${c("rule-strong")}" stroke-width="5" stroke-linecap="round"/>`,
+  /** No messages or notifications: an empty envelope, open. */
+  inbox: () =>
+    ground +
+    disc("accent-soft") +
+    `<path d="M50 66 L100 30 L150 66 Z" fill="${c("paper-shade")}" stroke="${c("rule-strong")}" stroke-width="2" stroke-linejoin="round"/>` +
+    `<rect x="50" y="64" width="100" height="68" rx="8" fill="${c("paper-card")}" stroke="${c("rule-strong")}" stroke-width="2"/>` +
+    `<path d="M53 68 L100 102 L147 68" fill="none" stroke="${c("rule-strong")}" stroke-width="2" stroke-linejoin="round"/>` +
+    dot(160, 40, 4, "pollen") +
+    dot(170, 56, 2.5, "pollen") +
+    dot(38, 50, 3, "pollen"),
+  /** No connection: a cloud, struck out. */
+  offline: () =>
+    ground +
+    disc("warning-soft") +
+    `<path d="M62 116 A20 20 0 0 1 66 78 A30 30 0 0 1 122 68 A26 26 0 0 1 140 116 Z" fill="${c("paper-card")}" stroke="${c("rule-strong")}" stroke-width="2" stroke-linejoin="round"/>` +
+    `<path d="M58 44 L146 132" fill="none" stroke="${c("paper-card")}" stroke-width="14" stroke-linecap="round"/>` +
+    `<path d="M58 44 L146 132" fill="none" stroke="${c("ink-soft")}" stroke-width="6" stroke-linecap="round"/>`,
+};
+
 const STATUSES = Object.keys(DRAWINGS);
+const EMPTIES = Object.keys(EMPTY_DRAWINGS);
 const snake = (s) => s.replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`);
 
 const wrap = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${body}</svg>`;
@@ -163,16 +210,25 @@ for (const status of STATUSES) {
   const svg = wrap(DRAWINGS[status]());
   outputs.set(join(flutterDir, `result_${snake(status)}.svg`), `${resolve(svg, (n) => light[n])}\n`);
 }
+for (const name of EMPTIES) {
+  const svg = wrap(EMPTY_DRAWINGS[name]());
+  outputs.set(join(flutterDir, `empty_${snake(name)}.svg`), `${resolve(svg, (n) => light[n])}\n`);
+}
 
 const ts = [
-  "// GENERATED by scripts/illustrations.mjs — do not edit. The drawings of Result, one per status, with every",
-  "// colour a palette token (var(--…)), so they follow the colour scheme. Flutter bundles the same drawings as",
-  "// flutter/thichhoc_ui/assets/illustrations/result_<status>.svg.",
+  "// GENERATED by scripts/illustrations.mjs — do not edit. The drawings of Result, one per status, and of",
+  "// EmptyState, with every colour a palette token (var(--…)), so they follow the colour scheme. Flutter bundles",
+  "// the same drawings as flutter/thichhoc_ui/assets/illustrations/result_<status>.svg and empty_<name>.svg.",
   "",
   `export const RESULT_ILLUSTRATION_SIZE = { width: ${W}, height: ${H} } as const;`,
   "",
   "export const resultIllustrations = {",
   ...STATUSES.map((s) => `  ${s}: ${JSON.stringify(resolve(wrap(DRAWINGS[s]()), (n) => `var(--${n})`))},`),
+  "} as const;",
+  "",
+  "/** EmptyState drawings, drawn on the same 200 × 160 canvas as Result's. */",
+  "export const emptyStateIllustrations = {",
+  ...EMPTIES.map((s) => `  ${s}: ${JSON.stringify(resolve(wrap(EMPTY_DRAWINGS[s]()), (n) => `var(--${n})`))},`),
   "} as const;",
   "",
 ].join("\n");
@@ -192,4 +248,4 @@ if (drift.length) {
   console.error(`illustrations out of date (run pnpm --filter @thichhoc/ui illustrations):\n  ${drift.join("\n  ")}`);
   process.exit(1);
 }
-if (!CHECK) console.log(`illustrations: ${STATUSES.length} drawings written`);
+if (!CHECK) console.log(`illustrations: ${STATUSES.length + EMPTIES.length} drawings written`);

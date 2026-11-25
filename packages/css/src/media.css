@@ -1,0 +1,90 @@
+/* Overlays and media (#34) — docs/components/tooltip.md, carousel.md, image.md.
+   Static versions: the tooltip shows on hover and keyboard focus with no
+   script; the carousel swipes with scroll snapping (no autoplay, no dots);
+   the image box reserves its space and shows the paper-shade ground until
+   the picture arrives. Popover, Tour and QR codes need script.
+
+     <span class="th-tooltip">
+       <button class="th-btn th-btn--ghost" aria-label="Sao chép">…</button>
+       <span class="th-tooltip__tip" role="tooltip">Sao chép</span></span>
+     <section class="th-carousel" aria-roledescription="Trình chiếu" aria-label="Hoạt động">
+       <div class="th-carousel__slide" role="group" aria-label="1 trên 3"><img …></div> …</section>
+     <figure class="th-image"><img src="…" alt="…" style="aspect-ratio: 4 / 3">
+       <figcaption>Chú thích</figcaption></figure> */
+
+/* Tooltip: the trigger must already carry the same words. */
+.th-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.th-tooltip__tip {
+  position: absolute;
+  bottom: calc(100% + var(--space-unit) * 2);
+  left: 50%;
+  z-index: 10;
+  width: max-content;
+  max-width: calc(var(--space-unit) * 60);
+  padding: calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 2);
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--paper);
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--face-body);
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 0;
+  transition: opacity var(--duration-fast) var(--easing-exit);
+}
+
+.th-tooltip:hover > .th-tooltip__tip,
+.th-tooltip:has(:focus-visible) > .th-tooltip__tip {
+  opacity: 1;
+  transition-timing-function: var(--easing-enter);
+}
+
+/* Carousel: one slide per view; touch and trackpads swipe natively. */
+.th-carousel {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--r-lg);
+}
+
+.th-carousel__slide {
+  flex: none;
+  width: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.th-carousel__slide > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Image: the ground shows until the picture arrives (and if it never does). */
+.th-image {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 2);
+  margin: 0;
+}
+
+.th-image > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--paper-shade);
+}
+
+.th-image > figcaption {
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--face-body);
+  color: var(--ink-soft);
+}

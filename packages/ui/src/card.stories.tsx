@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge } from "./badge";
 import { Button } from "./button";
 import { Card } from "./card";
+import { Tabs } from "./tabs";
+import { TextLink } from "./text-link";
 
 const meta = {
   title: "Display/Card",
@@ -42,6 +44,43 @@ export const Variants: Story = {
         <h3 className="text-title text-ink">Tiếng Anh giao tiếp</h3>
         <p className="mt-1 text-small text-ink-faint">Thẻ là một liên kết · 40 bài</p>
       </Card>
+    </div>
+  ),
+};
+
+// Sections (#34)
+export const Sections: Story = {
+  render: () => (
+    <div className="grid max-w-page gap-4 sm:grid-cols-2">
+      <Card
+        cover={<div aria-hidden className="aspect-2/1 bg-accent-soft" />}
+        title="Toán lớp 6"
+        extra={<Badge tone="accent">Mới</Badge>}
+        actions={
+          <>
+            <Button variant="ghost" size="sm">
+              Chi tiết
+            </Button>
+            <Button size="sm">Học tiếp</Button>
+          </>
+        }
+      >
+        42 bài · 12 giờ học · Cô Lan Anh
+      </Card>
+      <Card
+        title="Lớp 6A"
+        extra={<TextLink href="#">Xem tất cả</TextLink>}
+        tabs={
+          <Tabs
+            label="Lớp 6A"
+            items={[
+              { value: "lessons", label: "Bài học", content: "12 bài đã giao, 3 bài đang mở." },
+              { value: "grades", label: "Điểm", content: "Điểm trung bình: 7,8." },
+            ]}
+          />
+        }
+      />
+      <Card title="Đang tải" loading />
     </div>
   ),
 };
