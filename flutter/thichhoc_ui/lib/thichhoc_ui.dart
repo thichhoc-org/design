@@ -74,3 +74,5 @@ export 'src/widgets/notification.dart';
 export 'src/widgets/popconfirm.dart';
 export 'src/widgets/progress.dart';
 export 'src/widgets/result.dart';
+// Data display I (#26).
+export 'src/widgets/table.dart';

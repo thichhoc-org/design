@@ -213,3 +213,17 @@ export { Result, type ResultProps, type ResultStatus } from "./result.js";
 export { type SheetSize } from "./sheet.js";
 export { type SkeletonPreset } from "./skeleton.js";
 export { type ToastPromiseMessages } from "./toast.js";
+// Data display I (#26): Table.
+export {
+  Table,
+  type TableAlign,
+  type TableColumn,
+  type TableExpandable,
+  type TableFilter,
+  type TableFilterOption,
+  type TableLayout,
+  type TablePage,
+  type TableProps,
+  type TableSelection,
+} from "./table.js";
+export { cellValue, filterRows, sortRows, type TableCellValue, type TableSort, type TableValueColumn } from "./table-utils.js";

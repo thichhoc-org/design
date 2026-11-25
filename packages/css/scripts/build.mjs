@@ -59,6 +59,7 @@ export const SOURCES = [
   ["badge.css", "components"],
   ["card.css", "components"],
   ["list.css", "components"],
+  ["table.css", "components"],
   ["banner.css", "components"],
   ["dialog.css", "components"],
   ["feedback.css", "components"],

@@ -172,6 +172,12 @@ top) clear the safe areas and, below `lg`, the bottom navigation bar
 | **[Skeleton](skeleton.md)** + | `preset`: avatar · card · table; `lines`, `rows`, `columns`, `label` | — | A preset is its own `status` region. |
 | **[Spinner](spinner.md)** + | `children` (overlay a container), `spinning`, `delay` | delayed, spinning | Flutter `ThSpinner.overlay(child:)`. |
 
+## Data display I (#26)
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[Table](table.md)** | `columns` (`header`, `group`, `value`, `cell` slot, `numeric`, `align`, `width`, `minWidth`, `ellipsis`, `sortable`, `filter`, `fixed`: start · end, `resizable`, `card`: title · field · hidden); `sort` + `multiSort`, `filters`, `search`, `toolbar`; `selection` (`mode`: checkbox · radio, `all`); `expandable`; `rowActions`; `summary`; `page` + `pagination` slot; `layout`: auto · table · cards; `density`; `maxHeight`; `virtual` | hover, selected, focus, sorted, filtered, loading, empty, error | Controlled: the app sorts, filters and pages. Cards below `sm`. Real table semantics, `aria-sort`, roving row focus (↑ ↓ Home End, Space, Enter, → ←). Numbers in the mono face: Be Vietnam Pro has no `tnum`. Flutter `ThTable`; rows are merged semantics nodes. |
+
 ## Not in this repo
 
 Domain components (gradebook, roll call, attendance, checkout, lesson blocks)

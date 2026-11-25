@@ -94,4 +94,20 @@ abstract final class ThIcons {
 
   /// A failed Progress (a cross in a circle).
   static const IconData failed = LucideIcons.circleX;
+
+  // Table (#26)
+
+  /// Sorted ascending.
+  static const IconData sortAscending = LucideIcons.arrowUp;
+
+  /// Sorted descending.
+  static const IconData sortDescending = LucideIcons.arrowDown;
+
+  /// Sortable, not sorted.
+  static const IconData sortable = LucideIcons.arrowUpDown;
+
+  /// A column's filter menu.
+  static const IconData filter = LucideIcons.listFilter;
+
+  // The table's search field reuses [search] (Data entry I).
 }

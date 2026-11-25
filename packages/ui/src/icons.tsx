@@ -28,3 +28,6 @@ export { CircleX as ClearIcon, Eye as EyeIcon, EyeOff as EyeOffIcon, Plus as Plu
 export { ArrowUp as ArrowUpIcon, Ellipsis as EllipsisIcon } from "lucide-react";
 // Feedback (#35): Popconfirm's question mark.
 export { CircleQuestionMark as CircleHelpIcon, CircleX as CircleXIcon } from "lucide-react";
+// Table (#26): sort direction and the filter menu. ArrowUpIcon (Navigation) and SearchIcon (Data entry I)
+// are exported above and reused.
+export { ArrowDown as ArrowDownIcon, ArrowUpDown as ArrowUpDownIcon, ListFilter as FilterIcon } from "lucide-react";
