@@ -42,8 +42,8 @@ const fills: Record<ProgressStatus, { bg: string; text: string }> = {
 const lineHeights: Record<ProgressSize, string> = { sm: "h-1", md: "h-2", lg: "h-3" };
 const circleSizes: Record<ProgressSize, { box: string; text: string; icon: string }> = {
   sm: { box: "size-10", text: "text-caption", icon: "size-icon-sm" },
-  md: { box: "size-20", text: "text-label", icon: "size-icon" },
-  lg: { box: "size-30", text: "text-title", icon: "size-icon-lg" },
+  md: { box: "size-20", text: "text-label", icon: "size-icon-lg" },
+  lg: { box: "size-30", text: "text-title", icon: "size-10" },
 };
 
 /**
@@ -88,12 +88,12 @@ export function Progress({
         {Array.from({ length: steps }, (_, i) => (
           <span
             key={i}
-            className={cn("flex-1 rounded-pill", height, i < Math.round(ratio * steps) ? fill.bg : "bg-paper-shade")}
+            className={cn("flex-1 rounded-pill", height, i < Math.round(ratio * steps) ? fill.bg : "bg-rule")}
           />
         ))}
       </div>
     ) : (
-      <div aria-hidden className={cn("relative min-w-0 flex-1 overflow-hidden rounded-pill bg-paper-shade", height)}>
+      <div aria-hidden className={cn("relative min-w-0 flex-1 overflow-hidden rounded-pill bg-rule", height)}>
         <span
           className={cn(
             "absolute inset-y-0 start-0 rounded-pill",
@@ -145,7 +145,7 @@ export function Progress({
           pathLength={100}
           strokeDasharray={`${arc} 100`}
           transform={rotate}
-          className="stroke-paper-shade"
+          className="stroke-rule"
         />
         <g className={cn("origin-center", indeterminate && "animate-th-spin")}>
           <circle

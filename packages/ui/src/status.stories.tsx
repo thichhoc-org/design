@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BookOpen } from "lucide-react";
+import { useState } from "react";
 
 import { Button } from "./button";
 import { EmptyState } from "./empty-state";
@@ -64,3 +65,40 @@ export const Empty: Story = {
     </div>
   ),
 };
+
+/** (#35) Whole loading layouts. */
+export const SkeletonPresets: Story = {
+  render: () => (
+    <div className="grid max-w-page gap-6 md:grid-cols-3">
+      <Skeleton preset="avatar" label="Đang tải hồ sơ" />
+      <Skeleton preset="card" label="Đang tải khoá học" />
+      <Skeleton preset="table" rows={4} columns={3} label="Đang tải bảng điểm" />
+    </div>
+  ),
+};
+
+/** (#35) Overlay a container while it loads; the delay keeps a fast load from flashing. */
+function OverlayDemo() {
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="flex max-w-app flex-col gap-3">
+      <Spinner spinning={busy} delay={320} className="rounded-lg">
+        <div className="rounded-lg border border-rule bg-paper-card p-4">
+          <p className="text-title text-ink">Lớp 9A</p>
+          <p className="text-small text-ink-soft">32 học sinh · 12 bài tập</p>
+        </div>
+      </Spinner>
+      <Button
+        variant="secondary"
+        onClick={() => {
+          setBusy(true);
+          setTimeout(() => setBusy(false), 2000);
+        }}
+      >
+        Tải lại
+      </Button>
+    </div>
+  );
+}
+
+export const SpinnerOverlay: Story = { render: () => <OverlayDemo /> };

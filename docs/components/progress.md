@@ -6,7 +6,7 @@ not. React `Progress` (Base UI `Progress`) ↔ Flutter `ThProgress`.
 ## Anatomy
 
 ```
-line       ████████████░░░░░░░░  45%        track paper-shade, fill in the status colour
+line       ████████████░░░░░░░░  45%        track rule, fill in the status colour
 steps      ███ ███ ███ ░░░ ░░░   60%        segments one unit apart
 circle        ◜ 45% ◝                       stroke ≈ 1/10 of the diameter
 dashboard     ◜ 45% ◝  (gap at the bottom)  a 270° arc
@@ -20,7 +20,7 @@ dashboard     ◜ 45% ◝  (gap at the bottom)  a 270° arc
 | `max` | number | 100 | |
 | `type` | `line` · `circle` · `dashboard` | `line` | |
 | `size` | `sm` · `md` · `lg` | `md` | line height 1 · 2 · 3 units; circle diameter 10 · 20 · 30 units (40 · 80 · 120). |
-| `status` | `normal` · `success` · `warning` · `danger` | `normal` | Fill `accent` · `success` · `warning` · `danger`. `success` and `danger` show a check / cross instead of the value. |
+| `status` | `normal` · `success` · `warning` · `danger` | `normal` | Fill `accent` · `success` · `warning` · `danger`. `success` and `danger` show a check / cross instead of the value (circle: `icon-sm` · `icon-lg` · 10 units). |
 | `steps` | number | — | Line only: that many segments, filled by `round(value / max × steps)`. |
 | `label` | string | locale "Tiến độ" | Accessible name. Say what is progressing ("Tải tệp lên"). |
 | `showValue` | boolean | `true` | The value text (end of a line, centre of a circle). Not shown when indeterminate. |
@@ -37,12 +37,12 @@ rests still.
 
 `role="progressbar"` with `aria-valuemin/max/now` and `aria-valuetext`;
 indeterminate leaves out `aria-valuenow`. Flutter: `Semantics(label, value)`.
-The fill is ≥ 3:1 on the track in both schemes (WCAG 1.4.11).
+The track is `rule` (`paper-shade` disappears on `paper` in dark); the fill stands ≥ 3:1 against it in both schemes (WCAG 1.4.11).
 
 ## Tokens used
 
-`paper-shade`, `accent`, `success`, `warning`, `danger`, `ink`,
-`ink-soft`; `space-unit`, `icon-sm`, `icon`; `text-caption`, `text-label`,
+`rule`, `accent`, `success`, `warning`, `danger`, `ink`,
+`ink-soft`; `space-unit`, `icon-sm`, `icon-lg`; `text-caption`, `text-label`,
 `text-title`; `radius-pill`; `duration-base`, `duration-slow`,
 `ease-standard`.
 
