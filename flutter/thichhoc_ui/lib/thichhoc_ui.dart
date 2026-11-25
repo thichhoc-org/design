@@ -46,3 +46,16 @@ export 'src/widgets/divider.dart';
 export 'src/widgets/icon.dart';
 export 'src/widgets/typography.dart';
 export 'src/widgets/watermark.dart';
+// Data entry I (#31)
+export 'src/number_format.dart';
+export 'src/text_match.dart';
+export 'src/widgets/autocomplete.dart';
+export 'src/widgets/checkbox_group.dart';
+export 'src/widgets/code_input.dart';
+export 'src/widgets/color_picker.dart';
+export 'src/widgets/mentions.dart';
+export 'src/widgets/number_field.dart';
+export 'src/widgets/password_field.dart';
+export 'src/widgets/rating.dart';
+export 'src/widgets/search_field.dart';
+export 'src/widgets/slider.dart';

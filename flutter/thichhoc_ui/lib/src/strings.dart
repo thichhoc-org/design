@@ -30,6 +30,30 @@ class ThStrings {
     required this.confirm,
     required this.cancel,
     required this.preview,
+    // Data entry I (#31)
+    required this.clear,
+    required this.maxLength,
+    required this.showPassword,
+    required this.hidePassword,
+    required this.passwordStrength,
+    required this.strengthWeak,
+    required this.strengthFair,
+    required this.strengthGood,
+    required this.strengthStrong,
+    required this.search,
+    required this.recentSearches,
+    required this.increment,
+    required this.decrement,
+    required this.currencyUnit,
+    required this.noResults,
+    required this.resultCount,
+    required this.selectAll,
+    required this.ratingValue,
+    required this.rangeStart,
+    required this.rangeEnd,
+    required this.customColor,
+    required this.hexColor,
+    required this.invalidColor,
   });
 
   /// Close buttons of dialogs, sheets, banners and toasts; dialog barriers.
@@ -69,6 +93,77 @@ class ThStrings {
   /// Default watermark text.
   final String preview;
 
+  // Data entry I (#31)
+
+  /// Clear buttons of text fields.
+  final String clear;
+
+  /// Describes a field with a counter: `{max}` is the limit.
+  final String maxLength;
+
+  /// PasswordField toggle while hidden.
+  final String showPassword;
+
+  /// PasswordField toggle while shown.
+  final String hidePassword;
+
+  /// Names the strength meter.
+  final String passwordStrength;
+
+  /// Strength level.
+  final String strengthWeak;
+
+  /// Strength level.
+  final String strengthFair;
+
+  /// Strength level.
+  final String strengthGood;
+
+  /// Strength level.
+  final String strengthStrong;
+
+  /// Default SearchField label.
+  final String search;
+
+  /// Heading of SearchField's recent searches.
+  final String recentSearches;
+
+  /// NumberField's + stepper.
+  final String increment;
+
+  /// NumberField's − stepper.
+  final String decrement;
+
+  /// Read after a `currency` NumberField's value.
+  final String currencyUnit;
+
+  /// Autocomplete and Mentions with nothing matching.
+  final String noResults;
+
+  /// Announced after typing in Autocomplete: `{count}` options.
+  final String resultCount;
+
+  /// CheckboxGroup's parent checkbox.
+  final String selectAll;
+
+  /// Rating's value text: `{value}` of `{max}`.
+  final String ratingValue;
+
+  /// Names a range slider's first thumb, after the label.
+  final String rangeStart;
+
+  /// Names a range slider's second thumb, after the label.
+  final String rangeEnd;
+
+  /// ColorPicker's free colour row.
+  final String customColor;
+
+  /// ColorPicker's hex field.
+  final String hexColor;
+
+  /// ColorPicker's hex field error.
+  final String invalidColor;
+
   /// Tiếng Việt.
   static const vi = ThStrings(
     close: 'Đóng',
@@ -83,6 +178,29 @@ class ThStrings {
     confirm: 'Đồng ý',
     cancel: 'Huỷ',
     preview: 'Bản xem thử',
+    clear: 'Xoá nội dung',
+    maxLength: 'Tối đa {max} ký tự',
+    showPassword: 'Hiện mật khẩu',
+    hidePassword: 'Ẩn mật khẩu',
+    passwordStrength: 'Độ mạnh mật khẩu',
+    strengthWeak: 'Yếu',
+    strengthFair: 'Trung bình',
+    strengthGood: 'Khá',
+    strengthStrong: 'Mạnh',
+    search: 'Tìm kiếm',
+    recentSearches: 'Tìm gần đây',
+    increment: 'Tăng',
+    decrement: 'Giảm',
+    currencyUnit: 'đồng',
+    noResults: 'Không có kết quả',
+    resultCount: '{count} kết quả',
+    selectAll: 'Chọn tất cả',
+    ratingValue: '{value} trên {max} sao',
+    rangeStart: 'từ',
+    rangeEnd: 'đến',
+    customColor: 'Màu khác',
+    hexColor: 'Mã màu',
+    invalidColor: 'Mã màu chưa đúng',
   );
 
   /// English.
@@ -99,6 +217,29 @@ class ThStrings {
     confirm: 'OK',
     cancel: 'Cancel',
     preview: 'Preview',
+    clear: 'Clear',
+    maxLength: 'At most {max} characters',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+    passwordStrength: 'Password strength',
+    strengthWeak: 'Weak',
+    strengthFair: 'Fair',
+    strengthGood: 'Good',
+    strengthStrong: 'Strong',
+    search: 'Search',
+    recentSearches: 'Recent searches',
+    increment: 'Increase',
+    decrement: 'Decrease',
+    currencyUnit: 'dong',
+    noResults: 'No results',
+    resultCount: '{count} results',
+    selectAll: 'Select all',
+    ratingValue: '{value} of {max} stars',
+    rangeStart: 'from',
+    rangeEnd: 'to',
+    customColor: 'Custom colour',
+    hexColor: 'Hex colour',
+    invalidColor: 'Not a valid hex colour',
   );
 
   /// The built-in table for [locale].
@@ -121,6 +262,29 @@ class ThStrings {
     String? confirm,
     String? cancel,
     String? preview,
+    String? clear,
+    String? maxLength,
+    String? showPassword,
+    String? hidePassword,
+    String? passwordStrength,
+    String? strengthWeak,
+    String? strengthFair,
+    String? strengthGood,
+    String? strengthStrong,
+    String? search,
+    String? recentSearches,
+    String? increment,
+    String? decrement,
+    String? currencyUnit,
+    String? noResults,
+    String? resultCount,
+    String? selectAll,
+    String? ratingValue,
+    String? rangeStart,
+    String? rangeEnd,
+    String? customColor,
+    String? hexColor,
+    String? invalidColor,
   }) => ThStrings(
     close: close ?? this.close,
     loading: loading ?? this.loading,
@@ -134,5 +298,35 @@ class ThStrings {
     confirm: confirm ?? this.confirm,
     cancel: cancel ?? this.cancel,
     preview: preview ?? this.preview,
+    clear: clear ?? this.clear,
+    maxLength: maxLength ?? this.maxLength,
+    showPassword: showPassword ?? this.showPassword,
+    hidePassword: hidePassword ?? this.hidePassword,
+    passwordStrength: passwordStrength ?? this.passwordStrength,
+    strengthWeak: strengthWeak ?? this.strengthWeak,
+    strengthFair: strengthFair ?? this.strengthFair,
+    strengthGood: strengthGood ?? this.strengthGood,
+    strengthStrong: strengthStrong ?? this.strengthStrong,
+    search: search ?? this.search,
+    recentSearches: recentSearches ?? this.recentSearches,
+    increment: increment ?? this.increment,
+    decrement: decrement ?? this.decrement,
+    currencyUnit: currencyUnit ?? this.currencyUnit,
+    noResults: noResults ?? this.noResults,
+    resultCount: resultCount ?? this.resultCount,
+    selectAll: selectAll ?? this.selectAll,
+    ratingValue: ratingValue ?? this.ratingValue,
+    rangeStart: rangeStart ?? this.rangeStart,
+    rangeEnd: rangeEnd ?? this.rangeEnd,
+    customColor: customColor ?? this.customColor,
+    hexColor: hexColor ?? this.hexColor,
+    invalidColor: invalidColor ?? this.invalidColor,
   );
 }
+
+/// Fills `{name}` placeholders of a built-in string:
+/// `thFill(strings.ratingValue, {'value': '3,5', 'max': 5})`.
+String thFill(String template, Map<String, Object> values) => template.replaceAllMapped(
+  RegExp(r'\{(\w+)\}'),
+  (m) => values.containsKey(m[1]) ? '${values[m[1]]}' : m[0]!,
+);

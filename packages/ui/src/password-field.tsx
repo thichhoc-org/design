@@ -14,16 +14,16 @@ export type PasswordStrength = "weak" | "fair" | "good" | "strong";
 const levels: readonly PasswordStrength[] = ["weak", "fair", "good", "strong"];
 
 /**
- * The built-in scoring: length (8, 12, 16 characters) and variety (lower case, upper case, digits, symbols; any
- * letter with or without accents counts as a letter). Under 8 characters is always `weak`. Flutter
- * `ThPasswordStrength.of`.
+ * The built-in scoring, the same as Flutter's `ThPasswordStrength.of`: under 8 characters is `weak`; otherwise one
+ * point each for 12 and 16 characters plus one per kind beyond the first (lower case, upper case, digits, symbols;
+ * accented letters are letters) — 0–1 weak, 2 fair, 3 good, 4+ strong.
  */
 export function passwordStrength(value: string): PasswordStrength {
   const length = [...value].length;
   if (length < 8) return "weak";
   const variety = [/\p{Ll}/u, /\p{Lu}/u, /\p{N}/u, /[^\p{L}\p{N}\s]/u].filter((re) => re.test(value)).length;
   const score = (length >= 12 ? 1 : 0) + (length >= 16 ? 1 : 0) + Math.max(0, variety - 1);
-  return score >= 4 ? "strong" : score >= 2 ? "good" : score >= 1 ? "fair" : "weak";
+  return score >= 4 ? "strong" : score === 3 ? "good" : score === 2 ? "fair" : "weak";
 }
 
 export interface PasswordFieldProps

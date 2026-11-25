@@ -33,7 +33,8 @@ React `Slider` (Base UI `Slider`) ↔ Flutter `ThSlider` / `ThSlider.range`.
 
 Flutter: `ThSlider(label:, value: double, onChanged:, onChangeEnd:,
 min:, max:, step:, largeStep:, marks: [ThSliderMark(value, label:)],
-showValue: ThSliderValue.auto/always/never, format:, axis: Axis, hideLabel:,
+showValue: ThSliderValue.auto/always/never, format:, axis: Axis, length:
+(vertical height, default 160), hideLabel:,
 hint:, error:)` and `ThSlider.range(values: (double, double), …)`;
 `onChanged` null → disabled. Platform idiom: the callback names
 (`onChangeEnd`) and `axis` instead of `orientation`.

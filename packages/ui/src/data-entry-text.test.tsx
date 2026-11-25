@@ -34,6 +34,33 @@ describe("text matching (accent-insensitive)", () => {
     expect(textMatches(text, query)).toBe(expected);
   });
 
+  /* Flutter's `matchTable` (test/data_entry_text_test.dart), row for row. */
+  const table: [string, string, boolean, string[]][] = [
+    ["Lê Lợi", "le loi", true, ["Lê", "Lợi"]],
+    ["THCS Lê Lợi", "lê lợi", true, ["Lê", "Lợi"]],
+    ["Nguyễn Lan Anh", "nguyen", true, ["Nguyễn"]],
+    ["Đặng Thu Hà", "dang", true, ["Đặng"]],
+    ["Đặng Thu Hà", "DANG HA", true, ["Đặng", "Hà"]],
+    ["Nguyễn Lan Anh", "anh lan", true, ["Lan", "Anh"]],
+    ["Nguyễn Lan Anh", "an", true, ["an", "An"]],
+    ["Trường THPT Phan Bội Châu", "boi chau", true, ["Bội", "Châu"]],
+    ["Le\u0302 Lo\u031b\u0323i", "le loi", true, ["Le\u0302", "Lo\u031b\u0323i"]],
+    ["Le\u0302 Lo\u031b\u0323i", "Lê", true, ["Le\u0302"]],
+    ["Crème brûlée", "creme brulee", true, ["Crème", "brûlée"]],
+    ["Lê Lợi", "le loc", false, []],
+    ["Hà Nội", "ha noi x", false, []],
+    ["Toán", "", true, []],
+    ["Toán", "   ", true, []],
+  ];
+  it.each(table)("%j ~ %j → %s %j", (text, query, matches, marks) => {
+    expect(textMatches(text, query)).toBe(matches);
+    expect(matchRanges(text, query).map(([a, b]) => text.slice(a, b))).toEqual(marks);
+  });
+
+  it("overlapping words merge into one range", () => {
+    expect(matchRanges("Nguyễn", "nguy uyen")).toEqual([[0, 6]]);
+  });
+
   it("folds case, accents and đ", () => {
     expect(foldText("Đặng Lê ỨNG")).toBe("dang le ung");
   });
@@ -147,8 +174,9 @@ describe("PasswordField", () => {
   it.each([
     ["abc", "weak"],
     ["abcdefgh", "weak"],
-    ["abcdefgh1", "fair"],
-    ["Abcdefgh1", "good"],
+    ["abcdefgh1", "weak"],
+    ["Abcdefgh1", "fair"],
+    ["Abcdefgh1!", "good"],
     ["Học-sinh-giỏi-2026!", "strong"],
   ] as const)("passwordStrength(%j) = %s", (v, level) => {
     expect(passwordStrength(v)).toBe(level);
@@ -159,7 +187,7 @@ describe("PasswordField", () => {
     render(<PasswordField label="Mật khẩu mới" showStrength />);
     const input = screen.getByLabelText("Mật khẩu mới", { selector: "input" });
     expect(input).toHaveAttribute("autocomplete", "new-password");
-    await user.type(input, "Abcdefgh1");
+    await user.type(input, "Abcdefgh1!");
     expect(screen.getByText("Khá").closest("[aria-live]")).toHaveTextContent("Độ mạnh mật khẩu: Khá");
   });
 });

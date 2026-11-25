@@ -24,7 +24,7 @@ Trường học                                     text-label
 | `label`, `hideLabel`, `hint`, `error`, `size`, `variant`, `prefix`, `placeholder`, `clearable` | | | As TextField. |
 | `options` | `(string \| { value, label?, description? })[]` | — | The candidates. For async, replace them as the text changes. |
 | `value` / `defaultValue` | string | — | The text in the field. |
-| `onValueChange` | `(value: string) => void` | — | Every edit and every pick (with the option's `value`). Fetch async options here. |
+| `onValueChange` | `(value: string) => void` | — | Every edit and every pick (the field then holds the option's `label`). Fetch async options here. |
 | `onSelect` | `(option) => void` | — | Only when an option is picked. |
 | `filter` | `(option, query) => boolean` \| `null` | accent-insensitive | `null` shows `options` as given (the server already filtered). |
 | `loading` | boolean | `false` | Spinner in the frame; the popup shows strings `loading` instead of "no results". |

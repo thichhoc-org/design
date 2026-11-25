@@ -42,7 +42,7 @@ export interface AutocompleteProps extends FieldShellProps {
   /** The text in the field. */
   value?: string;
   defaultValue?: string;
-  /** Every edit, and every pick (with the option's value). Fetch async options here. */
+  /** Every edit, and every pick (with the option's label). Fetch async options here. */
   onValueChange?: (value: string) => void;
   /** Only when an option is picked. */
   onSelect?: (option: AutocompleteOption) => void;
@@ -148,11 +148,11 @@ export function Autocomplete({
         onValueChange={(next, details) => {
           change(next);
           if (details.reason === "item-press") {
-            const picked = items.find((i) => i.value === next);
+            const picked = items.find((i) => i.label === next);
             if (picked) onSelect?.(picked.source);
           }
         }}
-        itemToStringValue={(i) => i.value}
+        itemToStringValue={(i) => i.label}
         disabled={disabled}
         readOnly={readOnly}
         required={required}

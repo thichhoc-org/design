@@ -53,4 +53,24 @@ abstract final class ThIcons {
 
   /// Copy button of copyable text.
   static const IconData copy = LucideIcons.copy;
+
+  // Data entry I (#31)
+
+  /// Clear button of a text field.
+  static const IconData clear = LucideIcons.circleX;
+
+  /// PasswordField: show the password.
+  static const IconData eye = LucideIcons.eye;
+
+  /// PasswordField: hide the password.
+  static const IconData eyeOff = LucideIcons.eyeOff;
+
+  /// SearchField's leading glyph.
+  static const IconData search = LucideIcons.search;
+
+  /// NumberField's increment stepper.
+  static const IconData plus = LucideIcons.plus;
+
+  /// Rating star (outline; the fill is painted).
+  static const IconData star = LucideIcons.star;
 }

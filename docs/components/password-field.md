@@ -29,9 +29,10 @@ Everything TextField takes except `type`, `multiline`, `rows`, `autosize`,
 
 `PasswordStrength` = `weak` · `fair` · `good` · `strong` (enum
 `ThPasswordStrength` in Flutter). The built-in `passwordStrength(value)`
-(Flutter `ThPasswordStrength.of(value)`) scores length (8, 12, 16 characters)
-and variety (lower case, upper case, digits, symbols — Vietnamese letters
-count as letters): fewer than 8 characters is always `weak`.
+(Flutter `ThPasswordStrength.of(value)`): fewer than 8 characters is `weak`;
+otherwise one point each for 12 and 16 characters, plus one per kind beyond
+the first (lower case, upper case, digits, symbols — accented letters are
+letters): 0–1 `weak`, 2 `fair`, 3 `good`, 4+ `strong`.
 
 Flutter: `ThPasswordField(label:, showStrength:, measure:, visible:,
 onVisibleChanged:, showPasswordLabel:, hidePasswordLabel:, …)` plus the

@@ -51,9 +51,11 @@ disabled at a bound (45 %).
 ## Accessibility
 
 - Web: the input is Base UI's `role="textbox"` with `inputMode="decimal"`
-  (`numeric` when `decimals` is 0); ↑ / ↓ / Page Up / Page Down / Home / End
-  step. Flutter: a text field whose semantics also offer increase / decrease
-  actions with the next values.
+  (`numeric` when `decimals` is 0); ↑ / ↓ / Page Up / Page Down step
+  (Home / End go to `min` / `max` on the web; on Flutter they keep moving the
+  caret). Flutter: a text field whose semantics also offer increase / decrease
+  actions with the next values; while typing it reports the parsed value and
+  clamps / rounds it when the field loses focus.
 - The steppers are buttons named "Tăng" / "Giảm", out of the Tab order (the
   arrow keys do the same), with a 44 hit area.
 - The currency suffix is read with the value: the input's description holds
