@@ -39,4 +39,15 @@ abstract final class ThIcons {
 
   /// Avatar without a name.
   static const IconData user = LucideIcons.user;
+
+  // Layout (#25)
+
+  /// PageHeader's back link.
+  static const IconData back = LucideIcons.chevronLeft;
+
+  /// Collapse AppShell's side nav to icons.
+  static const IconData navCollapse = LucideIcons.panelLeftClose;
+
+  /// Expand AppShell's side nav.
+  static const IconData navExpand = LucideIcons.panelLeftOpen;
 }

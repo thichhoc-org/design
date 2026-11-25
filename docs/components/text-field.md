@@ -39,6 +39,8 @@ Hint — or the error in its place       text-small, ink-faint / danger
 | read-only | `paper-shade`, border `rule-strong` | `ink` |
 | disabled | `paper-shade`, border `rule` | `ink-faint`, `not-allowed` cursor |
 
+Inside a compact `Space` / `ThSpaceGroup` the frame squares the corners it shares with its neighbours (web: the frame carries `data-th-join`).
+
 ## Accessibility
 
 - The label is a real `<label>` tied to the control; clicking it focuses the input.

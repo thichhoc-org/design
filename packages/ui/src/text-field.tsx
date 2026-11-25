@@ -59,6 +59,8 @@ export function TextField({
     <Field.Root invalid={invalid} disabled={disabled} name={name} className={cn("flex min-w-0 flex-col", className)}>
       <Field.Label className={cn(fieldLabel, "mb-1.5")}>{label}</Field.Label>
       <div
+        // a compact Space squares this frame's inner corners
+        data-th-join=""
         className={cn(
           "flex w-full min-w-0 gap-2 rounded-md border px-3",
           multiline ? "items-start" : "h-control-md items-center",

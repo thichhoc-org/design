@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' as m;
 
+import '../foundation/join.dart';
 import '../foundation/metrics.dart';
 import '../foundation/pressable.dart';
 import '../theme.dart';
@@ -194,7 +195,8 @@ class _ThTextFieldState extends State<ThTextField> {
       padding: const EdgeInsets.symmetric(horizontal: Sp.x3, vertical: Sp.x2),
       decoration: BoxDecoration(
         color: muted ? c.paperShade : c.paperCard,
-        borderRadius: BorderRadius.circular(ThRadius.md),
+        // inner corners square inside a compact ThSpaceGroup
+        borderRadius: ThJoin.radius(context, ThRadius.md),
         border: Border.all(color: edge, width: Th.border),
       ),
       child: Row(

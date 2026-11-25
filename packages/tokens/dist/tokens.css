@@ -102,7 +102,7 @@
   /* space */
   --space-unit: 0.25rem;
   --space-gutter: 1rem;
-  --space-gutter-wide: 2rem;
+  --space-gutter-wide: 1.5rem;
   --space-section: 6rem;
 
   /* size */
@@ -115,6 +115,9 @@
   --page-width: 72.5rem;
   --reader-width: 46.25rem;
   --app-width: 30rem;
+  --header-height: 4rem;
+  --bottom-nav-height: 4rem;
+  --nav-width: 16rem;
 
   /* radius */
   --r-sm: 0.5rem;

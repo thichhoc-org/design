@@ -284,8 +284,8 @@ abstract final class ThSpace {
   static const unit = 4.0;
   /// Horizontal page padding on phones.
   static const gutter = 16.0;
-  /// Horizontal page padding from tablet width up.
-  static const gutterWide = 32.0;
+  /// Horizontal page padding from the sm breakpoint up — the frame of thichhoc.com (header, PageMain, footer), so every page's content edge lines up with the header logo.
+  static const gutterWide = 24.0;
   /// Vertical gap between major page sections on desktop.
   static const section = 96.0;
 }
@@ -310,6 +310,12 @@ abstract final class ThSize {
   static const readerWidth = 740.0;
   /// Max width of a phone-first app screen when shown on a wide display.
   static const appWidth = 480.0;
+  /// Height of the app/site header bar (AppShell): a 44 control plus breathing room, as the thichhoc.com header.
+  static const headerHeight = 64.0;
+  /// Height of the phone bottom navigation bar (AppShell below lg), before the safe-area inset: a 44 target plus its label.
+  static const bottomNavHeight = 64.0;
+  /// Width of the expanded side navigation (AppShell from lg): fits a Vietnamese label of about 20 characters beside its icon.
+  static const navWidth = 256.0;
 }
 
 /// Corner radii in logical pixels.
@@ -330,9 +336,9 @@ abstract final class ThRadius {
 
 /// Viewport widths in logical pixels.
 abstract final class ThBreakpoint {
-  /// Large phones in landscape.
+  /// Large phones in landscape; the page gutter widens from gutter to gutter-wide.
   static const sm = 640.0;
-  /// Tablets: gutter widens, two-column layouts start.
+  /// Tablets: two-column layouts start.
   static const md = 768.0;
   /// Laptops: full navigation visible.
   static const lg = 1024.0;

@@ -31,3 +31,12 @@ export 'src/widgets/tabs.dart';
 export 'src/widgets/text_field.dart';
 export 'src/widgets/text_link.dart';
 export 'src/widgets/toast.dart';
+// Layout (#25)
+export 'src/widgets/layout/app_shell.dart';
+export 'src/widgets/layout/frame.dart';
+export 'src/widgets/layout/grid.dart';
+export 'src/widgets/layout/masonry.dart';
+export 'src/widgets/layout/page_header.dart';
+export 'src/widgets/layout/space_group.dart';
+export 'src/widgets/layout/splitter.dart';
+export 'src/widgets/layout/stack.dart';

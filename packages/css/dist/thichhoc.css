@@ -108,7 +108,7 @@
   /* space */
   --space-unit: 0.25rem;
   --space-gutter: 1rem;
-  --space-gutter-wide: 2rem;
+  --space-gutter-wide: 1.5rem;
   --space-section: 6rem;
 
   /* size */
@@ -121,6 +121,9 @@
   --page-width: 72.5rem;
   --reader-width: 46.25rem;
   --app-width: 30rem;
+  --header-height: 4rem;
+  --bottom-nav-height: 4rem;
+  --nav-width: 16rem;
 
   /* radius */
   --r-sm: 0.5rem;
@@ -675,15 +678,17 @@
 
 /* ---- src/layout.css ---- */
 @layer th.layout {
-  /* Layout helpers — kept to five. Frames match the company site and the blog
-     chrome: 24px side gutters, 16px below the sm breakpoint, so a post's
-     column lines up with the site header's logo and the byline bar. */
+  /* Layout helpers. Frames match the company site and the blog chrome: the
+     page gutter is --space-gutter-wide, --space-gutter below the sm breakpoint
+     (the AppShell gutter of @thichhoc/ui and Flutter), so a post's column lines
+     up with the site header's logo and the byline bar. */
 
   .th-page,
   .th-reader {
     width: 100%;
+    min-width: 0;
     margin-inline: auto;
-    padding-inline: calc(var(--space-unit) * 6);
+    padding-inline: var(--space-gutter-wide);
   }
 
   .th-page {
@@ -738,6 +743,119 @@
     --th-grid-min: calc(var(--space-unit) * 60);
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--th-grid-min)), 1fr));
+  }
+
+  /* ---- #25 layout: site header and footer, page header, space, masonry ---- */
+
+  /* The site header bar: put .th-page on its inner element, so the logo sits
+     on the page gutter — the content's edge. */
+  .th-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+
+  .th-header > .th-page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--space-unit) * 4);
+    min-height: var(--header-height);
+  }
+
+  .th-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--paper-shade);
+    padding-block: calc(var(--space-unit) * 8);
+  }
+
+  /* Top of a page: back link or breadcrumb, then the title row (h1 + lead on
+     the left, actions beside them, under them on a phone). No side padding:
+     inside .th-page its edge is the content edge. */
+  .th-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-unit) * 3);
+    min-width: 0;
+  }
+
+  .th-page-header h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .th-page-header__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: calc(var(--space-unit) * 4) calc(var(--space-unit) * 6);
+  }
+
+  .th-page-header__row > :first-child {
+    flex: 1 1 calc(var(--space-unit) * 80);
+    min-width: 0;
+  }
+
+  .th-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-unit) * 3);
+    max-width: 100%;
+  }
+
+  /* Inline spacing of controls. --compact joins them: shared borders, only
+     the outer corners rounded (a button group, an input with its button). */
+  .th-space {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-unit) * 3);
+    max-width: 100%;
+  }
+
+  .th-space--compact {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .th-space--compact > * {
+    min-width: 0;
+  }
+
+  .th-space--compact > :not(:first-child) {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .th-space--compact > :not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .th-space--compact > :hover {
+    z-index: 1;
+  }
+
+  .th-space--compact > :focus-visible {
+    z-index: 2;
+  }
+
+  /* A card wall: as many columns as fit at --th-masonry-min (default 15rem),
+     cards flow down one column and on to the next, never split. */
+  .th-masonry {
+    --th-masonry-min: calc(var(--space-unit) * 60);
+    column-width: var(--th-masonry-min);
+    column-gap: calc(var(--space-unit) * 4);
+  }
+
+  .th-masonry > * {
+    break-inside: avoid;
+    margin-bottom: calc(var(--space-unit) * 4);
   }
 }
 

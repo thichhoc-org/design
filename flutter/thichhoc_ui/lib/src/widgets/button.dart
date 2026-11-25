@@ -1,6 +1,7 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
+import '../foundation/join.dart';
 import '../foundation/metrics.dart';
 import '../foundation/pressable.dart';
 import '../theme.dart';
@@ -126,7 +127,8 @@ class ThButton extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: padX),
           decoration: BoxDecoration(
             color: bg,
-            borderRadius: BorderRadius.circular(radius),
+            // inner corners square inside a compact ThSpaceGroup
+            borderRadius: ThJoin.radius(context, radius),
             border: border == null ? null : Border.all(color: border, width: Th.border),
           ),
           child: Center(
