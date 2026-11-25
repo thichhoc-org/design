@@ -198,11 +198,17 @@ Common chrome:
 - The timer announces at the warning thresholds only, not every second.
 - Figures need `alt`; a figure without `alt` fails validation.
 
-## 10. What is not here
+## 10. Renderers
 
-Building an exam (authoring UI), marking essays, proctoring, and the content
-pipeline (OCR/extraction, thichhoc-exam-worker) belong to their own apps.
-This repo owns the format, the look and the renderers.
+| Surface | Where | Status |
+|---|---|---|
+| Print/PDF: paper, answer sheet, key, solutions; static web paper | `@thichhoc/exam` (`thichhoc-exam` CLI) on `@thichhoc/print` | [packages/exam/README.md](../packages/exam/README.md) |
+| React exam UI (practice, exam, review) | `@thichhoc/ui` | #20 |
+| Flutter exam UI | `thichhoc_ui` | #21 |
+
+Rendered outputs of the reference exams are committed in
+`packages/exam/examples/out/`; re-render them after changing a renderer and
+look at every page.
 
 ## 11. Scoring (screen renderers)
 
@@ -295,3 +301,9 @@ adds or removes the leading `-`.
 continuous paper. The navigator is a bottom sheet behind the grid button in
 the top bar. From `lg` the paper column (`reader-width`) sits beside the
 navigator column (`nav-width`), which stays in view.
+
+## 13. What is not here
+
+Building an exam (authoring UI), marking essays, proctoring, and the content
+pipeline (OCR/extraction, thichhoc-exam-worker) belong to their own apps.
+This repo owns the format, the look and the renderers.

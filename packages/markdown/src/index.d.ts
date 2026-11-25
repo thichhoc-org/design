@@ -9,13 +9,18 @@ export interface MarkdownOptions {
   decimalComma?: boolean;
   /** Apply the Vietnamese spacing rules (see typeset). Default true. */
   typography?: boolean;
+  /** "htmlAndMathml" (default): KaTeX HTML + hidden MathML, needs markdown.css (KaTeX's CSS and fonts).
+   *  "mathml": MathML only, drawn natively by browsers — for static pages that ship no KaTeX assets. */
+  mathOutput?: MathOutput;
 }
+
+export type MathOutput = "htmlAndMathml" | "mathml";
 
 /** Markdown (GitHub tables, lists, emphasis) + $…$ / $$…$$ TeX → sanitised HTML. Raw HTML is escaped. */
 export function renderMarkdown(source: string, options?: MarkdownOptions): string;
 
 /** One TeX formula → KaTeX HTML + MathML. */
-export function renderMath(tex: string, options?: { display?: boolean; strict?: boolean; decimalComma?: boolean }): string;
+export function renderMath(tex: string, options?: { display?: boolean; strict?: boolean; decimalComma?: boolean; output?: MathOutput }): string;
 
 /** Whether a URL may be used in href/src: relative, http(s), mailto, tel, or a raster data: image. */
 export function isSafeUrl(url: string): boolean;

@@ -51,6 +51,10 @@ export interface PrintOptions extends PageOptions {
   outline?: boolean;
   /** Fail when text falls back to a font outside the brand faces and KaTeX. Default true. */
   checkFonts?: boolean;
+  /** A layout pass evaluated in the page after the fonts load and before the checks and the print
+   *  (the document itself runs no script): e.g. choose column counts from measured text widths.
+   *  A function (serialised, so it cannot close over variables) or an expression string. */
+  prepare?: string | (() => unknown);
 }
 
 export interface PrintResult {

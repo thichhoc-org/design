@@ -89,3 +89,16 @@ test("the network is never reached", async () => {
 test("a character missing from the brand fonts fails instead of falling back", async () => {
   await assert.rejects(printer.print("<h1>T</h1><p>汉字</p>"), /fell back to the system font/);
 });
+
+test("prepare runs in the page before printing, with the fonts loaded", async () => {
+  // The page has no script of its own; the template's layout pass may still
+  // measure and change it. Here it adds a second page.
+  const prepare = () => {
+    const p = document.createElement("p");
+    p.className = "th-page-break";
+    p.textContent = `Rộng ${document.querySelector("h1").getBoundingClientRect().width > 0 ? "đo được" : "0"}`;
+    document.body.append(p);
+  };
+  const { pages } = await printer.print("<h1>Đề</h1>", { prepare });
+  assert.equal(pages, 2);
+});
