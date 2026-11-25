@@ -350,6 +350,16 @@ abstract final class ThElevation {
   static const e3 = 6.0;
 }
 
+/// The elevation tokens' `css` shadows as BoxShadows, for widgets that draw their own surface. Light scheme only: dark uses borders and paper-card instead, so it gets none.
+abstract final class ThShadow {
+  /// Cards resting on the page.
+  static const e1 = <BoxShadow>[BoxShadow(color: Color(0x0F14302E), offset: Offset(0.0, 1.0), blurRadius: 2.0), BoxShadow(color: Color(0x1414302E), offset: Offset(0.0, 1.0), blurRadius: 3.0)];
+  /// Menus, popovers, hovered cards.
+  static const e2 = <BoxShadow>[BoxShadow(color: Color(0x1414302E), offset: Offset(0.0, 4.0), blurRadius: 12.0), BoxShadow(color: Color(0x0F14302E), offset: Offset(0.0, 2.0), blurRadius: 4.0)];
+  /// Dialogs and sheets.
+  static const e3 = <BoxShadow>[BoxShadow(color: Color(0x2414302E), offset: Offset(0.0, 16.0), blurRadius: 40.0), BoxShadow(color: Color(0x1414302E), offset: Offset(0.0, 4.0), blurRadius: 12.0)];
+}
+
 /// Durations and curves. Honour MediaQuery.disableAnimationsOf(context).
 abstract final class ThMotion {
   /// Hover, press, toggles.

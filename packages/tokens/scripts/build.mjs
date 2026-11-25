@@ -250,6 +250,18 @@ function dart() {
   const scheme = (s) =>
     `  static const ${s} = ThColors(\n${entries(t.color).map(([k, v]) => `    ${camel(k)}: ${color(v[s])},`).join("\n")}\n  );`;
   const weight = (w) => `FontWeight.w${w}`;
+  // "0 1px 2px rgb(20 48 46 / 0.06), …" → one BoxShadow per layer.
+  const boxShadows = (css) => {
+    const layer = /(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?(?:\s+(-?[\d.]+)(?:px)?)?\s+rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*(?:[/,]\s*([\d.]+))?\s*\)/g;
+    const out = [...css.matchAll(layer)].map(([, x, y, blur, spread, r, g, b, a]) => {
+      const hex = (n) => Number(n).toString(16).padStart(2, "0").toUpperCase();
+      const argb = hex(Math.round(Number(a ?? 1) * 255)) + hex(r) + hex(g) + hex(b);
+      const s = spread ? `, spreadRadius: ${dbl(Number(spread))}` : "";
+      return `BoxShadow(color: Color(0x${argb}), offset: Offset(${dbl(Number(x))}, ${dbl(Number(y))}), blurRadius: ${dbl(Number(blur))}${s})`;
+    });
+    if (!out.length) throw new Error(`elevation: cannot parse css shadow "${css}"`);
+    return out;
+  };
   const L = [
     BANNER("//").trimEnd(),
     "// ignore_for_file: lines_longer_than_80_chars, constant_identifier_names",
@@ -332,6 +344,9 @@ function dart() {
     ),
     ...cls("ThElevation", "Material elevation levels for the shadow tokens.", [
       ...entries(t.elevation).flatMap(([k, v]) => [doc(v.why), `  static const e${k} = ${dbl(v.level)};`]),
+    ]),
+    ...cls("ThShadow", "The elevation tokens' `css` shadows as BoxShadows, for widgets that draw their own surface. Light scheme only: dark uses borders and paper-card instead, so it gets none.", [
+      ...entries(t.elevation).flatMap(([k, v]) => [doc(v.why), `  static const e${k} = <BoxShadow>[${boxShadows(v.css).join(", ")}];`]),
     ]),
     ...cls("ThMotion", "Durations and curves. Honour MediaQuery.disableAnimationsOf(context).", [
       ...entries(t.motion).flatMap(([k, v]) => [

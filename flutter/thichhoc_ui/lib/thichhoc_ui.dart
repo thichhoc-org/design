@@ -1,3 +1,33 @@
+/// thichhoc design system for Flutter: tokens, theme, bundled fonts and the
+/// core widgets of docs/components/README.md.
+///
+/// ```dart
+/// MaterialApp(theme: ThTheme.light(), darkTheme: ThTheme.dark());
+/// ```
 library;
 
+export 'src/icons.dart';
+export 'src/licenses.dart';
+export 'src/theme.dart';
 export 'src/tokens.g.dart';
+export 'src/widgets/avatar.dart';
+export 'src/widgets/badge.dart';
+export 'src/widgets/banner.dart';
+export 'src/widgets/button.dart';
+export 'src/widgets/card.dart';
+export 'src/widgets/checkbox.dart';
+export 'src/widgets/dialog.dart';
+export 'src/widgets/empty_state.dart';
+export 'src/widgets/icon_button.dart';
+export 'src/widgets/list_row.dart';
+export 'src/widgets/radio_group.dart';
+export 'src/widgets/segmented_control.dart';
+export 'src/widgets/select.dart';
+export 'src/widgets/sheet.dart';
+export 'src/widgets/skeleton.dart';
+export 'src/widgets/spinner.dart';
+export 'src/widgets/switch.dart';
+export 'src/widgets/tabs.dart';
+export 'src/widgets/text_field.dart';
+export 'src/widgets/text_link.dart';
+export 'src/widgets/toast.dart';
