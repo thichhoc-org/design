@@ -109,6 +109,33 @@ class ThStrings {
     required this.tableSortDescending,
     required this.tableResize,
     required this.tableRange,
+    // Overlays and media (#34)
+    required this.carousel,
+    required this.slide,
+    required this.slidePosition,
+    required this.previousSlide,
+    required this.nextSlide,
+    required this.goToSlide,
+    required this.pauseAutoplay,
+    required this.playAutoplay,
+    required this.imageError,
+    required this.openPreview,
+    required this.zoomIn,
+    required this.zoomOut,
+    required this.rotateLeft,
+    required this.rotateRight,
+    required this.resetView,
+    required this.previousImage,
+    required this.nextImage,
+    required this.imagePosition,
+    required this.qrCode,
+    required this.qrExpired,
+    required this.refresh,
+    required this.tourSkip,
+    required this.tourPrevious,
+    required this.tourNext,
+    required this.tourFinish,
+    required this.tourProgress,
   });
 
   /// Close buttons of dialogs, sheets, banners and toasts; dialog barriers.
@@ -378,6 +405,86 @@ class ThStrings {
   /// The rows shown of all: `{from}`, `{to}`, `{total}`.
   final String tableRange;
 
+  // Overlays and media (#34)
+
+  /// Default name of a [ThCarousel], and what it is (aria-roledescription).
+  final String carousel;
+
+  /// What one slide is (aria-roledescription).
+  final String slide;
+
+  /// Names a slide: `{index}` of `{total}`.
+  final String slidePosition;
+
+  /// [ThCarousel]'s previous arrow.
+  final String previousSlide;
+
+  /// [ThCarousel]'s next arrow.
+  final String nextSlide;
+
+  /// A [ThCarousel] dot: `{index}`.
+  final String goToSlide;
+
+  /// Stops a [ThCarousel]'s autoplay.
+  final String pauseAutoplay;
+
+  /// Resumes it.
+  final String playAutoplay;
+
+  /// An [ThImage] that failed to load.
+  final String imageError;
+
+  /// Names an [ThImage] that opens the viewer: `{alt}`.
+  final String openPreview;
+
+  /// [ThImage] viewer toolbar.
+  final String zoomIn;
+
+  /// [ThImage] viewer toolbar.
+  final String zoomOut;
+
+  /// [ThImage] viewer toolbar.
+  final String rotateLeft;
+
+  /// [ThImage] viewer toolbar.
+  final String rotateRight;
+
+  /// [ThImage] viewer toolbar: back to fit, unrotated.
+  final String resetView;
+
+  /// Gallery viewer's previous arrow.
+  final String previousImage;
+
+  /// Gallery viewer's next arrow.
+  final String nextImage;
+
+  /// Gallery viewer's counter: `{index}` of `{total}`.
+  final String imagePosition;
+
+  /// Default name of a [ThQRCode]: `{value}`.
+  final String qrCode;
+
+  /// An expired [ThQRCode].
+  final String qrExpired;
+
+  /// Refreshes an expired [ThQRCode].
+  final String refresh;
+
+  /// Ends a [ThTour] early.
+  final String tourSkip;
+
+  /// [ThTour]'s back button.
+  final String tourPrevious;
+
+  /// [ThTour]'s next button.
+  final String tourNext;
+
+  /// [ThTour]'s last button.
+  final String tourFinish;
+
+  /// [ThTour]'s step counter: `{current}` of `{total}`.
+  final String tourProgress;
+
   /// Tiếng Việt.
   static const vi = ThStrings(
     close: 'Đóng',
@@ -468,6 +575,33 @@ class ThStrings {
     tableSortDescending: 'giảm dần',
     tableResize: 'Đổi độ rộng cột {column}',
     tableRange: '{from}–{to} trong {total}',
+    // Overlays and media (#34)
+    carousel: 'Trình chiếu',
+    slide: 'Trang chiếu',
+    slidePosition: '{index} trên {total}',
+    previousSlide: 'Trang trước',
+    nextSlide: 'Trang sau',
+    goToSlide: 'Đến trang {index}',
+    pauseAutoplay: 'Tạm dừng tự chạy',
+    playAutoplay: 'Tiếp tục tự chạy',
+    imageError: 'Không tải được ảnh',
+    openPreview: 'Xem ảnh lớn: {alt}',
+    zoomIn: 'Phóng to',
+    zoomOut: 'Thu nhỏ',
+    rotateLeft: 'Xoay trái',
+    rotateRight: 'Xoay phải',
+    resetView: 'Đặt lại',
+    previousImage: 'Ảnh trước',
+    nextImage: 'Ảnh sau',
+    imagePosition: 'Ảnh {index} trên {total}',
+    qrCode: 'Mã QR: {value}',
+    qrExpired: 'Mã QR đã hết hạn',
+    refresh: 'Làm mới',
+    tourSkip: 'Bỏ qua',
+    tourPrevious: 'Quay lại',
+    tourNext: 'Tiếp',
+    tourFinish: 'Xong',
+    tourProgress: 'Bước {current}/{total}',
   );
 
   /// English.
@@ -560,6 +694,33 @@ class ThStrings {
     tableSortDescending: 'descending',
     tableResize: 'Resize column {column}',
     tableRange: '{from}–{to} of {total}',
+    // Overlays and media (#34)
+    carousel: 'Carousel',
+    slide: 'Slide',
+    slidePosition: '{index} of {total}',
+    previousSlide: 'Previous slide',
+    nextSlide: 'Next slide',
+    goToSlide: 'Go to slide {index}',
+    pauseAutoplay: 'Pause autoplay',
+    playAutoplay: 'Resume autoplay',
+    imageError: 'Couldn\'t load the image',
+    openPreview: 'View larger: {alt}',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    rotateLeft: 'Rotate left',
+    rotateRight: 'Rotate right',
+    resetView: 'Reset view',
+    previousImage: 'Previous image',
+    nextImage: 'Next image',
+    imagePosition: 'Image {index} of {total}',
+    qrCode: 'QR code: {value}',
+    qrExpired: 'QR code expired',
+    refresh: 'Refresh',
+    tourSkip: 'Skip',
+    tourPrevious: 'Back',
+    tourNext: 'Next',
+    tourFinish: 'Done',
+    tourProgress: 'Step {current} of {total}',
   );
 
   /// The built-in table for [locale].
@@ -658,6 +819,33 @@ class ThStrings {
     String? tableSortDescending,
     String? tableResize,
     String? tableRange,
+    // Overlays and media (#34)
+    String? carousel,
+    String? slide,
+    String? slidePosition,
+    String? previousSlide,
+    String? nextSlide,
+    String? goToSlide,
+    String? pauseAutoplay,
+    String? playAutoplay,
+    String? imageError,
+    String? openPreview,
+    String? zoomIn,
+    String? zoomOut,
+    String? rotateLeft,
+    String? rotateRight,
+    String? resetView,
+    String? previousImage,
+    String? nextImage,
+    String? imagePosition,
+    String? qrCode,
+    String? qrExpired,
+    String? refresh,
+    String? tourSkip,
+    String? tourPrevious,
+    String? tourNext,
+    String? tourFinish,
+    String? tourProgress,
   }) => ThStrings(
     close: close ?? this.close,
     loading: loading ?? this.loading,
@@ -747,6 +935,33 @@ class ThStrings {
     tableSortDescending: tableSortDescending ?? this.tableSortDescending,
     tableResize: tableResize ?? this.tableResize,
     tableRange: tableRange ?? this.tableRange,
+    // Overlays and media (#34)
+    carousel: carousel ?? this.carousel,
+    slide: slide ?? this.slide,
+    slidePosition: slidePosition ?? this.slidePosition,
+    previousSlide: previousSlide ?? this.previousSlide,
+    nextSlide: nextSlide ?? this.nextSlide,
+    goToSlide: goToSlide ?? this.goToSlide,
+    pauseAutoplay: pauseAutoplay ?? this.pauseAutoplay,
+    playAutoplay: playAutoplay ?? this.playAutoplay,
+    imageError: imageError ?? this.imageError,
+    openPreview: openPreview ?? this.openPreview,
+    zoomIn: zoomIn ?? this.zoomIn,
+    zoomOut: zoomOut ?? this.zoomOut,
+    rotateLeft: rotateLeft ?? this.rotateLeft,
+    rotateRight: rotateRight ?? this.rotateRight,
+    resetView: resetView ?? this.resetView,
+    previousImage: previousImage ?? this.previousImage,
+    nextImage: nextImage ?? this.nextImage,
+    imagePosition: imagePosition ?? this.imagePosition,
+    qrCode: qrCode ?? this.qrCode,
+    qrExpired: qrExpired ?? this.qrExpired,
+    refresh: refresh ?? this.refresh,
+    tourSkip: tourSkip ?? this.tourSkip,
+    tourPrevious: tourPrevious ?? this.tourPrevious,
+    tourNext: tourNext ?? this.tourNext,
+    tourFinish: tourFinish ?? this.tourFinish,
+    tourProgress: tourProgress ?? this.tourProgress,
   );
 }
 

@@ -178,6 +178,22 @@ top) clear the safe areas and, below `lg`, the bottom navigation bar
 |---|---|---|---|
 | **[Table](table.md)** | `columns` (`header`, `group`, `value`, `cell` slot, `numeric`, `align`, `width`, `minWidth`, `ellipsis`, `sortable`, `filter`, `fixed`: start · end, `resizable`, `card`: title · field · hidden); `sort` + `multiSort`, `filters`, `search`, `toolbar`; `selection` (`mode`: checkbox · radio, `all`); `expandable`; `rowActions`; `summary`; `page` + `pagination` slot; `layout`: auto · table · cards; `density`; `maxHeight`; `virtual` | hover, selected, focus, sorted, filtered, loading, empty, error | Controlled: the app sorts, filters and pages. Cards below `sm`. Real table semantics, `aria-sort`, roving row focus (↑ ↓ Home End, Space, Enter, → ←). Numbers in the mono face: Be Vietnam Pro has no `tnum`. Flutter `ThTable`; rows are merged semantics nodes. |
 
+## Overlays and media (#34)
+
+Part of Data display II. Tooltip, Popover, Popconfirm and Tour share one popup
+surface and placement (web `popupSurfaceClass` in `popup.ts`, Flutter
+`foundation/popup.dart`). Shared timings: tooltip / hover-popover delay
+500 ms; carousel interval 5 s.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[Tooltip](tooltip.md)** | `content` (Flutter `message`), `side`: top · bottom · start · end, `delay` (500 ms), `disabled` | hidden, open | Hover after the delay, keyboard focus at once; Esc closes. Never the only place information lives. Web: Base UI Tooltip; Flutter: `RawTooltip`. |
+| **[Popover](popover.md)** | `title`, `content`, `label`, `trigger`: click · hover, `side` (bottom), `open` / `onOpenChange` | closed, open | Non-modal dialog; hover still opens on click/tap and keyboard. Flutter `ThPopover(builder:)` / `ThPopover.show`. |
+| **[Tour](tour.md)** | `steps` (`target`, `title`, `body`, `side`), `current`, `spotlight`, labels | step n of N, last step | Modal; ← / → / Esc; always skippable; spotlight jumps under reduced motion. Flutter `ThTour.show → Future<bool>`. |
+| **[Carousel](carousel.md)** | `label`, `aspectRatio`, `autoplay`, `interval` (5 s), `loop`, `dots`, `arrows`, `index` | autoplaying, paused | Swipe; autoplay pauses on hover, focus, the pause button, and never runs under reduced motion. |
+| **[Image](image.md)** · ImageGallery · ImagePreview | `src` (Flutter `image`), `alt`, `ratio`, `fit`: cover · contain, `placeholder`, `fallback`, `preview` | loading, loaded, error; viewer zoom / rotate | Viewer: zoom ×1.5 (1–4), rotate 90°, reset, gallery ‹ ›. |
+| **[QRCode](qr-code.md)** | `value`, `size` (160), `logo` (daisy), `status`: active · loading · expired, `onRefresh`, `label` | active, loading, expired | ECC H, same matrix on both platforms, dark-on-light in both schemes; SVG / PNG export. |
+
 ## Not in this repo
 
 Domain components (gradebook, roll call, attendance, checkout, lesson blocks)
