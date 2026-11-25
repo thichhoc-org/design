@@ -49,8 +49,23 @@ export interface PrintOptions extends PageOptions {
   tagged?: boolean;
   /** Bookmarks from the headings. Default true. */
   outline?: boolean;
-  /** Fail when text falls back to a font outside the brand faces and KaTeX. Default true. */
+  /** Fail when text falls back to a font outside the brand faces, KaTeX and `fonts`. Default true. */
   checkFonts?: boolean;
+  /** Extra font files a template brings, served by the engine and allowed by the font check — for a format
+   *  that prescribes its own typeface (an official letter in Times New Roman metrics). Brand documents never need it. */
+  fonts?: FontFile[];
+}
+
+/** One font file for PrintOptions.fonts. */
+export interface FontFile {
+  /** CSS font-family name the template's CSS uses. */
+  family: string;
+  /** Absolute path of a .ttf/.otf/.woff2 file. */
+  file: string;
+  /** Default 400. */
+  weight?: number;
+  /** Default "normal". */
+  style?: "normal" | "italic";
 }
 
 export interface PrintResult {

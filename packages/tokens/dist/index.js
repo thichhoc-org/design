@@ -412,6 +412,22 @@ export const tokens = {
     "rule": {
       "value": 0.5,
       "unit": "pt"
+    },
+    "lockup": {
+      "value": 9,
+      "unit": "mm"
+    },
+    "qr": {
+      "value": 20,
+      "unit": "mm"
+    },
+    "answer-line": {
+      "value": 8,
+      "unit": "mm"
+    },
+    "answer-grid": {
+      "value": 5,
+      "unit": "mm"
     }
   },
   "printText": {

@@ -167,6 +167,20 @@ function fontFaces(base) {
     .join("\n");
 }
 
+/* Extra faces a template brings (options.fonts), served under extra-fonts/<i>/. */
+function extraFontFaces(fonts = [], base) {
+  return fonts
+    .map((f, i) => {
+      if (!f?.family || !f?.file) throw new PrintError("each entry of `fonts` needs a family and a file");
+      const name = encodeURIComponent(f.file.split(/[\\/]/).pop());
+      return (
+        `@font-face { font-family: "${f.family}"; src: url("${base}extra-fonts/${i}/${name}"); ` +
+        `font-weight: ${f.weight ?? 400}; font-style: ${f.style ?? "normal"}; font-display: block; }`
+      );
+    })
+    .join("\n");
+}
+
 let shared;
 /** The stylesheet every document gets, before the template's own CSS. */
 function baseStyles(assetBase) {
@@ -233,6 +247,7 @@ export function buildDocument(source, options = {}) {
 
   const head = [
     `<style data-thichhoc-print="base">\n${baseStyles(assetBase)}\n</style>`,
+    options.fonts?.length ? `<style data-thichhoc-print="fonts">\n${extraFontFaces(options.fonts, assetBase)}\n</style>` : "",
     `<style data-thichhoc-print="page">\n${pageCss(options)}</style>`,
     css ? `<style data-thichhoc-print="template">\n${css}\n</style>` : "",
   ]
