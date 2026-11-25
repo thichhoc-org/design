@@ -53,4 +53,18 @@ abstract final class ThIcons {
 
   /// Copy button of copyable text.
   static const IconData copy = LucideIcons.copy;
+
+  // Navigation (#30)
+
+  /// Breadcrumb's collapsed pages, "more" menus.
+  static const IconData more = LucideIcons.ellipsis;
+
+  /// Tabs' add button.
+  static const IconData add = LucideIcons.plus;
+
+  /// BackToTop.
+  static const IconData backToTop = LucideIcons.arrowUp;
+
+  /// Previous page, scroll a tab list back.
+  static const IconData chevronLeft = LucideIcons.chevronLeft;
 }

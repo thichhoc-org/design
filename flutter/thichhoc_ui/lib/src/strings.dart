@@ -30,6 +30,31 @@ class ThStrings {
     required this.confirm,
     required this.cancel,
     required this.preview,
+    // Navigation (#30)
+    required this.mainNavigation,
+    required this.breadcrumb,
+    required this.showPath,
+    required this.pagination,
+    required this.previousPage,
+    required this.nextPage,
+    required this.page,
+    required this.pageOf,
+    required this.pageSize,
+    required this.pageSizeLabel,
+    required this.jumpTo,
+    required this.range,
+    required this.loadMore,
+    required this.shown,
+    required this.stepWait,
+    required this.stepProcess,
+    required this.stepFinish,
+    required this.stepError,
+    required this.toc,
+    required this.addTab,
+    required this.closeTab,
+    required this.backToTop,
+    required this.badgeCount,
+    required this.badgeDot,
   });
 
   /// Close buttons of dialogs, sheets, banners and toasts; dialog barriers.
@@ -69,6 +94,80 @@ class ThStrings {
   /// Default watermark text.
   final String preview;
 
+  // Navigation (#30). `{name}` placeholders are filled by [thFormat].
+
+  /// Default name of ThBottomNav.
+  final String mainNavigation;
+
+  /// Name of a ThBreadcrumb.
+  final String breadcrumb;
+
+  /// ThBreadcrumb's "⋯" button that lists the hidden pages.
+  final String showPath;
+
+  /// Name of a ThPagination.
+  final String pagination;
+
+  /// Previous-page button.
+  final String previousPage;
+
+  /// Next-page button.
+  final String nextPage;
+
+  /// A page button's name: `{page}`.
+  final String page;
+
+  /// Simple pagination, read as one: `{page}`, `{count}`.
+  final String pageOf;
+
+  /// A page-size option: `{size}`.
+  final String pageSize;
+
+  /// Name of the page-size menu.
+  final String pageSizeLabel;
+
+  /// Label of the page jumper.
+  final String jumpTo;
+
+  /// Rows on this page: `{from}`, `{to}`, `{total}`.
+  final String range;
+
+  /// The loadMore button.
+  final String loadMore;
+
+  /// Under the loadMore button: `{shown}`, `{total}`.
+  final String shown;
+
+  /// Step status, read after its title.
+  final String stepWait;
+
+  /// Step status, read after its title.
+  final String stepProcess;
+
+  /// Step status, read after its title.
+  final String stepFinish;
+
+  /// Step status, read after its title.
+  final String stepError;
+
+  /// Name of a ThAnchor.
+  final String toc;
+
+  /// ThTabs' "+" button.
+  final String addTab;
+
+  /// A closable tab's close action: `{label}`.
+  final String closeTab;
+
+  /// ThBackToTop's name.
+  final String backToTop;
+
+  /// Read after a nav item with a count: `{count}`.
+  final String badgeCount;
+
+  /// Read after a nav item with a dot.
+  final String badgeDot;
+
   /// Tiếng Việt.
   static const vi = ThStrings(
     close: 'Đóng',
@@ -83,6 +182,30 @@ class ThStrings {
     confirm: 'Đồng ý',
     cancel: 'Huỷ',
     preview: 'Bản xem thử',
+    mainNavigation: 'Điều hướng chính',
+    breadcrumb: 'Đường dẫn',
+    showPath: 'Hiện các trang trước',
+    pagination: 'Phân trang',
+    previousPage: 'Trang trước',
+    nextPage: 'Trang sau',
+    page: 'Trang {page}',
+    pageOf: 'Trang {page} / {count}',
+    pageSize: '{size} / trang',
+    pageSizeLabel: 'Số mục mỗi trang',
+    jumpTo: 'Đến trang',
+    range: '{from}–{to} trên {total}',
+    loadMore: 'Tải thêm',
+    shown: 'Đã hiện {shown} / {total}',
+    stepWait: 'Chưa bắt đầu',
+    stepProcess: 'Đang thực hiện',
+    stepFinish: 'Đã xong',
+    stepError: 'Có lỗi',
+    toc: 'Mục lục',
+    addTab: 'Thêm thẻ',
+    closeTab: 'Đóng {label}',
+    backToTop: 'Lên đầu trang',
+    badgeCount: '{count} mới',
+    badgeDot: 'Có mục mới',
   );
 
   /// English.
@@ -99,6 +222,30 @@ class ThStrings {
     confirm: 'OK',
     cancel: 'Cancel',
     preview: 'Preview',
+    mainNavigation: 'Main navigation',
+    breadcrumb: 'Breadcrumb',
+    showPath: 'Show earlier pages',
+    pagination: 'Pagination',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+    page: 'Page {page}',
+    pageOf: 'Page {page} of {count}',
+    pageSize: '{size} / page',
+    pageSizeLabel: 'Items per page',
+    jumpTo: 'Go to page',
+    range: '{from}–{to} of {total}',
+    loadMore: 'Load more',
+    shown: 'Showing {shown} of {total}',
+    stepWait: 'Not started',
+    stepProcess: 'In progress',
+    stepFinish: 'Done',
+    stepError: 'Error',
+    toc: 'On this page',
+    addTab: 'Add tab',
+    closeTab: 'Close {label}',
+    backToTop: 'Back to top',
+    badgeCount: '{count} new',
+    badgeDot: 'New items',
   );
 
   /// The built-in table for [locale].
@@ -121,6 +268,30 @@ class ThStrings {
     String? confirm,
     String? cancel,
     String? preview,
+    String? mainNavigation,
+    String? breadcrumb,
+    String? showPath,
+    String? pagination,
+    String? previousPage,
+    String? nextPage,
+    String? page,
+    String? pageOf,
+    String? pageSize,
+    String? pageSizeLabel,
+    String? jumpTo,
+    String? range,
+    String? loadMore,
+    String? shown,
+    String? stepWait,
+    String? stepProcess,
+    String? stepFinish,
+    String? stepError,
+    String? toc,
+    String? addTab,
+    String? closeTab,
+    String? backToTop,
+    String? badgeCount,
+    String? badgeDot,
   }) => ThStrings(
     close: close ?? this.close,
     loading: loading ?? this.loading,
@@ -134,5 +305,36 @@ class ThStrings {
     confirm: confirm ?? this.confirm,
     cancel: cancel ?? this.cancel,
     preview: preview ?? this.preview,
+    mainNavigation: mainNavigation ?? this.mainNavigation,
+    breadcrumb: breadcrumb ?? this.breadcrumb,
+    showPath: showPath ?? this.showPath,
+    pagination: pagination ?? this.pagination,
+    previousPage: previousPage ?? this.previousPage,
+    nextPage: nextPage ?? this.nextPage,
+    page: page ?? this.page,
+    pageOf: pageOf ?? this.pageOf,
+    pageSize: pageSize ?? this.pageSize,
+    pageSizeLabel: pageSizeLabel ?? this.pageSizeLabel,
+    jumpTo: jumpTo ?? this.jumpTo,
+    range: range ?? this.range,
+    loadMore: loadMore ?? this.loadMore,
+    shown: shown ?? this.shown,
+    stepWait: stepWait ?? this.stepWait,
+    stepProcess: stepProcess ?? this.stepProcess,
+    stepFinish: stepFinish ?? this.stepFinish,
+    stepError: stepError ?? this.stepError,
+    toc: toc ?? this.toc,
+    addTab: addTab ?? this.addTab,
+    closeTab: closeTab ?? this.closeTab,
+    backToTop: backToTop ?? this.backToTop,
+    badgeCount: badgeCount ?? this.badgeCount,
+    badgeDot: badgeDot ?? this.badgeDot,
   );
 }
+
+/// Fills a string's `{name}` placeholders:
+/// `thFormat(context.th.strings.page, {'page': 3})` → "Trang 3".
+String thFormat(String template, Map<String, Object> values) => template.replaceAllMapped(
+  RegExp(r'\{(\w+)\}'),
+  (m) => values.containsKey(m[1]) ? '${values[m[1]]}' : m[0]!,
+);

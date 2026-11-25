@@ -20,3 +20,10 @@ export {
 
 // Layout (#25): PageHeader's back link, AppShell's side-nav toggle.
 export { ChevronLeft as ChevronLeftIcon, PanelLeftClose as PanelLeftCloseIcon, PanelLeftOpen as PanelLeftOpenIcon } from "lucide-react";
+
+// Navigation (#30): Breadcrumb's "⋯", Tabs' "+", BackToTop, Pagination's next.
+export {
+  ArrowUp as ArrowUpIcon,
+  Ellipsis as EllipsisIcon,
+  Plus as PlusIcon,
+} from "lucide-react";
