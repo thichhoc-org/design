@@ -19,6 +19,8 @@ export interface CheckboxOption<T extends string = string> {
 export interface CheckboxGroupProps<T extends string = string> {
   /** The question, shown above the options and naming the group. */
   label: string;
+  /** Keep the label as the group's accessible name only (a FormField draws it). */
+  hideLabel?: boolean;
   options: readonly CheckboxOption<T>[];
   /** The ticked values. */
   value?: readonly T[];
@@ -48,6 +50,7 @@ export interface CheckboxGroupProps<T extends string = string> {
  */
 export function CheckboxGroup<T extends string = string>({
   label,
+  hideLabel = false,
   options,
   value,
   defaultValue,
@@ -86,7 +89,7 @@ export function CheckboxGroup<T extends string = string>({
   const describedBy = invalid ? `${id}-error` : hint ? `${id}-hint` : undefined;
   return (
     <div className={cn("flex min-w-0 flex-col", className)}>
-      <span id={`${id}-label`} className={cn(fieldLabel, "mb-1.5")}>
+      <span id={`${id}-label`} className={cn(fieldLabel, hideLabel ? "sr-only" : "mb-1.5")}>
         {label}
       </span>
       <BaseCheckboxGroup

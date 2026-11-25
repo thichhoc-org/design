@@ -97,6 +97,40 @@ needs:
 Revisit if a book needs real footnotes at the foot of the page. The engine's
 API (`print(source, options)` → PDF) would not change.
 
+## Forms
+
+**Decision: our own form state on both platforms**, a small store per form
+(`packages/ui/src/form-store.ts` ↔ `ThFormController`) with the same rules,
+messages and behaviour on web and Flutter. The visual parts (`Form`,
+`FormField`, `FormList` ↔ `Th…`) do not depend on it: a Form given no state
+only lays out, so react-hook-form or Flutter's own `Form` / `FormField` can
+drive them instead (story *Form/WithReactHookForm*, the gallery's "Với Form
+của Flutter").
+
+Why not react-hook-form on the web: it would be a runtime dependency of
+every app (and a peer to keep in step), yet what the issue asks for sits on
+top of it anyway — Vietnamese messages from our strings table, the error
+summary with links, scroll-to-first-error, FormList that keeps errors with
+their rows — and its `register` model (uncontrolled DOM inputs) does not fit
+Base UI controls, which need `Controller` wrappers. Its performance edge
+(no re-render per keystroke) we get by reading the store per field with
+`useSyncExternalStore`: typing in one field re-renders that field only.
+
+Why not Flutter's `Form` / `FormField` as the engine: its validators are
+sync only, it has no blur trigger, no nested paths or list rows, and no
+order of fields to summarise or scroll to; building those on it would mean
+replacing most of it. Owning both lets one rule table (tested row for row in
+`form.test.tsx` and `form_test.dart`) produce the same message on both
+platforms.
+
+Behaviour shared by both: validate on blur by default; once a field shows
+an error, was left, or the form was submitted, it re-checks on every change;
+async rules never run per keystroke and a stale answer loses to a newer one;
+values of fields no longer on screen are left out of the submit.
+
+Revisit if an app already standardised on react-hook-form needs our
+summary or FormList: they take outside errors and controlled rows today.
+
 ## Distribution (open — see the Distribution issue)
 
 The consumer apps install with npm and build on Firebase App Hosting, so

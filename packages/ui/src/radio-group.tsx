@@ -27,6 +27,8 @@ export type RadioGroupSize = "sm" | "md";
 export interface RadioGroupProps<T extends string = string> {
   /** The question, shown above the options and used as the group's name. */
   label: string;
+  /** Keep the label as the group's accessible name only (a FormField draws it). */
+  hideLabel?: boolean;
   options: readonly RadioOption<T>[];
   layout?: RadioGroupLayout;
   /** Height of the `buttons` layout. */
@@ -50,6 +52,7 @@ export interface RadioGroupProps<T extends string = string> {
  */
 export function RadioGroup<T extends string = string>({
   label,
+  hideLabel = false,
   options,
   layout = "list",
   size = "md",
@@ -68,7 +71,7 @@ export function RadioGroup<T extends string = string>({
   const buttons = layout === "buttons";
   return (
     <div className={cn("flex min-w-0 flex-col", className)}>
-      <span id={`${id}-label`} className={cn(fieldLabel, "mb-1.5")}>
+      <span id={`${id}-label`} className={cn(fieldLabel, hideLabel ? "sr-only" : "mb-1.5")}>
         {label}
       </span>
       <BaseRadioGroup

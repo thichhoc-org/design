@@ -93,3 +93,7 @@ export 'src/widgets/popover.dart';
 export 'src/widgets/qr_code.dart';
 export 'src/widgets/tooltip.dart';
 export 'src/widgets/tour.dart';
+// Form (#33)
+export 'src/widgets/form/form.dart';
+export 'src/widgets/form/form_controller.dart';
+export 'src/widgets/form/form_list.dart';
