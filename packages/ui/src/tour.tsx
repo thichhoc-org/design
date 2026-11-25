@@ -118,12 +118,16 @@ export function Tour({
   const returnTo = useRef<HTMLElement | null>(null);
 
   const [target, setTarget] = useState<Element | null>(null);
+  // `steps` is often an inline array: read the step through a ref, and scroll only when the step itself changes.
+  const stepRef = useRef(step);
+  stepRef.current = step;
   useLayoutEffect(() => {
-    if (!open || !step) return setTarget(null);
-    const el = resolve(step.target);
+    const s = stepRef.current;
+    if (!open || !s) return setTarget(null);
+    const el = resolve(s.target);
     setTarget(el);
     el?.scrollIntoView?.({ block: "center", inline: "nearest", behavior: scrollBehavior(reducedMotion) });
-  }, [open, step, reducedMotion]);
+  }, [open, index, reducedMotion]);
   const rect = useRect(target);
 
   useEffect(() => {

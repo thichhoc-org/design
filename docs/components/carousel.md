@@ -48,9 +48,10 @@ ThCarousel(label: 'Hoạt động của lớp', autoplay: true, aspectRatio: 16 
 - **Swipe** (touch, trackpad), **arrows**, **dots**, and the keyboard: with
   focus inside, ← / → move one slide, Home / End jump.
 - **Autoplay pauses** while the pointer is over the carousel, while focus is
-  inside it, after the pause button, and **never starts under reduced motion**
-  (OS setting or `ThemeProvider reducedMotion="reduce"` / `ThTheme(reduceMotion:)`).
-  The pause button (WCAG 2.2.2) shows whenever `autoplay` is on.
+  inside it, after the pause button, and **never starts on its own under
+  reduced motion** (OS setting or `ThemeProvider reducedMotion="reduce"` /
+  `ThTheme(reduceMotion:)`): it starts paused, and only the play button starts
+  it. The pause / play button (WCAG 2.2.2) shows whenever `autoplay` is on.
 - Slides move with `duration-slow`, `ease-standard`; under reduced motion they
   change without sliding.
 
