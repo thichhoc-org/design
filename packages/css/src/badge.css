@@ -1,0 +1,56 @@
+/* Badge — docs/components/README.md. Tone × emphasis:
+
+     <span class="th-badge">Nháp</span>                              neutral soft
+     <span class="th-badge th-badge--success">Đã nộp</span>          success soft
+     <span class="th-badge th-badge--danger th-badge--solid">Trễ</span>
+
+   A tone sets --th-tone (text, or fill when solid) and --th-tone-soft
+   (fill when soft). Every pair is AA in both schemes (test/contrast). */
+
+.th-badge {
+  --th-tone: var(--ink-soft);
+  --th-tone-soft: var(--paper-shade);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-unit);
+  max-width: 100%;
+  border-radius: var(--r-sm);
+  padding: calc(var(--space-unit) / 2) calc(var(--space-unit) * 2);
+  background: var(--th-tone-soft);
+  color: var(--th-tone);
+  font: var(--t-caption-w) var(--t-caption) / var(--t-caption-lh) var(--t-caption-face);
+  letter-spacing: var(--t-caption-ls);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.th-badge :where(svg) {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.th-badge--accent {
+  --th-tone: var(--accent);
+  --th-tone-soft: var(--accent-soft);
+}
+
+.th-badge--success {
+  --th-tone: var(--success);
+  --th-tone-soft: var(--success-soft);
+}
+
+.th-badge--warning {
+  --th-tone: var(--warning);
+  --th-tone-soft: var(--warning-soft);
+}
+
+.th-badge--danger {
+  --th-tone: var(--danger);
+  --th-tone-soft: var(--danger-soft);
+}
+
+.th-badge--solid {
+  background: var(--th-tone);
+  color: var(--on-accent);
+}
