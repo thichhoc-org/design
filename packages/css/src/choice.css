@@ -114,6 +114,10 @@
   box-shadow: inset 0 0 0 var(--space-unit) var(--paper-card);
 }
 
+.th-radio > input:checked:focus-visible {
+  box-shadow: inset 0 0 0 var(--space-unit) var(--paper-card), var(--focus-shadow);
+}
+
 /* RadioGroup: a list by default; --cards turns each option into a tile. */
 .th-radio-group {
   display: flex;

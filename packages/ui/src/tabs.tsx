@@ -3,7 +3,7 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ReactNode } from "react";
 
-import { focusRing, transitionColors } from "./classes.js";
+import { focusRing, focusRingInset, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 
 export interface TabItem<T extends string = string> {
@@ -70,8 +70,7 @@ export function Tabs<T extends string = string>({
             className={cn(
               "inline-flex shrink-0 cursor-pointer items-center justify-center text-label whitespace-nowrap select-none",
               transitionColors,
-              focusRing,
-              "focus-visible:-outline-offset-2",
+              focusRingInset,
               "data-disabled:cursor-not-allowed data-disabled:opacity-45",
               tabVariants[variant],
             )}

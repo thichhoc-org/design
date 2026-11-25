@@ -34,7 +34,7 @@ at least `hit` (44) tall.
 | checked | `accent` fill and border | check in `on-accent` |
 | indeterminate | `accent` fill and border | dash in `on-accent` |
 | disabled | `paper-shade`, border `rule` (checked: `rule-strong` fill); text at 45 % | |
-| focus | the shared `pollen` ring around the whole row | |
+| focus | the shared focus ring (ink + pollen halo) around the whole row, keyboard only | |
 
 ## Accessibility
 
@@ -46,5 +46,5 @@ at least `hit` (44) tall.
 ## Tokens used
 
 `paper-card`, `paper-shade`, `rule`, `rule-strong`, `accent`, `on-accent`,
-`ink`, `ink-faint`, `pollen`; `icon`, `icon-sm`, `hit`; `text-body`,
+`ink`, `ink-faint`, `focus`; `icon`, `icon-sm`, `hit`; `text-body`,
 `text-small`; `radius-sm`; `duration-fast`, `ease-standard`.
