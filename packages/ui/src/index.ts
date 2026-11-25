@@ -227,3 +227,33 @@ export {
   type TableSelection,
 } from "./table.js";
 export { cellValue, filterRows, sortRows, type TableCellValue, type TableSort, type TableValueColumn } from "./table-utils.js";
+// Form (#33): layout, validation, dynamic rows. State decision: docs/architecture.md ("Forms").
+export {
+  Form,
+  FormActions,
+  FormErrorSummary,
+  FormField,
+  useForm,
+  useFormInstance,
+  useFormState,
+  useWatch,
+  type FormActionsProps,
+  type FormErrorSummaryProps,
+  type FormFieldProps,
+  type FormFieldRenderProps,
+  type FormLayout,
+  type FormProps,
+  type FormRequiredMark,
+} from "./form.js";
+export { FormList, type FormListProps, type FormListRow } from "./form-list.js";
+export {
+  checkRules,
+  isEmpty,
+  type FormError,
+  type FormInstance,
+  type FormSnapshot,
+  type FormValues,
+  type Rule,
+  type RuleResult,
+  type ValidateOn,
+} from "./form-store.js";

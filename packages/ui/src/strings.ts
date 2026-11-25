@@ -177,6 +177,57 @@ export interface Strings {
   tableResize: string;
   /** The rows shown of all: `{from}`, `{to}`, `{total}`. */
   tableRange: string;
+  // Form (#33). `{label}` is the field's label (or `formThisField`); `{row}` a FormList row's name.
+  /** Validation: a required field left empty. */
+  formRequired: string;
+  /** Validation: text shorter than `{min}` characters. */
+  formTooShort: string;
+  /** Validation: text longer than `{max}` characters. */
+  formTooLong: string;
+  /** Validation: a number under `{min}`. */
+  formMinValue: string;
+  /** Validation: a number over `{max}`. */
+  formMaxValue: string;
+  /** Validation: fewer than `{min}` items chosen. */
+  formMinItems: string;
+  /** Validation: more than `{max}` items chosen. */
+  formMaxItems: string;
+  /** Validation: not an e-mail address. */
+  formEmail: string;
+  /** Validation: not a web link. */
+  formUrl: string;
+  /** Validation: not a number. */
+  formNumber: string;
+  /** Validation: not a whole number. */
+  formInteger: string;
+  /** Validation: does not match the field's pattern. */
+  formPattern: string;
+  /** Stands in for `{label}` when a field has none. */
+  formThisField: string;
+  /** Mark after an optional field's label (`requiredMark="optional"`). */
+  formOptional: string;
+  /** Shown while an async rule runs. */
+  formValidating: string;
+  /** Title of the error summary: `{count}` fields. */
+  formErrorSummary: string;
+  /** Name of a field's tooltip button. */
+  formMoreInfo: string;
+  /** Default name of a FormList row: `{index}` from 1. */
+  formListRow: string;
+  /** FormList's add button. */
+  formListAdd: string;
+  /** A row's remove button. */
+  formListRemove: string;
+  /** A row's move-up button. */
+  formListMoveUp: string;
+  /** A row's move-down button. */
+  formListMoveDown: string;
+  /** Announced after a row is added. */
+  formListAdded: string;
+  /** Announced after a row is removed. */
+  formListRemoved: string;
+  /** Announced after a row moves: `{index}` is its new position from 1. */
+  formListMoved: string;
 }
 
 export const strings: Record<Locale, Strings> = {
@@ -269,6 +320,32 @@ export const strings: Record<Locale, Strings> = {
     tableSortDescending: "giảm dần",
     tableResize: "Đổi độ rộng cột {column}",
     tableRange: "{from}–{to} trong {total}",
+    // Form (#33)
+    formRequired: "{label} không được để trống",
+    formTooShort: "{label} cần ít nhất {min} ký tự",
+    formTooLong: "{label} chỉ được tối đa {max} ký tự",
+    formMinValue: "{label} phải từ {min} trở lên",
+    formMaxValue: "{label} không được lớn hơn {max}",
+    formMinItems: "{label}: chọn ít nhất {min}",
+    formMaxItems: "{label}: chọn tối đa {max}",
+    formEmail: "{label} chưa đúng dạng email",
+    formUrl: "{label} chưa đúng dạng đường dẫn",
+    formNumber: "{label} phải là số",
+    formInteger: "{label} phải là số nguyên",
+    formPattern: "{label} chưa đúng định dạng",
+    formThisField: "Mục này",
+    formOptional: "(không bắt buộc)",
+    formValidating: "Đang kiểm tra…",
+    formErrorSummary: "Còn {count} mục cần sửa",
+    formMoreInfo: "Giải thích thêm về {label}",
+    formListRow: "dòng {index}",
+    formListAdd: "Thêm dòng",
+    formListRemove: "Xoá {row}",
+    formListMoveUp: "Chuyển {row} lên",
+    formListMoveDown: "Chuyển {row} xuống",
+    formListAdded: "Đã thêm {row}",
+    formListRemoved: "Đã xoá {row}",
+    formListMoved: "Đã chuyển {row} đến vị trí {index}",
   },
   en: {
     close: "Close",
@@ -359,6 +436,32 @@ export const strings: Record<Locale, Strings> = {
     tableSortDescending: "descending",
     tableResize: "Resize column {column}",
     tableRange: "{from}–{to} of {total}",
+    // Form (#33)
+    formRequired: "{label} is required",
+    formTooShort: "{label} needs at least {min} characters",
+    formTooLong: "{label} can have at most {max} characters",
+    formMinValue: "{label} must be {min} or more",
+    formMaxValue: "{label} must be {max} or less",
+    formMinItems: "{label}: choose at least {min}",
+    formMaxItems: "{label}: choose at most {max}",
+    formEmail: "{label} is not a valid email address",
+    formUrl: "{label} is not a valid link",
+    formNumber: "{label} must be a number",
+    formInteger: "{label} must be a whole number",
+    formPattern: "{label} is not in the right format",
+    formThisField: "This field",
+    formOptional: "(optional)",
+    formValidating: "Checking…",
+    formErrorSummary: "{count} fields need fixing",
+    formMoreInfo: "More about {label}",
+    formListRow: "row {index}",
+    formListAdd: "Add row",
+    formListRemove: "Remove {row}",
+    formListMoveUp: "Move {row} up",
+    formListMoveDown: "Move {row} down",
+    formListAdded: "Added {row}",
+    formListRemoved: "Removed {row}",
+    formListMoved: "Moved {row} to position {index}",
   },
 };
 

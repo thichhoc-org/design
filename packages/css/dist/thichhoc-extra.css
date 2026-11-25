@@ -713,3 +713,86 @@
     height: var(--icon-lg);
   }
 }
+
+/* ---- src/form.css ---- */
+@layer th.components {
+  /* Form — docs/components/form.md. Lays out .th-field blocks; the fields
+     themselves are field.css. A static page has no validation script, so
+     there is no error summary class: use .th-banner--danger with a list of
+     links to the fields' ids.
+
+       <form class="th-form th-form--horizontal" novalidate>
+         <div class="th-field">
+           <label class="th-label" for="name">Họ tên<span class="th-required"></span></label>
+           <input class="th-input" id="name" required>
+         </div>
+         <div class="th-form-actions"><button class="th-btn">Gửi</button></div>
+       </form>
+
+     .th-form--inline puts fields in a wrapping row, labels beside them.
+     .th-form--horizontal puts labels in a column from sm up. Required marks:
+     <span class="th-required"></span> (an asterisk screen readers skip; say
+     it with `required` on the control) or <span class="th-optional">(không
+     bắt buộc)</span>. */
+
+  .th-form {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-unit) * 5);
+    min-width: 0;
+  }
+
+  .th-required::after {
+    content: "*" / "";
+    margin-inline-start: calc(var(--space-unit) / 2);
+    color: var(--danger);
+  }
+
+  .th-optional {
+    margin-inline-start: var(--space-unit);
+    color: var(--ink-faint);
+    font-weight: var(--t-body-w);
+  }
+
+  .th-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space-unit) * 2);
+  }
+
+  .th-form--inline {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: calc(var(--space-unit) * 3) calc(var(--space-unit) * 4);
+  }
+
+  .th-form--inline > .th-field {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(var(--space-unit) * 2);
+  }
+
+  @media (width >= 40rem) {
+    .th-form--horizontal > .th-field {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      column-gap: calc(var(--space-unit) * 4);
+    }
+
+    .th-form--horizontal > .th-field > * {
+      grid-column: 2;
+    }
+
+    .th-form--horizontal > .th-field > .th-label {
+      grid-column: 1;
+      display: flex;
+      align-items: center;
+      min-height: var(--control-md);
+    }
+
+    .th-form--horizontal > .th-form-actions {
+      padding-inline-start: calc((100% - var(--space-unit) * 4) / 3 + var(--space-unit) * 4);
+    }
+  }
+}

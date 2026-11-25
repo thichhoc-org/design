@@ -17,6 +17,8 @@ export interface SelectOption<T extends string = string> {
 export interface SelectProps<T extends string = string> {
   /** Visible label above the field, also its accessible name. */
   label: string;
+  /** Keep the label as the accessible name only (a FormField draws it). */
+  hideLabel?: boolean;
   options: readonly SelectOption<T>[];
   /** Shown while nothing is chosen ("Chọn lớp"). */
   placeholder?: string;
@@ -43,6 +45,7 @@ export interface SelectProps<T extends string = string> {
  */
 export function Select<T extends string = string>({
   label,
+  hideLabel = false,
   options,
   placeholder,
   hint,
@@ -73,7 +76,7 @@ export function Select<T extends string = string>({
       name={name}
     >
       <div className={cn("flex min-w-0 flex-col", className)}>
-        <BaseSelect.Label className={cn(fieldLabel, "mb-1.5")}>{label}</BaseSelect.Label>
+        <BaseSelect.Label className={cn(fieldLabel, hideLabel ? "sr-only" : "mb-1.5")}>{label}</BaseSelect.Label>
         <BaseSelect.Trigger
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
