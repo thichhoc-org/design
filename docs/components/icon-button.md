@@ -36,7 +36,7 @@ returns the class string (used by Dialog and Sheet close buttons).
 
 ## States
 
-Same as [Button](button.md): hover, pressed, pollen focus ring, disabled (45 %),
+Same as [Button](button.md): hover, pressed, the shared focus ring (keyboard only), disabled (45 %),
 loading (busy, focusable, ignores presses).
 
 ## Accessibility
@@ -48,5 +48,5 @@ loading (busy, focusable, ignores presses).
 ## Tokens used
 
 `ink`, `ink-soft`, `paper-card`, `paper-shade`, `rule-strong`, `accent`,
-`accent-strong`, `on-accent`, `pollen`; `control-sm`, `control-md`, `icon`, `icon-sm`;
+`accent-strong`, `on-accent`, `focus`; `control-sm`, `control-md`, `icon`, `icon-sm`;
 `radius-pill`; `duration-fast`, `ease-standard`.

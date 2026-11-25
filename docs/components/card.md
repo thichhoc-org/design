@@ -30,7 +30,7 @@ Other `<div>` attributes pass through.
 ## States (interactive only)
 
 hover: border `rule-strong`, `elev-2` (shade: `accent-soft` fill) · pressed:
-`elev-1` · focus: the shared `pollen` ring.
+`elev-1` · focus: the shared focus ring (ink + pollen halo; in `@thichhoc/css` it replaces the elevation while focused).
 
 ## Accessibility
 
@@ -42,5 +42,5 @@ hover: border `rule-strong`, `elev-2` (shade: `accent-soft` fill) · pressed:
 ## Tokens used
 
 `paper-card`, `paper-shade`, `rule`, `rule-strong`, `accent-soft`, `ink`,
-`pollen`; `radius-lg`; `elev-1`, `elev-2`; `space-unit`; `duration-fast`,
+`focus`; `radius-lg`; `elev-1`, `elev-2`; `space-unit`; `duration-fast`,
 `ease-standard`.

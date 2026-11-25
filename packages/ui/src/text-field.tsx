@@ -72,7 +72,7 @@ export function TextField({
                 readOnly ? "bg-paper-shade" : "bg-paper-card",
                 invalid ? "border-danger" : "border-rule-strong focus-within:border-accent",
               ),
-          // keyboard focus on the input draws the shared pollen ring around the whole frame
+          // focus on the input (any focus: a text input always matches :focus-visible) draws the shared ring around the frame
           focusRingWithin,
           "[&_svg]:size-icon",
         )}

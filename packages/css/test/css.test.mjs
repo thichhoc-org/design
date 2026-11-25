@@ -43,7 +43,7 @@ test("src/ holds no design values: no colour literals, px only for hairline stro
     assert.equal(fn, null, `src/${file}: raw colour function ${fn}`);
     const named = code.match(/:\s*[^;{}]*\b(white|black|gr[ae]y|red|green|blue)\b/gi);
     assert.equal(named, null, `src/${file}: named colour in ${named}`);
-    // 1–3px are stroke widths (borders, outlines, the focus ring); anything
+    // 1–3px are stroke widths (borders, outlines); anything
     // larger is a size and must come from a token (rem via --space-unit etc.).
     for (const [px] of code.matchAll(/-?\d*\.?\d+px\b/g)) {
       assert.ok(["1px", "2px", "3px", "-1px", "-3px"].includes(px), `src/${file}: raw size ${px}`);

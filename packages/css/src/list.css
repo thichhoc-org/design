@@ -53,9 +53,11 @@
   background: color-mix(in srgb, var(--paper-shade) 70%, var(--rule));
 }
 
-/* The list clips its corners, so the ring is drawn inside the row. */
+/* The list clips its corners, so the ring is drawn inside the row: the ink
+   ring on the edge, the halo inside it. */
 .th-row:focus-visible {
-  outline-offset: -3px;
+  outline-offset: calc(var(--focus-inner-width) * -1);
+  box-shadow: var(--focus-shadow-inset);
 }
 
 .th-row[aria-disabled="true"],

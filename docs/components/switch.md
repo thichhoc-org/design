@@ -30,7 +30,7 @@ and the hit target (at least `hit` tall). Track 44 × 24 (`radius-pill`), thumb 
 | off | `rule-strong` | `paper-card`, `elev-1` |
 | on | `accent` | `on-accent`, slid to the end |
 | disabled | 45 % (text too) | |
-| focus | the shared `pollen` ring around the row | |
+| focus | the shared focus ring (ink + pollen halo) around the row, keyboard only | |
 
 The thumb slides on `duration-fast`, `ease-standard` (0 ms under reduced motion).
 
@@ -44,5 +44,5 @@ The thumb slides on `duration-fast`, `ease-standard` (0 ms under reduced motion)
 ## Tokens used
 
 `rule-strong`, `accent`, `on-accent`, `paper-card`, `ink`, `ink-faint`,
-`pollen`; `hit`; `text-body`, `text-small`; `radius-pill`; `elev-1`;
+`focus`; `hit`; `text-body`, `text-small`; `radius-pill`; `elev-1`;
 `duration-fast`, `ease-standard`.

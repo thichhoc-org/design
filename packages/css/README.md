@@ -121,8 +121,14 @@ layer too.
 | Skeleton | `th-skeleton` + `--line` `--block` `--circle`. |
 | EmptyState | `th-empty` (+ `--danger`) with `th-empty__icon`, `th-empty__title`, `th-empty__body`, `th-empty__action`. |
 
-Focus: every focusable element gets the pollen ring (3px, brand guide) on
-keyboard focus. Text fields also turn their border accent on any focus.
+Focus: every focusable element gets the focus ring from the `focus` tokens on
+`:focus-visible` — a 2px ink ring against the control (the outline, 3:1 or
+more on every surface) and the 3px pollen halo outside it (a box-shadow; rows
+and tabs draw it inside their edge). Buttons and links show it for keyboard
+focus only; text fields show it on any focus, as browsers match
+`:focus-visible` on a text input however it was focused, and also turn their
+border accent. A rule of yours that sets `box-shadow` on a focusable element
+replaces the halo — add `var(--focus-shadow)` to your list to keep it.
 
 ## Develop
 

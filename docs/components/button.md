@@ -54,7 +54,7 @@ element another primitive renders (a `DialogClose`, a router link).
 ## States
 
 - **hover / pressed**: background steps as in the table; `duration-fast`, `ease-standard`.
-- **focus**: keyboard only (`:focus-visible`), the shared `pollen` ring: 3 wide, offset 2 outside the box (as `@thichhoc/css`).
+- **focus**: keyboard only (`:focus-visible`), the shared focus ring (README): 2 wide `ink` against the box, 3 wide `pollen` halo outside it (as `@thichhoc/css`).
 - **disabled**: 45 % opacity, `not-allowed` cursor, not focusable, ignores presses.
 - **loading**: the content is kept but transparent (so the width and the accessible
   name do not change) and a `Spinner` sits on top. The button stays focusable
@@ -70,6 +70,6 @@ element another primitive renders (a `DialogClose`, a router link).
 ## Tokens used
 
 `accent`, `accent-strong`, `accent-soft`, `on-accent`, `paper-card`,
-`paper-shade`, `ink`, `rule-strong`, `danger`, `pollen` (focus); `control-sm`, `control-md`,
+`paper-shade`, `ink`, `rule-strong`, `danger`, `focus`; `control-sm`, `control-md`,
 `control-lg`, `icon`, `icon-sm`; `text-label`, `text-body`; `radius-md`,
 `radius-lg`; `duration-fast`, `ease-standard`.

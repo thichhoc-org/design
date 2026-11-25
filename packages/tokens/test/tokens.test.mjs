@@ -31,3 +31,30 @@ test("no Tailwind mapping refers to itself", () => {
     assert.notEqual(name, ref, `${name} is defined as var(${ref})`);
   }
 });
+
+test("the focus ring's inner colour meets 3:1 on every surface, in both schemes", () => {
+  for (const scheme of ["light", "dark"]) {
+    const c = tokens.color[scheme];
+    for (const bg of ["paper", "paper-shade", "paper-card"]) {
+      const r = contrast(c[tokens.focus.inner.color], c[bg]);
+      assert.ok(r >= 3, `${scheme}: ${tokens.focus.inner.color} on ${bg} is ${r.toFixed(2)}:1`);
+    }
+  }
+});
+
+/* CIE L* of a #rrggbb colour: perceived lightness, 0–100. */
+const lightness = (hex) => {
+  const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return 116 * (y > 216 / 24389 ? Math.cbrt(y) : ((24389 / 27) * y + 16) / 116) - 16;
+};
+
+test("dark surfaces step up visibly: paper → paper-shade → paper-card", () => {
+  const d = tokens.color.dark;
+  const ramp = ["paper", "paper-shade", "paper-card"].map((k) => [k, lightness(d[k])]);
+  for (let i = 1; i < ramp.length; i++) {
+    const step = ramp[i][1] - ramp[i - 1][1];
+    assert.ok(step >= 4, `dark ${ramp[i - 1][0]} → ${ramp[i][0]} is ${step.toFixed(1)} L*, needs 4`);
+  }
+});

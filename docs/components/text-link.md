@@ -23,7 +23,7 @@ Other `<a>` attributes pass through.
 ## States
 
 - **hover**: underline (offset 4, thickness from the font).
-- **focus**: the shared `pollen` ring (3 wide, offset 2), radius `sm`.
+- **focus**: keyboard only, the shared focus ring (2 wide `ink`, 3 wide `pollen` halo), radius `sm`.
 - **visited** (web): `accent` links turn `accent-strong`.
 
 ## Accessibility
@@ -34,4 +34,4 @@ Other `<a>` attributes pass through.
 
 ## Tokens used
 
-`accent`, `accent-strong`, `ink`, `pollen`; `radius-sm`; `duration-fast`, `ease-standard`.
+`accent`, `accent-strong`, `ink`, `focus`; `radius-sm`; `duration-fast`, `ease-standard`.

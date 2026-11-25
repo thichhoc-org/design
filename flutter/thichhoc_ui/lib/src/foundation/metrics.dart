@@ -28,12 +28,6 @@ abstract final class Th {
   /// Selected / focused borders.
   static const borderStrong = 2.0;
 
-  /// Width of the `pollen` keyboard focus ring (the same as @thichhoc/ui).
-  static const focusRingWidth = 3.0;
-
-  /// Gap between a control's edge and its keyboard focus ring.
-  static const focusGap = 2.0;
-
   /// Danger has no "strong" token: a filled danger control is drawn at
   /// these opacities on hover and press (the same as @thichhoc/ui).
   static const dangerHoverOpacity = 0.9;
