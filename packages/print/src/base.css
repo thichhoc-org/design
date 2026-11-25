@@ -161,7 +161,9 @@
   break-before: page;
 }
 :where(.th-recto) {
-  break-before: recto;
+  /* "right", not "recto": Chromium breaks the page for recto but never adds
+     the blank left-hand page; in left-to-right text they mean the same. */
+  break-before: right;
 }
 
 /* ---------- print-ready ---------- */
@@ -184,7 +186,13 @@
    clipped, into the PDF. Chromium would set it in the system math font, which
    differs per machine: set it in KaTeX's own faces instead. */
 :where(.katex .katex-mathml math) {
-  font-family: KaTeX_Main, KaTeX_Math, KaTeX_AMS, KaTeX_Size1;
+  /* Then the brand faces: KaTeX draws some symbols from parts (\neq is a
+     slashed =), so its fonts lack the single character (≠) the MathML has. */
+  font-family: KaTeX_Main, KaTeX_Math, KaTeX_AMS, KaTeX_Size1, var(--face-body), var(--face-mono);
+  /* Its 1 px clip does not survive a page break: where a formula opens a
+     page, Chromium paints a sliver of the MathML at the foot of the page
+     before. Transparent ink keeps the text (tags, copy, search) unseen. */
+  color: transparent;
 }
 /* Single-letter <mi> are drawn as Mathematical Italic (U+1D400…), which
    KaTeX's faces do not have; keep the plain letter. */

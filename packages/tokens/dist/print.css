@@ -89,4 +89,9 @@
   --pt-running-head-w: 500;
   --pt-running-head-ls: 0.02em;
   --pt-running-head-face: var(--face-body);
+  --pt-cover: 40pt;
+  --pt-cover-lh: 1.05;
+  --pt-cover-w: 600;
+  --pt-cover-ls: -0.025em;
+  --pt-cover-face: var(--face-display);
 }

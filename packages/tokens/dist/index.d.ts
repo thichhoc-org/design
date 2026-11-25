@@ -522,6 +522,14 @@ export declare const tokens: {
       "tracking": 0.02,
       "font": "body",
       "from": "caption"
+    },
+    "cover": {
+      "size": 40,
+      "lineHeight": 1.05,
+      "weight": 600,
+      "tracking": -0.025,
+      "font": "display",
+      "from": "display"
     }
   }
 };
