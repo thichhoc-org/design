@@ -713,3 +713,162 @@
     height: var(--icon-lg);
   }
 }
+
+/* ---- src/data-entry-2.css ---- */
+@layer th.components {
+  /* Data entry II (#36) and Tree / Calendar (#34) on a static page:
+     a month table, an outline that opens without script, and a file drop
+     zone. docs/components/calendar.md, tree.md, upload.md.
+
+       <table class="th-calendar"> … <td aria-current="date"><span>26</span>
+         <span class="th-calendar__event">Toán 6A</span></td> … </table>
+       <ul class="th-tree"><li><details open><summary>Chương 1</summary>
+         <ul><li>Bài 1</li></ul></details></li></ul>
+       <label class="th-dropzone"><input type="file" multiple>
+         <strong>Kéo thả tệp vào đây</strong> hoặc bấm để chọn tệp</label> */
+
+  /* Calendar: a month as a table, Monday first, events as soft pills. */
+  .th-calendar {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border: 1px solid var(--rule);
+    font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--t-small-face);
+  }
+
+  .th-calendar th {
+    padding-block: calc(var(--space-unit) * 2);
+    background: var(--paper-shade);
+    color: var(--ink-faint);
+    font-weight: var(--t-small-w);
+  }
+
+  .th-calendar td {
+    height: calc(var(--space-unit) * 24);
+    padding: var(--space-unit);
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+    vertical-align: top;
+  }
+
+  .th-calendar td > :first-child {
+    display: inline-grid;
+    place-items: center;
+    min-width: calc(var(--space-unit) * 7);
+    height: calc(var(--space-unit) * 7);
+    border-radius: var(--r-pill);
+  }
+
+  .th-calendar td[aria-current="date"] > :first-child {
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: var(--t-label-w);
+  }
+
+  .th-calendar__event {
+    display: block;
+    overflow: hidden;
+    margin-block-start: var(--space-unit);
+    padding-inline: calc(var(--space-unit) * 1.5);
+    border-radius: var(--r-sm);
+    background: var(--accent-soft);
+    color: var(--ink);
+    font: var(--t-caption-w) var(--t-caption) / var(--t-caption-lh) var(--t-caption-face);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Tree: nested lists of <details>; the marker turns when open. */
+  .th-tree,
+  .th-tree ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .th-tree ul {
+    padding-inline-start: calc(var(--space-unit) * 6);
+  }
+
+  .th-tree li:not(:has(> details)),
+  .th-tree summary {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--space-unit) * 2);
+    min-height: var(--hit);
+    padding-inline: calc(var(--space-unit) * 2);
+    border-radius: var(--r-sm);
+  }
+
+  .th-tree li:not(:has(> details)) {
+    padding-inline-start: calc(var(--space-unit) * 8);
+  }
+
+  .th-tree summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .th-tree summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .th-tree summary::before {
+    content: "";
+    flex: none;
+    width: calc(var(--space-unit) * 2);
+    height: calc(var(--space-unit) * 2);
+    border-block-start: 2px solid var(--ink-faint);
+    border-inline-end: 2px solid var(--ink-faint);
+    transform: rotate(45deg);
+    transition: transform var(--duration-fast) var(--easing-standard);
+  }
+
+  .th-tree details[open] > summary::before {
+    transform: rotate(135deg);
+  }
+
+  .th-tree summary:hover {
+    background: var(--paper-shade);
+  }
+
+  /* Drop zone: a label around a file input; the whole zone opens the picker. */
+  .th-dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-unit);
+    padding: calc(var(--space-unit) * 6);
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--r-lg);
+    background: var(--paper-card);
+    color: var(--ink-soft);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard);
+  }
+
+  .th-dropzone strong {
+    color: var(--ink);
+  }
+
+  .th-dropzone:hover,
+  .th-dropzone:has(:focus-visible) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .th-dropzone:has(:focus-visible) {
+    outline: var(--focus-inner-width) solid var(--focus-inner);
+    box-shadow: 0 0 0 var(--focus-spread) var(--focus-halo);
+  }
+
+  .th-dropzone > input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
