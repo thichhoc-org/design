@@ -25,3 +25,15 @@ export { ChevronLeft as ChevronLeftIcon, PanelLeftClose as PanelLeftCloseIcon, P
 export { CircleX as ClearIcon, Eye as EyeIcon, EyeOff as EyeOffIcon, Plus as PlusIcon, Search as SearchIcon, Star as StarIcon } from "lucide-react";
 // Feedback (#35): Popconfirm's question mark.
 export { CircleQuestionMark as CircleHelpIcon, CircleX as CircleXIcon } from "lucide-react";
+// Data entry II (#36): date and time fields, upload, retry, tree drag handle.
+export {
+  Calendar as CalendarIcon,
+  Camera as CameraIcon,
+  Clock as ClockIcon,
+  CloudUpload as CloudUploadIcon,
+  File as FileIcon,
+  GripVertical as GripIcon,
+  ImagePlus as ImagePlusIcon,
+  RotateCw as RetryIcon,
+  Upload as UploadIcon,
+} from "lucide-react";

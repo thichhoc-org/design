@@ -80,4 +80,36 @@ abstract final class ThIcons {
 
   /// A failed Progress (a cross in a circle).
   static const IconData failed = LucideIcons.circleX;
+
+  // Data entry II (#36)
+
+  /// Date fields and the calendar button.
+  static const IconData calendar = LucideIcons.calendar;
+
+  /// Time fields.
+  static const IconData clock = LucideIcons.clock;
+
+  /// Calendar header: previous month / year; Cascader's back row.
+  static const IconData chevronLeft = LucideIcons.chevronLeft;
+
+  /// Upload button.
+  static const IconData upload = LucideIcons.upload;
+
+  /// Upload drop zone.
+  static const IconData cloudUpload = LucideIcons.cloudUpload;
+
+  /// A file row of an Upload.
+  static const IconData file = LucideIcons.file;
+
+  /// Upload's camera button.
+  static const IconData camera = LucideIcons.camera;
+
+  /// The add tile of a picture-card Upload.
+  static const IconData imagePlus = LucideIcons.imagePlus;
+
+  /// Retry a failed upload.
+  static const IconData retry = LucideIcons.rotateCw;
+
+  /// Drag handle of a draggable tree row.
+  static const IconData grip = LucideIcons.gripVertical;
 }
