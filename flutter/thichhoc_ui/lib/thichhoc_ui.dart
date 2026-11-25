@@ -97,3 +97,15 @@ export 'src/widgets/tour.dart';
 export 'src/widgets/form/form.dart';
 export 'src/widgets/form/form_controller.dart';
 export 'src/widgets/form/form_list.dart';
+// Data entry II (#36): tree, tree select, upload
+export 'src/widgets/tree.dart';
+export 'src/widgets/tree_select.dart';
+export 'src/widgets/upload.dart';
+// Data entry II (#36): dates & times
+export 'src/dates.dart';
+export 'src/widgets/calendar.dart';
+export 'src/widgets/date_picker.dart';
+export 'src/widgets/time_picker.dart';
+// Data entry II (#36): select, cascader, transfer
+export 'src/widgets/cascader.dart';
+export 'src/widgets/transfer.dart';

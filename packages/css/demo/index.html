@@ -660,6 +660,29 @@
     </div>
   </section>
 
+  <section class="demo-section" id="data-entry-2">
+    <h2>Lịch, mục lục, tải tệp</h2>
+    <table class="th-calendar">
+      <caption>Lịch dạy tháng 11, 2026</caption>
+      <thead><tr><th scope="col" abbr="Thứ Hai">T2</th><th scope="col" abbr="Thứ Ba">T3</th><th scope="col" abbr="Thứ Tư">T4</th><th scope="col" abbr="Thứ Năm">T5</th><th scope="col" abbr="Thứ Sáu">T6</th><th scope="col" abbr="Thứ Bảy">T7</th><th scope="col" abbr="Chủ Nhật">CN</th></tr></thead>
+      <tbody>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span>1</span></td></tr>
+          <tr><td><span>2</span><span class="th-calendar__event">Toán 6A</span></td><td><span>3</span></td><td><span>4</span></td><td><span>5</span></td><td><span>6</span></td><td><span>7</span></td><td><span>8</span></td></tr>
+          <tr><td><span>9</span></td><td><span>10</span></td><td><span>11</span><span class="th-calendar__event">Họp phụ huynh</span></td><td><span>12</span></td><td><span>13</span></td><td><span>14</span></td><td><span>15</span></td></tr>
+          <tr><td><span>16</span></td><td><span>17</span></td><td><span>18</span></td><td><span>19</span></td><td><span>20</span><span class="th-calendar__event">Ngày Nhà giáo</span></td><td><span>21</span></td><td><span>22</span></td></tr>
+          <tr><td><span>23</span></td><td><span>24</span></td><td><span>25</span></td><td aria-current="date"><span>26</span><span class="th-calendar__event">Toán 6A</span></td><td><span>27</span></td><td><span>28</span></td><td><span>29</span></td></tr>
+          <tr><td><span>30</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <ul class="th-tree" aria-label="Toán 6">
+      <li><details open><summary>Chương 1. Số tự nhiên</summary>
+        <ul><li>Bài 1. Tập hợp</li><li>Bài 2. Cách ghi số tự nhiên</li></ul></details></li>
+      <li><details><summary>Chương 2. Tính chia hết</summary>
+        <ul><li>Bài 8. Quan hệ chia hết</li></ul></details></li>
+    </ul>
+    <label class="th-dropzone"><input type="file" multiple accept="image/*,.pdf">
+      <strong>Kéo thả tệp vào đây</strong> hoặc bấm để chọn tệp (ảnh, PDF)</label>
+  </section>
   <section class="demo-section" id="table">
     <h2>Bảng dữ liệu</h2>
     <div class="th-table-wrap th-table--sticky" style="max-height: 16rem">

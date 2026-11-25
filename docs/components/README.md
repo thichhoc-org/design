@@ -212,6 +212,27 @@ surface and placement (web `popupSurfaceClass` in `popup.ts`, Flutter
 | **[Carousel](carousel.md)** | `label`, `aspectRatio`, `autoplay`, `interval` (5 s), `loop`, `dots`, `arrows`, `index` | autoplaying, paused | Swipe; autoplay pauses on hover, focus, the pause button, and never runs under reduced motion. |
 | **[Image](image.md)** · ImageGallery · ImagePreview | `src` (Flutter `image`), `alt`, `ratio`, `fit`: cover · contain, `placeholder`, `fallback`, `preview` | loading, loaded, error; viewer zoom / rotate | Viewer: zoom ×1.5 (1–4), rotate 90°, reset, gallery ‹ ›. |
 | **[QRCode](qr-code.md)** | `value`, `size` (160), `logo` (daisy), `status`: active · loading · expired, `onRefresh`, `label` | active, loading, expired | ECC H, same matrix on both platforms, dark-on-light in both schemes; SVG / PNG export. |
+## Data entry II (#36)
+
+Same field props as Data entry I. Every input is controlled or uncontrolled
+with `value` / `defaultValue` / `onValueChange` (web) and `value` /
+`onChanged` (Flutter). A multi-value variant is its own Flutter class
+(`ThMultiSelect`, `ThMultiTreeSelect`) — a Dart field has one type. Dates are
+`Date` / `DateTime` at local midnight, written `dd/mm/yyyy`, weeks start on
+Monday; times are `"HH:mm"` strings on both. Tree and Calendar are listed in
+Data display II (#34) but built here on the same primitives.
+
+| Component | Variants / options | States | Notes |
+|---|---|---|---|
+| **[DatePicker](date-picker.md)** · DateRangePicker | `type`: date · week · month · quarter · year; `min`, `max`, `isDateDisabled`; `presets` (`today`, `last7Days`… or custom); `native` auto | typed, open, error, disabled day, in range | Shared calendar grid; dd/mm/yyyy typing; native input on phones (web), bottom sheet below `sm` (Flutter). |
+| **[TimePicker](time-picker.md)** · TimeRangePicker | `step` (15), `min`, `max`; `native` auto | typed, open, error | 24 h `"HH:mm"`; a list of slots. |
+| **[Calendar](calendar.md)** | `view`: month · year; `events` (tone), `maxEvents`, `renderCell`; `month` | today, picked day | Month grid with event cells; dots on phones. `th-calendar`. |
+| **[Select](select.md)** + | `multiple`, `searchable`, `creatable` (tags = multiple + creatable), `onSearch` + `loading`, option `group`, `virtualized`, `clearable`, `maxTags` | chips, creating, loading | Backward compatible. Web: Base UI Combobox for the extended modes. Flutter `ThMultiSelect`. |
+| **[Cascader](cascader.md)** | `options` tree, `onLoadChildren`, `changeOnSelect`, `searchable` | open column, loading branch | Columns from `sm`, one level with "‹ back" on phones; search across levels. App supplies the data. |
+| **[Tree](tree.md)** | `selectionMode`: none · single · multiple; `checkable` (cascade); `draggable` + `onMove`; `onLoadChildren`; `height` (virtual); `query` | expanded, selected, checked · mixed, loading, drop target | ARIA tree with roving focus. `th-tree` (details / summary). |
+| **[TreeSelect](tree-select.md)** | `multiple`, `checkable`, `showCheckedStrategy`, `searchable`, `onLoadChildren` | as Select | A Tree in the menu. Flutter `ThMultiTreeSelect`. |
+| **[Transfer](transfer.md)** | `titles`, `searchable`, `listHeight` | ticked, mixed | Two lists with select-all and search; stacked on phones. |
+| **[Upload](upload.md)** | `variant`: button · dropzone · picture-card; `accept`, `maxSize`, `maxCount`, `multiple`, `camera`; files `uploading` · `done` · `error` + `progress` | drag over, rejected | Upload logic stays in the app (`onSelect`, `onRetry`, `onRemove`); Flutter `onPick` / `onCamera`. Progress (#35) bars. `th-dropzone`. |
 
 ## Form (#33)
 

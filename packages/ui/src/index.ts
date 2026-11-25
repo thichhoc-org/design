@@ -311,3 +311,54 @@ export {
   type RuleResult,
   type ValidateOn,
 } from "./form-store.js";
+// Data entry II (#36): tree, tree select, upload
+export { Tree, type TreeCheckState, type TreeItem, type TreeMove, type TreeProps, type TreeSelectionMode } from "./tree.js";
+export {
+  TreeSelect,
+  type TreeSelectCheckedStrategy,
+  type TreeSelectMultipleProps,
+  type TreeSelectProps,
+  type TreeSelectSingleProps,
+} from "./tree-select.js";
+export {
+  acceptsFile,
+  formatFileSize,
+  Upload,
+  type UploadFile,
+  type UploadProps,
+  type UploadRejection,
+  type UploadRejectReason,
+  type UploadStatus,
+  type UploadVariant,
+} from "./upload.js";
+// Data entry II (#36): date and time pickers, the calendar, and their plain-date helpers.
+export {
+  Calendar,
+  type CalendarEvent,
+  type CalendarEventTone,
+  type CalendarProps,
+  type CalendarView,
+} from "./calendar.js";
+export { DatePicker, DateRangePicker, type DatePickerProps, type DatePreset, type DateRangePickerProps } from "./date-picker.js";
+export {
+  formatDate,
+  isoWeek,
+  parseDate,
+  parseTime,
+  startOf,
+  toIsoDate,
+  type DatePickerType,
+  type DatePresetKey,
+  type DateRange,
+  type TimeRange,
+} from "./dates.js";
+export { TimePicker, TimeRangePicker, timeSlots, type TimePickerProps, type TimeRangePickerProps } from "./time-picker.js";
+// Data entry II (#36): select extensions, cascader, transfer
+export { Cascader, type CascaderOption, type CascaderProps } from "./cascader.js";
+export {
+  type ClearableSingleSelectProps,
+  type MultipleSelectProps,
+  type PlainSingleSelectProps,
+  type SingleSelectProps,
+} from "./select.js";
+export { Transfer, type TransferOption, type TransferProps } from "./transfer.js";

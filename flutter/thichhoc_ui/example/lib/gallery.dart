@@ -5,12 +5,15 @@ import 'package:thichhoc_ui/thichhoc_ui.dart';
 import 'data_display_demo.dart';
 import 'data_entry_choice_demo.dart';
 import 'data_entry_text_demo.dart';
+import 'date_time_demo.dart';
 import 'feedback_demo.dart';
 import 'form_demo.dart';
 import 'foundations_demo.dart';
 import 'navigation_demo.dart';
 import 'overlays_media_demo.dart';
+import 'select_cascader_demo.dart';
 import 'table_demo.dart';
+import 'tree_upload_demo.dart';
 
 /// One scrolling page with a section per widget.
 class GalleryPage extends StatelessWidget {
@@ -68,6 +71,12 @@ class GalleryPage extends StatelessWidget {
                 const _Section('Tooltip · Popover · Tour · Carousel · Image · QRCode', OverlaysMediaDemo()),
                 // Form (#33)
                 const _Section('Form · FormField · FormList', FormDemo()),
+                // Data entry II (#36): tree, tree select, upload
+                const _Section('Tree · TreeSelect · Upload', TreeUploadDemo()),
+                // Data entry II (#36): select, cascader, transfer
+                const _Section('Select+ · Cascader · Transfer', SelectCascaderDemo()),
+                // Data entry II (#36): dates & times
+                const _Section('DatePicker · TimePicker · Calendar', DateTimeDemo()),
               ],
             ),
           ),

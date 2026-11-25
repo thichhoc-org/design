@@ -171,6 +171,62 @@ class ThStrings {
     required this.formListAdded,
     required this.formListRemoved,
     required this.formListMoved,
+    // Data entry II (#36)
+    required this.monthNames,
+    required this.monthShort,
+    required this.weekdayNames,
+    required this.weekdayShort,
+    required this.dateLabel,
+    required this.monthYear,
+    required this.weekValue,
+    required this.quarterValue,
+    required this.weekNumber,
+    required this.previousMonth,
+    required this.nextMonth,
+    required this.previousYear,
+    required this.nextYear,
+    required this.previousYears,
+    required this.nextYears,
+    required this.chooseMonth,
+    required this.chooseYear,
+    required this.openCalendar,
+    required this.datePlaceholder,
+    required this.invalidDate,
+    required this.dateUnavailable,
+    required this.today,
+    required this.yesterday,
+    required this.last7Days,
+    required this.last30Days,
+    required this.thisWeek,
+    required this.thisMonth,
+    required this.presets,
+    required this.timePlaceholder,
+    required this.invalidTime,
+    required this.chooseTime,
+    required this.monthView,
+    required this.yearView,
+    required this.moreEvents,
+    required this.eventCount,
+    required this.removeItem,
+    required this.createOption,
+    required this.selectedCount,
+    required this.back,
+    required this.transferSource,
+    required this.transferTarget,
+    required this.moveTo,
+    required this.upload,
+    required this.dropFiles,
+    required this.orChooseFile,
+    required this.takePhoto,
+    required this.addFile,
+    required this.retry,
+    required this.removeFile,
+    required this.uploading,
+    required this.uploadFailed,
+    required this.uploaded,
+    required this.fileTooLarge,
+    required this.fileTypeRejected,
+    required this.tooManyFiles,
   });
 
   /// Close buttons of dialogs, sheets, banners and toasts; dialog barriers.
@@ -439,6 +495,172 @@ class ThStrings {
 
   /// The rows shown of all: `{from}`, `{to}`, `{total}`.
   final String tableRange;
+  // Data entry II (#36)
+
+  /// Month names, January first (calendar headers, year view).
+  final List<String> monthNames;
+
+  /// Short month names for the month grid.
+  final List<String> monthShort;
+
+  /// Weekday names, Monday first (the week starts on Monday).
+  final List<String> weekdayNames;
+
+  /// Column heads of the day grid, Monday first.
+  final List<String> weekdayShort;
+
+  /// A day cell's accessible name: `{weekday}`, `{day}`, `{month}` (number), `{monthName}`, `{year}`.
+  final String dateLabel;
+
+  /// The calendar header: `{month}` (number), `{monthName}`, `{year}`.
+  final String monthYear;
+
+  /// A week picker's value: `{week}` (ISO week number), `{year}`.
+  final String weekValue;
+
+  /// A quarter picker's value: `{quarter}`, `{year}`.
+  final String quarterValue;
+
+  /// Head of the week-number column.
+  final String weekNumber;
+
+  /// Calendar header button.
+  final String previousMonth;
+
+  /// Calendar header button.
+  final String nextMonth;
+
+  /// Calendar header button (month and quarter grids).
+  final String previousYear;
+
+  /// Calendar header button (month and quarter grids).
+  final String nextYear;
+
+  /// Calendar header button (year grid).
+  final String previousYears;
+
+  /// Calendar header button (year grid).
+  final String nextYears;
+
+  /// The header title, a button to the month grid.
+  final String chooseMonth;
+
+  /// The header title, a button to the year grid.
+  final String chooseYear;
+
+  /// The calendar button inside a date field.
+  final String openCalendar;
+
+  /// Placeholder of a typed date.
+  final String datePlaceholder;
+
+  /// A typed date that is not a date.
+  final String invalidDate;
+
+  /// A typed date outside `min` / `max` or disabled.
+  final String dateUnavailable;
+
+  /// Preset, and the calendar's jump-to-today button.
+  final String today;
+
+  /// Preset.
+  final String yesterday;
+
+  /// Range preset.
+  final String last7Days;
+
+  /// Range preset.
+  final String last30Days;
+
+  /// Range preset.
+  final String thisWeek;
+
+  /// Range preset.
+  final String thisMonth;
+
+  /// Names the preset list.
+  final String presets;
+
+  /// Placeholder of a typed time.
+  final String timePlaceholder;
+
+  /// A typed time that is not a time.
+  final String invalidTime;
+
+  /// The clock button inside a time field.
+  final String chooseTime;
+
+  /// Calendar view switch.
+  final String monthView;
+
+  /// Calendar view switch.
+  final String yearView;
+
+  /// A day cell with more events than it shows: `{count}` hidden.
+  final String moreEvents;
+
+  /// Events in a day or month, read and shown as a count.
+  final String eventCount;
+
+  /// Remove button of a chosen value's chip: `{label}`.
+  final String removeItem;
+
+  /// Select's row that adds what was typed: `{label}`.
+  final String createOption;
+
+  /// How many are chosen: `{count}`.
+  final String selectedCount;
+
+  /// Cascader's way back up a level on phones.
+  final String back;
+
+  /// Transfer's default left list title.
+  final String transferSource;
+
+  /// Transfer's default right list title.
+  final String transferTarget;
+
+  /// Transfer's move buttons: `{list}` is the destination title.
+  final String moveTo;
+
+  /// Upload's button.
+  final String upload;
+
+  /// Upload drop zone title.
+  final String dropFiles;
+
+  /// Upload drop zone, under the title.
+  final String orChooseFile;
+
+  /// Upload's camera button (phones).
+  final String takePhoto;
+
+  /// The add tile of a picture-card Upload.
+  final String addFile;
+
+  /// Retry a failed upload.
+  final String retry;
+
+  /// Remove a file from an Upload: `{name}`.
+  final String removeFile;
+
+  /// A file still uploading.
+  final String uploading;
+
+  /// A file whose upload failed (without its own message).
+  final String uploadFailed;
+
+  /// A file that finished uploading.
+  final String uploaded;
+
+  /// A rejected file: `{name}`, `{max}` (formatted size).
+  final String fileTooLarge;
+
+  /// A rejected file: `{name}`.
+  final String fileTypeRejected;
+
+  /// Files over `maxCount`: `{max}`.
+  final String tooManyFiles;
 
   // Data display II (#34)
 
@@ -774,6 +996,62 @@ class ThStrings {
     formListAdded: 'Đã thêm {row}',
     formListRemoved: 'Đã xoá {row}',
     formListMoved: 'Đã chuyển {row} đến vị trí {index}',
+    // Data entry II (#36)
+    monthNames: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+    monthShort: ['Th1', 'Th2', 'Th3', 'Th4', 'Th5', 'Th6', 'Th7', 'Th8', 'Th9', 'Th10', 'Th11', 'Th12'],
+    weekdayNames: ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'],
+    weekdayShort: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+    dateLabel: '{weekday}, ngày {day} tháng {month} năm {year}',
+    monthYear: 'Tháng {month}, {year}',
+    weekValue: 'Tuần {week}, {year}',
+    quarterValue: 'Quý {quarter}/{year}',
+    weekNumber: 'Tuần',
+    previousMonth: 'Tháng trước',
+    nextMonth: 'Tháng sau',
+    previousYear: 'Năm trước',
+    nextYear: 'Năm sau',
+    previousYears: 'Các năm trước',
+    nextYears: 'Các năm sau',
+    chooseMonth: 'Chọn tháng',
+    chooseYear: 'Chọn năm',
+    openCalendar: 'Mở lịch',
+    datePlaceholder: 'dd/mm/yyyy',
+    invalidDate: 'Ngày chưa đúng, nhập theo dd/mm/yyyy',
+    dateUnavailable: 'Không chọn được ngày này',
+    today: 'Hôm nay',
+    yesterday: 'Hôm qua',
+    last7Days: '7 ngày qua',
+    last30Days: '30 ngày qua',
+    thisWeek: 'Tuần này',
+    thisMonth: 'Tháng này',
+    presets: 'Chọn nhanh',
+    timePlaceholder: 'hh:mm',
+    invalidTime: 'Giờ chưa đúng, nhập theo hh:mm',
+    chooseTime: 'Chọn giờ',
+    monthView: 'Tháng',
+    yearView: 'Năm',
+    moreEvents: '+{count} nữa',
+    eventCount: '{count} sự kiện',
+    removeItem: 'Bỏ {label}',
+    createOption: 'Thêm “{label}”',
+    selectedCount: 'Đã chọn {count}',
+    back: 'Quay lại',
+    transferSource: 'Chưa chọn',
+    transferTarget: 'Đã chọn',
+    moveTo: 'Chuyển sang “{list}”',
+    upload: 'Tải tệp lên',
+    dropFiles: 'Kéo thả tệp vào đây',
+    orChooseFile: 'hoặc bấm để chọn tệp',
+    takePhoto: 'Chụp ảnh',
+    addFile: 'Thêm ảnh',
+    retry: 'Thử lại',
+    removeFile: 'Xoá {name}',
+    uploading: 'Đang tải lên',
+    uploadFailed: 'Tải lên không thành công',
+    uploaded: 'Đã tải lên',
+    fileTooLarge: '{name} lớn hơn {max}',
+    fileTypeRejected: '{name}: không nhận loại tệp này',
+    tooManyFiles: 'Chỉ nhận tối đa {max} tệp',
   );
 
   /// English.
@@ -928,6 +1206,62 @@ class ThStrings {
     formListAdded: 'Added {row}',
     formListRemoved: 'Removed {row}',
     formListMoved: 'Moved {row} to position {index}',
+    // Data entry II (#36)
+    monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    monthShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    weekdayNames: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    weekdayShort: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+    dateLabel: '{weekday}, {monthName} {day}, {year}',
+    monthYear: '{monthName} {year}',
+    weekValue: 'Week {week}, {year}',
+    quarterValue: 'Q{quarter} {year}',
+    weekNumber: 'Wk',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    previousYear: 'Previous year',
+    nextYear: 'Next year',
+    previousYears: 'Earlier years',
+    nextYears: 'Later years',
+    chooseMonth: 'Choose month',
+    chooseYear: 'Choose year',
+    openCalendar: 'Open calendar',
+    datePlaceholder: 'dd/mm/yyyy',
+    invalidDate: 'Not a valid date, use dd/mm/yyyy',
+    dateUnavailable: 'This date can\'t be chosen',
+    today: 'Today',
+    yesterday: 'Yesterday',
+    last7Days: 'Last 7 days',
+    last30Days: 'Last 30 days',
+    thisWeek: 'This week',
+    thisMonth: 'This month',
+    presets: 'Quick picks',
+    timePlaceholder: 'hh:mm',
+    invalidTime: 'Not a valid time, use hh:mm',
+    chooseTime: 'Choose time',
+    monthView: 'Month',
+    yearView: 'Year',
+    moreEvents: '+{count} more',
+    eventCount: '{count} events',
+    removeItem: 'Remove {label}',
+    createOption: 'Add “{label}”',
+    selectedCount: '{count} selected',
+    back: 'Back',
+    transferSource: 'Available',
+    transferTarget: 'Chosen',
+    moveTo: 'Move to “{list}”',
+    upload: 'Upload a file',
+    dropFiles: 'Drop files here',
+    orChooseFile: 'or click to choose',
+    takePhoto: 'Take a photo',
+    addFile: 'Add image',
+    retry: 'Retry',
+    removeFile: 'Remove {name}',
+    uploading: 'Uploading',
+    uploadFailed: 'Upload failed',
+    uploaded: 'Uploaded',
+    fileTooLarge: '{name} is larger than {max}',
+    fileTypeRejected: '{name}: this file type isn\'t accepted',
+    tooManyFiles: 'At most {max} files',
   );
 
   /// The built-in table for [locale].
@@ -1088,6 +1422,62 @@ class ThStrings {
     String? formListAdded,
     String? formListRemoved,
     String? formListMoved,
+    // Data entry II (#36)
+    List<String>? monthNames,
+    List<String>? monthShort,
+    List<String>? weekdayNames,
+    List<String>? weekdayShort,
+    String? dateLabel,
+    String? monthYear,
+    String? weekValue,
+    String? quarterValue,
+    String? weekNumber,
+    String? previousMonth,
+    String? nextMonth,
+    String? previousYear,
+    String? nextYear,
+    String? previousYears,
+    String? nextYears,
+    String? chooseMonth,
+    String? chooseYear,
+    String? openCalendar,
+    String? datePlaceholder,
+    String? invalidDate,
+    String? dateUnavailable,
+    String? today,
+    String? yesterday,
+    String? last7Days,
+    String? last30Days,
+    String? thisWeek,
+    String? thisMonth,
+    String? presets,
+    String? timePlaceholder,
+    String? invalidTime,
+    String? chooseTime,
+    String? monthView,
+    String? yearView,
+    String? moreEvents,
+    String? eventCount,
+    String? removeItem,
+    String? createOption,
+    String? selectedCount,
+    String? back,
+    String? transferSource,
+    String? transferTarget,
+    String? moveTo,
+    String? upload,
+    String? dropFiles,
+    String? orChooseFile,
+    String? takePhoto,
+    String? addFile,
+    String? retry,
+    String? removeFile,
+    String? uploading,
+    String? uploadFailed,
+    String? uploaded,
+    String? fileTooLarge,
+    String? fileTypeRejected,
+    String? tooManyFiles,
   }) => ThStrings(
     close: close ?? this.close,
     loading: loading ?? this.loading,
@@ -1239,6 +1629,62 @@ class ThStrings {
     formListAdded: formListAdded ?? this.formListAdded,
     formListRemoved: formListRemoved ?? this.formListRemoved,
     formListMoved: formListMoved ?? this.formListMoved,
+    // Data entry II (#36)
+    monthNames: monthNames ?? this.monthNames,
+    monthShort: monthShort ?? this.monthShort,
+    weekdayNames: weekdayNames ?? this.weekdayNames,
+    weekdayShort: weekdayShort ?? this.weekdayShort,
+    dateLabel: dateLabel ?? this.dateLabel,
+    monthYear: monthYear ?? this.monthYear,
+    weekValue: weekValue ?? this.weekValue,
+    quarterValue: quarterValue ?? this.quarterValue,
+    weekNumber: weekNumber ?? this.weekNumber,
+    previousMonth: previousMonth ?? this.previousMonth,
+    nextMonth: nextMonth ?? this.nextMonth,
+    previousYear: previousYear ?? this.previousYear,
+    nextYear: nextYear ?? this.nextYear,
+    previousYears: previousYears ?? this.previousYears,
+    nextYears: nextYears ?? this.nextYears,
+    chooseMonth: chooseMonth ?? this.chooseMonth,
+    chooseYear: chooseYear ?? this.chooseYear,
+    openCalendar: openCalendar ?? this.openCalendar,
+    datePlaceholder: datePlaceholder ?? this.datePlaceholder,
+    invalidDate: invalidDate ?? this.invalidDate,
+    dateUnavailable: dateUnavailable ?? this.dateUnavailable,
+    today: today ?? this.today,
+    yesterday: yesterday ?? this.yesterday,
+    last7Days: last7Days ?? this.last7Days,
+    last30Days: last30Days ?? this.last30Days,
+    thisWeek: thisWeek ?? this.thisWeek,
+    thisMonth: thisMonth ?? this.thisMonth,
+    presets: presets ?? this.presets,
+    timePlaceholder: timePlaceholder ?? this.timePlaceholder,
+    invalidTime: invalidTime ?? this.invalidTime,
+    chooseTime: chooseTime ?? this.chooseTime,
+    monthView: monthView ?? this.monthView,
+    yearView: yearView ?? this.yearView,
+    moreEvents: moreEvents ?? this.moreEvents,
+    eventCount: eventCount ?? this.eventCount,
+    removeItem: removeItem ?? this.removeItem,
+    createOption: createOption ?? this.createOption,
+    selectedCount: selectedCount ?? this.selectedCount,
+    back: back ?? this.back,
+    transferSource: transferSource ?? this.transferSource,
+    transferTarget: transferTarget ?? this.transferTarget,
+    moveTo: moveTo ?? this.moveTo,
+    upload: upload ?? this.upload,
+    dropFiles: dropFiles ?? this.dropFiles,
+    orChooseFile: orChooseFile ?? this.orChooseFile,
+    takePhoto: takePhoto ?? this.takePhoto,
+    addFile: addFile ?? this.addFile,
+    retry: retry ?? this.retry,
+    removeFile: removeFile ?? this.removeFile,
+    uploading: uploading ?? this.uploading,
+    uploadFailed: uploadFailed ?? this.uploadFailed,
+    uploaded: uploaded ?? this.uploaded,
+    fileTooLarge: fileTooLarge ?? this.fileTooLarge,
+    fileTypeRejected: fileTypeRejected ?? this.fileTypeRejected,
+    tooManyFiles: tooManyFiles ?? this.tooManyFiles,
   );
 }
 

@@ -43,3 +43,15 @@ export {
   ZoomIn as ZoomInIcon,
   ZoomOut as ZoomOutIcon,
 } from "lucide-react";
+// Data entry II (#36): date and time fields, upload, retry, tree drag handle.
+export {
+  Calendar as CalendarIcon,
+  Camera as CameraIcon,
+  Clock as ClockIcon,
+  CloudUpload as CloudUploadIcon,
+  File as FileIcon,
+  GripVertical as GripIcon,
+  ImagePlus as ImagePlusIcon,
+  RotateCw as RetryIcon,
+  Upload as UploadIcon,
+} from "lucide-react";
