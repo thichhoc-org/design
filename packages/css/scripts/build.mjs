@@ -49,6 +49,7 @@ export const SOURCES = [
   ["dialog.css", "components"],
   ["feedback.css", "components"],
   ["foundations.css", "components"],
+  ["navigation.css", "components"],
   ["utilities.css", "utilities"],
 ];
 

@@ -125,3 +125,40 @@ export {
   type VisuallyHiddenProps,
 } from "./utilities.js";
 export { Watermark, type WatermarkProps } from "./watermark.js";
+// Navigation (#30): nav menu, dropdown menu, breadcrumb, pagination, steps, anchor, float button, bottom nav.
+export { Anchor, type AnchorItem, type AnchorProps } from "./anchor.js";
+export { BottomNav, type BottomNavItem, type BottomNavProps } from "./bottom-nav.js";
+export { Breadcrumb, type BreadcrumbCollapse, type BreadcrumbItem, type BreadcrumbProps } from "./breadcrumb.js";
+export {
+  DropdownMenu,
+  type DropdownMenuAlign,
+  type DropdownMenuDivider,
+  type DropdownMenuEntry,
+  type DropdownMenuGroup,
+  type DropdownMenuItem,
+  type DropdownMenuOpenOn,
+  type DropdownMenuProps,
+  type DropdownMenuSide,
+} from "./dropdown-menu.js";
+export {
+  BackToTop,
+  FloatButton,
+  FloatButtonGroup,
+  type BackToTopProps,
+  type FloatButtonGroupProps,
+  type FloatButtonProps,
+  type FloatButtonVariant,
+} from "./float-button.js";
+export { NavMenu, type NavMenuItem, type NavMenuOrientation, type NavMenuProps } from "./nav-menu.js";
+export { type NavBadgeProps } from "./nav-badge.js";
+export {
+  pageItems,
+  Pagination,
+  type PageItem,
+  type PaginationProps,
+  type PaginationSize,
+  type PaginationVariant,
+} from "./pagination.js";
+export { Steps, type StepItem, type StepsOrientation, type StepsProps, type StepStatus, type StepsVariant } from "./steps.js";
+export { type TabsPanelMount } from "./tabs.js";
+export { formatString } from "./strings.js";
