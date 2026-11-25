@@ -169,7 +169,7 @@ export declare const tokens: {
   "space": {
     "unit": 4,
     "gutter": 16,
-    "gutter-wide": 32,
+    "gutter-wide": 24,
     "section": 96
   },
   "size": {
@@ -181,7 +181,10 @@ export declare const tokens: {
     "icon-sm": 16,
     "page-width": 1160,
     "reader-width": 740,
-    "app-width": 480
+    "app-width": 480,
+    "header-height": 64,
+    "bottom-nav-height": 64,
+    "nav-width": 256
   },
   "radius": {
     "sm": 8,
