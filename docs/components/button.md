@@ -48,8 +48,11 @@ element another primitive renders (a `DialogClose`, a router link).
 | Size | Height | Padding | Type | Radius | Icon |
 |---|---|---|---|---|---|
 | sm | `control-sm` (36), hit area 44 | 3 units | `label` | `md` | `icon-sm` |
-| md | `control-md` (44) | 4 units | `label` | `md` | `icon` |
+| md | `control-md` (44) | `inset` (16) | `label` | `md` | `icon` |
 | lg | `control-lg` (52) | 6 units | `body` semibold | `lg` | `icon` |
+
+Compact density (`ThemeProvider density="compact"`, theme-provider.md) draws
+sm 32, md 36 (inset 12) and lg 44; the hit area of every size stays 44.
 
 ## States
 
