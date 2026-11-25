@@ -89,6 +89,27 @@ async function fallbackFonts(page) {
   }
 }
 
+/* Runs inside the page. Chromium writes a PDF named destination only for an
+   element some link points at, so give every element to locate an empty,
+   zero-size link: it draws nothing and adds no annotation, but its target's
+   page and position end up in the PDF, where finishPdf reads them back. */
+function addLocateLinks(selector) {
+  const box = document.createElement("div");
+  box.setAttribute("aria-hidden", "true");
+  box.style.cssText = "position:absolute;top:0;left:0;width:0;height:0;overflow:hidden";
+  let n = 0;
+  for (const el of document.querySelectorAll(selector)) {
+    if (!el.id) continue;
+    const a = document.createElement("a");
+    a.href = `#${encodeURIComponent(el.id)}`;
+    a.tabIndex = -1;
+    box.append(a);
+    n++;
+  }
+  document.body.prepend(box);
+  return n;
+}
+
 /** Open a browser for a batch of prints. Call close() when done. */
 export async function openPrinter() {
   let chromium;
@@ -156,8 +177,10 @@ export async function openPrinter() {
       if (options.checkFonts !== false) problems.push(...(await fallbackFonts(page)));
       if (problems.length) throw new PrintError(problems.join("\n"), problems);
 
+      if (options.locate) await page.evaluate(addLocateLinks, options.locate === true ? "[id]" : options.locate);
+
       const raw = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged, outline });
-      const { pdf, pages } = await finishPdf(raw, {
+      const { pdf, pages, locations } = await finishPdf(raw, {
         title,
         author: options.author,
         subject: options.subject,
@@ -165,9 +188,10 @@ export async function openPrinter() {
         lang,
         date: options.date,
         producer,
-        printReady: printReady ? geometry : null,
+        printReady: printReady ? { ...geometry, folds: options.foldMarks ?? [] } : null,
+        locate: Boolean(options.locate),
       });
-      return { pdf, pages, title };
+      return options.locate ? { pdf, pages, title, locations } : { pdf, pages, title };
     } finally {
       await context.close();
     }
@@ -184,4 +208,32 @@ export async function renderPdf(source, options = {}) {
   } finally {
     await printer.close();
   }
+}
+
+const sameLocations = (a, b) => {
+  const ka = Object.keys(a);
+  if (ka.length !== Object.keys(b).length) return false;
+  return ka.every((k) => b[k] && a[k].page === b[k].page);
+};
+
+/**
+ * Print a document that quotes its own page numbers — a table of contents,
+ * "see page 12", an index, running heads that follow the content. Chromium
+ * has no target-counter() or string-set, so the document is printed, the
+ * pages of its elements are read back (`locate`), and it is built again with
+ * them, until no element changes page. Keep the reserved space of a page
+ * number fixed (tabular figures, a fixed-width box) and it settles in two.
+ *
+ * `build(locations, pass)` returns `{ source, options }`; `locations` is null
+ * on the first pass, then `{ [id]: { page, x, y } }` of the previous one.
+ */
+export async function printSettled(printer, build, { maxPasses = 4 } = {}) {
+  let locations = null;
+  for (let pass = 1; pass <= maxPasses; pass++) {
+    const { source, options = {} } = await build(locations, pass);
+    const result = await printer.print(source, { locate: "[id]", ...options });
+    if (locations && sameLocations(locations, result.locations)) return { ...result, passes: pass };
+    locations = result.locations;
+  }
+  throw new PrintError(`the page numbers did not settle after ${maxPasses} passes — a page reference changes the layout it refers to`);
 }

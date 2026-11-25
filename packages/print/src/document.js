@@ -61,12 +61,12 @@ const mm = (n) => `${+n.toFixed(3)}mm`;
  * same amount, so the text block stays where it is relative to the trim).
  */
 export function pageGeometry(format = "a4", { printReady = false, margin } = {}) {
-  const p = tokens.page[format];
-  if (!p) throw new PrintError(`unknown format "${format}" — use one of ${FORMATS.join(", ")}`);
+  const p = customFormat(format) ?? tokens.page[format];
+  if (!p) throw new PrintError(`unknown format "${format}" — use one of ${FORMATS.join(", ")}, or { width, height } in mm`);
   const bleed = printReady ? tokens.print.bleed.value : 0;
   const [top, outside, bottom, inside] = margin ?? p.margin;
   return {
-    format,
+    format: typeof format === "string" ? format : "custom",
     trim: { width: p.width, height: p.height },
     bleed,
     width: p.width + 2 * bleed,
@@ -75,20 +75,57 @@ export function pageGeometry(format = "a4", { printReady = false, margin } = {})
   };
 }
 
+/* A computed page size (a book cover: two covers + the spine), in mm:
+   { width, height, margin? } — margin defaults to none. */
+function customFormat(format) {
+  if (typeof format !== "object" || format === null) return null;
+  const { width, height, margin = [0, 0, 0, 0] } = format;
+  if (!(width > 0 && height > 0)) throw new PrintError("a custom format needs { width, height } in mm");
+  if (!Array.isArray(margin) || margin.length !== 4) throw new PrintError("a custom format's margin is [top, outside, bottom, inside] in mm");
+  return { width, height, margin };
+}
+
 /* ---------- @page ---------- */
 
 const BOXES = { header: "top", footer: "bottom" };
 const SIDES = ["left", "center", "right"];
 
-/* "Trang {page}/{pages}" → "Trang " counter(page) "/" counter(pages) */
-function marginContent(text) {
-  const parts = String(text).split(/(\{page\}|\{pages\})/).filter(Boolean);
+/* "Trang {page}/{pages}" → "Trang " counter(page) "/" counter(pages).
+   A {name} of `pageText` becomes that page's own string (see pageTextCss). */
+function marginContent(text, pageText = {}) {
+  const parts = String(text).split(/(\{[a-z][a-z0-9-]*\})/).filter(Boolean);
   return parts
-    .map((p) => (p === "{page}" ? "counter(page)" : p === "{pages}" ? "counter(pages)" : cssString(p)))
+    .map((p) => {
+      if (p === "{page}") return "counter(page)";
+      if (p === "{pages}") return "counter(pages)";
+      const name = /^\{([a-z][a-z0-9-]*)\}$/.exec(p)?.[1];
+      if (name && Object.hasOwn(pageText, name)) return `counter(page, th-page-text-${name})`;
+      return cssString(p);
+    })
     .join(" ");
 }
 
-function marginBoxes(slots, { mirror = false, padding = "0mm" } = {}) {
+/* Text that differs on every page — a chapter title in the running head, a
+   folio that skips blank pages — without named pages or string-set: one
+   @counter-style per name whose n-th symbol is page n's text, drawn with
+   counter(page, …) in a margin box. Pages past the list print nothing. */
+function pageTextCss(pageText = {}) {
+  const names = Object.keys(pageText);
+  if (!names.length) return "";
+  const out = ['@counter-style th-page-text-none { system: cyclic; symbols: ""; }'];
+  for (const name of names) {
+    if (!/^[a-z][a-z0-9-]*$/.test(name) || name === "page" || name === "pages") {
+      throw new PrintError(`pageText: "${name}" is not a usable name (lowercase letters, digits and -, not page/pages)`);
+    }
+    const texts = pageText[name];
+    if (!Array.isArray(texts)) throw new PrintError(`pageText.${name} must be an array of strings, one per page`);
+    const symbols = texts.length ? texts.map((t) => cssString(t ?? "")).join(" ") : '""';
+    out.push(`@counter-style th-page-text-${name} { system: fixed 1; symbols: ${symbols}; fallback: th-page-text-none; }`);
+  }
+  return out.join("\n");
+}
+
+function marginBoxes(slots, { mirror = false, padding = "0mm", pageText } = {}) {
   const out = [];
   for (const [slot, edge] of Object.entries(BOXES)) {
     if (!(slot in slots)) continue;
@@ -97,7 +134,7 @@ function marginBoxes(slots, { mirror = false, padding = "0mm" } = {}) {
       const from = mirror && side !== "center" ? (side === "left" ? "right" : "left") : side;
       const text = texts[from];
       const pad = edge === "top" ? `padding-top: ${padding};` : `padding-bottom: ${padding};`;
-      out.push(`  @${edge}-${side} { content: ${text ? marginContent(text) : "none"}; ${text ? pad : ""} }`);
+      out.push(`  @${edge}-${side} { content: ${text ? marginContent(text, pageText) : "none"}; ${text ? pad : ""} }`);
     }
   }
   return out.join("\n");
@@ -113,7 +150,7 @@ const DEFAULT_FOOTER = { right: "Trang {page}/{pages}" };
  * `right` always means the outside edge.
  */
 export function pageCss(options = {}) {
-  const { format = "a4", printReady = false, duplex = false, firstPage } = options;
+  const { format = "a4", printReady = false, duplex = false, firstPage, pageText } = options;
   const g = pageGeometry(format, options);
   const footer = "footer" in options ? options.footer : format === "slide" ? null : DEFAULT_FOOTER;
   const header = options.header ?? null;
@@ -125,19 +162,19 @@ export function pageCss(options = {}) {
     "@page {",
     `  size: ${mm(g.width)} ${mm(g.height)};`,
     `  margin: ${mm(top)} ${mm(outside)} ${mm(bottom)} ${mm(inside)};`,
-    marginBoxes({ header, footer }, { padding: pad }),
+    marginBoxes({ header, footer }, { padding: pad, pageText }),
     "}",
   ];
   if (duplex) {
     lines.push(
       "@page :left {",
       `  margin: ${mm(top)} ${mm(inside)} ${mm(bottom)} ${mm(outside)};`,
-      marginBoxes({ header, footer }, { mirror: true, padding: pad }),
+      marginBoxes({ header, footer }, { mirror: true, padding: pad, pageText }),
       "}",
     );
   }
   if (firstPage) {
-    lines.push("@page :first {", marginBoxes({ header, footer, ...firstPage }, { padding: pad }), "}");
+    lines.push("@page :first {", marginBoxes({ header, footer, ...firstPage }, { padding: pad, pageText }), "}");
   }
   // Margin boxes do not inherit from the document: give them the running-head style.
   const boxes = ["top", "bottom"].flatMap((e) => SIDES.map((s) => `@${e}-${s}`));
@@ -149,6 +186,7 @@ export function pageCss(options = {}) {
     ),
     "}",
     `:root { --th-bleed: ${pad}; --th-page-width: ${mm(g.width)}; --th-page-height: ${mm(g.height)}; }`,
+    pageTextCss(pageText),
   );
   return lines.filter(Boolean).join("\n") + "\n";
 }

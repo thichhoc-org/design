@@ -8,7 +8,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PDFDocument, PDFName } from "pdf-lib";
-import { PrintError, openPrinter } from "../src/index.js";
+import { PrintError, openPrinter, printSettled } from "../src/index.js";
 import { PT_PER_MM } from "../src/finish.js";
 
 const EXAMPLE = readFileSync(new URL("../examples/phieu-hoc-tap.md", import.meta.url), "utf8");
@@ -88,4 +88,18 @@ test("the network is never reached", async () => {
 
 test("a character missing from the brand fonts fails instead of falling back", async () => {
   await assert.rejects(printer.print("<h1>T</h1><p>汉字</p>"), /fell back to the system font/);
+});
+
+test("locate + printSettled: a contents line quotes the page its chapter starts on", async () => {
+  const chapters = [1, 2, 3].map((n) => `<section id="c${n}" style="break-before: page"><h2>Chương ${n}</h2>${"<p>Nghiêng ngả, người, hưởng.</p>".repeat(n * 40)}</section>`).join("");
+  const build = (found) => ({
+    source: `<h1>Mục lục</h1><p class="toc">${[1, 2, 3].map((n) => `<a href="#c${n}">Chương ${n}</a> <span>${found?.[`c${n}`]?.page ?? "00"}</span>`).join("<br>")}</p>${chapters}`,
+    options: { format: "a5", header: { right: "{head}" }, pageText: { head: found ? Array.from({ length: 30 }, (_, i) => `H${i + 1}`) : [] } },
+  });
+  const result = await printSettled(printer, build);
+  assert.equal(result.passes, 2);
+  const { c1, c2, c3 } = result.locations;
+  assert.equal(c1.page, 2);
+  assert.ok(c2.page > c1.page && c3.page > c2.page);
+  assert.ok(c1.y < 10 && c1.x === 0, `near the top-left of the page area: ${JSON.stringify(c1)}`);
 });

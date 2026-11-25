@@ -3,7 +3,14 @@
 /** Page formats from @thichhoc/tokens `page`. */
 export type Format = "a4" | "a5" | "book" | "b5" | "slide";
 
-/** Text for the left/center/right margin boxes. `{page}` and `{pages}` become the page counters. */
+/** A computed page size in mm (a book cover: back + spine + front). Margin [top, outside, bottom, inside] defaults to none. */
+export interface CustomFormat {
+  width: number;
+  height: number;
+  margin?: [number, number, number, number];
+}
+
+/** Text for the left/center/right margin boxes. `{page}` and `{pages}` become the page counters; `{name}` becomes that page's entry of `pageText.name`. */
 export interface MarginSlots {
   left?: string;
   center?: string;
@@ -15,7 +22,7 @@ export type Source = string | { html: string } | { markdown: string };
 
 export interface PageOptions {
   /** Default "a4". */
-  format?: Format;
+  format?: Format | CustomFormat;
   /** Override the format's margins, in mm: [top, outside, bottom, inside]. */
   margin?: [number, number, number, number];
   /** Running head. Default none. */
@@ -28,6 +35,8 @@ export interface PageOptions {
   duplex?: boolean;
   /** Trimmed product: the page grows by tokens.print.bleed on every side, then crop marks, BleedBox and TrimBox are added. */
   printReady?: boolean;
+  /** Text that differs per page, for the margin boxes: `{ head: ["", "Chương 1", …] }` makes `{head}` in a header or footer print entry n-1 on page n (nothing past the end). */
+  pageText?: Record<string, string[]>;
 }
 
 export interface PrintOptions extends PageOptions {
@@ -51,12 +60,25 @@ export interface PrintOptions extends PageOptions {
   outline?: boolean;
   /** Fail when text falls back to a font outside the brand faces and KaTeX. Default true. */
   checkFonts?: boolean;
+  /** Report where elements landed: a CSS selector (true = "[id]"); matching elements with an id come back in `locations`. */
+  locate?: string | true;
+  /** Print-ready only: fold marks (a cover's spine edges) at these x positions, in mm from the left trim edge. */
+  foldMarks?: number[];
+}
+
+/** Where an element landed: page counted from 1; x and y in mm from the top-left corner of the page area (inside the margins). */
+export interface Location {
+  page: number;
+  x: number;
+  y: number;
 }
 
 export interface PrintResult {
   pdf: Uint8Array;
   pages: number;
   title: string;
+  /** With `locate`: every located element by id. */
+  locations?: Record<string, Location>;
 }
 
 export interface Printer {
@@ -67,6 +89,16 @@ export interface Printer {
 
 /** Open Chromium once for a batch of prints. */
 export function openPrinter(): Promise<Printer>;
+/**
+ * Print a document that quotes its own page numbers (TOC, "see page 12", index, running heads that follow
+ * the content): print, read the elements' pages back, build again with them, until nothing changes page.
+ * `build` gets null on the first pass. Rejects with PrintError when it does not settle in `maxPasses` (4).
+ */
+export function printSettled(
+  printer: Printer,
+  build: (locations: Record<string, Location> | null, pass: number) => { source: Source; options?: PrintOptions } | Promise<{ source: Source; options?: PrintOptions }>,
+  options?: { maxPasses?: number },
+): Promise<PrintResult & { locations: Record<string, Location>; passes: number }>;
 /** Open Chromium, print one document, close. */
 export function renderPdf(source: Source, options?: PrintOptions): Promise<PrintResult>;
 
@@ -76,10 +108,10 @@ export function buildDocument(source: Source, options?: PrintOptions): { html: s
 export function pageCss(options?: PageOptions): string;
 /** The page box Chromium lays out, in mm (trim + bleed when print-ready). */
 export function pageGeometry(
-  format?: Format,
+  format?: Format | CustomFormat,
   options?: Pick<PageOptions, "printReady" | "margin">,
 ): {
-  format: Format;
+  format: Format | "custom";
   trim: { width: number; height: number };
   bleed: number;
   width: number;

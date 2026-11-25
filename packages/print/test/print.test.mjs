@@ -114,3 +114,41 @@ test("finish: print-ready adds a slug, bleed and trim boxes", async () => {
   assert.deepEqual(box(page.getBleedBox()), [slug - 3, slug - 3, 176, 246]);
   assert.deepEqual(box(page.getMediaBox()), [0, 0, 170 + 2 * slug, 240 + 2 * slug]);
 });
+
+/* ---------- page text, custom formats, locations ---------- */
+
+test("@page: pageText gives each page its own margin text", () => {
+  const css = pageCss({ format: "book", duplex: true, header: { right: "{head}" }, footer: { right: "{folio}" }, pageText: { head: ["", 'Chương "1"'], folio: ["", "2"] } });
+  assert.match(css, /@counter-style th-page-text-head \{ system: fixed 1; symbols: "" "Chương \\"1\\""; fallback: th-page-text-none; \}/);
+  assert.match(css, /@top-right \{ content: counter\(page, th-page-text-head\);/);
+  assert.match(css, /@counter-style th-page-text-none \{ system: cyclic; symbols: ""; \}/);
+  // A {name} that is not in pageText stays literal text, as before.
+  assert.match(pageCss({ header: { left: "{head}" } }), /@top-left \{ content: "\{head\}";/);
+  assert.throws(() => pageCss({ pageText: { Page: [] } }), PrintError);
+  assert.throws(() => pageCss({ pageText: { page: [] } }), PrintError);
+});
+
+test("custom format: a computed page size (a book cover)", () => {
+  const g = pageGeometry({ width: 352.4, height: 240 }, { printReady: true });
+  assert.equal(g.format, "custom");
+  assert.deepEqual(g.trim, { width: 352.4, height: 240 });
+  assert.equal(g.margin.top, 3);
+  assert.match(pageCss({ format: { width: 352.4, height: 240 }, footer: null }), /size: 352.4mm 240mm;\n  margin: 0mm 0mm 0mm 0mm;/);
+  assert.throws(() => pageGeometry({ width: 0, height: 10 }), PrintError);
+});
+
+test("finish: locations come from the named destinations, in mm from the page area's corner", async () => {
+  const g = pageGeometry("book", { printReady: true });
+  const doc = await PDFDocument.create({ updateMetadata: false });
+  const pages = [0, 1].map(() => doc.addPage([g.width * PT_PER_MM, g.height * PT_PER_MM]));
+  const h = g.height * PT_PER_MM;
+  const dests = doc.context.obj({});
+  // Chromium: [page /XYZ x y 0], y from the bottom.
+  dests.set(PDFName.of("chuong-1"), doc.context.obj([pages[1].ref, PDFName.of("XYZ"), 23 * PT_PER_MM, h - 33 * PT_PER_MM, 0]));
+  dests.set(PDFName.of("m#C3#BAc"), doc.context.obj([pages[0].ref, PDFName.of("XYZ"), 3 * PT_PER_MM, h - 3 * PT_PER_MM, 0]));
+  doc.catalog.set(PDFName.of("Dests"), dests);
+  const { locations } = await finishPdf(await doc.save(), { title: "Sách", lang: "vi", producer: "test", locate: true, printReady: g });
+  assert.deepEqual(locations["chuong-1"], { page: 2, x: 23, y: 33 });
+  assert.deepEqual(locations["múc"], { page: 1, x: 3, y: 3 });
+  assert.equal((await finishPdf(await doc.save(), { title: "Sách", lang: "vi", producer: "test" })).locations, undefined);
+});
