@@ -1,0 +1,194 @@
+/* Button and IconButton — docs/components/README.md (Button, IconButton).
+
+     <button class="th-btn th-btn--primary">Bắt đầu</button>
+     <a class="th-btn th-btn--secondary" href="…">Xem thêm</a>
+     <button class="th-icon-btn" aria-label="Đóng"><svg …/></button>
+
+   Variant colours travel in --th-btn-bg/-fg/-border so the loading spinner
+   and hover states reuse them. Loading: add .th-btn--loading (or
+   aria-busy="true"); the label turns invisible but keeps its width. */
+
+.th-btn,
+.th-icon-btn {
+  --th-btn-bg: var(--paper-card);
+  --th-btn-fg: var(--ink);
+  --th-btn-border: var(--rule-strong);
+  --th-btn-hover: var(--paper-shade);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space-unit) * 2);
+  min-height: var(--control-md);
+  border: 1px solid var(--th-btn-border);
+  border-radius: var(--r-md);
+  background: var(--th-btn-bg);
+  color: var(--th-btn-fg);
+  font-family: var(--face-body);
+  font-size: var(--t-body);
+  font-weight: var(--t-label-w);
+  line-height: var(--t-label-lh);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.th-btn {
+  padding-inline: calc(var(--space-unit) * 5);
+}
+
+.th-icon-btn {
+  --th-btn-bg: transparent;
+  --th-btn-fg: var(--ink-soft);
+  --th-btn-border: transparent;
+  width: var(--control-md);
+  padding: 0;
+}
+
+.th-btn:hover,
+.th-icon-btn:hover {
+  background: var(--th-btn-hover);
+  color: var(--th-btn-fg);
+}
+
+.th-btn:active,
+.th-icon-btn:active {
+  transform: translateY(1px);
+}
+
+.th-btn :where(svg),
+.th-icon-btn :where(svg) {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+}
+
+/* Variants */
+.th-btn--primary,
+.th-icon-btn--primary {
+  --th-btn-bg: var(--accent);
+  --th-btn-fg: var(--on-accent);
+  --th-btn-border: var(--accent);
+  --th-btn-hover: var(--accent-strong);
+}
+
+.th-btn--primary:hover,
+.th-icon-btn--primary:hover {
+  border-color: var(--accent-strong);
+}
+
+.th-btn--secondary,
+.th-icon-btn--secondary {
+  --th-btn-bg: var(--paper-card);
+  --th-btn-fg: var(--ink);
+  --th-btn-border: var(--rule-strong);
+  --th-btn-hover: var(--paper-shade);
+}
+
+.th-btn--ghost {
+  --th-btn-bg: transparent;
+  --th-btn-fg: var(--accent);
+  --th-btn-border: transparent;
+  --th-btn-hover: var(--accent-soft);
+}
+
+.th-icon-btn--ghost {
+  --th-btn-bg: transparent;
+  --th-btn-fg: var(--ink-soft);
+  --th-btn-border: transparent;
+  --th-btn-hover: var(--paper-shade);
+}
+
+.th-btn--danger {
+  --th-btn-bg: var(--danger);
+  --th-btn-fg: var(--on-accent);
+  --th-btn-border: var(--danger);
+  --th-btn-hover: color-mix(in srgb, var(--danger) 86%, var(--ink));
+}
+
+/* Sizes. sm draws at 36px but keeps a 44px hit area (::after). */
+.th-btn--sm,
+.th-icon-btn--sm {
+  min-height: var(--control-sm);
+  font-size: var(--t-label);
+}
+
+.th-btn--sm {
+  padding-inline: calc(var(--space-unit) * 3.5);
+}
+
+.th-icon-btn--sm {
+  width: var(--control-sm);
+  border-radius: var(--r-sm);
+}
+
+.th-btn--sm::after,
+.th-icon-btn--sm::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, var(--hit));
+  height: var(--hit);
+  translate: -50% -50%;
+}
+
+.th-btn--lg {
+  min-height: var(--control-lg);
+  padding-inline: calc(var(--space-unit) * 7);
+  font-size: var(--t-title);
+}
+
+.th-btn--expand {
+  display: flex;
+  width: 100%;
+}
+
+/* Disabled: <button disabled> or aria-disabled="true" (for links). */
+.th-btn:disabled,
+.th-btn[aria-disabled="true"],
+.th-icon-btn:disabled,
+.th-icon-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Loading keeps width and focus: the label goes transparent, a spinner in
+   the button's own text colour sits on top. */
+.th-btn--loading,
+.th-btn[aria-busy="true"] {
+  color: transparent;
+  pointer-events: none;
+}
+
+.th-btn--loading:hover,
+.th-btn[aria-busy="true"]:hover {
+  color: transparent;
+}
+
+.th-btn--loading::before,
+.th-btn[aria-busy="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--icon);
+  height: var(--icon);
+  margin: auto;
+  border: 2px solid var(--th-btn-fg);
+  border-inline-end-color: transparent;
+  border-radius: var(--r-pill);
+  animation: th-spin calc(var(--duration-slow) * 2.5) linear infinite;
+}
+
+@keyframes th-spin {
+  to {
+    rotate: 1turn;
+  }
+}

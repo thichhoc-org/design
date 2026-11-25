@@ -1,0 +1,65 @@
+/* Card — docs/components/README.md.
+
+     <article class="th-card">…</article>
+     <a class="th-card th-card--interactive" href="…">…</a>
+
+   paper-card + rule border + elev-1 (elevation is none in dark, the border
+   carries the edge). Padding md 20px, --lg 32px (24px on phones). */
+
+.th-card {
+  display: block;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: calc(var(--space-unit) * 5);
+  background: var(--paper-card);
+  box-shadow: var(--elev-1);
+  color: var(--ink-soft);
+}
+
+.th-card--lg {
+  padding: calc(var(--space-unit) * 8);
+}
+
+@media (width < --bp-sm) {
+  .th-card--lg {
+    padding: calc(var(--space-unit) * 6);
+  }
+}
+
+.th-card--shade {
+  background: var(--paper-shade);
+  box-shadow: none;
+}
+
+.th-card__title {
+  color: var(--ink);
+  font: var(--t-title-w) var(--t-title) / var(--t-title-lh) var(--t-title-face);
+}
+
+.th-card__title + * {
+  margin-block-start: calc(var(--space-unit) * 1.5);
+}
+
+/* Interactive: the whole card is one link or button. */
+.th-card--interactive {
+  width: 100%;
+  color: var(--ink-soft);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-base) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.th-card--interactive:hover {
+  border-color: var(--rule-strong);
+  box-shadow: var(--elev-2);
+  color: var(--ink-soft);
+}
+
+.th-card--interactive:active {
+  transform: translateY(1px);
+  box-shadow: var(--elev-1);
+}
