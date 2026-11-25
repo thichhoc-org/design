@@ -20,6 +20,10 @@ import { extname, resolve, sep } from "node:path";
 import { createRequire } from "node:module";
 import { ASSET_PATH, FONTS_DIR, FONT_FAMILIES, KATEX_DIR, PrintError, buildDocument, pageGeometry } from "./document.js";
 import { finishPdf } from "./finish.js";
+import { tokens } from "@thichhoc/tokens";
+
+/* CSS px per mm (96 px to the inch). */
+const PX_PER_MM = 96 / 25.4;
 
 const ORIGIN = "https://print.thichhoc.local";
 const VERSION = createRequire(import.meta.url)("../package.json").version;
@@ -108,10 +112,12 @@ export async function openPrinter() {
   }
   const producer = `@thichhoc/print ${VERSION} (Chromium ${browser.version()})`;
 
-  async function print(source, options = {}) {
-    const { baseDir, printReady = false, tagged = true, outline = true } = options;
+  /* Open a source in a fresh context, serve its files, wait for every font
+     and run the checks. Returns { page, context, title, lang } — the caller
+     closes the context. Shared by print() and png(). */
+  async function load(source, options, { media, ...contextOptions } = {}) {
+    const { baseDir } = options;
     const { html, title, lang } = buildDocument(source, options);
-    const geometry = pageGeometry(options.format ?? "a4", options);
     const missing = [];
 
     const context = await browser.newContext({
@@ -120,9 +126,11 @@ export async function openPrinter() {
       reducedMotion: "reduce",
       // Documents are static: math and Markdown are rendered before printing.
       javaScriptEnabled: false,
+      ...contextOptions,
     });
     try {
       const page = await context.newPage();
+      if (media) await page.emulateMedia({ media });
       await page.route("**/*", async (route) => {
         const url = new URL(route.request().url());
         if (url.origin !== ORIGIN) {
@@ -154,8 +162,21 @@ export async function openPrinter() {
 
       const problems = [...missing.map((m) => `not found: ${m}`), ...(await page.evaluate(fontProblems))];
       if (options.checkFonts !== false) problems.push(...(await fallbackFonts(page)));
+      // The template's own checks (text that overflows its box…), run in the page.
+      if (options.inspect) problems.push(...((await page.evaluate(options.inspect)) ?? []));
       if (problems.length) throw new PrintError(problems.join("\n"), problems);
+      return { page, context, title, lang };
+    } catch (e) {
+      await context.close();
+      throw e;
+    }
+  }
 
+  async function print(source, options = {}) {
+    const { printReady = false, tagged = true, outline = true } = options;
+    const geometry = pageGeometry(options.format ?? "a4", options);
+    const { page, context, title, lang } = await load(source, options);
+    try {
       const raw = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged, outline });
       const { pdf, pages } = await finishPdf(raw, {
         title,
@@ -173,7 +194,28 @@ export async function openPrinter() {
     }
   }
 
-  return { print, close: () => browser.close() };
+  /* The first page as an image: the page box becomes the viewport (print
+     media, the @page margins as padding), drawn at the format's `raster`
+     size (tokens.page.<format>.raster) or at `scale`. For pages laid out to
+     the full page box — a slide, a cover. */
+  async function png(source, options = {}) {
+    const g = pageGeometry(options.format ?? "a4", { ...options, printReady: false });
+    const width = Math.round(g.width * PX_PER_MM);
+    const height = Math.round(g.height * PX_PER_MM);
+    const raster = options.raster ?? tokens.page[g.format].raster;
+    const scale = raster ? raster[0] / width : (options.scale ?? 1);
+    const { top, outside, bottom, inside: inner } = g.margin;
+    const css = `${options.css ?? ""}\nhtml { box-sizing: border-box; padding: ${top}mm ${outside}mm ${bottom}mm ${inner}mm; }`;
+    const { page, context } = await load(source, { ...options, css }, { viewport: { width, height }, deviceScaleFactor: scale, media: "print" });
+    try {
+      const image = await page.screenshot({ type: "png", clip: { x: 0, y: 0, width, height }, animations: "disabled", caret: "hide" });
+      return { png: image, width: Math.round(width * scale), height: Math.round(height * scale) };
+    } finally {
+      await context.close();
+    }
+  }
+
+  return { print, png, close: () => browser.close() };
 }
 
 /** One-shot: open Chromium, print one document, close. */
@@ -181,6 +223,16 @@ export async function renderPdf(source, options = {}) {
   const printer = await openPrinter();
   try {
     return await printer.print(source, options);
+  } finally {
+    await printer.close();
+  }
+}
+
+/** One-shot: open Chromium, draw the first page of one document as a PNG, close. */
+export async function renderPng(source, options = {}) {
+  const printer = await openPrinter();
+  try {
+    return await printer.png(source, options);
   } finally {
     await printer.close();
   }

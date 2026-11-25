@@ -2,4 +2,4 @@
    Node only: Playwright's Chromium lays out and prints, pdf-lib finishes.
    See docs/print.md. */
 export { FORMATS, FONT_FAMILIES, PrintError, buildDocument, pageCss, pageGeometry, titleOf } from "./document.js";
-export { openPrinter, renderPdf } from "./render.js";
+export { openPrinter, renderPdf, renderPng } from "./render.js";
