@@ -1,8 +1,8 @@
 /* ============================================================
-   @thichhoc/print — base stylesheet for paged documents.
+   @thichhoc-org/print — base stylesheet for paged documents.
 
-   Loaded after tokens.css, print.css (from @thichhoc/tokens) and
-   markdown.css (from @thichhoc/markdown), before the template's own
+   Loaded after tokens.css, print.css (from @thichhoc-org/tokens) and
+   markdown.css (from @thichhoc-org/markdown), before the template's own
    CSS. Every selector is wrapped in :where() so it has zero
    specificity: a template overrides any rule here with a plain
    selector. Values come from the token variables only.

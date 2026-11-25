@@ -15,7 +15,7 @@
                                         rebuild the PPTX and compare bytes
 
    Chromium output differs slightly between operating systems, so (as in
-   @thichhoc/social) the check compares the HTML each file was rendered
+   @thichhoc-org/social) the check compares the HTML each file was rendered
    FROM and the file's own hash recorded at render time — never pixels.
    The PPTX is built without a browser, so it is compared byte for byte.
    ============================================================ */
@@ -23,7 +23,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { loadDeck, deckDocument } from "../src/index.js";
 import { BACKGROUNDS, TEMPLATES_DIR, backgroundDocuments, buildPptx, readBackgrounds } from "../src/pptx.js";
 
@@ -33,10 +33,10 @@ const STAMP = join(PKG, "examples", "stamp.json");
 const PPTX = join(TEMPLATES_DIR, "thichhoc-slides.pptx");
 const CHECK = process.argv.includes("--check");
 const sha256 = (d) => createHash("sha256").update(d).digest("hex");
-const FONTS = sha256(readFileSync(fileURLToPath(import.meta.resolve("@thichhoc/brand/fonts.json"))));
-const PW = JSON.parse(readFileSync(fileURLToPath(import.meta.resolve("@thichhoc/print/package.json")), "utf8")).dependencies.playwright;
+const FONTS = sha256(readFileSync(fileURLToPath(import.meta.resolve("@thichhoc-org/brand/fonts.json"))));
+const PW = JSON.parse(readFileSync(fileURLToPath(import.meta.resolve("@thichhoc-org/print/package.json")), "utf8")).dependencies.playwright;
 const PRINT_SRC = ["render.js", "document.js", "finish.js", "base.css"]
-  .map((f) => readFileSync(join(dirname(fileURLToPath(import.meta.resolve("@thichhoc/print"))), f), "utf8"))
+  .map((f) => readFileSync(join(dirname(fileURLToPath(import.meta.resolve("@thichhoc-org/print"))), f), "utf8"))
   .join("\n");
 const input = (html, extra = "") => sha256(`${PW}\n${FONTS}\n${sha256(PRINT_SRC)}\n${extra}\n${html}`);
 const rel = (p) => relative(PKG, p);
@@ -117,13 +117,13 @@ if (CHECK) {
     errors.push(`${rel(PPTX)} is out of date: the tokens, brand or template code changed`);
   }
   if (errors.length) {
-    console.error(`@thichhoc/slides: examples out of date — run \`pnpm --filter @thichhoc/slides examples\`:\n  - ${errors.join("\n  - ")}`);
+    console.error(`@thichhoc-org/slides: examples out of date — run \`pnpm --filter @thichhoc-org/slides examples\`:\n  - ${errors.join("\n  - ")}`);
     process.exit(1);
   }
-  console.log(`@thichhoc/slides: ${items.length} example files and the PPTX template match their sources.`);
+  console.log(`@thichhoc-org/slides: ${items.length} example files and the PPTX template match their sources.`);
 } else {
   const { openExporter } = await import("../src/export.js");
-  const { openPrinter } = await import("@thichhoc/print");
+  const { openPrinter } = await import("@thichhoc-org/print");
   const ex = await openExporter();
   const printer = await openPrinter();
   const files = {};

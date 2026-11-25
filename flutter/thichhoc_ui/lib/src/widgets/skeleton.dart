@@ -85,7 +85,7 @@ class ThSkeleton extends StatefulWidget {
 }
 
 class _ThSkeletonState extends State<ThSkeleton> with SingleTickerProviderStateMixin {
-  // One sweep: five slow durations, the same as @thichhoc/ui.
+  // One sweep: five slow durations, the same as @thichhoc-org/ui.
   late final _sweep = AnimationController(vsync: this, duration: ThMotion.durationSlow * 5);
 
   @override

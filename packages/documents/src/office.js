@@ -20,8 +20,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
-import { tokens } from "@thichhoc/tokens";
-import { lockupBox } from "@thichhoc/brand";
+import { tokens } from "@thichhoc-org/tokens";
+import { lockupBox } from "@thichhoc-org/brand";
 import { COMPANY, formatPhone } from "./company.js";
 import { ND30 } from "./templates/official-letter.js";
 
@@ -163,7 +163,7 @@ function a4Page(d, margin = tokens.page.a4.margin) {
 }
 
 function lockupImage(d) {
-  const file = fileURLToPath(import.meta.resolve("@thichhoc/brand/assets/png/lockup-light.png"));
+  const file = fileURLToPath(import.meta.resolve("@thichhoc-org/brand/assets/png/lockup-light.png"));
   const box = lockupBox();
   const h = (tokens.print.lockup.value / 25.4) * 96; // px at 96 dpi, docx's unit
   return new d.ImageRun({

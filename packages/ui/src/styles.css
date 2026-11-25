@@ -1,12 +1,12 @@
 /*
- * @thichhoc/ui — the Tailwind side of the components.
+ * @thichhoc-org/ui — the Tailwind side of the components.
  *
  * Import AFTER tailwindcss and the token files:
  *
  *   @import "tailwindcss";
- *   @import "@thichhoc/tokens/tokens.css";
- *   @import "@thichhoc/tokens/theme.css";
- *   @import "@thichhoc/ui/styles.css";
+ *   @import "@thichhoc-org/tokens/tokens.css";
+ *   @import "@thichhoc-org/tokens/theme.css";
+ *   @import "@thichhoc-org/ui/styles.css";
  *
  * The @source below makes Tailwind scan the compiled components next to this
  * file, so their utility classes end up in the app's CSS. Tailwind skips

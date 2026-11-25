@@ -23,10 +23,10 @@ if (process.argv.includes("--check")) {
   }
   for (const f of readdirSync(DIR)) if (f.endsWith(".docx") && !built[f]) errors.push(`office/${f} is not generated — delete it`);
   if (errors.length) {
-    console.error(`@thichhoc/documents: Word templates out of date — run \`pnpm --filter @thichhoc/documents office\`:\n  - ${errors.join("\n  - ")}`);
+    console.error(`@thichhoc-org/documents: Word templates out of date — run \`pnpm --filter @thichhoc-org/documents office\`:\n  - ${errors.join("\n  - ")}`);
     process.exit(1);
   }
-  console.log(`@thichhoc/documents: ${Object.keys(built).length} Word templates match the tokens.`);
+  console.log(`@thichhoc-org/documents: ${Object.keys(built).length} Word templates match the tokens.`);
 } else {
   for (const [name, bytes] of Object.entries(built)) {
     writeFileSync(join(DIR, name), bytes);

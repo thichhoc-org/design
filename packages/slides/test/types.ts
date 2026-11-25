@@ -1,5 +1,5 @@
 // Compiled by `pnpm build` (tsc --noEmit): fails if the public types drift from how callers use them.
-import { DeckError, LAYOUTS, buildDeck, buildPptx, deckDocument, loadDeck, openExporter, parseDeck, type Deck, type Layout } from "@thichhoc/slides";
+import { DeckError, LAYOUTS, buildDeck, buildPptx, deckDocument, loadDeck, openExporter, parseDeck, type Deck, type Layout } from "@thichhoc-org/slides";
 
 const deck: Deck = parseDeck("---\ntitle: Thử\n---\n# Bìa");
 const layouts: Layout[] = LAYOUTS;

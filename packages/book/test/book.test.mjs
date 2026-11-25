@@ -4,7 +4,7 @@
    test/book.browser.mjs. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import {
   BookError,
   IsbnError,

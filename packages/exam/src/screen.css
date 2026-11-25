@@ -1,7 +1,7 @@
 /* ============================================================
-   @thichhoc/exam — the static web paper (docs/exam.md §1–3, 8).
+   @thichhoc-org/exam — the static web paper (docs/exam.md §1–3, 8).
 
-   Loaded after @thichhoc/css (tokens, base, th-reader). Screen type
+   Loaded after @thichhoc-org/css (tokens, base, th-reader). Screen type
    scale (--t-*), the UI palette in light and dark, paper-card question
    cards. Maths is MathML (no KaTeX assets); the browser draws it.
    Values come from the token variables only.

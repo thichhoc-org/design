@@ -1,9 +1,9 @@
-/* Real PDFs and PNGs with Chromium, through @thichhoc/print: page count and
+/* Real PDFs and PNGs with Chromium, through @thichhoc-org/print: page count and
    size, determinism, and the slide checks (text that does not fit, text
    under the 28 px floor). Needs Playwright's Chromium, so it is NOT part of
    `pnpm test`:
 
-     pnpm --filter @thichhoc/slides test:render                          */
+     pnpm --filter @thichhoc-org/slides test:render                          */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";

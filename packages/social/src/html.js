@@ -5,10 +5,10 @@
    canvas's exact pixel size and takes a screenshot. Everything it
    needs is inside or beside it:
 
-     · tokens.css from @thichhoc/tokens (colours, type scale, space);
-     · the brand faces from @thichhoc/brand/fonts via local @font-face
+     · tokens.css from @thichhoc-org/tokens (colours, type scale, space);
+     · the brand faces from @thichhoc-org/brand/fonts via local @font-face
        (no local(), no network), so every machine draws the same glyphs;
-     · the daisy from @thichhoc/brand as inline SVG;
+     · the daisy from @thichhoc-org/brand as inline SVG;
      · styles.css — the templates, written only in token variables.
 
    Sizes in styles.css are token values times unitless factors; the
@@ -18,13 +18,13 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { tokens } from "@thichhoc/tokens";
-import { daisySvg, lockupSvg, motifSvg } from "@thichhoc/brand";
+import { tokens } from "@thichhoc-org/tokens";
+import { daisySvg, lockupSvg, motifSvg } from "@thichhoc-org/brand";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const resolvePath = (spec) => fileURLToPath(import.meta.resolve(spec));
-export const TOKENS_CSS = resolvePath("@thichhoc/tokens/tokens.css");
-export const FONTS_JSON = resolvePath("@thichhoc/brand/fonts.json");
+export const TOKENS_CSS = resolvePath("@thichhoc-org/tokens/tokens.css");
+export const FONTS_JSON = resolvePath("@thichhoc-org/brand/fonts.json");
 export const FONTS_DIR = dirname(FONTS_JSON);
 const STYLES_CSS = join(HERE, "styles.css");
 

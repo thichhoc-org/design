@@ -64,10 +64,10 @@ their app; a component moves here when a second app needs it.
 
 ## Print: native Chromium paged media, not Paged.js
 
-Exams, books, documents and slides become PDF through `@thichhoc/print`:
+Exams, books, documents and slides become PDF through `@thichhoc-org/print`:
 HTML + CSS paged media printed by Playwright's Chromium, then finished with
 pdf-lib (metadata, no timestamps, bleed and crop marks). Markdown and TeX are
-rendered before printing by `@thichhoc/markdown`, which the browser UIs use
+rendered before printing by `@thichhoc-org/markdown`, which the browser UIs use
 too.
 
 **Decision: Chromium's own paged media, no Paged.js polyfill.** Chromium (159
@@ -131,9 +131,31 @@ values of fields no longer on screen are left out of the submit.
 Revisit if an app already standardised on react-hook-form needs our
 summary or FormList: they take outside errors and controlled rows today.
 
-## Distribution (open — see the Distribution issue)
+## Distribution: private GitHub Packages, one version (decided in #7)
 
-The consumer apps install with npm and build on Firebase App Hosting, so
-installing from a private source needs a token at build time. Options are
-tracked in the Distribution issue; until it is decided, packages are consumed
-from a git tag.
+The design system is internal. npm packages are published to **GitHub
+Packages** under the org scope **`@thichhoc-org/*`** (GitHub Packages only
+accepts the owner's name as the scope, so `@thichhoc` would need a paid npm
+org). They stay separate packages rather than one umbrella package: a Next.js
+app installs `@thichhoc-org/ui` + `@thichhoc-org/tokens` only, while `social`,
+`print`, `exam`, `book`, `documents` and `slides` are Node tooling that pulls
+Playwright/Chromium and must never reach an app bundle.
+
+- **One version for everything.** `scripts/version.mjs set X.Y.Z` writes it
+  into every `package.json` and `pubspec.yaml`; an app pins one design-system
+  version, never a mix.
+- **Release = an annotated tag.** Merge to main, `git tag -a vX.Y.Z`, push the
+  tag; `.github/workflows/publish.yml` checks the versions match the tag,
+  runs the gates and `pnpm -r publish` (pnpm rewrites `workspace:` ranges to
+  the real version).
+- **Consuming on the web** needs an `.npmrc` with
+  `@thichhoc-org:registry=https://npm.pkg.github.com` and
+  `//npm.pkg.github.com/:_authToken=${NPM_TOKEN}`, where `NPM_TOKEN` is a
+  token with `read:packages` (locally a personal token; on Firebase App
+  Hosting a build secret; in GitHub Actions of a repo in the org,
+  `GITHUB_TOKEN` once the package grants that repo access).
+- **Static pages** (the blog on R2) cannot load the stylesheet from a public
+  CDN: the page's build copies `@thichhoc-org/css/dist/*.min.css` next to the
+  page.
+- **Flutter** apps use a `git:` dependency on the same tag (`ref: vX.Y.Z`);
+  CI of the app needs read access to this repo.

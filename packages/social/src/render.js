@@ -4,7 +4,7 @@
 
    The page is served from a private origin through request
    interception: the document from memory, the fonts from
-   @thichhoc/brand/fonts, and every other request aborted — a
+   @thichhoc-org/brand/fonts, and every other request aborted — a
    template can never pull something off the network, so two machines
    draw the same thing.
 
@@ -19,7 +19,7 @@
    ============================================================ */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { FONTS_DIR, buildHtml } from "./html.js";
 
 const ORIGIN = "https://social.thichhoc.local";
@@ -122,7 +122,7 @@ export async function openRenderer() {
     browser = await chromium.launch({ args: ["--font-render-hinting=none", "--disable-lcd-text"] });
   } catch (e) {
     if (/Executable doesn't exist|install/i.test(String(e.message))) {
-      throw new Error("Chromium for Playwright is missing — run `pnpm --filter @thichhoc/social exec playwright install chromium`");
+      throw new Error("Chromium for Playwright is missing — run `pnpm --filter @thichhoc-org/social exec playwright install chromium`");
     }
     throw e;
   }

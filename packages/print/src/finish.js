@@ -13,7 +13,7 @@
    for print-ready, so the tagged structure Chromium wrote survives.
    ============================================================ */
 import { PDFArray, PDFDict, PDFDocument, PDFName, PDFNumber, cmyk } from "pdf-lib";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 
 export const PT_PER_MM = 72 / 25.4;
 const toPt = (v, unit) => (unit === "pt" ? v : v * PT_PER_MM);

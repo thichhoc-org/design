@@ -1,8 +1,8 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
 
-import { AppProvider } from "@thichhoc/ui";
-import type { Density, Locale } from "@thichhoc/ui";
-import "@thichhoc/markdown/markdown.css";
+import { AppProvider } from "@thichhoc-org/ui";
+import type { Density, Locale } from "@thichhoc-org/ui";
+import "@thichhoc-org/markdown/markdown.css";
 import "./storybook.css";
 
 /**

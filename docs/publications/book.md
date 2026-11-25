@@ -2,14 +2,14 @@
 
 How a thichhoc book looks in print and on screen, and how it is made: a
 directory of Markdown chapters plus one `book.yaml` goes through
-`@thichhoc/book` and comes out as two print-ready PDFs — the interior and the
+`@thichhoc-org/book` and comes out as two print-ready PDFs — the interior and the
 cover spread — and, optionally, a web edition of the same text. The book is
 built on the print foundation ([print.md](../print.md)) and on
-`@thichhoc/markdown`; this guide covers only what a book adds.
+`@thichhoc-org/markdown`; this guide covers only what a book adds.
 
 ```bash
-pnpm --filter @thichhoc/print exec playwright install chromium   # once
-pnpm --filter @thichhoc/book book examples/ham-so -o /tmp/ham-so --web
+pnpm --filter @thichhoc-org/print exec playwright install chromium   # once
+pnpm --filter @thichhoc-org/book book examples/ham-so -o /tmp/ham-so --web
 # → noi-dung.pdf (interior), bia.pdf (cover), web/index.html
 ```
 
@@ -164,7 +164,7 @@ future Chromium ships `@footnote`, only `book.css` and the note markup change.
 ## 7. How page numbers are computed
 
 Every page number a book quotes comes from a two-pass layout in
-`@thichhoc/print` (`locate`, `pageText`, `printSettled`; see
+`@thichhoc-org/print` (`locate`, `pageText`, `printSettled`; see
 [print.md](../print.md#page-numbers-a-document-quotes-locate-pagetext-printsettled)):
 
 1. **Pass 1** prints the book with "00" wherever a page number goes (so the
@@ -202,7 +202,7 @@ as a mapping — the build refuses it with the file and line).
 
 One PDF of the whole wrap, laid flat: **back cover · spine · front cover**,
 plus 3 mm bleed all round, crop marks, and fold marks at both spine creases
-(`foldMarks` in `@thichhoc/print`).
+(`foldMarks` in `@thichhoc-org/print`).
 
 - **Spine width** = ⌈pages ÷ 2⌉ × paper caliper + cover allowance, rounded up
   to 0.1 mm (`spineWidth()`). Defaults: `print.paper-caliper` 0.1 mm per leaf
@@ -250,7 +250,7 @@ note without its text or never referenced, answers without exercises, a YAML
 mapping where a line was meant, a bad ISBN.
 
 ```js
-import { loadBook, renderBook, readerDocument } from "@thichhoc/book";
+import { loadBook, renderBook, readerDocument } from "@thichhoc-org/book";
 
 const book = loadBook("examples/ham-so");
 const { interior, cover } = await renderBook(book);   // print-ready
@@ -271,8 +271,8 @@ stays at the back, margin notes float beside the text on wide screens and fall
 into the text on narrow ones, figures sit on a light plate so line art stays
 visible in dark mode. What only paper needs is left out: the half title,
 running heads, blank pages and the index (a screen has search). A course page
-or the app can embed `readerHtml()` (with `@thichhoc/book/reader.css` and
-`@thichhoc/markdown`'s stylesheet) directly.
+or the app can embed `readerHtml()` (with `@thichhoc-org/book/reader.css` and
+`@thichhoc-org/markdown`'s stylesheet) directly.
 
 **EPUB 3** is documented, not built. It is wanted only when a book is sold
 through a store (Google Play Books, Apple Books). The pieces are small and
@@ -280,7 +280,7 @@ mostly exist:
 
 1. XHTML per chapter from `readerHtml()` (serialise as XML: void elements
    closed, `epub:type` for notes, `noteref`, `toc`).
-2. Math as MathML only (`@thichhoc/markdown` `mathOutput: "mathml"`), since
+2. Math as MathML only (`@thichhoc-org/markdown` `mathOutput: "mathml"`), since
    reading systems do not run KaTeX's CSS reliably.
 3. `nav.xhtml` from the contents, `content.opf` from `book.yaml` (ISBN as
    `dc:identifier`, `lang`, authors), fonts embedded (OFL allows it).
@@ -292,7 +292,7 @@ without bleed or crop marks.
 
 ## 12. Checking a book
 
-- `pnpm --filter @thichhoc/book sample` rebuilds the sample and its previews
+- `pnpm --filter @thichhoc-org/book sample` rebuilds the sample and its previews
   (needs Chromium and poppler's `pdftoppm`); `check` verifies the committed
   sample matches its sources.
 - Look at **every spread**, then again in grey: openers on recto, no orphaned

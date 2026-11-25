@@ -57,7 +57,7 @@ sm 32, md 36 (inset 12) and lg 44; the hit area of every size stays 44.
 ## States
 
 - **hover / pressed**: background steps as in the table; `duration-fast`, `ease-standard`.
-- **focus**: keyboard only (`:focus-visible`), the shared focus ring (README): 2 wide `ink` against the box, 3 wide `pollen` halo outside it (as `@thichhoc/css`).
+- **focus**: keyboard only (`:focus-visible`), the shared focus ring (README): 2 wide `ink` against the box, 3 wide `pollen` halo outside it (as `@thichhoc-org/css`).
 - **disabled**: 45 % opacity, `not-allowed` cursor, not focusable, ignores presses.
 - **loading**: the content is kept but transparent (so the width and the accessible
   name do not change) and a `Spinner` sits on top. The button stays focusable

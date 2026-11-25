@@ -13,7 +13,7 @@ import 'typeset.dart';
 /// Exam text — stems, choices, statements, solutions, notes — from Markdown
 /// with `$…$` / `$$…$$` TeX, drawn with the thichhoc type scale.
 ///
-/// The same rules as @thichhoc/markdown (the web renderer):
+/// The same rules as @thichhoc-org/markdown (the web renderer):
 /// - CommonMark + GitHub tables and strikethrough. Raw HTML is never
 ///   interpreted: it shows as the text it is.
 /// - Math: `$…$` inline, `$$…$$` display (on its own lines or inside a

@@ -94,7 +94,7 @@ class ThPagination extends StatelessWidget {
 
   /// The page buttons for [page] of [count]: page numbers, `null` for a "…"
   /// gap. First and last always show; the list keeps one length while the
-  /// current page moves (the same algorithm as @thichhoc/ui).
+  /// current page moves (the same algorithm as @thichhoc-org/ui).
   static List<int?> pageItems(int page, int count, {int siblings = 1}) {
     if (count <= 2 * siblings + 5) return [for (var i = 1; i <= count; i++) i];
     var left = math.max(2, page - siblings);

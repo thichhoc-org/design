@@ -1,5 +1,5 @@
 // Compiled by `pnpm build` (tsc --noEmit): fails if the public types drift from how callers use them.
-import { BookError, coverGeometry, ean13Svg, loadBook, parseIsbn, readerHtml, renderBook, spineWidth, type Book } from "@thichhoc/book";
+import { BookError, coverGeometry, ean13Svg, loadBook, parseIsbn, readerHtml, renderBook, spineWidth, type Book } from "@thichhoc-org/book";
 
 async function run() {
   try {

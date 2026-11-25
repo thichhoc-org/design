@@ -23,7 +23,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { openPrinter } from "@thichhoc/print";
+import { openPrinter } from "@thichhoc-org/print";
 import { loadBook, readerDocument, renderCover, renderInterior } from "../src/index.js";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -56,7 +56,7 @@ if (process.argv.includes("--check")) {
     for (const f of [...OUTPUTS, ...(stamp.previews ?? [])]) if (!existsSync(join(DIST, f))) problems.push(`examples/ham-so/dist/${f} is missing`);
   }
   if (problems.length) {
-    console.error(`${problems.join("\n")}\nrun: pnpm --filter @thichhoc/book sample`);
+    console.error(`${problems.join("\n")}\nrun: pnpm --filter @thichhoc-org/book sample`);
     process.exit(1);
   }
   console.log("sample book outputs are up to date");
@@ -112,8 +112,8 @@ if (has("pdftoppm") && has("magick")) {
   // The web edition, light and dark, at a phone and a laptop width.
   const web = join(tmp, "web");
   mkdirSync(web);
-  const require = createRequire(fileURLToPath(import.meta.resolve("@thichhoc/markdown")));
-  cpSync(dirname(fileURLToPath(import.meta.resolve("@thichhoc/brand/fonts.json"))), join(web, "fonts"), { recursive: true });
+  const require = createRequire(fileURLToPath(import.meta.resolve("@thichhoc-org/markdown")));
+  cpSync(dirname(fileURLToPath(import.meta.resolve("@thichhoc-org/brand/fonts.json"))), join(web, "fonts"), { recursive: true });
   cpSync(join(dirname(require.resolve("katex/dist/katex.min.css")), "fonts"), join(web, "katex", "fonts"), { recursive: true });
   cpSync(join(SAMPLE, "hinh"), join(web, "hinh"), { recursive: true });
   const { chromium } = await import("playwright");

@@ -16,7 +16,7 @@ export interface IconProps {
   /** A lucide-react icon (`icon={BookOpen}`) or an element (`icon={<BookOpen />}`). */
   icon?: IconComponent | ReactElement<SVGProps<SVGSVGElement>>;
   /**
-   * A complete `<svg>` string from @thichhoc/brand, e.g. `monochromeSvg(24, { fraction: 1 })` for the daisy in
+   * A complete `<svg>` string from @thichhoc-org/brand, e.g. `monochromeSvg(24, { fraction: 1 })` for the daisy in
    * currentColor. Only pass trusted, generated markup: it is inlined as is.
    */
   svg?: string;
@@ -46,7 +46,7 @@ const tones: Record<IconTone, string> = {
 
 /**
  * One glyph at a token size. The set is Lucide on both platforms (lucide-react, lucide_icons_flutter); brand marks come
- * from @thichhoc/brand as `svg`. Spec: docs/components/icon.md.
+ * from @thichhoc-org/brand as `svg`. Spec: docs/components/icon.md.
  */
 export function Icon({ icon, svg, size = "md", tone = "inherit", label, className }: IconProps) {
   const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true as const };
@@ -56,7 +56,7 @@ export function Icon({ icon, svg, size = "md", tone = "inherit", label, classNam
       <span
         {...a11y}
         className={cn(box, "[&>svg]:block [&>svg]:size-full")}
-        // Trusted, generated markup from @thichhoc/brand (see the prop's doc).
+        // Trusted, generated markup from @thichhoc-org/brand (see the prop's doc).
         dangerouslySetInnerHTML={{ __html: svg }}
       />
     );

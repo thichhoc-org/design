@@ -1,33 +1,33 @@
-# @thichhoc/exam-react
+# @thichhoc-org/exam-react
 
 The exam on screen for the Next.js apps: practice (luyện tập), exam (thi thử)
 and review (xem lại) modes over one document in the
-[`@thichhoc/exam` format](../exam/schema/exam.schema.json), built on
-`@thichhoc/ui` and `@thichhoc/markdown`. The design is
+[`@thichhoc-org/exam` format](../exam/schema/exam.schema.json), built on
+`@thichhoc-org/ui` and `@thichhoc-org/markdown`. The design is
 [docs/exam.md](../../docs/exam.md) §5, §8, §9; the scoring and state rules it
 implements are §11–§12.
 
-Domain UI, so it lives beside `@thichhoc/ui`, not in it.
+Domain UI, so it lives beside `@thichhoc-org/ui`, not in it.
 
 ## Use it
 
 ```css
 /* app/globals.css */
 @import "tailwindcss";
-@import "@thichhoc/tokens/tokens.css";
-@import "@thichhoc/tokens/theme.css";
-@import "@thichhoc/ui/styles.css";
-@import "@thichhoc/exam-react/styles.css";
+@import "@thichhoc-org/tokens/tokens.css";
+@import "@thichhoc-org/tokens/theme.css";
+@import "@thichhoc-org/ui/styles.css";
+@import "@thichhoc-org/exam-react/styles.css";
 ```
 
 ```tsx
 // app/layout.tsx — once, from JavaScript, so KaTeX's fonts resolve
-import "@thichhoc/markdown/markdown.css";
+import "@thichhoc-org/markdown/markdown.css";
 ```
 
 ```tsx
 "use client";
-import { ExamView, type Answers } from "@thichhoc/exam-react";
+import { ExamView, type Answers } from "@thichhoc-org/exam-react";
 
 export function Attempt({ exam, saved, startedAt }: Props) {
   const [answers, setAnswers] = useState<Answers>(saved);
@@ -71,7 +71,7 @@ export function Attempt({ exam, saved, startedAt }: Props) {
 
 ## Logic without React
 
-`@thichhoc/exam-react/logic` (also re-exported from the root) is plain
+`@thichhoc-org/exam-react/logic` (also re-exported from the root) is plain
 TypeScript with no React or DOM: the format's types, `questionKey`,
 `answerStatus`, `validateShortAnswer`, `matchesShortAnswer`, `scoreExam`
 (2025 rules), `navigatorGroups`, `submitSummary`, `countdown`,
@@ -81,10 +81,10 @@ code; the Flutter renderer mirrors it.
 ## Develop
 
 ```bash
-pnpm --filter @thichhoc/exam-react storybook   # http://localhost:6107, stories on packages/exam/examples/
-pnpm --filter @thichhoc/exam-react test        # typecheck + vitest (logic and interaction)
-pnpm --filter @thichhoc/exam-react build       # tsc → dist/, copies styles.css
+pnpm --filter @thichhoc-org/exam-react storybook   # http://localhost:6107, stories on packages/exam/examples/
+pnpm --filter @thichhoc-org/exam-react test        # typecheck + vitest (logic and interaction)
+pnpm --filter @thichhoc-org/exam-react build       # tsc → dist/, copies styles.css
 ```
 
-Tests and Storybook resolve `@thichhoc/ui` to its sources, so neither needs
-a build first; the build compiles against `@thichhoc/ui`'s `dist`.
+Tests and Storybook resolve `@thichhoc-org/ui` to its sources, so neither needs
+a build first; the build compiles against `@thichhoc-org/ui`'s `dist`.

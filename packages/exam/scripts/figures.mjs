@@ -17,11 +17,11 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as fontkit from "fontkit";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
-const KATEX_FONTS = join(dirname(createRequire(fileURLToPath(import.meta.resolve("@thichhoc/markdown"))).resolve("katex/dist/katex.min.css")), "fonts");
-const BRAND_FONTS = dirname(fileURLToPath(import.meta.resolve("@thichhoc/brand/fonts.json")));
+const KATEX_FONTS = join(dirname(createRequire(fileURLToPath(import.meta.resolve("@thichhoc-org/markdown"))).resolve("katex/dist/katex.min.css")), "fonts");
+const BRAND_FONTS = dirname(fileURLToPath(import.meta.resolve("@thichhoc-org/brand/fonts.json")));
 
 const FACES = {
   math: join(KATEX_FONTS, "KaTeX_Math-Italic.ttf"),
@@ -192,7 +192,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     } catch {}
     if (check) {
       if (current !== svg) {
-        console.error(`✗ ${rel} is stale — run \`pnpm --filter @thichhoc/exam figures\``);
+        console.error(`✗ ${rel} is stale — run \`pnpm --filter @thichhoc-org/exam figures\``);
         stale++;
       }
     } else if (current !== svg) {

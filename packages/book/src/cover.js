@@ -15,9 +15,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { daisySvg, lockupSvg, motifSvg } from "@thichhoc/brand";
-import { tokens } from "@thichhoc/tokens";
-import { renderMarkdown } from "@thichhoc/markdown";
+import { daisySvg, lockupSvg, motifSvg } from "@thichhoc-org/brand";
+import { tokens } from "@thichhoc-org/tokens";
+import { renderMarkdown } from "@thichhoc-org/markdown";
 import { ean13Svg, formatIsbn, parseIsbn } from "./ean13.js";
 import { LABELS } from "./labels.js";
 import { esc } from "./parse.js";

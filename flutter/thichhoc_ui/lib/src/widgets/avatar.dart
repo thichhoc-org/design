@@ -31,7 +31,7 @@ String thInitials(String? name) {
 }
 
 /// The initials background of [name], stable per name and identical to
-/// @thichhoc/ui's `avatarTone`: a 31-multiplier hash of the code points,
+/// @thichhoc-org/ui's `avatarTone`: a 31-multiplier hash of the code points,
 /// even → accent (accent-soft / accent), odd → shade (paper-shade / ink-soft).
 ThAvatarTone thAvatarTone(String name) {
   var h = 0;

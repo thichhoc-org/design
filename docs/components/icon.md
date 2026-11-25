@@ -18,7 +18,7 @@ live in `icons.tsx` / `ThIcons`, so a swap is one file per platform.
 
 ## Brand icons
 
-Brand marks come from `@thichhoc/brand`, never redrawn:
+Brand marks come from `@thichhoc-org/brand`, never redrawn:
 
 - Web: `<Icon svg={monochromeSvg(24, { fraction: 1 })} label="thichhoc.com" />`
   inlines the generated SVG; the monochrome daisy follows `currentColor`.

@@ -48,5 +48,5 @@ The track is `rule` (`paper-shade` disappears on `paper` in dark); the fill stan
 
 ## Static pages
 
-`@thichhoc/css`: `<progress class="th-progress" value="45" max="100">` with
+`@thichhoc-org/css`: `<progress class="th-progress" value="45" max="100">` with
 `th-progress--success` · `--warning` · `--danger`; no value = indeterminate.

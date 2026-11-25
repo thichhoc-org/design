@@ -1,7 +1,7 @@
 "use client";
 
 import { Popover } from "@base-ui/react/popover";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import { DayGrid, HeaderArrow, outOfBounds, UnitGrid, type RangePart, type UnitItem } from "./calendar-grid.js";

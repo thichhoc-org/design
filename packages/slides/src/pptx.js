@@ -16,7 +16,7 @@
    Geometry and sizes are the HTML deck's (theme.js): 13.333 × 7.5 in;
    1 in = 144 px at 1920 × 1080, 1 pt = 2 px. The teal backgrounds with
    the daisy motif are PNGs rendered from the HTML layouts themselves
-   (templates/backgrounds/, made by `pnpm --filter @thichhoc/slides
+   (templates/backgrounds/, made by `pnpm --filter @thichhoc-org/slides
    examples`), so the template cannot drift from the HTML look.
 
    The bytes are deterministic: fixed dates in docProps and in the zip.
@@ -27,8 +27,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import JSZip from "jszip";
 import PptxGenJS from "pptxgenjs";
-import { tokens } from "@thichhoc/tokens";
-import { lockupBox, motifSvg } from "@thichhoc/brand";
+import { tokens } from "@thichhoc-org/tokens";
+import { lockupBox, motifSvg } from "@thichhoc-org/brand";
 import { PROJECTION, geometry } from "./theme.js";
 import { deckCss } from "./html.js";
 
@@ -38,8 +38,8 @@ export const TEMPLATES_DIR = join(HERE, "..", "templates");
 export const BACKGROUNDS = { teal: "teal-motif.png", quote: "teal-motif-quote.png" };
 const resolvePath = (spec) => fileURLToPath(import.meta.resolve(spec));
 const LOCKUP = {
-  light: resolvePath("@thichhoc/brand/assets/png/lockup-light.png"),
-  dark: resolvePath("@thichhoc/brand/assets/png/lockup-dark.png"),
+  light: resolvePath("@thichhoc-org/brand/assets/png/lockup-light.png"),
+  dark: resolvePath("@thichhoc-org/brand/assets/png/lockup-dark.png"),
 };
 /** The fixed date written into the file, so the same tokens give the same bytes. */
 const FIXED_DATE = new Date("2026-01-01T00:00:00Z");
@@ -341,7 +341,7 @@ export async function buildPptx({ backgrounds = readBackgrounds() } = {}) {
   pptx.author = "thichhoc.com";
   pptx.company = "thichhoc.com";
   pptx.title = "Mẫu trang chiếu thichhoc";
-  pptx.subject = "Slide master và bố cục, sinh từ @thichhoc/tokens";
+  pptx.subject = "Slide master và bố cục, sinh từ @thichhoc-org/tokens";
   pptx.theme = { headFontFace: F.display.family, bodyFontFace: F.body.family };
 
   const list = masters(backgrounds);

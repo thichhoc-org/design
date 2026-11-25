@@ -7,7 +7,7 @@ import { cn } from "./cn.js";
 
 /**
  * The gap scale of every layout component, from the space scale (unit = 4): `xs` 8 · `sm` 12 · `md` 16 · `lg` 24 ·
- * `xl` 40 — the same steps as `.th-stack--*` in @thichhoc/css and `ThGap` in Flutter.
+ * `xl` 40 — the same steps as `.th-stack--*` in @thichhoc-org/css and `ThGap` in Flutter.
  */
 export type Gap = "none" | "xs" | "sm" | "md" | "lg" | "xl";
 

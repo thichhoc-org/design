@@ -73,7 +73,7 @@ class ThTextLink extends StatelessWidget {
                   alignment: PlaceholderAlignment.middle,
                   child: Padding(
                     padding: const EdgeInsetsDirectional.only(start: Sp.x1),
-                    // 0.875 em, as in @thichhoc/ui, scaled with the text.
+                    // 0.875 em, as in @thichhoc-org/ui, scaled with the text.
                     child: Icon(
                       ThIcons.external,
                       size: MediaQuery.textScalerOf(context).scale((base.fontSize ?? ThText.body.size) * .875),

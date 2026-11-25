@@ -12,7 +12,7 @@
    and the printed number is the PDF viewer's page number).
    ============================================================ */
 
-/** pageText for @thichhoc/print: { head: [...], folio: [...] }, one entry per page. */
+/** pageText for @thichhoc-org/print: { head: [...], folio: [...] }, one entry per page. */
 export function pageTexts(regionList, locations, pages) {
   const head = Array(pages).fill("");
   const folio = Array(pages).fill("");

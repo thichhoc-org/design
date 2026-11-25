@@ -11,7 +11,7 @@
    "i", triangle, cross, padlock, magnifier, server), drawn in the strong tone
    on the soft tone; so does every EmptyState drawing (open box, stacked
    cards under a lens, envelope, struck-out cloud). The daisy is never drawn
-   here: it comes from @thichhoc/brand, unrecoloured.
+   here: it comes from @thichhoc-org/brand, unrecoloured.
 
    Outputs (generated, never edited by hand):
      ../../flutter/thichhoc_ui/assets/illustrations/result_<status>.svg
@@ -26,12 +26,12 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { daisySvg } from "@thichhoc/brand";
+import { daisySvg } from "@thichhoc-org/brand";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = join(PKG, "..", "..");
 const CHECK = process.argv.includes("--check");
-const tokens = JSON.parse(readFileSync(fileURLToPath(import.meta.resolve("@thichhoc/tokens/tokens.json")), "utf8"));
+const tokens = JSON.parse(readFileSync(fileURLToPath(import.meta.resolve("@thichhoc-org/tokens/tokens.json")), "utf8"));
 
 /** The palette tokens a drawing may use. Their light values must be unique so Flutter can map them back. */
 const PALETTE = [
@@ -89,7 +89,7 @@ const glyph = (d, width = 6) =>
   `<path d="${d}" fill="none" stroke="${c("paper-card")}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const dot = (cx, cy, r, color = "paper-card") => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c(color)}"/>`;
 
-/** The daisy from @thichhoc/brand on its leaf disc, centred at (cx, cy). */
+/** The daisy from @thichhoc-org/brand on its leaf disc, centred at (cx, cy). */
 function daisy(cx, cy, size, id) {
   const svg = daisySvg(size, { shadow: false, idSuffix: id });
   const inner = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
@@ -245,7 +245,7 @@ for (const [path, content] of outputs) {
   }
 }
 if (drift.length) {
-  console.error(`illustrations out of date (run pnpm --filter @thichhoc/ui illustrations):\n  ${drift.join("\n  ")}`);
+  console.error(`illustrations out of date (run pnpm --filter @thichhoc-org/ui illustrations):\n  ${drift.join("\n  ")}`);
   process.exit(1);
 }
 if (!CHECK) console.log(`illustrations: ${STATUSES.length + EMPTIES.length} drawings written`);

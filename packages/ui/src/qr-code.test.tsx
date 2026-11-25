@@ -53,8 +53,8 @@ describe("QR code", () => {
     }
   });
 
-  it("the daisy is @thichhoc/brand's rounded tile, unrecoloured", async () => {
-    const { roundedSvg } = await import("@thichhoc/brand");
+  it("the daisy is @thichhoc-org/brand's rounded tile, unrecoloured", async () => {
+    const { roundedSvg } = await import("@thichhoc-org/brand");
     expect(QR_LOGO_SVG).toBe(roundedSvg(128, { idSuffix: "qr" }));
   });
 

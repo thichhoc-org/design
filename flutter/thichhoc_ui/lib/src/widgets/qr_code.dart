@@ -71,7 +71,7 @@ class ThQRCode extends StatelessWidget {
   /// modules, so it centres): about 6 % of the modules.
   static const logoShare = 0.24;
 
-  /// The bundled daisy tile, generated from @thichhoc/brand.
+  /// The bundled daisy tile, generated from @thichhoc-org/brand.
   static const logoAsset = 'assets/brand/qr_logo.svg';
 
   /// The modules of [value] at ECC H, `true` = dark, without the quiet zone:

@@ -30,12 +30,12 @@ abstract final class Th {
   static const borderStrong = 2.0;
 
   /// Danger has no "strong" token: a filled danger control is drawn at
-  /// these opacities on hover and press (the same as @thichhoc/ui).
+  /// these opacities on hover and press (the same as @thichhoc-org/ui).
   static const dangerHoverOpacity = 0.9;
   static const dangerPressedOpacity = 0.85;
 
   /// A disabled control is drawn at this opacity (the same value as
-  /// @thichhoc/css and @thichhoc/ui).
+  /// @thichhoc-org/css and @thichhoc-org/ui).
   static const disabledOpacity = 0.45;
 
   /// The scrim behind dialogs and sheets ("about 45%", tokens.json `scrim`).
@@ -47,13 +47,13 @@ abstract final class Th {
   // Feedback (#35)
 
   /// The paper veil over content that `ThSpinner.overlay` covers while it
-  /// loads (the same 70 % as @thichhoc/ui).
+  /// loads (the same 70 % as @thichhoc-org/ui).
   static const veilOpacity = 0.7;
 
   // Overlays and media (#34)
 
   /// The near-opaque scrim behind the image viewer, so the picture reads
-  /// without the page showing through (the same 90 % as @thichhoc/ui).
+  /// without the page showing through (the same 90 % as @thichhoc-org/ui).
   static const viewerScrimOpacity = 0.9;
 }
 

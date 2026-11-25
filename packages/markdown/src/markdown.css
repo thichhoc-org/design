@@ -1,4 +1,4 @@
-/* @thichhoc/markdown — styles the HTML that renderMarkdown() produces needs.
+/* @thichhoc-org/markdown — styles the HTML that renderMarkdown() produces needs.
    KaTeX's stylesheet (its fonts are loaded relative to it, from the katex
    package), plus the thichhoc rules for math and Vietnamese text. Layout
    (tables, lists, spacing) belongs to the template that shows the text. */

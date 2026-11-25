@@ -1,5 +1,5 @@
 /* ============================================================
-   print.js — exam documents → PDF on @thichhoc/print.
+   print.js — exam documents → PDF on @thichhoc-org/print.
 
    The HTML comes from html.js, the template from print.css; the
    engine does pages, fonts, KaTeX, footers and metadata. This file
@@ -20,8 +20,8 @@
    ============================================================ */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
-import { openPrinter } from "@thichhoc/print";
-import { tokens } from "@thichhoc/tokens";
+import { openPrinter } from "@thichhoc-org/print";
+import { tokens } from "@thichhoc-org/tokens";
 import { ExamError, assertExam } from "./validate.js";
 import { blankPageHtml, footerText, keyHtml, normalizeExam, paperHtml, sheetHtml, subjectText } from "./html.js";
 import { layoutChoices } from "./layout.js";
@@ -80,7 +80,7 @@ const TITLES = {
 /**
  * Print one document of an exam. `kind`: paper | sheet | key | solutions.
  * Options: baseDir (where figures are, normally the exam file's folder),
- * printer (an open @thichhoc/print printer, for batches), date.
+ * printer (an open @thichhoc-org/print printer, for batches), date.
  * Returns { pdf, pages, title, warnings }.
  */
 export async function renderExamPdf(exam, kind = "paper", options = {}) {

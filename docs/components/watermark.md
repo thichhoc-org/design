@@ -27,7 +27,7 @@ The tiles are hidden from assistive technology; the text is said once,
 before the content (web: a visually hidden span; Flutter: the container's
 semantics label).
 
-## `@thichhoc/css`
+## `@thichhoc-org/css`
 
 `<body class="th-watermark" data-watermark="Bản xem thử">`: one large
 diagonal mark fixed to the viewport, repeated on every printed page.

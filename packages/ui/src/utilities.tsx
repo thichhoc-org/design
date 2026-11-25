@@ -21,7 +21,7 @@ export interface VisuallyHiddenProps extends ComponentPropsWithRef<"span"> {
   focusable?: boolean;
 }
 
-/** Text for screen readers only (Tailwind `sr-only`, @thichhoc/css `th-sr-only`). Spec: docs/components/utilities.md. */
+/** Text for screen readers only (Tailwind `sr-only`, @thichhoc-org/css `th-sr-only`). Spec: docs/components/utilities.md. */
 export function VisuallyHidden({ focusable = false, className, ...rest }: VisuallyHiddenProps) {
   return <span {...rest} className={cn("sr-only", focusable && "focus-within:not-sr-only focus:not-sr-only", className)} />;
 }

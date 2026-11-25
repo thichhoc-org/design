@@ -1,6 +1,6 @@
 "use client";
 
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
 
 import { cn } from "./cn.js";

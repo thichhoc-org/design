@@ -1,6 +1,6 @@
 /* ============================================================
    compose.js — a document spec → the HTML and the print options
-   @thichhoc/print needs. Pure: no browser, so tests and the
+   @thichhoc-org/print needs. Pure: no browser, so tests and the
    examples check run without Chromium.
    ============================================================ */
 import { readFileSync } from "node:fs";
@@ -13,7 +13,7 @@ const BRAND_CSS = readFileSync(new URL("./styles/documents.css", import.meta.url
 /**
  * Compose a document. `input` is the text of a document file (front matter +
  * Markdown) or an already parsed spec. Returns { html, options, template }
- * where `options` go straight to @thichhoc/print's print()/renderPdf().
+ * where `options` go straight to @thichhoc-org/print's print()/renderPdf().
  */
 export function composeDocument(input, { where = "document", baseDir } = {}) {
   const spec = typeof input === "string" ? parseDocument(input, where) : { body: "", ...input };

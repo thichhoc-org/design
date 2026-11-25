@@ -1,4 +1,4 @@
-/* @thichhoc/documents — everyday documents (worksheets, handouts, formula
+/* @thichhoc-org/documents — everyday documents (worksheets, handouts, formula
    sheets, letters, quotations, reports, certificates) from Markdown + front
    matter to PDF, and the Word templates. See docs/publications/documents.md. */
 export { COMPANY, companyOf } from "./company.js";

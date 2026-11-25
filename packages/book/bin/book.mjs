@@ -21,7 +21,7 @@ import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PrintError, openPrinter } from "@thichhoc/print";
+import { PrintError, openPrinter } from "@thichhoc-org/print";
 import { BookError, IsbnError, loadBook, readerDocument, renderCover, renderInterior } from "../src/index.js";
 
 const USAGE = "usage: thichhoc-book <dir|book.yaml> [-o out/] [--screen] [--cover-pages n] [--no-cover] [--web] [--date 2027-01-01]";
@@ -86,9 +86,9 @@ try {
     const dir = join(out, "web");
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "index.html"), readerDocument(book, { assetBase: "./" }));
-    const fonts = dirname(fileURLToPath(import.meta.resolve("@thichhoc/brand/fonts.json")));
+    const fonts = dirname(fileURLToPath(import.meta.resolve("@thichhoc-org/brand/fonts.json")));
     cpSync(fonts, join(dir, "fonts"), { recursive: true });
-    const katex = dirname(createRequire(fileURLToPath(import.meta.resolve("@thichhoc/markdown"))).resolve("katex/dist/katex.min.css"));
+    const katex = dirname(createRequire(fileURLToPath(import.meta.resolve("@thichhoc-org/markdown"))).resolve("katex/dist/katex.min.css"));
     cpSync(join(katex, "fonts"), join(dir, "katex", "fonts"), { recursive: true });
     cpSync(book.dir, dir, { recursive: true, filter: (src) => !src.startsWith(out) && !/\.(md|yaml)$/.test(src) });
     console.log(`${show(join(dir, "index.html"))}: web edition`);

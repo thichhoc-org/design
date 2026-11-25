@@ -1,4 +1,4 @@
-/* @thichhoc/brand — the daisy logo as pure SVG string functions.
+/* @thichhoc-org/brand — the daisy logo as pure SVG string functions.
    No Node, no DOM: safe in a browser bundle, a server component, a worker. */
 export {
   daisySvg,

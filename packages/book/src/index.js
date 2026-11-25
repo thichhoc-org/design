@@ -1,6 +1,6 @@
-/* @thichhoc/book — Markdown chapters + book.yaml → a printed book (interior +
+/* @thichhoc-org/book — Markdown chapters + book.yaml → a printed book (interior +
    cover PDFs) and a web reader edition. Node only for the PDFs (Chromium via
-   @thichhoc/print). See docs/publications/book.md. */
+   @thichhoc-org/print). See docs/publications/book.md. */
 export { BOOK_FORMATS, BookError, bookMargins, coverGeometry, gutterExtra, spineWidth } from "./geometry.js";
 export { IsbnError, ean13CheckDigit, ean13Modules, ean13Svg, formatIsbn, parseIsbn } from "./ean13.js";
 export { LABELS } from "./labels.js";

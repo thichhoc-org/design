@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { monochromeSvg } from "@thichhoc/brand";
+import { monochromeSvg } from "@thichhoc-org/brand";
 import { BookOpen, CircleCheck, Star } from "lucide-react";
 
 import { Icon, type IconSize, type IconTone } from "./icon";
@@ -39,7 +39,7 @@ export const SizesAndTones: Story = {
   ),
 };
 
-/** The daisy from @thichhoc/brand, in currentColor, at icon sizes. */
+/** The daisy from @thichhoc-org/brand, in currentColor, at icon sizes. */
 export const BrandMark: Story = {
   render: () => (
     <div className="flex items-center gap-3 text-accent">

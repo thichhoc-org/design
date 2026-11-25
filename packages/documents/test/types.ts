@@ -12,7 +12,7 @@ import {
   renderDocument,
   type DocumentSpec,
   type TemplateName,
-} from "@thichhoc/documents";
+} from "@thichhoc-org/documents";
 
 const spec: DocumentSpec = { template: "worksheet", title: "Phân số", body: "## Tính\n\n{{lines 3}}" };
 const names: TemplateName[] = Object.keys(TEMPLATES) as TemplateName[];

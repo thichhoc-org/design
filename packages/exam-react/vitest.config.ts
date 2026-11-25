@@ -1,8 +1,8 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  // Tests run before `pnpm build` in CI, so @thichhoc/ui comes from its sources.
-  resolve: { alias: { "@thichhoc/ui": decodeURIComponent(new URL("../ui/src/index.ts", import.meta.url).pathname) } },
+  // Tests run before `pnpm build` in CI, so @thichhoc-org/ui comes from its sources.
+  resolve: { alias: { "@thichhoc-org/ui": decodeURIComponent(new URL("../ui/src/index.ts", import.meta.url).pathname) } },
   test: {
     environment: "jsdom",
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],

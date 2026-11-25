@@ -4,7 +4,7 @@
    A book is a directory: book.yaml (title, authors, publisher,
    ISBN, legal lines, which chapter files in which order) plus one
    Markdown file per chapter and one for the preface. Chapters are
-   the Markdown of @thichhoc/markdown (CommonMark, tables, $TeX$)
+   the Markdown of @thichhoc-org/markdown (CommonMark, tables, $TeX$)
    with a few book additions, all plain text in the source:
 
      # Chương title {#id}            one per file, first line
@@ -28,7 +28,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve as resolvePath } from "node:path";
 import YAML from "yaml";
-import { renderMarkdown } from "@thichhoc/markdown";
+import { renderMarkdown } from "@thichhoc-org/markdown";
 import { BOOK_FORMATS, BookError } from "./geometry.js";
 import { LABELS } from "./labels.js";
 

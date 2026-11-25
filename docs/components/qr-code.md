@@ -12,14 +12,14 @@ with uqr's mask choice, checked against shared fixtures).
 ┌───────────────────────┐   light plate in BOTH schemes (scanners need dark on light):
 │ ▛▀▜ ▖▗▝ ▘▚  ▛▀▜       │   modules light `ink`, ground light `paper-card`;
 │ ▙▄▟ ▚▞ ┌───┐ ▙▄▟      │   a 4-module quiet zone; radius md; rule border
-│  ▗▘▝▖  │ ✿ │ ▞▝▖      │   the daisy: @thichhoc/brand's rounded tile, unrecoloured
+│  ▗▘▝▖  │ ✿ │ ▞▝▖      │   the daisy: @thichhoc-org/brand's rounded tile, unrecoloured
 │ ▛▀▜ ▖▘ └───┘ ▝▚▘      │
 │ ▙▄▟ ▝▖▗▘ ▘▚▝▖ ▗▘      │
 └───────────────────────┘
 ```
 
 **The daisy.** Never drawn here: `scripts/qr-logo.mjs` writes
-`roundedSvg()` from `@thichhoc/brand` into `src/qr-logo.g.ts` and
+`roundedSvg()` from `@thichhoc-org/brand` into `src/qr-logo.g.ts` and
 `flutter/thichhoc_ui/assets/brand/qr_logo.svg`. The modules under it are
 cleared, a square of `k` modules in the middle, with
 `k = 2·round((n·0.24 − 1)/2) + 1` for an `n`-module code (odd, so it centres);

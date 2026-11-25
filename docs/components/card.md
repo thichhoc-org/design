@@ -30,7 +30,7 @@ Other `<div>` attributes pass through.
 ## States (interactive only)
 
 hover: border `rule-strong`, `elev-2` (shade: `accent-soft` fill) · pressed:
-`elev-1` · focus: the shared focus ring (ink + pollen halo; in `@thichhoc/css` it replaces the elevation while focused).
+`elev-1` · focus: the shared focus ring (ink + pollen halo; in `@thichhoc-org/css` it replaces the elevation while focused).
 
 ## Accessibility
 

@@ -1,5 +1,5 @@
 // Compiled by `pnpm build` (tsc --noEmit): fails if the public types drift from how callers use them.
-import { FORMATS, PrintError, openPrinter, pageCss, printSettled, renderPdf, renderPng, type Format, type Location, type PrintOptions } from "@thichhoc/print";
+import { FORMATS, PrintError, openPrinter, pageCss, printSettled, renderPdf, renderPng, type Format, type Location, type PrintOptions } from "@thichhoc-org/print";
 
 const options: PrintOptions = {
   format: "book",

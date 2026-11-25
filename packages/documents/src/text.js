@@ -2,7 +2,7 @@
    text.js — small pure helpers the templates share: escaping,
    Markdown for front-matter fields, Vietnamese dates and money.
    ============================================================ */
-import { formatNumber, renderMarkdown, typeset } from "@thichhoc/markdown";
+import { formatNumber, renderMarkdown, typeset } from "@thichhoc-org/markdown";
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

@@ -37,7 +37,7 @@ The "⋯" button is a ghost `sm` IconButton (44 hit) that opens a
 hit area. Flutter: a labelled semantics container; links are `link` nodes,
 the current page is plain text marked selected.
 
-## `@thichhoc/css`
+## `@thichhoc-org/css`
 
 `<nav aria-label="Đường dẫn"><ol class="th-breadcrumb">` with `<li><a>` items
 and the current page as `<li aria-current="page">`; the chevrons are drawn by

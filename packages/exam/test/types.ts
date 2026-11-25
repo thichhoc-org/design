@@ -9,7 +9,7 @@ import {
   type Exam,
   type ExamWebQuestion,
   type Kind,
-} from "@thichhoc/exam";
+} from "@thichhoc-org/exam";
 
 const exam: Exam = {
   version: 1,

@@ -1,7 +1,7 @@
 "use client";
 
-import { formatNumber } from "@thichhoc/markdown";
-import { Button, cn, Heading, IconButton, SegmentedControl, Sheet } from "@thichhoc/ui";
+import { formatNumber } from "@thichhoc-org/markdown";
+import { Button, cn, Heading, IconButton, SegmentedControl, Sheet } from "@thichhoc-org/ui";
 import { ChevronLeft, ChevronRight, CloudAlert, CloudCheck, LayoutGrid, LoaderCircle } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -30,7 +30,7 @@ export interface SubmitDetails {
 export type SaveState = "saving" | "saved" | "error";
 
 export interface ExamViewProps {
-  /** One exam document in the @thichhoc/exam format. */
+  /** One exam document in the @thichhoc-org/exam format. */
   exam: Exam;
   mode: ExamMode;
   /** Every answer so far, keyed by `questionKey(partIndex, n)`. The app owns and persists them. */

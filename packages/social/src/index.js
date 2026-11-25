@@ -1,4 +1,4 @@
-/* @thichhoc/social — artwork templates on the design tokens and the daisy.
+/* @thichhoc-org/social — artwork templates on the design tokens and the daisy.
    Node only (the templates read tokens.css and styles.css from disk). */
 export { FORMATS, LAYOUTS, THEMES, SpecError, validateSpec, expandSpec, parseSpec } from "./spec.js";
 export { buildHtml, shapeOf, scaleOf } from "./html.js";

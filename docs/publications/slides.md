@@ -1,4 +1,4 @@
-# Slides (`@thichhoc/slides`)
+# Slides (`@thichhoc-org/slides`)
 
 Lessons, webinars, pitches and internal decks in one look. A deck is a
 Markdown file — one `---` per slide — and becomes:
@@ -6,7 +6,7 @@ Markdown file — one `---` per slide — and becomes:
 | Output | How | For |
 |---|---|---|
 | **HTML deck** | `thichhoc-slides build deck.md` | presenting: keyboard, presenter view with notes and a timer, works from disk |
-| **PDF** | `thichhoc-slides pdf deck.md` (through `@thichhoc/print`) | sending, printing, archiving |
+| **PDF** | `thichhoc-slides pdf deck.md` (through `@thichhoc-org/print`) | sending, printing, archiving |
 | **PNG** of one slide | `thichhoc-slides png deck.md --slide 4` | social posts, thumbnails, chat |
 | **PPTX template** | `templates/thichhoc-slides.pptx` | people who build decks by hand in PowerPoint or Google Slides |
 
@@ -85,7 +85,7 @@ also refused, with the slide number — **split the slide, never shrink the
 type.** As a rule of thumb: a title and at most five bullets of one line, or a
 table of six rows.
 
-Vietnamese never hyphenates; `@thichhoc/markdown` keeps `Hình 1`, `5 cm` and a
+Vietnamese never hyphenates; `@thichhoc-org/markdown` keeps `Hình 1`, `5 cm` and a
 formula with its punctuation together. Titles use `text-wrap: balance`, body
 text `pretty`.
 
@@ -109,7 +109,7 @@ of an exercise is labelled "Đáp án", not only tinted.
 
 ## The logo
 
-Drawn only by `@thichhoc/brand` (`lockupSvg`), never by hand:
+Drawn only by `@thichhoc-org/brand` (`lockupSvg`), never by hand:
 
 - **Title and closing:** the lockup top-left of the text frame, **72 px** high.
 - **Every other slide:** the lockup in the footer, bottom-left, **42 px** high
@@ -120,7 +120,7 @@ Drawn only by `@thichhoc/brand` (`lockupSvg`), never by hand:
 - Keep the clear space (half the mark's width); the footer leaves 30 px
   between the lockup and its text.
 
-## The motif (shared with `@thichhoc/social`)
+## The motif (shared with `@thichhoc-org/social`)
 
 The same daisy outline as the social templates (`motifSvg`, stroke 3), the
 same rule: large, quiet, **cropped by the edge**, in a tint one step from the
@@ -188,7 +188,7 @@ Trái Đất kéo bạn mạnh hơn lực hút giữa hai bạn ngồi cạnh nh
   description (`![what it shows](file.svg)`), which is its alt text. SVG text
   is drawn with whatever font the viewer has — keep labels on the slide, not
   in the SVG.
-- Raw HTML is escaped (the deck is sanitised by `@thichhoc/markdown`).
+- Raw HTML is escaped (the deck is sanitised by `@thichhoc-org/markdown`).
 
 ## The HTML deck
 
@@ -217,15 +217,15 @@ reference.
 ## PDF and PNG
 
 ```bash
-pnpm --filter @thichhoc/slides slides pdf  path/to/deck.md               # → deck.pdf
-pnpm --filter @thichhoc/slides slides pdf  path/to/deck.md --no-answers  # handout: questions only
-pnpm --filter @thichhoc/slides slides png  path/to/deck.md --slide 9 -o so-lieu.png
-pnpm --filter @thichhoc/slides slides png  path/to/deck.md               # every slide → deck-png/NN.png
-pnpm --filter @thichhoc/slides slides build path/to/deck.md -o /tmp/deck
+pnpm --filter @thichhoc-org/slides slides pdf  path/to/deck.md               # → deck.pdf
+pnpm --filter @thichhoc-org/slides slides pdf  path/to/deck.md --no-answers  # handout: questions only
+pnpm --filter @thichhoc-org/slides slides png  path/to/deck.md --slide 9 -o so-lieu.png
+pnpm --filter @thichhoc-org/slides slides png  path/to/deck.md               # every slide → deck-png/NN.png
+pnpm --filter @thichhoc-org/slides slides build path/to/deck.md -o /tmp/deck
 ```
 
 ```js
-import { loadDeck, openExporter, buildDeck } from "@thichhoc/slides";
+import { loadDeck, openExporter, buildDeck } from "@thichhoc-org/slides";
 
 const { deck, baseDir } = loadDeck("bai-giang.md");
 const ex = await openExporter();             // one Chromium for the batch
@@ -238,11 +238,11 @@ try {
 buildDeck(deck, { outDir: "out", baseDir });
 ```
 
-The PDF is printed by `@thichhoc/print` on the `slide` page with no margins:
+The PDF is printed by `@thichhoc-org/print` on the `slide` page with no margins:
 fonts embedded and subset, tagged, deterministic bytes, nothing fetched. An
 exercise prints twice — the question, then the same slide with its answer —
 unless `answers: false` (`--no-answers`). The PNG is the same page drawn at
-the raster size by `@thichhoc/print`'s `png()`. Both refuse a slide that does
+the raster size by `@thichhoc-org/print`'s `png()`. Both refuse a slide that does
 not fit, text under 28 px, a missing image or a character the brand fonts
 lack.
 
@@ -275,20 +275,20 @@ layouts (`templates/backgrounds/`), so the two cannot drift.
   nothing is substituted. Keep that file in a shared drive as the team's
   starting deck and use *File → Make a copy*.
 
-Regenerate after a token or layout change: `pnpm --filter @thichhoc/slides
+Regenerate after a token or layout change: `pnpm --filter @thichhoc-org/slides
 examples` (it re-renders the backgrounds, the samples and the template).
 
 ## Checks and CI
 
 ```bash
-pnpm --filter @thichhoc/slides test          # parsing, layouts, token-only CSS, contrast, type floor, PPTX (no browser)
-pnpm --filter @thichhoc/slides test:render   # Chromium: PDFs, PNGs, overflow and missing-file refusals
-pnpm --filter @thichhoc/slides examples      # re-render the samples, backgrounds and the PPTX
+pnpm --filter @thichhoc-org/slides test          # parsing, layouts, token-only CSS, contrast, type floor, PPTX (no browser)
+pnpm --filter @thichhoc-org/slides test:render   # Chromium: PDFs, PNGs, overflow and missing-file refusals
+pnpm --filter @thichhoc-org/slides examples      # re-render the samples, backgrounds and the PPTX
 ```
 
 `pnpm check` (CI, no browser) runs `examples --check`: every committed PDF and
 PNG must match the HTML it was rendered from and its recorded hash
-(`examples/stamp.json`, as in `@thichhoc/social`), and the PPTX is rebuilt and
+(`examples/stamp.json`, as in `@thichhoc-org/social`), and the PPTX is rebuilt and
 compared byte for byte.
 
 Not yet: syntax highlighting in code slides (code is set in one colour),

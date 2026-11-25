@@ -2,7 +2,7 @@
 /* ============================================================
    render.mjs — spec files → PNGs.
 
-     pnpm --filter @thichhoc/social render <spec.json|spec.md>... [options]
+     pnpm --filter @thichhoc-org/social render <spec.json|spec.md>... [options]
 
      --out <dir>   write the PNGs there (default: next to each spec)
      --safe        ALSO write <name>.safe.png with the platform's unsafe

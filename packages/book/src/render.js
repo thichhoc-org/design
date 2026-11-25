@@ -1,7 +1,7 @@
 /* ============================================================
    render.js — the parsed book → print-ready PDFs.
 
-   Interior: printSettled() from @thichhoc/print. Pass 1 prints with
+   Interior: printSettled() from @thichhoc-org/print. Pass 1 prints with
    no page numbers and reads every id's page back; pass 2 fills the
    contents, index, answer references, margin-note sides, running
    heads and folios; it stops when no element changes page (two
@@ -12,8 +12,8 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { openPrinter, printSettled } from "@thichhoc/print";
-import { tokens } from "@thichhoc/tokens";
+import { openPrinter, printSettled } from "@thichhoc-org/print";
+import { tokens } from "@thichhoc-org/tokens";
 import { bookMargins, coverGeometry } from "./geometry.js";
 import { interiorHtml, regions } from "./html.js";
 import { blanksNeeded, pageTexts } from "./pages.js";

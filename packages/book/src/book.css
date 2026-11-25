@@ -1,7 +1,7 @@
 /* ============================================================
-   @thichhoc/book — the interior of a printed book.
+   @thichhoc-org/book — the interior of a printed book.
 
-   Loaded by @thichhoc/print after tokens.css, print.css, markdown.css
+   Loaded by @thichhoc-org/print after tokens.css, print.css, markdown.css
    and its base.css. Every size is a token (pt scale, print rule, safe
    area) or a multiple of the body line (--bk-line), so the vertical
    rhythm follows the type. Colour: text is ink only; accent is for

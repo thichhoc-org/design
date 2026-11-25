@@ -1,4 +1,4 @@
-/* Types for @thichhoc/markdown. */
+/* Types for @thichhoc-org/markdown. */
 
 export interface MarkdownOptions {
   /** Render one paragraph's content without the surrounding <p> (choices, cells, titles). Default false. */

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { toast } from "@thichhoc/ui";
+import { toast } from "@thichhoc-org/ui";
 import { useState } from "react";
 
 import example from "../../exam/examples/toan-12-giua-ki-1.json";

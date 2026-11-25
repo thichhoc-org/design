@@ -1,5 +1,5 @@
 {
-  "$comment": "The brand faces, committed so a render never depends on what a machine has installed or on a network fetch. All three are SIL Open Font License 1.1 (OFL-*.txt beside them). Downloaded unmodified from github.com/google/fonts at `source.commit`. Families match @thichhoc/tokens `font.*`. Used by @thichhoc/brand (wordmark outlines) and @thichhoc/social (@font-face in the templates).",
+  "$comment": "The brand faces, committed so a render never depends on what a machine has installed or on a network fetch. All three are SIL Open Font License 1.1 (OFL-*.txt beside them). Downloaded unmodified from github.com/google/fonts at `source.commit`. Families match @thichhoc-org/tokens `font.*`. Used by @thichhoc-org/brand (wordmark outlines) and @thichhoc-org/social (@font-face in the templates).",
   "source": {
     "repo": "https://github.com/google/fonts",
     "commit": "83c62e30d87daa70216dab6b984d00d20d96d585"

@@ -2,11 +2,14 @@
   "name": "thichhoc-design",
   "private": true,
   "packageManager": "pnpm@12.15.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "pnpm -r --if-present run build",
-    "check": "pnpm -r --if-present run check",
+    "check": "node scripts/version.mjs check && pnpm -r --if-present run check",
     "test": "pnpm -r --if-present run test",
-    "tokens": "pnpm --filter @thichhoc/tokens run build"
+    "tokens": "pnpm --filter @thichhoc-org/tokens run build",
+    "version": "node scripts/version.mjs"
   }
 }

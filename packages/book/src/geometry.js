@@ -4,7 +4,7 @@
    (two covers + a spine whose width comes from the page count and
    the paper). All in mm, from tokens.page and tokens.print.
    ============================================================ */
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 
 const value = (k) => tokens.print[k].value;
 

@@ -1,6 +1,6 @@
 /* AUTO-GENERATED from packages/tokens/src/tokens.json by packages/tokens/scripts/build.mjs.
    Do not edit by hand: change tokens.json and run `pnpm tokens`. Token set 0.1.0. */
-/* Import AFTER tailwindcss and @thichhoc/tokens/tokens.css. */
+/* Import AFTER tailwindcss and @thichhoc-org/tokens/tokens.css. */
 
 @theme inline {
   --color-brand-teal: var(--brand-teal);

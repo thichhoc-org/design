@@ -3,7 +3,7 @@
 The two everyday layout primitives. React `Stack` / `Cluster`
 (`packages/ui/src/stack.tsx`) ↔ Flutter `ThStack` / `ThCluster`.
 Contract row: [README](README.md#layout-25). Static pages: `.th-stack`,
-`.th-cluster` (+ `--xs` … `--xl`, `.th-cluster--between`) in `@thichhoc/css`.
+`.th-cluster` (+ `--xs` … `--xl`, `.th-cluster--between`) in `@thichhoc-org/css`.
 
 ## The gap scale
 

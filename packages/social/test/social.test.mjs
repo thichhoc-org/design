@@ -1,10 +1,10 @@
 /* Browser-free tests: they run in CI. The renders themselves are covered by
-   test/render.browser.mjs (`pnpm --filter @thichhoc/social test:render`). */
+   test/render.browser.mjs (`pnpm --filter @thichhoc-org/social test:render`). */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { FORMATS, LAYOUTS, THEMES, SpecError, buildHtml, expandSpec, parseSpec, validateSpec } from "../src/index.js";
 
 const PKG = new URL("..", import.meta.url);
@@ -49,7 +49,7 @@ test("dark themes get the dark lockup, paper gets the light one; ink flips the t
 
 test("fonts are local @font-face only: every brand file, no local(), no network", () => {
   const html = buildHtml(validateSpec({ format: "og", layout: "title", title: "a" }), { fontBase: "/fonts/" });
-  const fonts = JSON.parse(readFileSync(new URL(import.meta.resolve("@thichhoc/brand/fonts.json")), "utf8"));
+  const fonts = JSON.parse(readFileSync(new URL(import.meta.resolve("@thichhoc-org/brand/fonts.json")), "utf8"));
   for (const f of Object.values(fonts.files)) assert.ok(html.includes(`url("/fonts/${f.file}")`), f.file);
   assert.doesNotMatch(html, /local\(/);
   const urls = [...html.matchAll(/https?:\/\/[^\s"')]+/g)].map((m) => m[0]);

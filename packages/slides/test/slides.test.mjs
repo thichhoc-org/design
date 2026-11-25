@@ -1,11 +1,11 @@
-/* @thichhoc/slides without a browser: parsing, layouts, the HTML documents,
+/* @thichhoc-org/slides without a browser: parsing, layouts, the HTML documents,
    the stylesheets' token discipline, theme contrast, the type-scale floor,
    and the PPTX template. Real PDFs and PNGs: test/render.browser.mjs. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import JSZip from "jszip";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import {
   DeckError,
   LAYOUTS,

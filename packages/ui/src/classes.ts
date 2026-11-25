@@ -4,7 +4,7 @@
  */
 
 /**
- * The focus ring, from the `focus` tokens — the same ring @thichhoc/css and Flutter draw: a 2 px ink ring right against
+ * The focus ring, from the `focus` tokens — the same ring @thichhoc-org/css and Flutter draw: a 2 px ink ring right against
  * the control (the outline; it carries WCAG 1.4.11's 3:1 on every surface and survives forced-colours mode), then the
  * 3 px pollen halo outside it (a ring box-shadow, which composes with the control's own shadow).
  * `:focus-visible`: keyboard focus for buttons and the like; a text input matches on any focus, mouse included.
@@ -23,7 +23,7 @@ export const focusRingInset = `${ringInner} focus-visible:-outline-offset-(--foc
 export const focusRingWithin =
   "has-focus-visible:outline-solid has-focus-visible:outline-(length:--focus-inner-width) has-focus-visible:outline-focus-inner has-focus-visible:outline-offset-(--focus-offset) has-focus-visible:ring-(length:--focus-spread) has-focus-visible:ring-focus-halo";
 
-/** Disabled controls fade to 45 %, as in @thichhoc/css and Flutter. */
+/** Disabled controls fade to 45 %, as in @thichhoc-org/css and Flutter. */
 export const disabledOpacity = "opacity-45";
 
 /** Colour and shadow transitions for hover / press, on the fast motion token. */

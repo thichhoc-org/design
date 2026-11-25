@@ -1,4 +1,4 @@
-# @thichhoc/markdown
+# @thichhoc-org/markdown
 
 Authored text — exam stems, choices, solutions, handouts — from Markdown with
 TeX to sanitised HTML. One renderer for the React exam UI (browser) and the
@@ -17,8 +17,8 @@ built-ins.
   before it; `2,5` in TeX is a decimal comma; never any soft hyphen.
 
 ```js
-import { renderMarkdown, renderMath, formatNumber } from "@thichhoc/markdown";
-import "@thichhoc/markdown/markdown.css"; // KaTeX CSS + fonts, math and Vietnamese rules
+import { renderMarkdown, renderMath, formatNumber } from "@thichhoc-org/markdown";
+import "@thichhoc-org/markdown/markdown.css"; // KaTeX CSS + fonts, math and Vietnamese rules
 
 renderMarkdown("**Câu 3.** Cho $x = 2,5$. Tính diện tích hình vuông cạnh 5 cm.");
 // <p><strong>Câu 3.</strong> Cho <span class="katex">…2,5…</span>. Tính … cạnh 5 cm.</p>
@@ -29,9 +29,9 @@ formatNumber(12345.5);                                // "12 345,5"
 ```
 
 The stylesheet imports `katex/dist/katex.min.css` by package name; bundlers
-(Next.js, Vite) resolve it and copy KaTeX's fonts. `@thichhoc/print` inlines it
+(Next.js, Vite) resolve it and copy KaTeX's fonts. `@thichhoc-org/print` inlines it
 itself.
 
 ```bash
-pnpm --filter @thichhoc/markdown test
+pnpm --filter @thichhoc-org/markdown test
 ```

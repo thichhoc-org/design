@@ -10,7 +10,7 @@
    tokens.print.barcode-module (0.33 mm), bars 69.24 modules
    (22.85 mm) tall, the whole symbol 37.29 × 25.93 mm.
    ============================================================ */
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 
 export class IsbnError extends Error {
   constructor(message) {

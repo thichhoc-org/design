@@ -1,7 +1,7 @@
 /* ============================================================
    export.js — a deck → the HTML deck folder, a PDF, PNGs.
 
-   The PDF and the PNGs go through @thichhoc/print (Chromium, the brand
+   The PDF and the PNGs go through @thichhoc-org/print (Chromium, the brand
    fonts and KaTeX served privately, nothing fetched, deterministic
    bytes). Before anything is written, every slide is CHECKED in the
    laid-out page: the content fits its frame, no code line or table runs
@@ -11,16 +11,16 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } fro
 import { createRequire } from "node:module";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { openPrinter } from "@thichhoc/print";
+import { openPrinter } from "@thichhoc-org/print";
 import { DeckError, parseDeck } from "./parse.js";
 import { deckDocument, linkedFiles } from "./html.js";
 import { MIN_TEXT_PX, geometry } from "./theme.js";
 
 const resolvePath = (spec) => fileURLToPath(import.meta.resolve(spec));
 const read = (p) => readFileSync(p, "utf8");
-const FONTS_JSON = resolvePath("@thichhoc/brand/fonts.json");
+const FONTS_JSON = resolvePath("@thichhoc-org/brand/fonts.json");
 const FONTS_DIR = dirname(FONTS_JSON);
-const KATEX_DIR = dirname(createRequire(resolvePath("@thichhoc/markdown")).resolve("katex/dist/katex.min.css"));
+const KATEX_DIR = dirname(createRequire(resolvePath("@thichhoc-org/markdown")).resolve("katex/dist/katex.min.css"));
 
 /** Read and parse a deck file; relative files resolve from its directory. */
 export function loadDeck(file) {
@@ -145,11 +145,11 @@ function fontFaces(base) {
 export function screenHead(assets = "assets/") {
   return `<style data-thichhoc-base>
 ${fontFaces(`${assets}fonts/`)}
-${read(resolvePath("@thichhoc/tokens/tokens.css"))}
-${read(resolvePath("@thichhoc/tokens/print.css"))}
+${read(resolvePath("@thichhoc-org/tokens/tokens.css"))}
+${read(resolvePath("@thichhoc-org/tokens/print.css"))}
 ${read(join(KATEX_DIR, "katex.min.css")).replace(/url\(fonts\//g, `url(${assets}katex/`)}
-${read(resolvePath("@thichhoc/markdown/markdown.css")).replace(/@import [^;]+;/g, "")}
-${read(resolvePath("@thichhoc/print/base.css"))}
+${read(resolvePath("@thichhoc-org/markdown/markdown.css")).replace(/@import [^;]+;/g, "")}
+${read(resolvePath("@thichhoc-org/print/base.css"))}
 </style>
 `;
 }

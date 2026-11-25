@@ -2,7 +2,7 @@
 
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
-import { cn, focusRing, hitPadY, transitionColors } from "@thichhoc/ui";
+import { cn, focusRing, hitPadY, transitionColors } from "@thichhoc-org/ui";
 import { useId } from "react";
 
 import type { StatementKey, TrueFalseAnswer, TrueFalseQuestion } from "./logic/types.js";

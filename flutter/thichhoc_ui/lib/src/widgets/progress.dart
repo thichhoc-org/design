@@ -104,7 +104,7 @@ class _ThProgressState extends State<ThProgress> with SingleTickerProviderStateM
       return;
     }
     // The line sweeps in five slow durations, the arc turns in two and a
-    // half: the same timings as @thichhoc/ui.
+    // half: the same timings as @thichhoc-org/ui.
     final period = ThMotion.durationSlow * (widget.type == ThProgressType.line ? 5 : 2.5);
     if (_loop.duration != period || !_loop.isAnimating) {
       _loop

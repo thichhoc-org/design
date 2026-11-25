@@ -10,11 +10,11 @@
    Inside a sentence:
      {{blank}}        a dotted blank to fill in; {{blank 10}} is 10 em wide
 
-   Raw HTML in Markdown is escaped (@thichhoc/markdown), so a
+   Raw HTML in Markdown is escaped (@thichhoc-org/markdown), so a
    directive is swapped for a private-use placeholder before
    rendering and for its HTML after.
    ============================================================ */
-import { renderMarkdown } from "@thichhoc/markdown";
+import { renderMarkdown } from "@thichhoc-org/markdown";
 import { SpecError } from "./spec.js";
 
 const OPEN = "";

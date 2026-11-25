@@ -1,4 +1,4 @@
-# @thichhoc/print
+# @thichhoc-org/print
 
 Paged documents — exams, books, handouts, slides — to PDF. HTML or Markdown
 in, a deterministic PDF out, laid out by Playwright's Chromium on the design
@@ -7,15 +7,15 @@ tokens: `@page` sizes and margins, running heads and footers with
 crop marks for trimmed products. Full guide: [docs/print.md](../../docs/print.md).
 
 ```bash
-pnpm --filter @thichhoc/print exec playwright install chromium   # once
-pnpm --filter @thichhoc/print print examples/phieu-hoc-tap.md -o /tmp/phieu.pdf
+pnpm --filter @thichhoc-org/print exec playwright install chromium   # once
+pnpm --filter @thichhoc-org/print print examples/phieu-hoc-tap.md -o /tmp/phieu.pdf
 ```
 
 ## Worked example
 
 ```js
 import { writeFile } from "node:fs/promises";
-import { renderPdf } from "@thichhoc/print";
+import { renderPdf } from "@thichhoc-org/print";
 
 const markdown = `# Phiếu học tập — Hàm số bậc ba
 
@@ -46,6 +46,6 @@ each one.
 ## Tests
 
 ```bash
-pnpm --filter @thichhoc/print test       # no browser
-pnpm --filter @thichhoc/print test:pdf   # Chromium: real PDFs, determinism
+pnpm --filter @thichhoc-org/print test       # no browser
+pnpm --filter @thichhoc-org/print test:pdf   # Chromium: real PDFs, determinism
 ```

@@ -2,7 +2,7 @@
 
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { useId, useState, type ReactNode } from "react";
 
 import { fieldError, fieldHint, fieldLabel, focusRing, hitPad } from "./classes.js";

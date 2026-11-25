@@ -6,7 +6,7 @@ import '../theme.dart';
 import '../tokens.g.dart';
 
 /// Tile angle: diagonal enough to read as a mark, flat enough to read at all
-/// (the same −30° as @thichhoc/ui).
+/// (the same −30° as @thichhoc-org/ui).
 const double _angle = -30 * math.pi / 180;
 
 /// Repeats a short text diagonally over [child]: "Bản xem thử" on exam

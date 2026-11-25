@@ -1,4 +1,4 @@
-import { lockupSvg, ogCardSvg, roundedSvg } from "@thichhoc/brand";
+import { lockupSvg, ogCardSvg, roundedSvg } from "@thichhoc-org/brand";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Image, ImageGallery } from "./image";

@@ -3,7 +3,7 @@
    footers, print-ready boxes, and byte-for-byte determinism.
    Needs Playwright's Chromium, so it is NOT part of `pnpm test`:
 
-     pnpm --filter @thichhoc/print test:pdf                            */
+     pnpm --filter @thichhoc-org/print test:pdf                            */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -32,7 +32,7 @@ test("the example worksheet: A4, metadata, tagged, fonts embedded", async () => 
   assert.equal(doc.getAuthor(), "thichhoc.com");
   assert.equal(doc.getSubject(), "Phiếu học tập");
   assert.equal(doc.getKeywords(), "toán lớp 12");
-  assert.match(doc.getProducer(), /^@thichhoc\/print \S+ \(Chromium \d+/);
+  assert.match(doc.getProducer(), /^@thichhoc-org\/print \S+ \(Chromium \d+/);
   assert.equal(doc.getCreationDate(), undefined);
   assert.equal(doc.catalog.get(PDFName.of("Lang")).decodeText(), "vi");
   assert.ok(doc.catalog.get(PDFName.of("StructTreeRoot")), "tagged PDF");

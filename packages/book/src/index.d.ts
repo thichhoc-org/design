@@ -1,5 +1,5 @@
-/* Types for @thichhoc/book. See docs/publications/book.md. */
-import type { Location, PrintOptions, Printer } from "@thichhoc/print";
+/* Types for @thichhoc-org/book. See docs/publications/book.md. */
+import type { Location, PrintOptions, Printer } from "@thichhoc-org/print";
 
 /** Trim sizes a book may use (tokens.page). Default "book" (17 × 24 cm). */
 export type BookFormat = "book" | "a5" | "a4" | "b5";
@@ -131,7 +131,7 @@ export function parseBook(config: BookConfig, io: { read(file: string): string; 
 export function interiorHtml(book: Book, ctx: RenderContext): string;
 /** The page-starting pieces, in order (for running heads, folios, blank pages). */
 export function regions(book: Book): Region[];
-/** pageText for @thichhoc/print: running head and folio per page. */
+/** pageText for @thichhoc-org/print: running head and folio per page. */
 export function pageTexts(regions: Region[], locations: Record<string, Location>, pages: number): { head: string[]; folio: string[] };
 /** Pages no region covers. */
 export function blankPages(regions: Region[], locations: Record<string, Location>, pages: number): number[];

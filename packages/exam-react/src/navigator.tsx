@@ -1,6 +1,6 @@
 "use client";
 
-import { cn, focusRing, transitionColors } from "@thichhoc/ui";
+import { cn, focusRing, transitionColors } from "@thichhoc-org/ui";
 import { Check, Flag, Minus, X } from "lucide-react";
 import type { ReactNode } from "react";
 

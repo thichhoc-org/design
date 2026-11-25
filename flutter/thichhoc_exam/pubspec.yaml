@@ -1,6 +1,6 @@
 name: thichhoc_exam
 description: Exam UI for Flutter on thichhoc_ui — the screen renderer of packages/exam (docs/exam.md §5, §8, §9).
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 
 environment:

@@ -2,7 +2,7 @@
 
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { useId, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 
 import { Highlighted } from "./autocomplete.js";

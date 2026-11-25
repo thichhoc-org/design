@@ -47,7 +47,7 @@ query must appear somewhere in the label (any order): "anh lan" matches
 in the **original** string, so the mark covers "Lê Lợi", accents included.
 
 - React: `foldText(text)`, `textMatches(text, query)`, `matchRanges(text, query)`
-  from `@thichhoc/ui` (`text-match.ts`).
+  from `@thichhoc-org/ui` (`text-match.ts`).
 - Flutter: `ThTextMatch.fold`, `ThTextMatch.matches`, `ThTextMatch.ranges`
   (`lib/src/text_match.dart`).
 

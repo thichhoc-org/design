@@ -1,4 +1,4 @@
-import { cn } from "@thichhoc/ui";
+import { cn } from "@thichhoc-org/ui";
 import { Check, Minus, X } from "lucide-react";
 import type { ReactNode } from "react";
 

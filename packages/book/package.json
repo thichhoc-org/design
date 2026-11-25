@@ -1,6 +1,6 @@
 {
-  "name": "@thichhoc/book",
-  "version": "0.1.0",
+  "name": "@thichhoc-org/book",
+  "version": "0.2.0",
   "description": "thichhoc books: Markdown chapters + book.yaml → a print-ready interior PDF (contents, running heads, notes, answers, index with page numbers) and its cover spread (spine from the page count, ISBN barcode, bleed and crop marks), plus a web reader edition from the same source.",
   "type": "module",
   "license": "UNLICENSED",
@@ -32,15 +32,23 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@thichhoc/brand": "workspace:*",
-    "@thichhoc/markdown": "workspace:*",
-    "@thichhoc/print": "workspace:*",
-    "@thichhoc/tokens": "workspace:*",
+    "@thichhoc-org/brand": "workspace:*",
+    "@thichhoc-org/markdown": "workspace:*",
+    "@thichhoc-org/print": "workspace:*",
+    "@thichhoc-org/tokens": "workspace:*",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
     "pdf-lib": "1.17.1",
     "playwright": "1.65.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thichhoc-org/design.git",
+    "directory": "packages/book"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

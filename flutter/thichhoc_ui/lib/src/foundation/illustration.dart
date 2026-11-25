@@ -32,7 +32,7 @@ class ThemedIllustration extends StatelessWidget {
 
 /// The drawings are stored in the light palette; this maps each light token
 /// colour to the same token in [colors]. Colours that are not tokens (the
-/// daisy from @thichhoc/brand) pass through untouched.
+/// daisy from @thichhoc-org/brand) pass through untouched.
 @immutable
 class SchemeColors extends ColorMapper {
   const SchemeColors(this.colors);

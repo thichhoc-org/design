@@ -6,19 +6,19 @@
 
      · the screen deck: every slide + the runtime (keyboard, presenter
        view, timer) — deckDocument(deck, { mode: "screen" });
-     · the print document handed to @thichhoc/print: no script, one page
+     · the print document handed to @thichhoc-org/print: no script, one page
        per slide, an exercise twice (question, then answer) —
        deckDocument(deck, { mode: "print" });
      · one slide for a PNG — deckDocument(deck, { mode: "print", only }).
 
-   Text goes through @thichhoc/markdown (sanitised, KaTeX, Vietnamese
-   spacing). The logo comes from @thichhoc/brand, never drawn here.
+   Text goes through @thichhoc-org/markdown (sanitised, KaTeX, Vietnamese
+   spacing). The logo comes from @thichhoc-org/brand, never drawn here.
    ============================================================ */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { lockupSvg, motifSvg } from "@thichhoc/brand";
-import { MarkdownError, isSafeUrl, renderMarkdown } from "@thichhoc/markdown";
+import { lockupSvg, motifSvg } from "@thichhoc-org/brand";
+import { MarkdownError, isSafeUrl, renderMarkdown } from "@thichhoc-org/markdown";
 import { DeckError, blocksOf } from "./parse.js";
 import { geometry, themeCss } from "./theme.js";
 

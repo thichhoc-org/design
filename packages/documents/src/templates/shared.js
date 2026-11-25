@@ -2,8 +2,8 @@
    shared.js — pieces several templates draw: the lockup, the
    company identity block, a QR code with its caption, a signature.
    ============================================================ */
-import { lockupSvg, motifSvg } from "@thichhoc/brand";
-import { tokens } from "@thichhoc/tokens";
+import { lockupSvg, motifSvg } from "@thichhoc-org/brand";
+import { tokens } from "@thichhoc-org/tokens";
 import { formatPhone } from "../company.js";
 import { qrSvg } from "../qr.js";
 import { esc, text } from "../text.js";

@@ -1,8 +1,8 @@
 /* ============================================================
    render.js — compose + print. Needs Playwright's Chromium (via
-   @thichhoc/print).
+   @thichhoc-org/print).
    ============================================================ */
-import { openPrinter } from "@thichhoc/print";
+import { openPrinter } from "@thichhoc-org/print";
 import { composeDocument } from "./compose.js";
 
 /**

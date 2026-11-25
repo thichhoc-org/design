@@ -1,10 +1,10 @@
 "use client";
 
-import { useTheme, type Locale } from "@thichhoc/ui";
+import { useTheme, type Locale } from "@thichhoc-org/ui";
 import { createContext, useContext } from "react";
 
 /*
- * The built-in strings of the exam UI, per locale — the same pattern as @thichhoc/ui's `strings` table, chosen by
+ * The built-in strings of the exam UI, per locale — the same pattern as @thichhoc-org/ui's `strings` table, chosen by
  * `<ThemeProvider locale>` and overridable through `ExamView`'s `strings` prop. `{name}` placeholders are filled by
  * `fill()`. The Flutter exam renderer keeps the same keys.
  */

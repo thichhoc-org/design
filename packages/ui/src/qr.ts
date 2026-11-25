@@ -1,9 +1,9 @@
 /*
  * The QR code drawing shared by QRCode, its SVG / PNG export and the tests (#34). Encoding by uqr (MIT), error
- * correction H; the daisy is @thichhoc/brand's rounded tile (generated into qr-logo.g.ts), never redrawn here.
+ * correction H; the daisy is @thichhoc-org/brand's rounded tile (generated into qr-logo.g.ts), never redrawn here.
  * Flutter's ThQRCode draws the same matrix and the same geometry. Spec: docs/components/qr-code.md.
  */
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { encode } from "uqr";
 
 import { QR_LOGO_SVG } from "./qr-logo.g.js";

@@ -1,4 +1,4 @@
-/* Types for @thichhoc/slides. See docs/publications/slides.md. */
+/* Types for @thichhoc-org/slides. See docs/publications/slides.md. */
 
 export type Layout =
   | "title"
@@ -130,7 +130,7 @@ export function contrast(a: string, b: string): number;
 export function loadDeck(file: string): { deck: Deck; baseDir: string };
 
 export interface Exporter {
-  /** The deck as a PDF via @thichhoc/print. Rejects (PrintError) when a slide overflows, text is under 28 px, a file is missing. */
+  /** The deck as a PDF via @thichhoc-org/print. Rejects (PrintError) when a slide overflows, text is under 28 px, a file is missing. */
   pdf(
     deck: Deck,
     options?: { baseDir?: string; answers?: boolean; date?: Date; keywords?: string[]; subject?: string },

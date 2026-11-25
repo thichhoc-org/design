@@ -1,6 +1,6 @@
 {
-  "name": "@thichhoc/social",
-  "version": "0.1.0",
+  "name": "@thichhoc-org/social",
+  "version": "0.2.0",
   "description": "thichhoc artwork templates for TikTok, Instagram, Facebook, YouTube and link previews: HTML/CSS on the design tokens and the daisy, rendered to PNG at the exact pixel size.",
   "type": "module",
   "license": "UNLICENSED",
@@ -29,12 +29,20 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@thichhoc/brand": "workspace:*",
-    "@thichhoc/tokens": "workspace:*",
+    "@thichhoc-org/brand": "workspace:*",
+    "@thichhoc-org/tokens": "workspace:*",
     "playwright": "1.65.1",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
     "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thichhoc-org/design.git",
+    "directory": "packages/social"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

@@ -94,8 +94,8 @@ Note: Không đưa số người dùng, doanh thu hay vốn mà chúng tôi khô
 ## Một bộ nhận diện cho mọi sản phẩm
 
 ```js
-import { tokens } from "@thichhoc/tokens";
-import { lockupSvg } from "@thichhoc/brand";
+import { tokens } from "@thichhoc-org/tokens";
+import { lockupSvg } from "@thichhoc-org/brand";
 
 header.innerHTML = lockupSvg({ height: 32 });
 page.style.background = tokens.color.light.paper;

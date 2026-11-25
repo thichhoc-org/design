@@ -202,8 +202,8 @@ Common chrome:
 
 | Surface | Where | Status |
 |---|---|---|
-| Print/PDF: paper, answer sheet, key, solutions; static web paper | `@thichhoc/exam` (`thichhoc-exam` CLI) on `@thichhoc/print` | [packages/exam/README.md](../packages/exam/README.md) |
-| React exam UI (practice, exam, review) | `@thichhoc/ui` | #20 |
+| Print/PDF: paper, answer sheet, key, solutions; static web paper | `@thichhoc-org/exam` (`thichhoc-exam` CLI) on `@thichhoc-org/print` | [packages/exam/README.md](../packages/exam/README.md) |
+| React exam UI (practice, exam, review) | `@thichhoc-org/ui` | #20 |
 | Flutter exam UI | `thichhoc_ui` | #21 |
 
 Rendered outputs of the reference exams are committed in
@@ -212,7 +212,7 @@ look at every page.
 
 ## 11. Scoring (screen renderers)
 
-The rules the React (`@thichhoc/exam-react/logic`) and Flutter renderers
+The rules the React (`@thichhoc-org/exam-react/logic`) and Flutter renderers
 both implement, word for word, for practice feedback and review. They follow
 the 2025 format (Quyết định 764/QĐ-BGDĐT). The shared test cases are
 `packages/exam-react/src/logic/logic.test.ts`.

@@ -2,14 +2,14 @@
    the static web paper in Chromium to check the 4 / 2 / 1 choice columns.
    Needs Playwright's Chromium, so it is NOT part of `pnpm test`:
 
-     pnpm --filter @thichhoc/exam test:pdf                              */
+     pnpm --filter @thichhoc-org/exam test:pdf                              */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { PDFDocument } from "pdf-lib";
 import { chromium } from "playwright";
-import { openPrinter } from "@thichhoc/print";
+import { openPrinter } from "@thichhoc-org/print";
 import { ExamError, examHtml, renderExamPdf } from "../src/index.js";
 
 const EXAMPLES = fileURLToPath(new URL("../examples/", import.meta.url));

@@ -1,6 +1,6 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { AppProvider } from "@thichhoc/ui";
+import { AppProvider } from "@thichhoc-org/ui";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

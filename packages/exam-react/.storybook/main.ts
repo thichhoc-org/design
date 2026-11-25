@@ -2,7 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import type { StorybookConfig } from "@storybook/react-vite";
 import { mergeConfig } from "vite";
 
-// The exam package keeps its own Storybook (same setup as @thichhoc/ui's): stories sit next to their component,
+// The exam package keeps its own Storybook (same setup as @thichhoc-org/ui's): stories sit next to their component,
 // src/<name>.stories.tsx, and draw the reference exams in packages/exam/examples/.
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.tsx"],
@@ -11,9 +11,9 @@ const config: StorybookConfig = {
   viteFinal: (vite) =>
     mergeConfig(vite, {
       plugins: [tailwindcss()],
-      // @thichhoc/ui from its sources, so its stories and these never need a build first.
+      // @thichhoc-org/ui from its sources, so its stories and these never need a build first.
       resolve: {
-        alias: { "@thichhoc/ui": decodeURIComponent(new URL("../../ui/src/index.ts", import.meta.url).pathname) },
+        alias: { "@thichhoc-org/ui": decodeURIComponent(new URL("../../ui/src/index.ts", import.meta.url).pathname) },
       },
       build: {
         chunkSizeWarningLimit: 4096,

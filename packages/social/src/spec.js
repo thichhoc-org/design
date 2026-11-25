@@ -6,7 +6,7 @@
    `items` when it is a list). `slides` turns one spec into a carousel:
    every slide inherits the top-level fields and overrides its own.
    ============================================================ */
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 
 export const FORMATS = Object.keys(tokens.format);
 export const LAYOUTS = ["tip", "quote", "title", "list", "announcement", "mark"];

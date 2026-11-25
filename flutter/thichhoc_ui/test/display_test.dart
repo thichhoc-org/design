@@ -31,7 +31,7 @@ void main() {
       expect(thInitials(null), '');
     });
 
-    test('tone matches @thichhoc/ui avatarTone', () {
+    test('tone matches @thichhoc-org/ui avatarTone', () {
       // Expected values computed with the React avatarTone().
       expect(thAvatarTone('Nguyễn Lan Anh'), ThAvatarTone.accent);
       expect(thAvatarTone('Trần Minh Khoa'), ThAvatarTone.accent);

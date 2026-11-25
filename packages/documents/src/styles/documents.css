@@ -1,7 +1,7 @@
 /* ============================================================
-   @thichhoc/documents — the brand templates' stylesheet.
+   @thichhoc-org/documents — the brand templates' stylesheet.
 
-   Loaded after @thichhoc/print's base styles (tokens.css, print.css,
+   Loaded after @thichhoc-org/print's base styles (tokens.css, print.css,
    markdown.css, base.css). Written only in token variables: type
    from --pt-*, paper sizes from --print-*, gaps from --space-unit,
    colours from the light scheme. Lengths that follow the text (gaps

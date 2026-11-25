@@ -1,6 +1,6 @@
 /* Chromium: real PDFs from the samples — they print, the fonts the format
    asks for are embedded, the same input gives the same bytes. Not part of
-   `pnpm test` (needs Playwright's Chromium), like @thichhoc/print's test:pdf. */
+   `pnpm test` (needs Playwright's Chromium), like @thichhoc-org/print's test:pdf. */
 import { test, after, before } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

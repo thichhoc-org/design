@@ -5,9 +5,9 @@
    asset it needs is served by the engine from a private origin
    (render.js), under ASSET_PATH:
 
-     · the brand faces from @thichhoc/brand/fonts, as @font-face;
-     · KaTeX's stylesheet and fonts (from @thichhoc/markdown's katex);
-     · tokens.css + print.css (@thichhoc/tokens), markdown.css, base.css;
+     · the brand faces from @thichhoc-org/brand/fonts, as @font-face;
+     · KaTeX's stylesheet and fonts (from @thichhoc-org/markdown's katex);
+     · tokens.css + print.css (@thichhoc-org/tokens), markdown.css, base.css;
      · the @page rules, written here from the JS tokens (@page cannot
        read custom properties): size, margins, running heads/footers.
 
@@ -19,16 +19,16 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { tokens } from "@thichhoc/tokens";
-import { renderMarkdown } from "@thichhoc/markdown";
+import { tokens } from "@thichhoc-org/tokens";
+import { renderMarkdown } from "@thichhoc-org/markdown";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const resolvePath = (spec) => fileURLToPath(import.meta.resolve(spec));
 const read = (p) => readFileSync(p, "utf8");
 
-export const FONTS_DIR = dirname(resolvePath("@thichhoc/brand/fonts.json"));
-const MARKDOWN_CSS = resolvePath("@thichhoc/markdown/markdown.css");
-export const KATEX_DIR = dirname(createRequire(resolvePath("@thichhoc/markdown")).resolve("katex/dist/katex.min.css"));
+export const FONTS_DIR = dirname(resolvePath("@thichhoc-org/brand/fonts.json"));
+const MARKDOWN_CSS = resolvePath("@thichhoc-org/markdown/markdown.css");
+export const KATEX_DIR = dirname(createRequire(resolvePath("@thichhoc-org/markdown")).resolve("katex/dist/katex.min.css"));
 const FONTS = JSON.parse(read(join(FONTS_DIR, "fonts.json")));
 
 /** Path under the document's origin where the engine serves its assets. */
@@ -223,8 +223,8 @@ let shared;
 /** The stylesheet every document gets, before the template's own CSS. */
 function baseStyles(assetBase) {
   shared ??= {
-    tokens: read(resolvePath("@thichhoc/tokens/tokens.css")),
-    print: read(resolvePath("@thichhoc/tokens/print.css")),
+    tokens: read(resolvePath("@thichhoc-org/tokens/tokens.css")),
+    print: read(resolvePath("@thichhoc-org/tokens/print.css")),
     // KaTeX's @import is resolved here, its font URLs pointed at the engine.
     katex: read(join(KATEX_DIR, "katex.min.css")),
     markdown: read(MARKDOWN_CSS).replace(/@import [^;]+;/g, ""),

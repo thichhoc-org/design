@@ -20,7 +20,7 @@ import { extname, resolve, sep } from "node:path";
 import { createRequire } from "node:module";
 import { ASSET_PATH, FONTS_DIR, FONT_FAMILIES, KATEX_DIR, PrintError, buildDocument, pageGeometry } from "./document.js";
 import { finishPdf } from "./finish.js";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 
 /* CSS px per mm (96 px to the inch). */
 const PX_PER_MM = 96 / 25.4;
@@ -127,11 +127,11 @@ export async function openPrinter() {
     browser = await chromium.launch({ args: ["--font-render-hinting=none", "--disable-lcd-text"] });
   } catch (e) {
     if (/Executable doesn't exist|install/i.test(String(e.message))) {
-      throw new PrintError("Chromium for Playwright is missing — run `pnpm --filter @thichhoc/print exec playwright install chromium`");
+      throw new PrintError("Chromium for Playwright is missing — run `pnpm --filter @thichhoc-org/print exec playwright install chromium`");
     }
     throw e;
   }
-  const producer = `@thichhoc/print ${VERSION} (Chromium ${browser.version()})`;
+  const producer = `@thichhoc-org/print ${VERSION} (Chromium ${browser.version()})`;
 
   /* Open a source in a fresh context, serve its files, wait for every font
      and run the checks. Returns { page, context, title, lang } — the caller

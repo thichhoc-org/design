@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Dialog, DialogClose } from "@thichhoc/ui";
+import { Button, Dialog, DialogClose } from "@thichhoc-org/ui";
 
 import type { SubmitSummary } from "./logic/navigator.js";
 import { fill, useExamStrings } from "./strings.js";

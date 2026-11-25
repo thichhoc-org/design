@@ -4,7 +4,7 @@
    and the static web paper as HTML. The outputs are committed, so a
    change to the renderer shows up in review as changed pictures.
 
-     pnpm --filter @thichhoc/exam examples
+     pnpm --filter @thichhoc-org/exam examples
 
    Needs Playwright's Chromium (like test:pdf) and poppler's pdftoppm
    for the PNGs (brew install poppler / apt install poppler-utils).
@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { openPrinter } from "@thichhoc/print";
+import { openPrinter } from "@thichhoc-org/print";
 import { KINDS, examHtml, renderExamPdf } from "../src/index.js";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");

@@ -20,8 +20,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { buildDocument as buildHtml } from "@thichhoc/print";
-import { PrintError } from "@thichhoc/print";
+import { buildDocument as buildHtml } from "@thichhoc-org/print";
+import { PrintError } from "@thichhoc-org/print";
 import { SpecError, TEMPLATES, composeDocument, openDocumentPrinter } from "../src/index.js";
 
 const USAGE = "usage: thichhoc-documents <file.md>... [-o out.pdf|dir] [--png] [--html] [--date 2026-11-26] | --templates";

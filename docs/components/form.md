@@ -5,7 +5,7 @@ Form layout, validation and dynamic rows. React `Form` · `FormField` ·
 `useFormState` (`packages/ui/src/form.tsx`, `form-list.tsx`, state in
 `form-store.ts`) ↔ Flutter `ThForm` · `ThFormField` · `ThFormList` ·
 `ThFormActions` · `ThFormErrorSummary` + `ThFormController` · `ThFormWatch`
-(`lib/src/widgets/form/`). Static pages: `th-form` in `@thichhoc/css`.
+(`lib/src/widgets/form/`). Static pages: `th-form` in `@thichhoc-org/css`.
 Why the state is our own and not react-hook-form / Flutter's `Form`:
 [architecture.md](../architecture.md#forms).
 

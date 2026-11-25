@@ -1,6 +1,6 @@
-/* Types for @thichhoc/print. See docs/print.md. */
+/* Types for @thichhoc-org/print. See docs/print.md. */
 
-/** Page formats from @thichhoc/tokens `page`. */
+/** Page formats from @thichhoc-org/tokens `page`. */
 export type Format = "a4" | "a5" | "book" | "b5" | "slide";
 
 /** A computed page size in mm (a book cover: back + spine + front). Margin [top, outside, bottom, inside] defaults to none. */

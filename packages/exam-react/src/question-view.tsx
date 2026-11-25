@@ -1,7 +1,7 @@
 "use client";
 
-import { isSafeUrl, formatNumber } from "@thichhoc/markdown";
-import { Button, cn } from "@thichhoc/ui";
+import { isSafeUrl, formatNumber } from "@thichhoc-org/markdown";
+import { Button, cn } from "@thichhoc-org/ui";
 import { Flag } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 

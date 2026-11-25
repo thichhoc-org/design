@@ -12,8 +12,8 @@ const dep = (spec) => readFileSync(fileURLToPath(import.meta.resolve(spec)), "ut
 const srcFiles = readdirSync(pkg("src")).filter((f) => f.endsWith(".css"));
 const src = Object.fromEntries(srcFiles.map((f) => [f, read(`src/${f}`)]));
 const allSrc = Object.values(src).join("\n");
-const tokensCss = dep("@thichhoc/tokens/tokens.css");
-const tokens = JSON.parse(dep("@thichhoc/tokens/tokens.json"));
+const tokensCss = dep("@thichhoc-org/tokens/tokens.css");
+const tokens = JSON.parse(dep("@thichhoc-org/tokens/tokens.json"));
 const demo = read("demo/index.html");
 
 /* Comments and quoted strings (data: URIs) are not design values. */

@@ -16,8 +16,8 @@
    candidate line, no end mark, no ruled lines, MathML-only maths.
    Everything here is a pure string function: no browser, no files.
    ============================================================ */
-import { formatNumber, renderMarkdown, typeset } from "@thichhoc/markdown";
-import { lockupSvg } from "@thichhoc/brand";
+import { formatNumber, renderMarkdown, typeset } from "@thichhoc-org/markdown";
+import { lockupSvg } from "@thichhoc-org/brand";
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

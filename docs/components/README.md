@@ -28,13 +28,13 @@ platform has a strong convention, each side follows its own:
 | Text tone "normal" | `tone="normal"` | `ThTextTone.normal` |
 | Divider orientation | `orientation="vertical"` | `axis: Axis.vertical` |
 
-Shared interaction values (also used by `@thichhoc/css`): disabled opacity
+Shared interaction values (also used by `@thichhoc-org/css`): disabled opacity
 0.45; spinner/skeleton timings are multiples of `duration-slow`; plain toast
 4 s, toast with an action 8 s.
 
 **Focus ring** — the `focus` tokens, the same on all three surfaces
-(`focusRing` / `focusRingWithin` / `focusRingInset` in `@thichhoc/ui`,
-`:focus-visible` in `@thichhoc/css`, `FocusRing` in Flutter): a 2px `ink`
+(`focusRing` / `focusRingWithin` / `focusRingInset` in `@thichhoc-org/ui`,
+`:focus-visible` in `@thichhoc-org/css`, `FocusRing` in Flutter): a 2px `ink`
 ring right against the control (`focus.inner`, offset 0), then a 3px `pollen`
 halo outside it (`focus.halo`). Pollen alone is under 2:1 on light surfaces;
 the ink ring is what meets WCAG 1.4.11's 3:1, and the token build fails if it

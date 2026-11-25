@@ -1,6 +1,6 @@
 /// The exam UI for Flutter — the screen renderer of `packages/exam`
 /// (docs/exam.md §5, §8, §9), built on thichhoc_ui. Same behaviour and
-/// API shape as React's `@thichhoc/exam-react`.
+/// API shape as React's `@thichhoc-org/exam-react`.
 ///
 /// ```dart
 /// final exam = Exam.parse(json);

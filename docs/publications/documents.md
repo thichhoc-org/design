@@ -2,7 +2,7 @@
 
 The everyday paper of thichhoc: what a teacher hands out in class and what the
 company sends out. Every document is a Markdown file with YAML front matter;
-`@thichhoc/documents` turns it into an A4 PDF on the print foundation
+`@thichhoc-org/documents` turns it into an A4 PDF on the print foundation
 ([print.md](../print.md)), and generates the Word templates for staff who write
 in Word or Google Docs.
 
@@ -140,7 +140,7 @@ a logo.
 uses **Tinos** (SIL OFL 1.1, from Google Fonts, committed in
 `packages/documents/fonts/` with its licence and checksums), designed to be
 metric-compatible: every glyph has Times New Roman's advance width, so lines
-break as they would in Word. `@thichhoc/print`'s `fonts` option serves it and
+break as they would in Word. `@thichhoc-org/print`'s `fonts` option serves it and
 admits it to the font-fallback check. The Word template `cong-van.docx` names
 Times New Roman itself.
 
@@ -171,10 +171,10 @@ a) $\dfrac{3}{4} =$ {{blank 8}}
 ```
 
 ```bash
-pnpm --filter @thichhoc/print exec playwright install chromium     # once per machine
-pnpm --filter @thichhoc/documents render phieu.md                  # → phieu.pdf
-pnpm --filter @thichhoc/documents render *.md -o out/ --png        # several, + PNG per page (poppler)
-pnpm --filter @thichhoc/documents render -- --templates            # every template and its fields
+pnpm --filter @thichhoc-org/print exec playwright install chromium     # once per machine
+pnpm --filter @thichhoc-org/documents render phieu.md                  # → phieu.pdf
+pnpm --filter @thichhoc-org/documents render *.md -o out/ --png        # several, + PNG per page (poppler)
+pnpm --filter @thichhoc-org/documents render -- --templates            # every template and its fields
 ```
 
 An unknown or mistyped field, a missing required field, an unknown directive or
@@ -183,10 +183,10 @@ silently dropped from the page. Fields per template: `--templates`, or
 `TEMPLATES[name].fields`.
 
 ```js
-import { renderDocument, composeDocument, openDocumentPrinter } from "@thichhoc/documents";
+import { renderDocument, composeDocument, openDocumentPrinter } from "@thichhoc-org/documents";
 
 const { pdf, pages } = await renderDocument(text, { where: "phieu.md", baseDir: dir });
-// no browser: the HTML and the @thichhoc/print options
+// no browser: the HTML and the @thichhoc-org/print options
 const { html, options } = composeDocument(text);
 ```
 
@@ -197,7 +197,7 @@ fails — write "khác" outside the formula.
 ## 5. Word and Google Docs
 
 `packages/documents/office/` holds three .docx files generated from the tokens
-(`pnpm --filter @thichhoc/documents office`; `pnpm check` rebuilds them and
+(`pnpm --filter @thichhoc-org/documents office`; `pnpm check` rebuilds them and
 compares bytes):
 
 | File | What it is |
@@ -237,8 +237,8 @@ the Nghị định 30 layout.
 
 A template is `{ name, label, family, fields, required, compose(spec) }` in
 `packages/documents/src/templates/`, registered in `templates/index.js`;
-`compose` returns `{ html, options }` (options go to `@thichhoc/print`). Style
+`compose` returns `{ html, options }` (options go to `@thichhoc-org/print`). Style
 it in `styles/documents.css` with token variables only (the test fails on a raw
 colour or length), add a sample in `examples/`, run
-`pnpm --filter @thichhoc/documents examples`, and look at every page of the PNG
+`pnpm --filter @thichhoc-org/documents examples`, and look at every page of the PNG
 preview, also in grey (`pdftoppm -gray`).

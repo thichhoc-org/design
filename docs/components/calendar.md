@@ -57,5 +57,5 @@ every event has its title.
 `warning-soft`, `danger-soft` (ink on them, as soft Badges); `radius-sm`, `radius-lg`;
 `text-small`, `text-caption`, `text-label`, `text-h3`; `hit`.
 
-`@thichhoc/css`: `.th-calendar` — a static `<table>` month for a page
+`@thichhoc-org/css`: `.th-calendar` — a static `<table>` month for a page
 (schedules in a blog post), today with `aria-current="date"`.

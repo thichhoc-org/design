@@ -1,6 +1,6 @@
 {
-  "name": "@thichhoc/brand",
-  "version": "0.1.0",
+  "name": "@thichhoc-org/brand",
+  "version": "0.2.0",
   "description": "The thichhoc daisy logo as code: pure SVG functions, the wordmark as outlines, and every generated icon (iOS, Android, favicon, PWA, OG card).",
   "type": "module",
   "license": "UNLICENSED",
@@ -29,11 +29,19 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@thichhoc/tokens": "workspace:*"
+    "@thichhoc-org/tokens": "workspace:*"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
     "fontkit": "3.0.0",
     "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thichhoc-org/design.git",
+    "directory": "packages/brand"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

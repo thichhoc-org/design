@@ -58,7 +58,7 @@ Copy button: a real button named by the locale's "Sao chép", 44 hit area
 (web: `hitPad`; Flutter: `ThIconButton` sm). Expand toggle: a button with a
 44 tall target. The built-in labels come from the locale (theme-provider.md).
 
-## `@thichhoc/css`
+## `@thichhoc-org/css`
 
 `th-kbd`, `th-code`, `th-mark`, `th-clamp` (with `--th-clamp`).
 

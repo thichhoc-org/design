@@ -1,6 +1,6 @@
-// @thichhoc/exam-react — the exam on screen (docs/exam.md §5, §8, §9), on @thichhoc/ui and @thichhoc/markdown.
+// @thichhoc-org/exam-react — the exam on screen (docs/exam.md §5, §8, §9), on @thichhoc-org/ui and @thichhoc-org/markdown.
 // The framework-free half (scoring, short-answer matching, navigator state, clock) is also published alone as
-// "@thichhoc/exam-react/logic".
+// "@thichhoc-org/exam-react/logic".
 
 export * from "./logic/index.js";
 

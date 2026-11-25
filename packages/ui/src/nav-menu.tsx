@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu } from "@base-ui/react/menu";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { useId, useState, type ReactNode } from "react";
 
 import { focusRing, focusRingInset, transitionColors } from "./classes.js";

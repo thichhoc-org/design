@@ -5,20 +5,20 @@ share one layer, so each publication type is only a template on top of it:
 
 | Package | What it does | Runs in |
 |---|---|---|
-| `@thichhoc/tokens` | page sizes, margins, bleed, crop marks and the pt type scale (`page`, `print`, `print-text`), `print.css` | anywhere |
-| `@thichhoc/markdown` | Markdown + `$…$` / `$$…$$` TeX → sanitised HTML, Vietnamese typesetting | browser and Node |
-| `@thichhoc/print` | HTML or Markdown → PDF with Playwright's Chromium; CLI `thichhoc-print` | Node |
+| `@thichhoc-org/tokens` | page sizes, margins, bleed, crop marks and the pt type scale (`page`, `print`, `print-text`), `print.css` | anywhere |
+| `@thichhoc-org/markdown` | Markdown + `$…$` / `$$…$$` TeX → sanitised HTML, Vietnamese typesetting | browser and Node |
+| `@thichhoc-org/print` | HTML or Markdown → PDF with Playwright's Chromium; CLI `thichhoc-print` | Node |
 
 The exam renderer (paper, answer sheet, key), books, documents and slides build
-their HTML and hand it to `@thichhoc/print`. Nothing in this layer knows what an
+their HTML and hand it to `@thichhoc-org/print`. Nothing in this layer knows what an
 exam or a book is.
 
 ## Quick start
 
 ```bash
 pnpm install
-pnpm --filter @thichhoc/print exec playwright install chromium   # once per machine
-pnpm --filter @thichhoc/print print examples/phieu-hoc-tap.md -o /tmp/phieu.pdf
+pnpm --filter @thichhoc-org/print exec playwright install chromium   # once per machine
+pnpm --filter @thichhoc-org/print print examples/phieu-hoc-tap.md -o /tmp/phieu.pdf
 ```
 
 ### CLI
@@ -43,7 +43,7 @@ Images and other files the document links (`<img src="hinh-1.svg">`,
 ### JS API
 
 ```js
-import { renderPdf, openPrinter, PrintError } from "@thichhoc/print";
+import { renderPdf, openPrinter, PrintError } from "@thichhoc-org/print";
 
 // One document.
 const { pdf, pages, title } = await renderPdf(
@@ -91,7 +91,7 @@ try {
 | `tagged`, `outline` | `true` | tagged (accessible) PDF, bookmarks from headings |
 | `checkFonts` | `true` | fail when text falls back to a system font |
 | `prepare` | — | a layout pass run in the page after the fonts load, before the checks and the print (the document runs no script of its own): a function or expression, e.g. pick column counts from measured widths |
-| `fonts` | — | `[{ family, file, weight?, style? }]`: extra font files a template brings, served by the engine and allowed by the font check — only for a format that prescribes its own typeface (the Nghị định 30 letter of `@thichhoc/documents`, in Times New Roman metrics) |
+| `fonts` | — | `[{ family, file, weight?, style? }]`: extra font files a template brings, served by the engine and allowed by the font check — only for a format that prescribes its own typeface (the Nghị định 30 letter of `@thichhoc-org/documents`, in Times New Roman metrics) |
 | `inspect` | — | a function run in the page before printing; returned strings fail the print |
 
 | `pageText` | — | `{ name: [page 1, page 2, …] }`: `{name}` in a header or footer prints that page's entry (see below) |
@@ -149,7 +149,7 @@ const result = await printSettled(printer, (found) => ({
 }));
 ```
 
-`@thichhoc/book` builds its contents, index, answer references, running heads
+`@thichhoc-org/book` builds its contents, index, answer references, running heads
 and folios this way. Footnotes at the foot of the page are still out of reach
 (the text block cannot shrink by a measured amount without a layout engine of
 its own); books use notes at the end of the chapter.
@@ -177,7 +177,7 @@ page:
 
 ## Typography on paper
 
-`print.css` (from `@thichhoc/tokens`, loaded by the engine) gives the pt scale
+`print.css` (from `@thichhoc-org/tokens`, loaded by the engine) gives the pt scale
 as `--pt-<name>` (+ `-lh`, `-w`, `-ls`, `-face`), same roles as the screen
 scale (`from` in tokens.json says which):
 
@@ -194,7 +194,7 @@ scale (`from` in tokens.json says which):
 Nothing on paper is smaller than 9.5 pt; the token build fails below it.
 
 **Vietnamese.** Never hyphenate (`hyphens: manual` on `:lang(vi)`; Vietnamese
-breaks only between syllables). `@thichhoc/markdown` glues `Câu 3`, `Hình 1.2`,
+breaks only between syllables). `@thichhoc-org/markdown` glues `Câu 3`, `Hình 1.2`,
 `Bảng 2`, `Bài 4`, `Ví dụ 1`… and `5 cm`, `2,5 kg`, `30 °C`, `45 %` with a
 no-break space, keeps punctuation after an inline formula on its line, and turns
 `2,5` in TeX into a decimal comma (`2{,}5`) — Vietnamese separates coordinates
@@ -214,7 +214,7 @@ for numbers the code produces.
 
 ## Page breaks
 
-The base stylesheet (`@thichhoc/print/base.css`, zero specificity via
+The base stylesheet (`@thichhoc-org/print/base.css`, zero specificity via
 `:where()`) already: keeps headings with what follows, never splits figures,
 images, display math, list items, table rows or code blocks, repeats table
 headers, and sets `orphans`/`widows` to 2. For templates:
@@ -247,7 +247,7 @@ Keep text and logos `print.safe` (5 mm) inside the trim.
   Chromium's timestamps are removed (or set from `date`), nothing is fetched,
   JavaScript is off, every font is a committed file. Outputs can be compared in
   CI.
-- **Fonts embedded and subset.** The brand faces (`@thichhoc/brand/fonts`) and
+- **Fonts embedded and subset.** The brand faces (`@thichhoc-org/brand/fonts`) and
   KaTeX's fonts are served by the engine; Chromium embeds the glyphs used. Before
   printing, the engine asks Chromium which platform font drew each text node and
   fails if any text fell back to a system font (a character the brand faces
@@ -277,13 +277,13 @@ Keep text and logos `print.safe` (5 mm) inside the trim.
 ## Tests and CI
 
 ```bash
-pnpm --filter @thichhoc/markdown test      # sanitising, math, Vietnamese spacing (no browser)
-pnpm --filter @thichhoc/print test         # @page rules, document assembly, pdf-lib finishing (no browser)
-pnpm --filter @thichhoc/print test:pdf     # Chromium: real PDFs — pages, metadata, fonts, determinism
+pnpm --filter @thichhoc-org/markdown test      # sanitising, math, Vietnamese spacing (no browser)
+pnpm --filter @thichhoc-org/print test         # @page rules, document assembly, pdf-lib finishing (no browser)
+pnpm --filter @thichhoc-org/print test:pdf     # Chromium: real PDFs — pages, metadata, fonts, determinism
 ```
 
 `test:pdf` needs Playwright's Chromium (the same Playwright version as
-`@thichhoc/social`, so one browser download serves both) and, like
-`@thichhoc/social`'s `test:render`, is not part of `pnpm test`. To run it in CI
+`@thichhoc-org/social`, so one browser download serves both) and, like
+`@thichhoc-org/social`'s `test:render`, is not part of `pnpm test`. To run it in CI
 the runner image needs `playwright install --with-deps chromium` (Chromium plus
 its system libraries: fontconfig, libnss3, libatk, libgbm, …).

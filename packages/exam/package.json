@@ -1,6 +1,6 @@
 {
-  "name": "@thichhoc/exam",
-  "version": "0.1.0",
+  "name": "@thichhoc-org/exam",
+  "version": "0.2.0",
   "description": "The thichhoc exam format and its print/static renderers: JSON Schema validation, the paper (đề), answer sheet (phiếu trả lời), key (đáp án) and solutions (lời giải) as PDF, the paper as static HTML, and an adapter from thichhoc-exam-web.",
   "type": "module",
   "license": "UNLICENSED",
@@ -33,11 +33,11 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@thichhoc/brand": "workspace:*",
-    "@thichhoc/css": "workspace:*",
-    "@thichhoc/markdown": "workspace:*",
-    "@thichhoc/print": "workspace:*",
-    "@thichhoc/tokens": "workspace:*",
+    "@thichhoc-org/brand": "workspace:*",
+    "@thichhoc-org/css": "workspace:*",
+    "@thichhoc-org/markdown": "workspace:*",
+    "@thichhoc-org/print": "workspace:*",
+    "@thichhoc-org/tokens": "workspace:*",
     "ajv": "^8.20.0"
   },
   "devDependencies": {
@@ -45,5 +45,13 @@
     "pdf-lib": "1.17.1",
     "playwright": "1.65.1",
     "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thichhoc-org/design.git",
+    "directory": "packages/exam"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

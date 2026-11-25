@@ -2,65 +2,65 @@
   "renderer": "playwright 1.65.1 (chromium), pdftoppm 60 dpi",
   "files": {
     "bang-cong-thuc": {
-      "input": "8c61ba8c468458703a7390f37083a3c8dbfc8423bb66f436d5bbe349ce9469d6",
-      "pdf": "a346c9290bf30bc9d2467de56e1673daef7bb2fbbd21801cd7447a5c2fec34d6",
+      "input": "6cac0e9d148b62c42e531dead50be10e739ad75bc0e95118c68cd0511126bfdc",
+      "pdf": "be32b1479ad1940acf8d1c77dcbdba6572f7f77a72dcd1a5843fbbdcce011a09",
       "previews": {
         "bang-cong-thuc-1.png": "df968b28ce4abd774e27a8e0eebede61a04c84e1a3b73d03e2bb882a35973877"
       }
     },
     "bao-cao": {
-      "input": "a18ae18389c398e132261b43bc5ac04a792bc8a3728e03d92cf0949c2829d792",
-      "pdf": "468842c8a9e1775b00718b124fee4ff22b23e803755a4a7000f343fab3a70a6e",
+      "input": "e940be553e02bb7172d6ccdb3d23659157d2b31bf63218f755b04552781540d3",
+      "pdf": "7bfb9c35adc7ca14d9fca71880d3b023217dd1a98344549d3897905591353129",
       "previews": {
         "bao-cao-1.png": "1a0acd3aec69c36cfc27f0786f673915329621720f4ccaefd42995f478e75575",
         "bao-cao-2.png": "98c619f962f53d9ceb8a48c42c8796f7e41408443ce6d260f7ab69c844a30005"
       }
     },
     "bao-gia": {
-      "input": "0fc4039e861f00130633cfdb15088d52175abdbd9f00b84b66bac7ef2a3067be",
-      "pdf": "fc1cfc5f4d8014acbde9413a46ee3d208071808ada55debe434537f1a4b577ba",
+      "input": "39f56b4006b31c09ff005e8013546cfce32a312aa3d61d44736358ab37704203",
+      "pdf": "13783ab89a0bf0a84cc45bc65e113c173496acca0f00f91dd156ceb0b4c02019",
       "previews": {
         "bao-gia-1.png": "2400dffdaf1fdfd992af21f0079816066393ff9b6840bc503a9c45abddd9f64a"
       }
     },
     "cong-van": {
-      "input": "ef23050f7eba8ec8a68000b86567fc3ad59e1edc562ee6c5d9243d00efffb5a0",
-      "pdf": "5096a7f1bbbf46e6941df1e7c77559012cf7562a332d88dc00c90f7065ccf9ba",
+      "input": "718ad48dd2e423cb477a3087dd33aff997f6983c672a86501623600c5c742926",
+      "pdf": "a294885d83574d79f676538ceb6196451f6526661da0033cbd0ea5f14ad5831e",
       "previews": {
         "cong-van-1.png": "1abc8ba7214281fe7a71a8e9ccd4e660c9aa0d4bbf67878118934232d88afc74"
       }
     },
     "de-nghi-thanh-toan": {
-      "input": "81832a74b6dcd6dd08806d4a97c04b4d2bfdf110f23250586ae69531eb82b216",
-      "pdf": "d8123b2fbf0edc8865dfa15d03738f740467c1881e3e4a40d35e95b6f5bd91bd",
+      "input": "725a0464142a5b619794d0cf89b80fda570f3c1b5cd2592790b6e9982d3baea6",
+      "pdf": "8499647f256748bd4fb8b8770cc248c25ea6253efd0d41df0635314b193d6aaa",
       "previews": {
         "de-nghi-thanh-toan-1.png": "65049b1aa6ff92589430a39da2bcc335f468e923e1c8243856fa5f2512dadbdf"
       }
     },
     "giay-chung-nhan": {
-      "input": "83d63887973b84e119a6a596a0a624f4381901875c339e6698f63bb533a05723",
-      "pdf": "47116dd4e46123b1080d9c979007d8940b74f336218eeaea00261b9ce5c9d954",
+      "input": "546dda34433f616ba3559b8dc40610c304f969edcc90ce5ad77545aac81e9db0",
+      "pdf": "88c429a335ded977219d9545897bc648ca1419e0a32407f01fe353e5d3dee85f",
       "previews": {
         "giay-chung-nhan-1.png": "d6dd922cbb451e7753c7d50a2b0bd21975020fac2f60f6be597bee5faaff19ce"
       }
     },
     "phieu-hoc-tap": {
-      "input": "34423b94207aad1975e16c869585bb1ea134ed770cab01655850543310d6888b",
-      "pdf": "c79f2afea4e9df67382f9a70d5f96f91d31f3eeab4ab3160132394953528812c",
+      "input": "d89b79a30f33e6a7f1fe2a5a8c4037745f40e66b1d773ceefd7c42224b9ed5ef",
+      "pdf": "adec4521dfc618b6d1cfdd63ec78463f578215d08376bd4d156e5bdcfea5e6fb",
       "previews": {
         "phieu-hoc-tap-1.png": "247db2d69d6fc699899cea198414d9db2cadf2b8b4328696d600cfd63455b528"
       }
     },
     "thu-giay-tieu-de": {
-      "input": "27f6fe8543f779eef2ba4d06ec128fafab888f4bab556b88aeef07ace4e1d56c",
-      "pdf": "8a076a0ad2d2c430c4604f9c7446445cb8fd3a1d539bbf9371ca7562efb216c5",
+      "input": "2d32e5db1b009ae81d8938af315c37aa0efd9895f7e688a7de83eaec87491eaa",
+      "pdf": "1785b2140e3da615c232759d8323bafcc3b5013402ae3eaf5584836acee387ae",
       "previews": {
         "thu-giay-tieu-de-1.png": "d7d06094cfabe5488acc773563079b557ebea68a88bc4855b688de817b0f4dbf"
       }
     },
     "tom-tat-ly-thuyet": {
-      "input": "4cf9bfd52ef0ad1fc420e150136ac689617cc196c8c4e687b3f0e715a2cead44",
-      "pdf": "27abccfe335333ed169a4a06293cab15717dfabf1af338efa076a6fd21738113",
+      "input": "5207e89f1034b4461847a2cf163038545e2589eab464b2fa030a71d9265e9667",
+      "pdf": "7b463426a6f36e025ab78e7b2d5e2e8dc3846662b608b1a90d106ed049184733",
       "previews": {
         "tom-tat-ly-thuyet-1.png": "0bdbe9c569bd56f3b2051d7031919effe2c84a865ca9ec935f16135fbb1ec8ab",
         "tom-tat-ly-thuyet-2.png": "dac69c26d45af4bfaa674eded69eec28583c8f836b338bea3b052e494c534daa"

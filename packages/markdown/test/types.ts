@@ -1,5 +1,5 @@
 // Compiled by `pnpm build` (tsc --noEmit): fails if the public types drift from how callers use them.
-import { renderMarkdown, renderMath, typeset, formatNumber, isSafeUrl, MarkdownError, NBSP } from "@thichhoc/markdown";
+import { renderMarkdown, renderMath, typeset, formatNumber, isSafeUrl, MarkdownError, NBSP } from "@thichhoc-org/markdown";
 
 const html: string = renderMarkdown("**Câu 1.** Tính $x^2$.", { inline: true, strict: true });
 const math: string = renderMath("\\frac{1}{2}", { display: true }) + renderMarkdown("$x$", { mathOutput: "mathml" });

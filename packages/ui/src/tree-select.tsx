@@ -1,7 +1,7 @@
 "use client";
 
 import { Popover } from "@base-ui/react/popover";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { useId, useMemo, useRef, useState } from "react";
 
 import { fieldError, fieldHint, fieldLabel } from "./classes.js";

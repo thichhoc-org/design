@@ -168,16 +168,16 @@ importers:
 
   packages/book:
     dependencies:
-      '@thichhoc/brand':
+      '@thichhoc-org/brand':
         specifier: workspace:*
         version: link:../brand
-      '@thichhoc/markdown':
+      '@thichhoc-org/markdown':
         specifier: workspace:*
         version: link:../markdown
-      '@thichhoc/print':
+      '@thichhoc-org/print':
         specifier: workspace:*
         version: link:../print
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
       yaml:
@@ -196,7 +196,7 @@ importers:
 
   packages/brand:
     dependencies:
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -212,22 +212,22 @@ importers:
 
   packages/css:
     dependencies:
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
 
   packages/documents:
     dependencies:
-      '@thichhoc/brand':
+      '@thichhoc-org/brand':
         specifier: workspace:*
         version: link:../brand
-      '@thichhoc/markdown':
+      '@thichhoc-org/markdown':
         specifier: workspace:*
         version: link:../markdown
-      '@thichhoc/print':
+      '@thichhoc-org/print':
         specifier: workspace:*
         version: link:../print
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
       docx:
@@ -252,19 +252,19 @@ importers:
 
   packages/exam:
     dependencies:
-      '@thichhoc/brand':
+      '@thichhoc-org/brand':
         specifier: workspace:*
         version: link:../brand
-      '@thichhoc/css':
+      '@thichhoc-org/css':
         specifier: workspace:*
         version: link:../css
-      '@thichhoc/markdown':
+      '@thichhoc-org/markdown':
         specifier: workspace:*
         version: link:../markdown
-      '@thichhoc/print':
+      '@thichhoc-org/print':
         specifier: workspace:*
         version: link:../print
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
       ajv:
@@ -289,10 +289,10 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@thichhoc/markdown':
+      '@thichhoc-org/markdown':
         specifier: workspace:^
         version: link:../markdown
-      '@thichhoc/ui':
+      '@thichhoc-org/ui':
         specifier: workspace:^
         version: link:../ui
       lucide-react:
@@ -314,7 +314,7 @@ importers:
       '@testing-library/user-event':
         specifier: 14.6.8
         version: 14.6.8(@testing-library/dom@10.4.2)
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
       '@types/react':
@@ -363,13 +363,13 @@ importers:
 
   packages/print:
     dependencies:
-      '@thichhoc/brand':
+      '@thichhoc-org/brand':
         specifier: workspace:*
         version: link:../brand
-      '@thichhoc/markdown':
+      '@thichhoc-org/markdown':
         specifier: workspace:*
         version: link:../markdown
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
       pdf-lib:
@@ -385,16 +385,16 @@ importers:
 
   packages/slides:
     dependencies:
-      '@thichhoc/brand':
+      '@thichhoc-org/brand':
         specifier: workspace:*
         version: link:../brand
-      '@thichhoc/markdown':
+      '@thichhoc-org/markdown':
         specifier: workspace:*
         version: link:../markdown
-      '@thichhoc/print':
+      '@thichhoc-org/print':
         specifier: workspace:*
         version: link:../print
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
       jszip:
@@ -416,10 +416,10 @@ importers:
 
   packages/social:
     dependencies:
-      '@thichhoc/brand':
+      '@thichhoc-org/brand':
         specifier: workspace:*
         version: link:../brand
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
       playwright:
@@ -440,7 +440,7 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@thichhoc/tokens':
+      '@thichhoc-org/tokens':
         specifier: workspace:^
         version: link:../tokens
       lucide-react:
@@ -468,7 +468,7 @@ importers:
       '@testing-library/user-event':
         specifier: 14.6.8
         version: 14.6.8(@testing-library/dom@10.4.2)
-      '@thichhoc/brand':
+      '@thichhoc-org/brand':
         specifier: workspace:*
         version: link:../brand
       '@types/react':

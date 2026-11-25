@@ -1,6 +1,6 @@
 "use client";
 
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 import { focusRingInset, transitionColors } from "./classes.js";

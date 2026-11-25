@@ -311,14 +311,14 @@ function densityAndMotionScopes() {
    sizes and margins in mm, print production values, and the print
    type scale in pt (--pt-<name>, same suffixes as --t-<name>). It
    reads --face-* from tokens.css, so import that first. @page rules
-   cannot read custom properties; @thichhoc/print writes them with
+   cannot read custom properties; @thichhoc-org/print writes them with
    literal values from the JS tokens.
    ============================================================ */
 function printCss() {
   const u = (v, unit) => `${v}${unit}`;
   const lines = [
     BANNER("/*", " */", "  ").trimEnd(),
-    "/* Import AFTER @thichhoc/tokens/tokens.css. */",
+    "/* Import AFTER @thichhoc-org/tokens/tokens.css. */",
     "",
     ":root {",
     "  /* page — trimmed size and margins [top, outside, bottom, inside] */",
@@ -353,7 +353,7 @@ function printCss() {
 function theme() {
   const lines = [
     BANNER("/*", " */", "  ").trimEnd(),
-    "/* Import AFTER tailwindcss and @thichhoc/tokens/tokens.css. */",
+    "/* Import AFTER tailwindcss and @thichhoc-org/tokens/tokens.css. */",
     "",
     "@theme inline {",
     ...entries(t.brand).map(([k]) => `  --color-brand-${k}: var(--brand-${k});`),

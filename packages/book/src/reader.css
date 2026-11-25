@@ -1,11 +1,11 @@
 /* ============================================================
-   @thichhoc/book — the web reader edition (screen).
+   @thichhoc-org/book — the web reader edition (screen).
 
    The same markup as the printed interior (book.css), set on the
    SCREEN tokens: the reading measure (--reader-width), the px type
    scale (--t-*), paper/ink in light and dark (data-theme on <html>).
-   Load after @thichhoc/tokens/tokens.css and
-   @thichhoc/markdown/markdown.css.
+   Load after @thichhoc-org/tokens/tokens.css and
+   @thichhoc-org/markdown/markdown.css.
    ============================================================ */
 
 .bk-reader {

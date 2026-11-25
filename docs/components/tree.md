@@ -56,5 +56,5 @@ the hovered row, or the row itself is outlined for *inside*.
 (selected), `accent` (drop line, checkbox); `hit`, `icon`, `icon-sm`;
 `radius-sm`; `text-body`; `duration-fast`.
 
-`@thichhoc/css`: `.th-tree` — nested `<ul>` of `<details>` / `<summary>`, a
+`@thichhoc-org/css`: `.th-tree` — nested `<ul>` of `<details>` / `<summary>`, a
 static outline (a course syllabus on a page) that opens without script.

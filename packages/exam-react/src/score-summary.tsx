@@ -1,7 +1,7 @@
 "use client";
 
-import { formatNumber } from "@thichhoc/markdown";
-import { cn } from "@thichhoc/ui";
+import { formatNumber } from "@thichhoc-org/markdown";
+import { cn } from "@thichhoc-org/ui";
 
 import type { ExamScore } from "./logic/scoring.js";
 import type { Exam } from "./logic/types.js";

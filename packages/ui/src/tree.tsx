@@ -1,6 +1,6 @@
 "use client";
 
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import {
   useCallback,
   useEffect,

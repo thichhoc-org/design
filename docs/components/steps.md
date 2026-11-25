@@ -52,7 +52,7 @@ thực hiện", `stepFinish` "Đã xong", `stepError` "Có lỗi"). Clickable st
 buttons. Flutter: one semantics node per step with the same label; `selected`
 when current; a button when clickable.
 
-## `@thichhoc/css`
+## `@thichhoc-org/css`
 
 `<ol class="th-steps">` with `<li class="th-step">` items holding
 `.th-step__marker` and `.th-step__title` / `.th-step__desc`; states

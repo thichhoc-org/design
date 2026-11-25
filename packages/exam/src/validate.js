@@ -11,7 +11,7 @@
    by the renderer, which knows where the exam lives.
    ============================================================ */
 import Ajv2020 from "ajv/dist/2020.js";
-import { renderMarkdown } from "@thichhoc/markdown";
+import { renderMarkdown } from "@thichhoc-org/markdown";
 import schema from "../schema/exam.schema.json" with { type: "json" };
 
 export { schema };

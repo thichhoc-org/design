@@ -1,5 +1,5 @@
-/* Types for @thichhoc/exam. The format is schema/exam.schema.json; the design is docs/exam.md. */
-import type { Printer } from "@thichhoc/print";
+/* Types for @thichhoc-org/exam. The format is schema/exam.schema.json; the design is docs/exam.md. */
+import type { Printer } from "@thichhoc-org/print";
 
 /* ---------- the format ---------- */
 
@@ -116,20 +116,20 @@ export function sheetHtml(exam: Exam, options?: HtmlOptions & { standalone?: boo
 export function keyHtml(exam: Exam, options?: HtmlOptions): string;
 
 export interface ExamHtmlOptions {
-  /** Only the <article>, for a page that already loads @thichhoc/css, examScreenCss() and layoutScript(). */
+  /** Only the <article>, for a page that already loads @thichhoc-org/css, examScreenCss() and layoutScript(). */
   fragment?: boolean;
   solutions?: boolean;
   /** Prefix for relative figure paths. */
   assetBase?: string;
-  /** "inline" (default) or the URL of @thichhoc/css's thichhoc.min.css. */
+  /** "inline" (default) or the URL of @thichhoc-org/css's thichhoc.min.css. */
   stylesheet?: "inline" | string;
   /** Load the brand faces from Google Fonts. Default true. */
   fonts?: boolean;
   theme?: "auto" | "light" | "dark";
 }
-/** The paper as a static web page (or fragment): @thichhoc/css screen styles, MathML maths. */
+/** The paper as a static web page (or fragment): @thichhoc-org/css screen styles, MathML maths. */
 export function examHtml(exam: Exam, options?: ExamHtmlOptions): string;
-/** The static paper's stylesheet, to load after @thichhoc/css. */
+/** The static paper's stylesheet, to load after @thichhoc-org/css. */
 export function examScreenCss(): string;
 /** Sets data-cols (4 / 2 / 1) on every .ex-choices list from measured widths. Runs in a page. */
 export function layoutChoices(): number;

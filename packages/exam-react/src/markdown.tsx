@@ -1,12 +1,12 @@
 "use client";
 
-import { renderMarkdown } from "@thichhoc/markdown";
-import { cn } from "@thichhoc/ui";
+import { renderMarkdown } from "@thichhoc-org/markdown";
+import { cn } from "@thichhoc-org/ui";
 import { useMemo } from "react";
 
 /**
  * Layout of the HTML that renderMarkdown() produces (paragraphs, lists, GitHub tables) inside exam text. The math and
- * Vietnamese rules come from `@thichhoc/markdown/markdown.css`, which the app imports once.
+ * Vietnamese rules come from `@thichhoc-org/markdown/markdown.css`, which the app imports once.
  */
 const prose = cn(
   "min-w-0 break-words",
@@ -29,7 +29,7 @@ export interface ExamMarkdownProps {
 }
 
 /**
- * Exam text through @thichhoc/markdown: raw HTML escaped, only safe URLs kept, KaTeX with `trust: false` and MathML
+ * Exam text through @thichhoc-org/markdown: raw HTML escaped, only safe URLs kept, KaTeX with `trust: false` and MathML
  * output for screen readers. The HTML it injects is that renderer's sanitised output and nothing else.
  */
 export function ExamMarkdown({ source, inline = false, id, className }: ExamMarkdownProps) {

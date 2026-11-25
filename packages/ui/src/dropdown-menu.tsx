@@ -2,7 +2,7 @@
 
 import { ContextMenu } from "@base-ui/react/context-menu";
 import { Menu } from "@base-ui/react/menu";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import type { ReactElement, ReactNode } from "react";
 
 import { cn } from "./cn.js";

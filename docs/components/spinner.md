@@ -5,7 +5,7 @@ An indeterminate loading ring. React `Spinner` ↔ Flutter `ThSpinner`.
 ## Anatomy
 
 A ring with a 2-wide border in `currentColor`, two quarters transparent,
-turning once every `duration-slow × 2.5` (the same timing as `@thichhoc/css`).
+turning once every `duration-slow × 2.5` (the same timing as `@thichhoc-org/css`).
 
 ## Props
 

@@ -32,9 +32,9 @@ const CHECK = process.argv.includes("--check");
 const DPI = 60;
 const sha256 = (d) => createHash("sha256").update(d).digest("hex");
 const resolvePath = (spec) => fileURLToPath(import.meta.resolve(spec));
-const playwright = JSON.parse(readFileSync(resolvePath("@thichhoc/print/package.json"), "utf8")).dependencies.playwright;
+const playwright = JSON.parse(readFileSync(resolvePath("@thichhoc-org/print/package.json"), "utf8")).dependencies.playwright;
 const FONTS = sha256(
-  readFileSync(resolvePath("@thichhoc/brand/fonts.json")) + readFileSync(join(PKG, "fonts", "fonts.json")),
+  readFileSync(resolvePath("@thichhoc-org/brand/fonts.json")) + readFileSync(join(PKG, "fonts", "fonts.json")),
 );
 
 /** Every sample, with the fingerprint of what its PDF is drawn from. */
@@ -76,12 +76,12 @@ if (CHECK) {
   }
   for (const f of readdirSync(DIR)) if (!expected.has(f)) errors.push(`examples/${f} has no sample — delete it`);
   if (errors.length) {
-    console.error(`@thichhoc/documents: examples out of date — run \`pnpm --filter @thichhoc/documents examples\`:\n  - ${errors.join("\n  - ")}`);
+    console.error(`@thichhoc-org/documents: examples out of date — run \`pnpm --filter @thichhoc-org/documents examples\`:\n  - ${errors.join("\n  - ")}`);
     process.exit(1);
   }
-  console.log(`@thichhoc/documents: ${items.length} sample PDFs match their sources and templates.`);
+  console.log(`@thichhoc-org/documents: ${items.length} sample PDFs match their sources and templates.`);
 } else {
-  const { openPrinter } = await import("@thichhoc/print");
+  const { openPrinter } = await import("@thichhoc-org/print");
   const printer = await openPrinter();
   const files = {};
   try {

@@ -23,7 +23,7 @@
    ============================================================ */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
-import { openPrinter, PrintError } from "@thichhoc/print";
+import { openPrinter, PrintError } from "@thichhoc-org/print";
 import { ExamError, KINDS, examHtml, formatProblem, renderExamPdf, validateExam } from "../src/index.js";
 
 const COMMANDS = ["validate", ...KINDS, "html", "all"];

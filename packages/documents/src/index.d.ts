@@ -1,5 +1,5 @@
-/* Types for @thichhoc/documents. See docs/publications/documents.md. */
-import type { PrintOptions, PrintResult } from "@thichhoc/print";
+/* Types for @thichhoc-org/documents. See docs/publications/documents.md. */
+import type { PrintOptions, PrintResult } from "@thichhoc-org/print";
 
 export type TemplateName =
   | "worksheet"
@@ -59,7 +59,7 @@ export class SpecError extends Error {}
 /** Split a document file into its front matter and Markdown `body`. */
 export function parseDocument(text: string, filename?: string): DocumentSpec;
 
-/** A document (file text or spec) → its HTML and the options for @thichhoc/print. No browser. */
+/** A document (file text or spec) → its HTML and the options for @thichhoc-org/print. No browser. */
 export function composeDocument(
   input: string | DocumentSpec,
   options?: { where?: string; baseDir?: string },

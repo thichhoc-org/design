@@ -4,12 +4,12 @@
    says, with trim, bleed and fold marks. Needs Playwright's Chromium, so it
    is NOT part of `pnpm test`:
 
-     pnpm --filter @thichhoc/book test:pdf                               */
+     pnpm --filter @thichhoc-org/book test:pdf                               */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { PDFDocument } from "pdf-lib";
-import { openPrinter } from "@thichhoc/print";
-import { tokens } from "@thichhoc/tokens";
+import { openPrinter } from "@thichhoc-org/print";
+import { tokens } from "@thichhoc-org/tokens";
 import { loadBook, pageTexts, regions, renderCover, renderInterior } from "../src/index.js";
 
 const PT_PER_MM = 72 / 25.4;

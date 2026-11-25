@@ -1,7 +1,7 @@
 /* ============================================================
-   @thichhoc/exam — the print template (docs/exam.md §1–7).
+   @thichhoc-org/exam — the print template (docs/exam.md §1–7).
 
-   Loaded by @thichhoc/print after tokens.css, print.css, KaTeX and
+   Loaded by @thichhoc-org/print after tokens.css, print.css, KaTeX and
    the engine's base.css. Values come from the token variables only
    (--pt-* type, --print-* production values, the colour scheme);
    em multiples are layout proportions of the text size.

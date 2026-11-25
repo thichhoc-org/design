@@ -25,7 +25,7 @@ from each line.
 separator's children are presentational, so a string label is also its
 `aria-label`. Flutter has no separator role; the label is read as text.
 
-## `@thichhoc/css`
+## `@thichhoc-org/css`
 
 `th-divider` (an `<hr>`, or an element with text inside), `th-divider--dashed`,
 `th-divider--vertical`.

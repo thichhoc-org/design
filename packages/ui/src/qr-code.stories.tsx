@@ -15,7 +15,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The daisy from @thichhoc/brand in the centre, error correction H. Stays dark on light in the dark scheme. */
+/** The daisy from @thichhoc-org/brand in the centre, error correction H. Stays dark on light in the dark scheme. */
 export const Default: Story = {};
 
 export const WithDownload: Story = {

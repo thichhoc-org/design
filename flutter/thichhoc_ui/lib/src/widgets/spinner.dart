@@ -72,7 +72,7 @@ class ThSpinner extends StatefulWidget {
 }
 
 class _ThSpinnerState extends State<ThSpinner> with SingleTickerProviderStateMixin {
-  // One turn per two and a half slow durations, the same as @thichhoc/ui.
+  // One turn per two and a half slow durations, the same as @thichhoc-org/ui.
   late final _turn = AnimationController(vsync: this, duration: ThMotion.durationSlow * 2.5);
   Timer? _delay;
   late bool _shown = widget.delay <= Duration.zero;

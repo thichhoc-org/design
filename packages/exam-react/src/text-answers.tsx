@@ -1,6 +1,6 @@
 "use client";
 
-import { IconButton, TextField } from "@thichhoc/ui";
+import { IconButton, TextField } from "@thichhoc-org/ui";
 import { Diff } from "lucide-react";
 import { useId } from "react";
 

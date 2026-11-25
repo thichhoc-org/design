@@ -14,7 +14,7 @@
    `ctx` fills what a pass knows: pageOf(id) → the folio, or null on
    the first pass and in the web edition; marginSide(id).
    ============================================================ */
-import { lockupSvg } from "@thichhoc/brand";
+import { lockupSvg } from "@thichhoc-org/brand";
 import { BookError } from "./geometry.js";
 import { formatIsbn, parseIsbn } from "./ean13.js";
 import { LABELS } from "./labels.js";

@@ -1,4 +1,4 @@
-# @thichhoc/exam
+# @thichhoc-org/exam
 
 The exam format and its print / static renderers. The design guide is
 [docs/exam.md](../../docs/exam.md), the data format is
@@ -12,17 +12,17 @@ The exam format and its print / static renderers. The design guide is
 | `sheet` | Phiếu trả lời: Mã đề boxes, MCQ bubbles (10 rows a column), Đúng/Sai grids, short-answer cells over bubble columns | PDF |
 | `key` | Đáp án: a compact table per part | PDF |
 | `solutions` | Lời giải: the paper with a solution block after each question | PDF |
-| `html` | The paper as one static web page: `@thichhoc/css` screen styles, light/dark, MathML maths | HTML |
+| `html` | The paper as one static web page: `@thichhoc-org/css` screen styles, light/dark, MathML maths | HTML |
 
 React and Flutter exam UIs are separate (issues #20, #21); they read the same format.
 
 ## CLI
 
 ```bash
-pnpm --filter @thichhoc/print exec playwright install chromium   # once per machine
-pnpm --filter @thichhoc/exam exam validate examples/toan-12-giua-ki-1.json
-pnpm --filter @thichhoc/exam exam paper examples/toan-12-giua-ki-1.json -o /tmp/de.pdf
-pnpm --filter @thichhoc/exam exam all examples/toan-12-giua-ki-1.json -o /tmp/out
+pnpm --filter @thichhoc-org/print exec playwright install chromium   # once per machine
+pnpm --filter @thichhoc-org/exam exam validate examples/toan-12-giua-ki-1.json
+pnpm --filter @thichhoc-org/exam exam paper examples/toan-12-giua-ki-1.json -o /tmp/de.pdf
+pnpm --filter @thichhoc-org/exam exam all examples/toan-12-giua-ki-1.json -o /tmp/out
 ```
 
 ```
@@ -44,13 +44,13 @@ An invalid file prints every problem with its path:
 ## JS API
 
 ```js
-import { validateExam, renderExamPdf, renderExamPdfs, examHtml, fromExamWeb } from "@thichhoc/exam";
+import { validateExam, renderExamPdf, renderExamPdfs, examHtml, fromExamWeb } from "@thichhoc-org/exam";
 
 const { valid, problems } = validateExam(exam);   // JSON Schema 2020-12 (ajv) + rules a schema cannot say
 const { pdf, pages, warnings } = await renderExamPdf(exam, "paper", { baseDir: dirOfTheExamFile });
 const docs = await renderExamPdfs(exam, ["paper", "key"], { baseDir });   // one Chromium for several
 const page = examHtml(exam, { assetBase: "https://cdn.example.com/exam-123/" });
-const fragment = examHtml(exam, { fragment: true }); // + @thichhoc/css, examScreenCss(), layoutScript() in your page
+const fragment = examHtml(exam, { fragment: true }); // + @thichhoc-org/css, examScreenCss(), layoutScript() in your page
 ```
 
 Validation covers the schema plus: choice/statement keys in order and unique,
@@ -64,7 +64,7 @@ never fetches) and reports a missing one before Chromium starts.
 
 `A B C D` take 4 columns when the widest choice fits a quarter of the line, else
 2, else 1 — measured in Chromium at the printed text width (`layoutChoices`, run
-in `@thichhoc/print`'s `prepare` pass), never counted in characters, so a choice
+in `@thichhoc-org/print`'s `prepare` pass), never counted in characters, so a choice
 never wraps inside a 4- or 2-column cell. The static page runs the same function
 on load and on resize; without script it shows one column.
 
@@ -89,10 +89,10 @@ the result:
 ## Develop
 
 ```bash
-pnpm --filter @thichhoc/exam test        # validation, HTML, adapter, stylesheets (no browser)
-pnpm --filter @thichhoc/exam test:pdf    # Chromium: the PDFs, duplex padding, choice columns
-pnpm --filter @thichhoc/exam examples    # re-render examples/out (needs poppler's pdftoppm for the PNGs)
-pnpm --filter @thichhoc/exam figures     # redraw examples/figures from scripts/figures.mjs
+pnpm --filter @thichhoc-org/exam test        # validation, HTML, adapter, stylesheets (no browser)
+pnpm --filter @thichhoc-org/exam test:pdf    # Chromium: the PDFs, duplex padding, choice columns
+pnpm --filter @thichhoc-org/exam examples    # re-render examples/out (needs poppler's pdftoppm for the PNGs)
+pnpm --filter @thichhoc-org/exam figures     # redraw examples/figures from scripts/figures.mjs
 ```
 
 `src/print.css` and `src/screen.css` hold no design values, only token

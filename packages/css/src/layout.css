@@ -1,6 +1,6 @@
 /* Layout helpers. Frames match the company site and the blog chrome: the
    page gutter is --space-gutter-wide, --space-gutter below the sm breakpoint
-   (the AppShell gutter of @thichhoc/ui and Flutter), so a post's column lines
+   (the AppShell gutter of @thichhoc-org/ui and Flutter), so a post's column lines
    up with the site header's logo and the byline bar. */
 
 .th-page,

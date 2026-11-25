@@ -1,8 +1,8 @@
-# @thichhoc/css
+# @thichhoc-org/css
 
 The thichhoc look for plain HTML pages — blog posts on R2, landing pages,
 one-off explainers — as **one stylesheet with no build step**. It carries the
-token variables from `@thichhoc/tokens`, element defaults, `th-*` classes that
+token variables from `@thichhoc-org/tokens`, element defaults, `th-*` classes that
 mirror the React/Flutter component contract (`docs/components/README.md`) and
 `th-prose` for long-form reading.
 
@@ -23,7 +23,7 @@ Open `demo/index.html` in a browser to see every class, light and dark.
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600&display=swap">
 
-  <link rel="stylesheet" href="…/@thichhoc/css/dist/thichhoc.min.css">
+  <link rel="stylesheet" href="…/@thichhoc-org/css/dist/thichhoc.min.css">
 </head>
 <body>
   <main class="th-reader th-prose">
@@ -59,8 +59,8 @@ everything else lands in `thichhoc-extra`. Load the extra file **after** the
 core one — it has no tokens of its own:
 
 ```html
-<link rel="stylesheet" href="…/@thichhoc/css/dist/thichhoc.min.css">
-<link rel="stylesheet" href="…/@thichhoc/css/dist/thichhoc-extra.min.css">
+<link rel="stylesheet" href="…/@thichhoc-org/css/dist/thichhoc.min.css">
+<link rel="stylesheet" href="…/@thichhoc-org/css/dist/thichhoc-extra.min.css">
 ```
 
 **Size budget:** `thichhoc.min.css` must stay under **48 KB raw and 10 KB
@@ -174,9 +174,9 @@ replaces the halo — add `var(--focus-shadow)` to your list to keep it.
 ## Develop
 
 ```bash
-pnpm --filter @thichhoc/css build    # src/ + tokens → dist/ (commit dist/)
-pnpm --filter @thichhoc/css check    # fails if dist/ is stale or over budget
-pnpm --filter @thichhoc/css test
+pnpm --filter @thichhoc-org/css build    # src/ + tokens → dist/ (commit dist/)
+pnpm --filter @thichhoc-org/css check    # fails if dist/ is stale or over budget
+pnpm --filter @thichhoc-org/css test
 ```
 
 - `src/*.css` is hand-written and holds **no design values**: colours, sizes,

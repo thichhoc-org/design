@@ -171,7 +171,7 @@
 }
 
 /* Result (#35): a 403/404/500 page or the end of a flow. Inline the status
-   drawing from @thichhoc/ui (resultIllustrations), it reads the tokens.
+   drawing from @thichhoc-org/ui (resultIllustrations), it reads the tokens.
      <div class="th-result"><svg class="th-result__art" …/>
        <h1 class="th-result__title">Không tìm thấy trang</h1>
        <p class="th-result__body">…</p>

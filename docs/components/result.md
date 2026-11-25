@@ -35,13 +35,13 @@ Default copy (strings table): 403 "Bạn không có quyền xem trang này", 404
 ## Illustrations
 
 Drawn once by `packages/ui/scripts/illustrations.mjs` (`pnpm --filter
-@thichhoc/ui illustrations`; `pnpm check` fails on drift) into
+@thichhoc-org/ui illustrations`; `pnpm check` fails on drift) into
 `packages/ui/src/illustrations.g.ts` (colours as `var(--token)`) and
 `flutter/thichhoc_ui/assets/illustrations/result_<status>.svg` (light
 palette; `ThResult` maps every colour to the current scheme with a
 flutter_svg `ColorMapper`). Palette tokens only, each status has its own
 shape so it reads in greyscale, and the success drawing carries the daisy
-from `@thichhoc/brand` unrecoloured. Never edit the outputs.
+from `@thichhoc-org/brand` unrecoloured. Never edit the outputs.
 
 ## Accessibility
 
@@ -58,6 +58,6 @@ title says it). `error` and `serverError` render `role="alert"` on the web
 
 ## Static pages
 
-`@thichhoc/css`: `.th-result` with `__art`, `__title`, `__body`,
+`@thichhoc-org/css`: `.th-result` with `__art`, `__title`, `__body`,
 `__actions`; inline the SVG from `illustrations.g.ts` (it reads the token
 variables).

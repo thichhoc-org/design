@@ -6,7 +6,7 @@ Small building blocks for an app's own components. React only
 
 ## VisuallyHidden
 
-Text for screen readers only (Tailwind `sr-only`, `@thichhoc/css`
+Text for screen readers only (Tailwind `sr-only`, `@thichhoc-org/css`
 `th-sr-only`). `focusable` shows it again while it or a child has focus —
 a "Bỏ qua, tới nội dung chính" link.
 

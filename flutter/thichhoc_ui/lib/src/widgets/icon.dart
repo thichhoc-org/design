@@ -51,7 +51,7 @@ enum ThIconTone {
 /// One glyph at a token size. The set is Lucide on both platforms
 /// (`lucide_icons_flutter` here, `lucide-react` on the web): pass
 /// `LucideIcons.bookOpen`. For a glyph that is not a font icon — a brand mark
-/// from @thichhoc/brand bundled as an image — use [ThIcon.custom].
+/// from @thichhoc-org/brand bundled as an image — use [ThIcon.custom].
 ///
 /// Decorative unless it has a [label] (then it is an image with that name).
 class ThIcon extends StatelessWidget {

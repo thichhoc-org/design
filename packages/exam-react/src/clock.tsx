@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@thichhoc/ui";
+import { cn } from "@thichhoc-org/ui";
 import { Clock } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 

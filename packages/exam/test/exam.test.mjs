@@ -1,5 +1,5 @@
 /* Browser-free tests: they run in CI. The PDFs themselves are covered by
-   test/render.browser.mjs (`pnpm --filter @thichhoc/exam test:pdf`). */
+   test/render.browser.mjs (`pnpm --filter @thichhoc-org/exam test:pdf`). */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -171,11 +171,11 @@ test("the key: a compact table per part; missing answers are warned about", () =
 
 /* ---------- static web paper ---------- */
 
-test("static HTML: @thichhoc/css + screen styles, MathML only, no print furniture", () => {
+test("static HTML: @thichhoc-org/css + screen styles, MathML only, no print furniture", () => {
   const html = examHtml(example(), { assetBase: "../" });
   assert.match(html, /^<!doctype html>\n<html lang="vi" data-theme="auto">/);
   assert.match(html, /<main class="th-reader">/);
-  assert.match(html, /\.th-reader\{/, "@thichhoc/css is inlined");
+  assert.match(html, /\.th-reader\{/, "@thichhoc-org/css is inlined");
   assert.match(html, /\.ex--screen \.ex-q \{/);
   assert.match(html, /@media \(width < 40rem\)/, "breakpoint from the tokens");
   assert.ok(count(html, /<math xmlns/g) > 20);
@@ -211,7 +211,7 @@ test("print.css and screen.css read tokens: no hex colours, no px or mm sizes", 
 test("the committed figures are what scripts/figures.mjs draws", () => {
   for (const [rel, draw] of Object.entries(FIGURES)) {
     const svg = draw();
-    assert.equal(readFileSync(new URL(rel, PKG), "utf8"), svg, `${rel} is stale: run pnpm --filter @thichhoc/exam figures`);
+    assert.equal(readFileSync(new URL(rel, PKG), "utf8"), svg, `${rel} is stale: run pnpm --filter @thichhoc-org/exam figures`);
     assert.doesNotMatch(svg, /<text/, "text is outlined");
     assert.match(svg, /role="img"/);
   }

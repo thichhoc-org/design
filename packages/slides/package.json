@@ -1,7 +1,7 @@
 {
-  "name": "@thichhoc/slides",
-  "version": "0.1.0",
-  "description": "thichhoc slide decks: Markdown (one --- per slide) → an HTML deck with keyboard navigation and a presenter view, a PDF through @thichhoc/print, PNGs of single slides, and a PowerPoint / Google Slides template generated from the tokens.",
+  "name": "@thichhoc-org/slides",
+  "version": "0.2.0",
+  "description": "thichhoc slide decks: Markdown (one --- per slide) → an HTML deck with keyboard navigation and a presenter view, a PDF through @thichhoc-org/print, PNGs of single slides, and a PowerPoint / Google Slides template generated from the tokens.",
   "type": "module",
   "license": "UNLICENSED",
   "main": "./src/index.js",
@@ -32,10 +32,10 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@thichhoc/brand": "workspace:*",
-    "@thichhoc/markdown": "workspace:*",
-    "@thichhoc/print": "workspace:*",
-    "@thichhoc/tokens": "workspace:*",
+    "@thichhoc-org/brand": "workspace:*",
+    "@thichhoc-org/markdown": "workspace:*",
+    "@thichhoc-org/print": "workspace:*",
+    "@thichhoc-org/tokens": "workspace:*",
     "jszip": "3.10.1",
     "pptxgenjs": "4.0.1",
     "yaml": "^2.9.1"
@@ -43,5 +43,13 @@
   "devDependencies": {
     "pdf-lib": "1.17.1",
     "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thichhoc-org/design.git",
+    "directory": "packages/slides"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

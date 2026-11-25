@@ -5,7 +5,7 @@ import '../../tokens.g.dart';
 
 /// The gap scale of every layout widget, from the space scale: `xs` 8 ·
 /// `sm` 12 · `md` 16 · `lg` 24 · `xl` 40 — the same steps as React's `Gap`
-/// and `.th-stack--*` in @thichhoc/css.
+/// and `.th-stack--*` in @thichhoc-org/css.
 enum ThGap {
   /// 0.
   none(0),

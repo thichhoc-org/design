@@ -12,7 +12,7 @@ import {
   PETAL_PATH,
   NATIVE_DIAMETER,
   SQUIRCLE_RATIO,
-} from "@thichhoc/brand";
+} from "@thichhoc-org/brand";
 
 const strings: string[] = [
   daisySvg(),

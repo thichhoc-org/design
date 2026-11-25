@@ -1,4 +1,4 @@
-// @thichhoc/exam-react/logic — the framework-free half of the exam UI: answer keys, answer status, short-answer
+// @thichhoc-org/exam-react/logic — the framework-free half of the exam UI: answer keys, answer status, short-answer
 // validation and matching, 2025 scoring, the navigator's state and the clock. No React, no DOM: the Flutter renderer
 // mirrors these functions, and docs/exam.md §11–§12 is the text both follow.
 

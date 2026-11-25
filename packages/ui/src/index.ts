@@ -1,4 +1,4 @@
-// @thichhoc/ui — React components of the thichhoc design system.
+// @thichhoc-org/ui — React components of the thichhoc design system.
 // The contract (names, variants, states) is docs/components/README.md; each component has its own spec beside it.
 
 export { Avatar, avatarTone, initials, type AvatarProps, type AvatarSize } from "./avatar.js";
@@ -191,7 +191,7 @@ export { Steps, type StepItem, type StepsOrientation, type StepsProps, type Step
 export { type TabsPanelMount } from "./tabs.js";
 export { formatString } from "./strings.js";
 // Exam (#20): the shared focus ring, motion and hit-area classes, for domain packages built on these components
-// (@thichhoc/exam-react) so their own controls look and behave like ours.
+// (@thichhoc-org/exam-react) so their own controls look and behave like ours.
 export { focusRing, focusRingInset, focusRingWithin, hitPad, hitPadY, transitionColors } from "./classes.js";
 // Feedback (#35): notification, popconfirm, progress, result; Banner, Toast, Dialog, Sheet, Skeleton, Spinner extended.
 export { bannerDismissals } from "./banner.js";

@@ -53,6 +53,6 @@ export function svgOpen(width, height, { viewBox, title } = {}) {
 
 export function assertSize(name, value) {
   if (!(typeof value === "number" && Number.isFinite(value) && value > 0)) {
-    throw new TypeError(`[@thichhoc/brand] ${name} must be a positive number, got ${value}`);
+    throw new TypeError(`[@thichhoc-org/brand] ${name} must be a positive number, got ${value}`);
   }
 }

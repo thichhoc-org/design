@@ -64,5 +64,5 @@ locale)` ↔ web `formatFileSize(bytes, locale)` ("1,2 MB" / "1.2 MB").
 `icon`, `icon-lg`; `text-body`, `text-small`, `text-label`;
 `duration-fast`. Progress (#35) for the bars.
 
-`@thichhoc/css`: `.th-dropzone` — a `<label>` around a file input, the drop
+`@thichhoc-org/css`: `.th-dropzone` — a `<label>` around a file input, the drop
 zone look for a static form.

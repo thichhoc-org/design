@@ -1,7 +1,7 @@
 "use client";
 
 import { Popover } from "@base-ui/react/popover";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 import { cn } from "./cn.js";

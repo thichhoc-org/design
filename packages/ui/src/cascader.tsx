@@ -2,7 +2,7 @@
 
 import { Field } from "@base-ui/react/field";
 import { Popover } from "@base-ui/react/popover";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import { Highlighted } from "./autocomplete.js";

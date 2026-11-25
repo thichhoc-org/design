@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PDFDocument, PDFName } from "pdf-lib";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { FORMATS, PrintError, buildDocument, pageCss, pageGeometry, titleOf } from "../src/index.js";
 import { PT_PER_MM, finishPdf } from "../src/finish.js";
 

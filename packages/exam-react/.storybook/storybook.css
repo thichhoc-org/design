@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "@thichhoc/tokens/tokens.css";
-@import "@thichhoc/tokens/theme.css";
+@import "@thichhoc-org/tokens/tokens.css";
+@import "@thichhoc-org/tokens/theme.css";
 @import "../../ui/src/styles.css";
 @import "../src/styles.css";
 @source "../src";

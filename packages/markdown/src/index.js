@@ -1,5 +1,5 @@
 /* ============================================================
-   @thichhoc/markdown — Markdown + TeX → sanitised HTML.
+   @thichhoc-org/markdown — Markdown + TeX → sanitised HTML.
 
    One renderer for every surface that shows authored text: the
    React exam UI (in the browser), the exam renderer and the print
@@ -15,7 +15,7 @@
        \includegraphics, \htmlClass…) with expansion limits;
      · Vietnamese typesetting on the text (see typeset.js).
 
-   Styles: import "@thichhoc/markdown/markdown.css" (KaTeX's CSS and
+   Styles: import "@thichhoc-org/markdown/markdown.css" (KaTeX's CSS and
    fonts, plus the math and Vietnamese rules).
    ============================================================ */
 import MarkdownIt from "markdown-it";
