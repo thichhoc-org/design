@@ -92,6 +92,29 @@ export interface Strings {
   /** Default title and body of `<Result status="serverError">` (500). */
   serverErrorTitle: string;
   serverErrorBody: string;
+  // Data display II (#34)
+  /** Read with a CountBadge's number: `{count}` (already capped, e.g. "99+"). */
+  newCount: string;
+  /** Read with a CountBadge dot. */
+  newDot: string;
+  /** A closable Tag's close button: `{label}` is the tag's text. */
+  removeTag: string;
+  /** AvatarGroup's overflow avatar: `{count}` people not shown. */
+  morePeople: string;
+  /** List's load-more button. */
+  loadMore: string;
+  /** List's default empty state. */
+  noData: string;
+  /** Statistic's delta, going up. */
+  increase: string;
+  /** Statistic's delta, going down. */
+  decrease: string;
+  /** Statistic's delta of zero. */
+  unchanged: string;
+  /** Countdown's day count: `{count}` days. */
+  days: string;
+  /** Timeline's pending item. */
+  pending: string;
 }
 
 export const strings: Record<Locale, Strings> = {
@@ -140,6 +163,18 @@ export const strings: Record<Locale, Strings> = {
     notFoundBody: "Trang này không tồn tại hoặc đã được chuyển đi.",
     serverErrorTitle: "Đã có lỗi xảy ra",
     serverErrorBody: "Máy chủ đang gặp sự cố. Thử lại sau ít phút.",
+    // Data display II (#34)
+    newCount: "{count} mục mới",
+    newDot: "Có mục mới",
+    removeTag: "Bỏ {label}",
+    morePeople: "{count} người khác",
+    loadMore: "Tải thêm",
+    noData: "Chưa có dữ liệu",
+    increase: "Tăng",
+    decrease: "Giảm",
+    unchanged: "Không đổi",
+    days: "{count} ngày",
+    pending: "Đang tiếp diễn",
   },
   en: {
     close: "Close",
@@ -186,6 +221,18 @@ export const strings: Record<Locale, Strings> = {
     notFoundBody: "This page doesn't exist or has moved.",
     serverErrorTitle: "Something went wrong",
     serverErrorBody: "The server is having trouble. Try again in a few minutes.",
+    // Data display II (#34)
+    newCount: "{count} new",
+    newDot: "New",
+    removeTag: "Remove {label}",
+    morePeople: "{count} more",
+    loadMore: "Load more",
+    noData: "No data yet",
+    increase: "Up",
+    decrease: "Down",
+    unchanged: "No change",
+    days: "{count} d",
+    pending: "In progress",
   },
 };
 
