@@ -13,7 +13,7 @@ void main() {
     final name = dark ? 'dark' : 'light';
     testWidgets('gallery renders ($name)', (tester) async {
       tester.view
-        ..physicalSize = const Size(420 * 2, 4900 * 2)
+        ..physicalSize = const Size(420 * 2, 6400 * 2)
         ..devicePixelRatio = 2;
       addTearDown(tester.view.reset);
       debugDisableShadows = false;
