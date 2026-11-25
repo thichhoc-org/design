@@ -12,6 +12,7 @@ import {
   useContext,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useSyncExternalStore,
   type ComponentPropsWithRef,
@@ -222,15 +223,12 @@ export function Form({
     () => store?.form() ?? EMPTY_FORM,
   );
   const shown = givenErrors ?? (snap.submitCount > 0 ? snap.errors : []);
-  const ctx: FormContextValue = {
-    store,
-    layout,
-    labelSpan: Math.min(11, Math.max(1, labelSpan)),
-    requiredMark,
-    disabled,
-    readOnly,
-    idBase,
-  };
+  const span = Math.min(11, Math.max(1, labelSpan));
+  // Stable while the settings are, so a keystroke does not re-render every field through the context.
+  const ctx = useMemo<FormContextValue>(
+    () => ({ store, layout, labelSpan: span, requiredMark, disabled, readOnly, idBase }),
+    [store, layout, span, requiredMark, disabled, readOnly, idBase],
+  );
 
   return (
     <FormContext.Provider value={ctx}>

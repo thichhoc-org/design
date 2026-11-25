@@ -452,3 +452,28 @@ describe("layouts", () => {
     expect(screen.getByRole("textbox", { name: "Từ khoá" })).toBeInTheDocument();
   });
 });
+
+describe("rendering", () => {
+  it("typing in one field re-renders that field only", async () => {
+    const user = userEvent.setup();
+    const renders: Record<string, number> = { a: 0, b: 0 };
+    function Counted({ id, ...props }: { id: "a" | "b" } & Record<string, unknown>) {
+      renders[id]!++;
+      return <TextField label={id} {...props} />;
+    }
+    render(
+      <Form initialValues={{ a: "", b: "" }} onFinish={() => {}}>
+        <FormField name="a">
+          <Counted id="a" />
+        </FormField>
+        <FormField name="b">
+          <Counted id="b" />
+        </FormField>
+      </Form>,
+    );
+    const before = renders.b;
+    await user.type(screen.getByRole("textbox", { name: "a" }), "xyz");
+    expect(renders.a).toBeGreaterThan(3);
+    expect(renders.b).toBe(before);
+  });
+});

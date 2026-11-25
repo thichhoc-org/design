@@ -257,6 +257,7 @@ export class FormStore implements FormInstance {
   private listeners = new Set<() => void>();
   private snapshots = new Map<string, FieldSnapshot>();
   private formSnapshot: FormSnapshot | null = null;
+  private lastForm: FormSnapshot | null = null;
   private submitting = false;
   private submitCount = 0;
   private resetCount = 0;
@@ -308,12 +309,23 @@ export class FormStore implements FormInstance {
   }
 
   form(): FormSnapshot {
-    this.formSnapshot ??= {
+    if (this.formSnapshot) return this.formSnapshot;
+    const next: FormSnapshot = {
       submitting: this.submitting,
       submitCount: this.submitCount,
       resetCount: this.resetCount,
       errors: this.getErrors(),
     };
+    // Keep the last object while nothing in it changed, so typing in a field does not re-render the Form.
+    const last = this.lastForm;
+    const same =
+      last &&
+      last.submitting === next.submitting &&
+      last.submitCount === next.submitCount &&
+      last.resetCount === next.resetCount &&
+      last.errors.length === next.errors.length &&
+      last.errors.every((e, i) => e.name === next.errors[i]!.name && e.message === next.errors[i]!.message);
+    this.formSnapshot = this.lastForm = same ? last : next;
     return this.formSnapshot;
   }
 
