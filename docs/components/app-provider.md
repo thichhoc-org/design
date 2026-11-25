@@ -12,6 +12,10 @@ Contract row: [README](README.md#foundations-28).
 | Toast | `toast({ message, tone, action })`, `useToast()` | `ThToast.show(context, …)` |
 | Confirm | `const ok = await useDialog().confirm({ title, body, confirmLabel, cancelLabel, danger })` | `final ok = await ThDialog.confirm(context, title:, body:, confirmLabel:, cancelLabel:, danger:)` |
 | Alert | `await useDialog().alert({ title, body, confirmLabel })` | `await ThDialog.alert(context, title:, body:, confirmLabel:)` |
+| Status dialogs (#35) | `useDialog().info / success / warning / error({ title, body, confirmLabel, onConfirm })` | `ThDialog.info / success / warning / error(context, …)` |
+| Async confirm (#35) | `confirm({ …, onConfirm: () => save() })` — OK button loads until it settles | `ThDialog.confirm(context, …, onConfirm: () => save())` |
+| Toast update (#35) | `toast.update(id, …)`, `toast.promise(p, { loading, success, error })` | `ThToast.show(…).update(…)`, `ThToast.promise(context, f, …)` |
+| Notification (#35) | `notification({ title, body, tone, actions })`, `useNotification()` | `ThNotification.show(context, …)` |
 
 `confirm` resolves `true` on the confirming button and `false` on cancel,
 Esc, a scrim click or system back. Buttons: secondary cancel, then primary

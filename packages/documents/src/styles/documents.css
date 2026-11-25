@@ -1,0 +1,799 @@
+/* ============================================================
+   @thichhoc/documents — the brand templates' stylesheet.
+
+   Loaded after @thichhoc/print's base styles (tokens.css, print.css,
+   markdown.css, base.css). Written only in token variables: type
+   from --pt-*, paper sizes from --print-*, gaps from --space-unit,
+   colours from the light scheme. Lengths that follow the text (gaps
+   between paragraphs, indents) are in em.
+
+   Paper rules (docs/print.md): text is ink only; the accent is
+   allowed on rules and marks and prints as a mid grey; no fills
+   behind text — outlines instead.
+
+   The official letter (Nghị định 30/2020) is NOT styled here: its
+   values are the decree's and its stylesheet is generated in
+   templates/official-letter-css.js.
+   ============================================================ */
+
+/* ---------- shared ---------- */
+
+.th-doc {
+  color: var(--ink);
+}
+
+.th-lockup {
+  display: inline-block;
+  line-height: 0;
+}
+.th-lockup svg {
+  height: var(--print-lockup);
+  width: auto;
+}
+
+.th-nowrap {
+  white-space: nowrap;
+}
+
+/* Bold is 600 (docs/exam.md). */
+.th-doc b,
+.th-doc strong {
+  font-weight: 600;
+}
+
+/* Prose inside a document: headings in the display face, tables full width. */
+.th-prose > :first-child {
+  margin-top: 0;
+}
+.th-prose table {
+  width: 100%;
+}
+.th-prose th {
+  border-bottom-width: calc(var(--print-rule) * 2);
+}
+.th-prose blockquote {
+  border-left: calc(var(--print-rule) * 4) solid var(--accent);
+  padding: 0.1em 0 0.1em 1em;
+  margin: 0.8em 0;
+}
+.th-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* A QR code with its caption and the URL spelled out. */
+.th-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space-unit) * 0.5);
+  width: calc(var(--print-qr) * 1.7);
+  text-decoration: none;
+  text-align: center;
+  font-size: var(--pt-footnote);
+  line-height: var(--pt-footnote-lh);
+}
+.th-qr svg {
+  width: var(--print-qr);
+  height: var(--print-qr);
+}
+.th-qr-caption {
+  font-weight: 600;
+}
+.th-qr-url {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* An outlined note (instructions). */
+.th-note {
+  border: var(--print-rule) solid var(--rule-strong);
+  padding: 0.5em 0.8em;
+  margin: 0 0 1em;
+  break-inside: avoid;
+}
+.th-note p:last-child {
+  margin-bottom: 0;
+}
+
+/* Signature: role lines, room for the signature and seal, the name. */
+.th-sign-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.2em;
+  break-inside: avoid;
+}
+.th-sign {
+  min-width: 45%;
+  text-align: center;
+  break-inside: avoid;
+}
+.th-sign p {
+  margin: 0;
+}
+.th-sign-role {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.th-sign-role + .th-sign-role {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.th-sign-space {
+  height: calc(var(--print-answer-line) * 3);
+}
+.th-sign-name {
+  font-weight: 600;
+}
+
+/* ---------- learning materials ---------- */
+
+.th-doc--worksheet,
+.th-doc--handout {
+  font-size: var(--pt-reading);
+  line-height: var(--pt-reading-lh);
+}
+
+.th-dochead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(var(--space-unit) * 6);
+  padding-bottom: calc(var(--space-unit) * 3);
+  margin-bottom: calc(var(--space-unit) * 4);
+  border-bottom: calc(var(--print-rule) * 3) solid var(--accent);
+}
+.th-dochead-main {
+  flex: 1;
+  min-width: 0;
+}
+.th-dochead-brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 3);
+  margin-bottom: calc(var(--space-unit) * 4);
+}
+.th-dochead-issuer {
+  padding-left: calc(var(--space-unit) * 3);
+  border-left: var(--print-rule) solid var(--rule-strong);
+}
+.th-dochead-issuer,
+.th-dochead-meta {
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+.th-dochead-issuer {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.th-dochead-kind {
+  margin: 0 0 0.25em;
+  font-family: var(--face-display);
+  font-size: var(--pt-label);
+  line-height: var(--pt-label-lh);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.th-dochead-title {
+  margin: 0 0 0.3em;
+}
+.th-dochead-meta {
+  margin: 0;
+}
+
+/* The student's line: dotted rules to write on. */
+.th-student {
+  display: flex;
+  gap: calc(var(--space-unit) * 6);
+  margin: 0 0 calc(var(--space-unit) * 5);
+}
+.th-student-field {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+.th-student-field--wide {
+  flex: 3;
+}
+.th-student-field b {
+  font-weight: 600;
+}
+.th-student-field i {
+  flex: 1;
+  border-bottom: var(--print-rule) dotted var(--ink);
+  transform: translateY(-0.2em);
+}
+
+/* Tasks: "Bài 1." in the display face, kept with their answer space. */
+.th-task {
+  margin: 0 0 1.1em;
+}
+.th-task-head {
+  font-family: var(--face-body);
+  font-size: var(--pt-reading);
+  line-height: var(--pt-reading-lh);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0 0 0.35em;
+}
+.th-task-no {
+  font-family: var(--face-display);
+  font-weight: 600;
+}
+.th-task > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Answer space. */
+.th-answer {
+  margin: 0.3em 0 0.6em;
+}
+.th-answer--lines span {
+  display: block;
+  height: var(--print-answer-line);
+  border-bottom: var(--print-rule) dotted var(--ink);
+}
+.th-answer--box {
+  height: calc(var(--print-answer-line) * var(--lines));
+  border: var(--print-rule) solid var(--rule-strong);
+}
+.th-answer--grid {
+  height: calc(var(--print-answer-line) * var(--lines));
+  border: var(--print-rule) solid var(--rule-strong);
+  background-image:
+    linear-gradient(to right, var(--rule) var(--print-rule), transparent var(--print-rule)),
+    linear-gradient(to bottom, var(--rule) var(--print-rule), transparent var(--print-rule));
+  background-size: var(--print-answer-grid) var(--print-answer-grid);
+  background-position: calc(var(--print-rule) * -1) calc(var(--print-rule) * -1);
+}
+.th-blank {
+  display: inline-block;
+  width: calc(var(--w) * 1em);
+  border-bottom: var(--print-rule) dotted var(--ink);
+  transform: translateY(-0.15em);
+}
+
+/* Handout: sections under an accent bar, boxes for definitions. */
+.th-doc--handout h2 {
+  padding-left: 0.5em;
+  border-left: calc(var(--print-rule) * 6) solid var(--accent);
+}
+.th-doc--handout blockquote {
+  border: var(--print-rule) solid var(--rule-strong);
+  border-left: calc(var(--print-rule) * 6) solid var(--accent);
+  padding: 0.5em 0.9em;
+}
+.th-doc--handout blockquote p:first-child strong:first-child {
+  font-family: var(--face-display);
+}
+
+/* Formula sheet: a compact header, then dense columns. */
+.th-doc--formula-sheet {
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+.th-fshead {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 5);
+  padding-bottom: calc(var(--space-unit) * 2);
+  margin-bottom: calc(var(--space-unit) * 3);
+  border-bottom: calc(var(--print-rule) * 3) solid var(--accent);
+}
+.th-fshead-text {
+  flex: 1;
+  min-width: 0;
+  padding-left: calc(var(--space-unit) * 5);
+  border-left: var(--print-rule) solid var(--rule-strong);
+}
+.th-fshead-title {
+  font-size: var(--pt-h2);
+  line-height: var(--pt-h2-lh);
+  letter-spacing: var(--pt-h2-ls);
+  margin: 0 0 0.15em;
+}
+.th-qr--small {
+  width: auto;
+  flex-direction: row;
+  gap: calc(var(--space-unit) * 2);
+  text-align: left;
+}
+.th-qr--small svg {
+  width: calc(var(--print-qr) * 0.8);
+  height: calc(var(--print-qr) * 0.8);
+}
+.th-qr--small .th-qr-caption,
+.th-qr--small .th-qr-url {
+  display: block;
+  max-width: calc(var(--print-qr) * 1.4);
+}
+.th-qr--small .th-qr-url {
+  display: none;
+}
+.th-fs-cols {
+  column-count: var(--cols);
+  column-gap: calc(var(--space-unit) * 6);
+  column-rule: var(--print-rule) solid var(--rule-strong);
+}
+.th-fs-section {
+  break-inside: avoid;
+  margin: 0 0 0.9em;
+}
+.th-fs-section h2 {
+  font-size: var(--pt-title);
+  line-height: var(--pt-title-lh);
+  letter-spacing: 0;
+  margin: 0 0 0.35em;
+  padding-bottom: 0.15em;
+  border-bottom: calc(var(--print-rule) * 2) solid var(--accent);
+}
+.th-fs-section h3 {
+  font-size: var(--pt-label);
+  line-height: var(--pt-label-lh);
+  margin: 0.6em 0 0.2em;
+}
+.th-fs-section p,
+.th-fs-section ul,
+.th-fs-section ol {
+  margin-bottom: 0.35em;
+}
+.th-fs-section .th-math-display {
+  margin: 0.3em 0;
+}
+.th-fs-section table {
+  width: 100%;
+  margin-bottom: 0.4em;
+}
+.th-fs-section th,
+.th-fs-section td {
+  padding: 0.15em 0.4em;
+}
+
+/* ---------- company documents ---------- */
+
+.th-doc--letter,
+.th-doc--quotation,
+.th-doc--report {
+  font-size: var(--pt-reading);
+  line-height: var(--pt-reading-lh);
+}
+
+.th-letterhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(var(--space-unit) * 6);
+  padding-bottom: calc(var(--space-unit) * 3);
+  margin-bottom: calc(var(--space-unit) * 7);
+  border-bottom: calc(var(--print-rule) * 3) solid var(--accent);
+}
+.th-letterhead-co {
+  flex: 1;
+  text-wrap: balance;
+  text-align: right;
+  font-size: var(--pt-footnote);
+  line-height: var(--pt-footnote-lh);
+}
+.th-letterhead-co p,
+.th-party p {
+  margin: 0;
+}
+.th-co-name {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.th-letter-ref {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--space-unit) * 4);
+  margin-bottom: 1.2em;
+}
+.th-letter-ref p {
+  margin: 0;
+}
+.th-letter-date {
+  font-style: italic;
+}
+.th-letter-to {
+  margin-bottom: 1em;
+}
+.th-letter-to p {
+  margin: 0;
+}
+.th-letter-about {
+  margin-bottom: 1em;
+}
+.th-letter-body p {
+  text-align: justify;
+}
+.th-letter-closing {
+  margin-top: 1em;
+}
+.th-letter-attach {
+  margin-top: 1.5em;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+.th-letter-attach p,
+.th-letter-attach ul {
+  margin: 0;
+}
+
+/* Quotation / payment request. */
+.th-qhead {
+  text-align: center;
+  margin-bottom: 1.2em;
+}
+.th-qhead h1 {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.2em;
+}
+.th-qhead-meta {
+  margin: 0;
+}
+.th-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--space-unit) * 6);
+  margin-bottom: 1.2em;
+}
+.th-party {
+  border-top: var(--print-rule) solid var(--rule-strong);
+  padding-top: 0.4em;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+.th-party-label {
+  font-family: var(--face-display);
+  font-size: var(--pt-label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.3em !important;
+}
+.th-invoice-ref {
+  margin-bottom: 0.8em;
+}
+.th-items {
+  width: 100%;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+  font-variant-numeric: tabular-nums;
+}
+.th-items th {
+  border-bottom-width: calc(var(--print-rule) * 2);
+  vertical-align: bottom;
+}
+.th-items .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.th-item-name {
+  display: block;
+  font-weight: 600;
+}
+.th-item-desc {
+  display: block;
+}
+.th-items tfoot td {
+  font-weight: 500;
+}
+.th-items .th-sum td:first-child {
+  text-align: right;
+}
+.th-sum-note {
+  text-align: left !important;
+}
+.th-items .th-total td {
+  font-weight: 600;
+  border-top-width: calc(var(--print-rule) * 2);
+}
+.th-items .th-total td:first-child {
+  text-align: right;
+  font-family: var(--face-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.th-in-words {
+  font-style: italic;
+}
+.th-in-words b {
+  font-style: normal;
+}
+.th-payment {
+  border: var(--print-rule) solid var(--rule-strong);
+  padding: 0.5em 0.8em;
+  margin: 0.8em 0;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+  break-inside: avoid;
+}
+.th-payment p {
+  margin: 0;
+}
+.th-terms {
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+  margin-top: 1em;
+}
+.th-terms h2 {
+  font-size: var(--pt-title);
+  line-height: var(--pt-title-lh);
+  margin: 0.8em 0 0.3em;
+}
+
+/* Report: a cover on its own full-bleed page, then numbered sections. */
+@page th-cover {
+  margin: 0;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+.th-cover {
+  page: th-cover;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  height: var(--th-page-height);
+  padding: var(--page-a4-margin);
+  padding-top: calc(var(--print-qr) * 1.2);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.th-cover-motif {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--th-page-width) * 0.5);
+  line-height: 0;
+}
+.th-cover-motif svg {
+  width: 100%;
+  height: auto;
+}
+.th-cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.th-lockup--cover svg {
+  height: calc(var(--print-lockup) * 1.4);
+}
+.th-cover-dist {
+  margin: 0;
+  padding: 0.2em 0.6em;
+  border: var(--print-rule) solid var(--ink);
+  font-size: var(--pt-label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.th-cover-title {
+  position: relative;
+  margin-top: calc(var(--print-qr) * 3);
+  padding-left: calc(var(--space-unit) * 5);
+  border-left: calc(var(--print-rule) * 8) solid var(--accent);
+}
+.th-cover-kind {
+  margin: 0 0 0.4em;
+  font-family: var(--face-display);
+  font-size: var(--pt-title);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.th-cover-title h1 {
+  font-size: var(--pt-display);
+  line-height: var(--pt-display-lh);
+  letter-spacing: var(--pt-display-ls);
+  margin: 0 0 0.35em;
+}
+.th-cover-sub {
+  font-size: var(--pt-h3);
+  line-height: var(--pt-h3-lh);
+  margin: 0;
+}
+.th-cover-facts {
+  position: relative;
+  margin: auto 0 0;
+  font-size: var(--pt-reading);
+  line-height: var(--pt-reading-lh);
+}
+.th-cover-facts div {
+  display: flex;
+  gap: 0.5em;
+}
+.th-cover-facts dt {
+  font-weight: 600;
+}
+.th-cover-facts dt::after {
+  content: ":";
+}
+.th-cover-facts dd {
+  margin: 0;
+}
+
+.th-report-body {
+  counter-reset: th-h2;
+}
+.th-report-body h2 {
+  counter-increment: th-h2;
+  counter-reset: th-h3;
+}
+.th-report-body h2::before {
+  content: counter(th-h2) ". ";
+}
+.th-report-body h3 {
+  counter-increment: th-h3;
+}
+.th-report-body h3::before {
+  content: counter(th-h2) "." counter(th-h3) ". ";
+}
+.th-report-body h2 {
+  padding-bottom: 0.2em;
+  border-bottom: calc(var(--print-rule) * 2) solid var(--accent);
+}
+.th-report-body p {
+  text-align: justify;
+}
+
+/* ---------- certificate: A4 landscape ---------- */
+
+@page th-certificate {
+  size: var(--page-a4-height) var(--page-a4-width);
+  margin: 0;
+}
+.th-doc--certificate {
+  page: th-certificate;
+  font-size: var(--pt-h3);
+  line-height: var(--pt-reading-lh);
+}
+.th-cert-frame {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  height: var(--page-a4-width);
+  border: calc(var(--print-rule) * 6) solid var(--accent);
+  outline: var(--print-rule) solid var(--accent);
+  outline-offset: calc(var(--print-rule) * -12);
+  padding: calc(var(--print-qr) * 0.75) calc(var(--print-qr) * 1.3) calc(var(--print-qr) * 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  break-inside: avoid;
+}
+.th-cert-motif {
+  position: absolute;
+  width: calc(var(--page-a4-width) * 0.3);
+  line-height: 0;
+}
+.th-cert-motif svg {
+  width: 100%;
+  height: auto;
+}
+.th-cert-motif--a {
+  left: 0;
+  top: 0;
+}
+.th-cert-motif--b {
+  right: 0;
+  bottom: 0;
+}
+.th-cert-main {
+  position: relative;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.th-cert-main > p,
+.th-cert-main > h1 {
+  position: relative;
+}
+.th-cert-head,
+.th-cert-frame > h1,
+.th-cert-frame > p,
+.th-cert-body,
+.th-cert-foot {
+  position: relative;
+}
+.th-cert-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space-unit) * 2);
+}
+.th-lockup--cert svg {
+  height: calc(var(--print-lockup) * 1.4);
+}
+.th-cert-issuer {
+  margin: 0;
+  font-size: var(--pt-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.th-cert-heading {
+  margin: 0.55em 0 0.2em;
+  font-size: var(--pt-display);
+  line-height: var(--pt-display-lh);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.th-cert-lead {
+  margin: 0;
+  font-style: italic;
+}
+.th-cert-name {
+  margin: 0.1em 0 0.1em;
+  font-family: var(--face-display);
+  font-size: var(--pt-display);
+  line-height: var(--pt-display-lh);
+  font-weight: 600;
+  letter-spacing: var(--pt-display-ls);
+  padding: 0 1em 0.15em;
+  border-bottom: var(--print-rule) solid var(--accent);
+}
+.th-cert-note {
+  margin: 0.3em 0 0;
+  font-size: var(--pt-reading);
+}
+.th-cert-body {
+  max-width: 72%;
+  margin-top: 0.7em;
+}
+.th-cert-body p {
+  margin: 0 0 0.3em;
+}
+.th-cert-foot {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  text-align: left;
+  font-size: var(--pt-reading);
+}
+.th-cert-ref {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--space-unit) * 1);
+}
+.th-qr--cert {
+  width: auto;
+  align-items: flex-start;
+  text-align: left;
+}
+.th-cert-number {
+  margin: 0;
+  font-size: var(--pt-small);
+}
+.th-cert-signs {
+  text-align: center;
+  /* Clear of the corner ornament. */
+  margin-right: calc(var(--page-a4-width) * 0.12);
+}
+.th-cert-date {
+  font-style: italic;
+  margin: 0 0 0.2em;
+}
+.th-cert-signers {
+  display: flex;
+  gap: calc(var(--space-unit) * 12);
+  justify-content: center;
+}
+.th-cert-signers .th-sign {
+  min-width: 0;
+}
+.th-cert-signers .th-sign-space {
+  height: calc(var(--print-answer-line) * 2.6);
+}

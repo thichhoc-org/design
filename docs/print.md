@@ -90,6 +90,8 @@ try {
 | `date` | none | stamps CreationDate/ModDate; without it the bytes are reproducible |
 | `tagged`, `outline` | `true` | tagged (accessible) PDF, bookmarks from headings |
 | `checkFonts` | `true` | fail when text falls back to a system font |
+| `prepare` | — | a layout pass run in the page after the fonts load, before the checks and the print (the document runs no script of its own): a function or expression, e.g. pick column counts from measured widths |
+| `fonts` | — | `[{ family, file, weight?, style? }]`: extra font files a template brings, served by the engine and allowed by the font check — only for a format that prescribes its own typeface (the Nghị định 30 letter of `@thichhoc/documents`, in Times New Roman metrics) |
 
 The source is `{ html }` (a body fragment or a full document — in a full
 document the engine's styles go first in `<head>`, so the document's own win),

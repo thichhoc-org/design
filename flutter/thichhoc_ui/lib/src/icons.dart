@@ -54,6 +54,14 @@ abstract final class ThIcons {
   /// Copy button of copyable text.
   static const IconData copy = LucideIcons.copy;
 
+  // Feedback (#35)
+
+  /// Popconfirm's question mark.
+  static const IconData help = LucideIcons.circleHelp;
+
+  /// A failed Progress (a cross in a circle).
+  static const IconData failed = LucideIcons.circleX;
+
   // Table (#26)
 
   /// Sorted ascending.

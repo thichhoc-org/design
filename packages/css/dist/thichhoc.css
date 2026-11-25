@@ -2202,6 +2202,23 @@
   .th-banner > .th-icon-btn {
     margin: calc(var(--space-unit) * -2) calc(var(--space-unit) * -2) calc(var(--space-unit) * -2) 0;
   }
+
+  /* Page banner (#35): edge to edge at the top of a page, the content on the
+     .th-page frame, a rule line under it.
+       <div class="th-banner th-banner--full th-banner--warning" role="status">…</div> */
+  .th-banner--full {
+    border-width: 0 0 1px;
+    border-color: var(--rule);
+    border-radius: 0;
+    padding-block: calc(var(--space-unit) * 3);
+    padding-inline: max(var(--space-gutter-wide), (100% - var(--page-width)) / 2 + var(--space-gutter-wide));
+  }
+
+  @media (width < 40rem) {
+    .th-banner--full {
+      padding-inline: var(--space-gutter);
+    }
+  }
 }
 
 /* ---- src/dialog.css ---- */
@@ -2424,6 +2441,95 @@
     .th-skeleton {
       animation: none;
     }
+  }
+
+  /* Progress (#35) on the native element; no value = indeterminate.
+       <progress class="th-progress th-progress--success" value="45" max="100">45%</progress> */
+  .th-progress {
+    display: block;
+    width: 100%;
+    height: calc(var(--space-unit) * 2);
+    border: 0;
+    border-radius: var(--r-pill);
+    overflow: hidden;
+    background: var(--rule);
+    color: var(--accent);
+    appearance: none;
+  }
+
+  .th-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .th-progress::-webkit-progress-value {
+    border-radius: inherit;
+    background: currentColor;
+    transition: inline-size var(--duration-base) var(--easing-standard);
+  }
+
+  .th-progress::-moz-progress-bar {
+    border-radius: inherit;
+    background: currentColor;
+  }
+
+  .th-progress:indeterminate {
+    background: linear-gradient(currentColor, currentColor) no-repeat var(--rule);
+    background-size: 40% 100%;
+    animation: th-progress calc(var(--duration-slow) * 5) var(--easing-standard) infinite;
+  }
+
+  .th-progress:indeterminate::-moz-progress-bar {
+    background: transparent;
+  }
+
+  .th-progress--success { color: var(--success); }
+  .th-progress--warning { color: var(--warning); }
+  .th-progress--danger { color: var(--danger); }
+
+  @keyframes th-progress {
+    from { background-position: -66.7% 0; }
+    to { background-position: 166.7% 0; }
+  }
+
+  /* Result (#35): a 403/404/500 page or the end of a flow. Inline the status
+     drawing from @thichhoc/ui (resultIllustrations), it reads the tokens.
+       <div class="th-result"><svg class="th-result__art" …/>
+         <h1 class="th-result__title">Không tìm thấy trang</h1>
+         <p class="th-result__body">…</p>
+         <div class="th-result__actions"><a class="th-btn th-btn--primary" href="/">Về trang chủ</a></div></div> */
+  .th-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--space-unit) * 2);
+    padding: calc(var(--space-unit) * 10) calc(var(--space-unit) * 4);
+    text-align: center;
+  }
+
+  .th-result__art {
+    width: calc(var(--space-unit) * 50);
+    max-width: 100%;
+    height: auto;
+    margin-block-end: calc(var(--space-unit) * 4);
+  }
+
+  .th-result__title {
+    color: var(--ink);
+    font: var(--t-h3-w) var(--t-h3) / var(--t-h3-lh) var(--t-h3-face);
+    letter-spacing: var(--t-h3-ls);
+  }
+
+  .th-result__body {
+    max-width: var(--app-width);
+    color: var(--ink-soft);
+  }
+
+  .th-result__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--space-unit) * 2);
+    margin-block-start: calc(var(--space-unit) * 4);
   }
 }
 

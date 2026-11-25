@@ -49,7 +49,7 @@ class _TableDemoState extends State<TableDemo> {
       value: (r) => r.name,
       sortable: true,
       fixed: ThTableFixed.start,
-      width: 168,
+      width: 128,
     ),
     ThTableColumn(
       key: 'klass',
@@ -66,10 +66,9 @@ class _TableDemoState extends State<TableDemo> {
     ThTableColumn(
       key: 'fee',
       header: 'Học phí (₫)',
-      value: (r) => r.fee,
+      value: (r) => thFormatCount(r.fee, ThLocale.vi),
       numeric: true,
       width: 136,
-      cell: (context, r, _) => Text(thFormatCount(r.fee, ThLocale.vi), style: context.th.text.mono),
     ),
   ];
 
@@ -84,6 +83,7 @@ class _TableDemoState extends State<TableDemo> {
       columns: _columns,
       rows: rows,
       rowKey: (r) => r.id,
+      actionsWidth: ThSize.hit + ThSpace.unit,
       sort: _sort,
       onSortChanged: (s) => setState(() => _sort = s),
       filters: _filters,

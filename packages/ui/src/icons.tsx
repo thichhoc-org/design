@@ -21,6 +21,8 @@ export {
 // Layout (#25): PageHeader's back link, AppShell's side-nav toggle.
 export { ChevronLeft as ChevronLeftIcon, PanelLeftClose as PanelLeftCloseIcon, PanelLeftOpen as PanelLeftOpenIcon } from "lucide-react";
 
+// Feedback (#35): Popconfirm's question mark.
+export { CircleQuestionMark as CircleHelpIcon, CircleX as CircleXIcon } from "lucide-react";
 // Table (#26): sort direction, the filter menu, the search field.
 export {
   ArrowDown as ArrowDownIcon,

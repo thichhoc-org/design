@@ -31,6 +31,20 @@ export interface Strings {
   cancel: string;
   /** Default Watermark text. */
   preview: string;
+  // Feedback (#35)
+  /** Name of the notification region (the stacked cards in a corner). */
+  notificationRegion: string;
+  /** Accessible name of a Progress without its own `label`. */
+  progress: string;
+  /** Default title and body of `<Result status="forbidden">` (403). */
+  forbiddenTitle: string;
+  forbiddenBody: string;
+  /** Default title and body of `<Result status="notFound">` (404). */
+  notFoundTitle: string;
+  notFoundBody: string;
+  /** Default title and body of `<Result status="serverError">` (500). */
+  serverErrorTitle: string;
+  serverErrorBody: string;
 
   // Table (#26). `{name}` is filled in by the table.
   /** Body of a table with no rows. */
@@ -87,6 +101,15 @@ export const strings: Record<Locale, Strings> = {
     confirm: "Đồng ý",
     cancel: "Huỷ",
     preview: "Bản xem thử",
+    // Feedback (#35)
+    notificationRegion: "Bảng thông báo",
+    progress: "Tiến độ",
+    forbiddenTitle: "Bạn không có quyền xem trang này",
+    forbiddenBody: "Hãy đăng nhập bằng tài khoản khác, hoặc nhờ người quản lý cấp quyền.",
+    notFoundTitle: "Không tìm thấy trang",
+    notFoundBody: "Trang này không tồn tại hoặc đã được chuyển đi.",
+    serverErrorTitle: "Đã có lỗi xảy ra",
+    serverErrorBody: "Máy chủ đang gặp sự cố. Thử lại sau ít phút.",
     tableEmpty: "Không có dữ liệu",
     tableError: "Không tải được dữ liệu",
     tableRetry: "Thử lại",
@@ -120,6 +143,15 @@ export const strings: Record<Locale, Strings> = {
     confirm: "OK",
     cancel: "Cancel",
     preview: "Preview",
+    // Feedback (#35)
+    notificationRegion: "Notification panel",
+    progress: "Progress",
+    forbiddenTitle: "You don't have access to this page",
+    forbiddenBody: "Sign in with another account, or ask an administrator for access.",
+    notFoundTitle: "Page not found",
+    notFoundBody: "This page doesn't exist or has moved.",
+    serverErrorTitle: "Something went wrong",
+    serverErrorBody: "The server is having trouble. Try again in a few minutes.",
     tableEmpty: "No data",
     tableError: "Couldn't load the data",
     tableRetry: "Try again",

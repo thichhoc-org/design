@@ -1388,9 +1388,12 @@ class _ThTableState<T> extends State<ThTable<T>> {
         case _Kind.actions:
           return SizedBox(
             width: s.width,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(end: Sp.x2),
-              child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [widget.rowActions!(context, row)]),
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(end: Sp.x1),
+                child: widget.rowActions!(context, row),
+              ),
             ),
           );
         case _Kind.data:
@@ -1445,6 +1448,8 @@ class _ThTableState<T> extends State<ThTable<T>> {
     return KeyedSubtree(
       key: index == _active ? _activeKey : ValueKey(widget.rowKey(row)),
       child: DecoratedBox(
+        // In front: the row's own fill would cover a border painted behind it.
+        position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           border: index == widget.rows.length - 1 && !open
               ? null
