@@ -65,6 +65,7 @@ export const SOURCES = [
   ["feedback.css", "components"],
   ["foundations.css", "components"],
   ["navigation.css", "components"],
+  ["media.css", "components"],
   ["utilities.css", "utilities"],
 ];
 

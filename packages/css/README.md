@@ -158,6 +158,9 @@ layer too.
 | Steps | `<ol class="th-steps">` of `th-step` (+ `--finish` `--process` `--error`; wait by default) with `th-step__marker`, `th-step__title`, `th-step__desc`; `th-steps--vertical` (always vertical below 640px). Mark the current one `aria-current="step"`. |
 | Table of contents | `<nav aria-label="Mục lục"><ul class="th-toc">`, nested `th-toc` for sub-sections; mark the current link `aria-current`. No scroll spy without script. |
 | Back to top | `<a class="th-fab" href="#top" aria-label="Lên đầu trang"><svg/></a>`: a round button fixed at the bottom-end corner, above the safe area. |
+| Tooltip (#34) | `<span class="th-tooltip">` around the trigger and a `<span class="th-tooltip__tip" role="tooltip">` after it; shows above on hover and keyboard focus. The trigger must already carry the same words (its text or `aria-label`). |
+| Carousel (#34) | `<section class="th-carousel" aria-roledescription="Trình chiếu" aria-label="…">` of `th-carousel__slide` (`role="group"`, `aria-label="1 trên 3"`): swiped with scroll snapping; set `aspect-ratio` on the section. No autoplay or dots without script. |
+| Image (#34) | `<figure class="th-image"><img … style="aspect-ratio: 4 / 3"><figcaption>`: rounded, the paper-shade ground holds the space until the picture arrives. |
 
 Focus: every focusable element gets the focus ring from the `focus` tokens on
 `:focus-visible` — a 2px ink ring against the control (the outline, 3:1 or
