@@ -142,7 +142,7 @@ class _FormDemoState extends State<FormDemo> {
             layout: ThFormLayout.horizontal,
             children: [
               FormField<String>(
-                validator: (v) => (v ?? '').contains('@') ? null : 'Email chưa đúng dạng email',
+                validator: (v) => (v ?? '').contains('@') ? null : 'Email cần có dạng ten@vidu.com',
                 builder: (state) => ThFormField<String>(
                   label: 'Email',
                   required: true,
