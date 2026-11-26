@@ -14,7 +14,7 @@ Why the state is our own and not react-hook-form / Flutter's `Form`:
 ```
 ┌ Còn 2 mục cần sửa ──────────────────┐   error summary (danger Banner) after a failed submit:
 │ • Họ và tên không được để trống     │   one link per error → scrolls to the field, focuses it
-│ • Email chưa đúng dạng email        │
+│ • Email cần có dạng ten@vidu.com    │
 └─────────────────────────────────────┘
 Họ và tên *                             label row: label, required mark (or "(không bắt buộc)"), (i) tooltip
 [                              ]        the input (any field)
