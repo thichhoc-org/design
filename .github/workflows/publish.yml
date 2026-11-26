@@ -1,0 +1,40 @@
+name: Publish
+
+# Pushing an annotated tag vX.Y.Z publishes every npm package at that version
+# to GitHub Packages (npm.pkg.github.com, scope @thichhoc-org, private to the
+# org). Flutter packages need no publish step: apps depend on the same tag with
+# a `git:` dependency. See docs/architecture.md "Distribution".
+#
+# Release: node scripts/version.mjs set X.Y.Z → commit → merge to main →
+# git tag -a vX.Y.Z -m "<what changed>" → git push origin vX.Y.Z.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ${{ fromJSON(vars.RUNNER || '"ubuntu-latest"') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: "@thichhoc-org"
+      - name: Every package carries the tag's version
+        run: node scripts/version.mjs check "${GITHUB_REF_NAME#v}"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      - name: Publish to GitHub Packages
+        run: pnpm -r publish --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

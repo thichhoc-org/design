@@ -11,6 +11,7 @@
             dist/theme.css       Tailwind 4 bridge (@theme inline)
             dist/index.js/.d.ts  the resolved values for JS/TS
             dist/tokens.json     the same, as plain JSON (scripts, renderers)
+            dist/print.css       print custom properties (pages in mm, type in pt)
             ../../flutter/thichhoc_ui/lib/src/tokens.g.dart
 
    --check exists for CI: it catches an edit to tokens.json that was never
@@ -19,7 +20,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { contrast } from "./contrast.mjs";
+import { contrast, greyContrast } from "./contrast.mjs";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = join(PKG, "..", "..");
@@ -32,6 +33,9 @@ const entries = (group) => Object.entries(group ?? {}).filter(([k]) => !k.starts
 const camel = (s) => s.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 const rem = (px) => `${+(px / 16).toFixed(4)}rem`;
 const HEX = /^#[0-9a-f]{6}$/;
+// Every surface a focusable control sits on, and WCAG 1.4.11's minimum.
+const FOCUS_SURFACES = ["paper", "paper-shade", "paper-card"];
+const FOCUS_MIN = 3;
 
 /* ============================================================
    Validate first: a bad value should fail here with a clear
@@ -64,6 +68,26 @@ const HEX = /^#[0-9a-f]{6}$/;
       need(v.why, `${g}.${k}: missing "why"`);
     }
   }
+  // Focus ring: colours name a `color` key; the inner ring is the part that
+  // must meet WCAG 1.4.11 (non-text contrast, 3:1) on every surface a
+  // focusable control sits on, in every scheme. The halo is decoration.
+  for (const k of ["inner", "halo"]) {
+    const v = t.focus?.[k];
+    need(v && t.color[v.color], `focus.${k}.color: "${v?.color}" is not a key of "color"`);
+    need(v && typeof v.width === "number" && v.width > 0, `focus.${k}.width must be a positive number (px)`);
+    need(v?.why, `focus.${k}: missing "why"`);
+  }
+  need(typeof t.focus?.offset?.value === "number" && t.focus.offset.value >= 0, "focus.offset.value must be a number ≥ 0 (px)");
+  need(t.focus?.offset?.why, `focus.offset: missing "why"`);
+  const inner = t.color[t.focus?.inner?.color];
+  if (inner) {
+    for (const bg of FOCUS_SURFACES) {
+      for (const s of SCHEMES) {
+        const r = contrast(inner[s], t.color[bg][s]);
+        need(r >= FOCUS_MIN, `focus ${s}: inner ring ${t.focus.inner.color} on ${bg} is ${r.toFixed(2)}:1, needs ${FOCUS_MIN}:1`);
+      }
+    }
+  }
   for (const [k, v] of entries(t.format)) {
     need(Number.isInteger(v.width) && Number.isInteger(v.height), `format.${k}: width/height must be integers`);
     need(Array.isArray(v.safe) && v.safe.length === 4, `format.${k}: safe must be [top, right, bottom, left]`);
@@ -79,6 +103,48 @@ const HEX = /^#[0-9a-f]{6}$/;
       need(r >= min, `contrast ${s}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
     }
   }
+  // Density: each override names an existing size/space token, and no two
+  // overrides share a short name (Dart exposes them as one flat class).
+  for (const [mode, overrides] of entries(t.density)) {
+    const seen = new Set();
+    for (const [ref, v] of entries(overrides)) {
+      const [g, k, extra] = ref.split(".");
+      need(extra === undefined && (g === "size" || g === "space") && t[g]?.[k], `density.${mode}.${ref}: names no size.* or space.* token`);
+      need(typeof v.value === "number", `density.${mode}.${ref}: value must be a number (px)`);
+      need(v.why, `density.${mode}.${ref}: missing "why"`);
+      need(!seen.has(k), `density.${mode}: two overrides are called "${k}"`);
+      seen.add(k);
+    }
+  }
+  // Print: explicit units, sizes on paper never below 9.5 pt, and every
+  // contrast pair of the light scheme (paper is light) must survive a
+  // black-and-white printer: re-checked after converting both colours to grey.
+  const UNITS = { page: ["mm"], print: ["mm", "pt"] };
+  for (const [k, v] of entries(t.page)) {
+    need(UNITS.page.includes(v.unit), `page.${k}: unit must be one of ${UNITS.page.join(", ")}`);
+    need(typeof v.width === "number" && typeof v.height === "number", `page.${k}: width/height must be numbers`);
+    need(Array.isArray(v.margin) && v.margin.length === 4, `page.${k}: margin must be [top, outside, bottom, inside]`);
+    need(v.why, `page.${k}: missing "why"`);
+  }
+  for (const [k, v] of entries(t.print)) {
+    need(typeof v.value === "number", `print.${k}: value must be a number`);
+    need(UNITS.print.includes(v.unit), `print.${k}: unit must be one of ${UNITS.print.join(", ")}`);
+    need(v.why, `print.${k}: missing "why"`);
+  }
+  for (const [k, v] of entries(t["print-text"])) {
+    need(t.font[v.font], `print-text.${k}: font "${v.font}" is not declared under "font"`);
+    need(t.text[v.from], `print-text.${k}: from "${v.from}" is not a step of "text"`);
+    for (const f of ["size", "lineHeight", "weight", "tracking"]) {
+      need(typeof v[f] === "number", `print-text.${k}.${f} must be a number`);
+    }
+    need(v.size >= 9.5, `print-text.${k}: ${v.size} pt is below the 9.5 pt minimum on paper`);
+    need(v.why, `print-text.${k}: missing "why"`);
+  }
+  for (const [fg, bg, min] of t.contrast.pairs) {
+    if (!t.color[fg] || !t.color[bg]) continue;
+    const r = greyContrast(t.color[fg].light, t.color[bg].light);
+    need(r >= min, `contrast in grey (print): ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
+  }
   if (errors.length) {
     console.error(`tokens.json is invalid:\n  - ${errors.join("\n  - ")}`);
     process.exit(1);
@@ -88,6 +154,7 @@ const HEX = /^#[0-9a-f]{6}$/;
 /* ============================================================
    Resolved values — what JS, JSON and every renderer reads.
    ============================================================ */
+const noWhy = ({ why, ...v }) => v;
 const strip = (group, pick) => Object.fromEntries(entries(group).map(([k, v]) => [k, pick(v)]));
 const resolved = {
   version: t.version,
@@ -99,10 +166,31 @@ const resolved = {
   size: strip(t.size, (v) => v.value),
   radius: strip(t.radius, (v) => v.value),
   elevation: strip(t.elevation, ({ why, ...v }) => v),
+  focus: { inner: noWhy(t.focus.inner), halo: noWhy(t.focus.halo), offset: t.focus.offset.value },
   motion: strip(t.motion, ({ why, ...v }) => v.value ?? v.bezier),
   breakpoint: strip(t.breakpoint, (v) => v.value),
   format: strip(t.format, ({ why, ...v }) => v),
+  density: densityResolved(),
+  page: strip(t.page, ({ why, ...v }) => v),
+  print: strip(t.print, ({ why, ...v }) => v),
+  printText: strip(t["print-text"], ({ why, ...v }) => v),
 };
+
+/** `{ compact: { size: { "control-md": 36 }, space: { inset: 12 } } }`. */
+function densityResolved() {
+  const out = {};
+  for (const [mode, overrides] of entries(t.density)) {
+    out[mode] = {};
+    for (const [ref, v] of entries(overrides)) {
+      const [g, k] = ref.split(".");
+      (out[mode][g] ??= {})[k] = v.value;
+    }
+  }
+  return out;
+}
+
+/** The CSS variable a size/space token is emitted as (see css()). */
+const cssVarOf = (g, k) => (g === "space" ? `--space-${k}` : `--${k}`);
 
 const BANNER = (c, close = "", cont = c) =>
   `${c} AUTO-GENERATED from packages/tokens/src/tokens.json by packages/tokens/scripts/build.mjs.\n` +
@@ -154,6 +242,21 @@ function css() {
     "  /* elevation */",
     elev("  ", false),
     "",
+    "  /* focus ring: the inner ring (it carries the contrast) against the control,",
+    "     the halo outside it: the inner ring is the outline, the halo a box-shadow",
+    "     (--focus-shadow, spread --focus-spread from the control's edge). The",
+    "     -inset variants draw the halo inside the edge, for rings that would be",
+    "     clipped. */",
+    `  --focus-inner: var(--${t.focus.inner.color});`,
+    `  --focus-halo: var(--${t.focus.halo.color});`,
+    `  --focus-inner-width: ${t.focus.inner.width}px;`,
+    `  --focus-halo-width: ${t.focus.halo.width}px;`,
+    `  --focus-offset: ${t.focus.offset.value}px;`,
+    "  --focus-spread: calc(var(--focus-offset) + var(--focus-inner-width) + var(--focus-halo-width));",
+    "  --focus-inset-spread: calc(var(--focus-inner-width) + var(--focus-halo-width));",
+    "  --focus-shadow: 0 0 0 var(--focus-spread) var(--focus-halo);",
+    "  --focus-shadow-inset: inset 0 0 0 var(--focus-inset-spread) var(--focus-halo);",
+    "",
     "  /* motion */",
     ...entries(t.motion).map(([k, v]) =>
       v.bezier ? `  --${k.replace(/^ease-/, "easing-")}: cubic-bezier(${v.bezier.join(", ")});` : `  --${k}: ${v.value}ms;`,
@@ -176,6 +279,68 @@ function css() {
     "  }",
     "}",
     "",
+    ...densityAndMotionScopes(),
+  ];
+  return lines.join("\n");
+}
+
+/* Density and forced reduced motion are attributes, not media queries, and
+   work on <html> or on any element (a dense table inside a comfortable page). */
+function densityAndMotionScopes() {
+  const lines = [];
+  for (const [mode, overrides] of entries(t.density)) {
+    lines.push(`/* density: ${mode} — ThemeProvider density="${mode}" */`, `[data-density="${mode}"] {`);
+    for (const [ref, v] of entries(overrides)) {
+      const [g, k] = ref.split(".");
+      lines.push(`  ${cssVarOf(g, k)}: ${rem(v.value)};`);
+    }
+    lines.push("}", "");
+  }
+  lines.push(
+    '/* motion: ThemeProvider reducedMotion="reduce" forces what the media query does */',
+    '[data-motion="reduce"] {',
+    ...entries(t.motion).filter(([, v]) => !v.bezier).map(([k]) => `  --${k}: 0ms;`),
+    "}",
+    "",
+  );
+  return lines;
+}
+
+/* ============================================================
+   Print. A separate stylesheet so screens never load it: page
+   sizes and margins in mm, print production values, and the print
+   type scale in pt (--pt-<name>, same suffixes as --t-<name>). It
+   reads --face-* from tokens.css, so import that first. @page rules
+   cannot read custom properties; @thichhoc-org/print writes them with
+   literal values from the JS tokens.
+   ============================================================ */
+function printCss() {
+  const u = (v, unit) => `${v}${unit}`;
+  const lines = [
+    BANNER("/*", " */", "  ").trimEnd(),
+    "/* Import AFTER @thichhoc-org/tokens/tokens.css. */",
+    "",
+    ":root {",
+    "  /* page — trimmed size and margins [top, outside, bottom, inside] */",
+    ...entries(t.page).flatMap(([k, v]) => [
+      `  --page-${k}-width: ${u(v.width, v.unit)};`,
+      `  --page-${k}-height: ${u(v.height, v.unit)};`,
+      `  --page-${k}-margin: ${v.margin.map((m) => u(m, v.unit)).join(" ")};`,
+    ]),
+    "",
+    "  /* print production */",
+    ...entries(t.print).map(([k, v]) => `  --print-${k}: ${u(v.value, v.unit)};`),
+    "",
+    "  /* print type scale: --pt-<name> size, -lh line height, -w weight, -ls letter spacing */",
+    ...entries(t["print-text"]).flatMap(([k, v]) => [
+      `  --pt-${k}: ${v.size}pt;`,
+      `  --pt-${k}-lh: ${v.lineHeight};`,
+      `  --pt-${k}-w: ${v.weight};`,
+      `  --pt-${k}-ls: ${v.tracking}em;`,
+      `  --pt-${k}-face: var(--face-${v.font});`,
+    ]),
+    "}",
+    "",
   ];
   return lines.join("\n");
 }
@@ -188,11 +353,13 @@ function css() {
 function theme() {
   const lines = [
     BANNER("/*", " */", "  ").trimEnd(),
-    "/* Import AFTER tailwindcss and @thichhoc/tokens/tokens.css. */",
+    "/* Import AFTER tailwindcss and @thichhoc-org/tokens/tokens.css. */",
     "",
     "@theme inline {",
     ...entries(t.brand).map(([k]) => `  --color-brand-${k}: var(--brand-${k});`),
     ...entries(t.color).map(([k]) => `  --color-${k}: var(--${k});`),
+    "  --color-focus-inner: var(--focus-inner);",
+    "  --color-focus-halo: var(--focus-halo);",
     "",
     ...entries(t.font).map(([k]) => `  --font-${k}: var(--face-${k});`),
     "  --font-sans: var(--face-body);",
@@ -232,7 +399,9 @@ const dts = () =>
   "export type Scheme = keyof typeof tokens.color;\n" +
   "export type ColorName = keyof typeof tokens.color.light;\n" +
   "export type TextStyleName = keyof typeof tokens.text;\n" +
-  "export type FormatName = keyof typeof tokens.format;\n";
+  "export type FormatName = keyof typeof tokens.format;\n" +
+  "export type PageName = keyof typeof tokens.page;\n" +
+  "export type PrintTextStyleName = keyof typeof tokens.printText;\n";
 
 /* ============================================================
    Dart. Values only, plus ThColors with copyWith/lerp (copyWith
@@ -348,6 +517,16 @@ function dart() {
     ...cls("ThShadow", "The elevation tokens' `css` shadows as BoxShadows, for widgets that draw their own surface. Light scheme only: dark uses borders and paper-card instead, so it gets none.", [
       ...entries(t.elevation).flatMap(([k, v]) => [doc(v.why), `  static const e${k} = <BoxShadow>[${boxShadows(v.css).join(", ")}];`]),
     ]),
+    ...cls("ThFocus", "The keyboard focus ring: the [inner] ring against the control (it carries the contrast), the [halo] outside it.", [
+      doc(t.focus.inner.why),
+      `  static Color inner(ThColors c) => c.${camel(t.focus.inner.color)};`,
+      `  static const innerWidth = ${dbl(t.focus.inner.width)};`,
+      doc(t.focus.halo.why),
+      `  static Color halo(ThColors c) => c.${camel(t.focus.halo.color)};`,
+      `  static const haloWidth = ${dbl(t.focus.halo.width)};`,
+      doc(t.focus.offset.why),
+      `  static const offset = ${dbl(t.focus.offset.value)};`,
+    ]),
     ...cls("ThMotion", "Durations and curves. Honour MediaQuery.disableAnimationsOf(context).", [
       ...entries(t.motion).flatMap(([k, v]) => [
         doc(v.why),
@@ -356,6 +535,7 @@ function dart() {
           : `  static const ${camel(k)} = Duration(milliseconds: ${v.value});`,
       ]),
     ]),
+    ...densityDart(),
     "/// A canvas for published artwork and the inset platform UI covers.",
     "@immutable",
     "class ThFormatSpec {",
@@ -374,6 +554,42 @@ function dart() {
   return L.join("\n").replace(/\n+$/, "\n");
 }
 
+/* The tokens that change with density, as one value class with a constant
+   per density. Comfortable reads the plain size/space tokens. */
+function densityDart() {
+  const dbl = (n) => (Number.isInteger(n) ? `${n}.0` : String(n));
+  const modes = entries(t.density);
+  const keys = [...new Map(modes.flatMap(([, o]) => entries(o).map(([ref]) => [ref.split(".")[1], ref.split(".")[0]]))).entries()];
+  if (!keys.length) return [];
+  const cls = { size: "ThSize", space: "ThSpace" };
+  const inst = (name, doc, value) => [
+    `  /// ${doc}`,
+    `  static const ${name} = ThDensityValues(`,
+    ...keys.map(([k, g]) => `    ${camel(k)}: ${value(k, g)},`),
+    "  );",
+  ];
+  return [
+    "/// The sizes that change with density (tokens.json `density`). Read the",
+    "/// current ones with `context.th.sizes`; the plain ThSize / ThSpace",
+    "/// constants are the comfortable values.",
+    "@immutable",
+    "class ThDensityValues {",
+    `  const ThDensityValues({${keys.map(([k]) => `required this.${camel(k)}`).join(", ")}});`,
+    "",
+    ...keys.flatMap(([k, g]) => [`  /// ${t[g][k].why}`, `  final double ${camel(k)};`]),
+    "",
+    ...inst("comfortable", "The default density: the ThSize / ThSpace tokens.", (k, g) => `${cls[g]}.${camel(k)}`),
+    ...modes.flatMap(([mode, o]) =>
+      inst(camel(mode), `Density \`${mode}\`.`, (k, g) => {
+        const v = o[`${g}.${k}`];
+        return v ? dbl(v.value) : `${cls[g]}.${camel(k)}`;
+      }),
+    ),
+    "}",
+    "",
+  ];
+}
+
 /* ============================================================
    Write or check.
    ============================================================ */
@@ -383,6 +599,7 @@ const outputs = [
   [join(PKG, "dist", "index.js"), js()],
   [join(PKG, "dist", "index.d.ts"), dts()],
   [join(PKG, "dist", "tokens.json"), json()],
+  [join(PKG, "dist", "print.css"), printCss()],
   [join(REPO, "flutter", "thichhoc_ui", "lib", "src", "tokens.g.dart"), dart()],
 ];
 

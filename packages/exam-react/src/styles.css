@@ -1,0 +1,18 @@
+/*
+ * @thichhoc-org/exam-react — the Tailwind side of the exam components.
+ *
+ * Import AFTER tailwindcss, the token files and @thichhoc-org/ui's styles:
+ *
+ *   @import "tailwindcss";
+ *   @import "@thichhoc-org/tokens/tokens.css";
+ *   @import "@thichhoc-org/tokens/theme.css";
+ *   @import "@thichhoc-org/ui/styles.css";
+ *   @import "@thichhoc-org/exam-react/styles.css";
+ *
+ * and once, from JavaScript (KaTeX's fonts resolve relative to it):
+ *
+ *   import "@thichhoc-org/markdown/markdown.css";
+ *
+ * The @source below makes Tailwind scan the compiled components next to this file.
+ */
+@source "./";

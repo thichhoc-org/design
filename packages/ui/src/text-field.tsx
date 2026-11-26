@@ -1,28 +1,54 @@
 "use client";
 
 import { Field } from "@base-ui/react/field";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
 
-import { fieldError, fieldHint, fieldLabel, focusRingWithin, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
+import {
+  controlClass,
+  FieldFrame,
+  fieldButton,
+  FieldShell,
+  mergeRefs,
+  type FieldShellProps,
+  type FieldSize,
+  type FieldVariant,
+} from "./field.js";
+import { ClearIcon } from "./icons.js";
+import { formatString } from "./strings.js";
+import { useStrings } from "./theme-provider.js";
 
 export type TextFieldType = "text" | "email" | "password" | "number" | "tel";
 
-interface TextFieldOwnProps {
-  /** Visible label above the field, also its accessible name. */
-  label: string;
-  /** Helper text under the field. Replaced by `error` while there is one. */
-  hint?: ReactNode;
-  /** What to fix, short ("Email chưa đúng định dạng"). Marks the field invalid and is announced. Empty = no error. */
-  error?: string;
+interface TextFieldOwnProps extends FieldShellProps {
+  /** `sm` · `md` · `lg`: the frame's height. Text stays body size. */
+  size?: FieldSize;
+  /** `outlined` (forms) · `filled` · `borderless`. */
+  variant?: FieldVariant;
   /** Inside the frame, before the text: an icon or a unit. */
   prefix?: ReactNode;
   /** Inside the frame, after the text: an icon, a unit, a small IconButton. */
   suffix?: ReactNode;
-  /** A textarea instead of an input; grows from `rows` lines and can be resized vertically. */
+  /** Outside the frame, joined to its start ("https://"). */
+  addonBefore?: ReactNode;
+  /** Outside the frame, joined to its end (".thichhoc.com"). */
+  addonAfter?: ReactNode;
+  /** A clear button while there is text (not when disabled or read-only). */
+  clearable?: boolean;
+  /** After the clear button emptied the field. */
+  onClear?: () => void;
+  /** Accessible name of the clear button (default: the theme's `clear`). */
+  clearLabel?: string;
+  /** Character count under the field, end-aligned ("12/100" with `maxLength`). */
+  counter?: boolean;
+  /** A textarea instead of an input. */
   multiline?: boolean;
-  /** Visible lines when `multiline`. */
+  /** Visible lines when `multiline` (the minimum with `autosize`). */
   rows?: number;
+  /** Multiline grows with its text from `rows` to `maxRows`, then scrolls; no resize handle. */
+  autosize?: boolean;
+  /** Cap for `autosize`. */
+  maxRows?: number;
   type?: TextFieldType;
   value?: string;
   defaultValue?: string;
@@ -32,75 +58,162 @@ interface TextFieldOwnProps {
   className?: string;
 }
 
+/** Hooks the fields built on TextField use; not part of the public props. */
+interface TextFieldInternals {
+  /** After the hint / error (PasswordField's meter, SearchField's recent list). */
+  below?: ReactNode;
+  /** In the frame before the clear button and suffix (a spinner, a reveal toggle). */
+  trailing?: ReactNode;
+  /** Extra hidden description. */
+  srDescription?: string;
+  /** `aria-busy` on the frame. */
+  busy?: boolean;
+}
+
 export type TextFieldProps = TextFieldOwnProps &
   Omit<ComponentPropsWithRef<"input">, keyof TextFieldOwnProps | "children" | "size">;
 
+/** Grows a textarea to its content between `rows` and `maxRows` lines. */
+function useAutosize(el: HTMLTextAreaElement | null, on: boolean, value: string, rows: number, maxRows?: number) {
+  useLayoutEffect(() => {
+    if (!on || !el) return;
+    const style = getComputedStyle(el);
+    const line = parseFloat(style.lineHeight) || 0;
+    const pad = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+    el.style.height = "auto";
+    const min = rows * line + pad;
+    const max = maxRows ? maxRows * line + pad : Infinity;
+    el.style.height = `${Math.min(Math.max(el.scrollHeight, min), max)}px`;
+    el.style.overflowY = el.scrollHeight > max ? "auto" : "hidden";
+  }, [el, on, value, rows, maxRows]);
+}
+
 /** A labelled text input or textarea. Spec: docs/components/text-field.md. */
-export function TextField({
+export function TextField(props: TextFieldProps) {
+  return <TextFieldBase {...props} />;
+}
+
+/** TextField plus the internal hooks PasswordField, SearchField and Mentions use. Not exported from the package. */
+export function TextFieldBase({
   label,
+  hideLabel,
   hint,
   error,
+  size = "md",
+  variant = "outlined",
   prefix,
   suffix,
+  addonBefore,
+  addonAfter,
+  clearable = false,
+  onClear,
+  clearLabel,
+  counter = false,
   multiline = false,
   rows = 3,
+  autosize = false,
+  maxRows,
   type = "text",
   value,
   defaultValue,
   onValueChange,
   disabled = false,
   readOnly = false,
+  maxLength,
   name,
   className,
+  below,
+  trailing,
+  srDescription,
+  busy,
+  ref,
   ...rest
-}: TextFieldProps) {
+}: Omit<TextFieldProps, "type"> & TextFieldInternals & { type?: TextFieldType | "search" }) {
+  const s = useStrings();
   const invalid = !!error;
-  return (
-    <Field.Root invalid={invalid} disabled={disabled} name={name} className={cn("flex min-w-0 flex-col", className)}>
-      <Field.Label className={cn(fieldLabel, "mb-1.5")}>{label}</Field.Label>
-      <div
-        className={cn(
-          "flex w-full min-w-0 gap-2 rounded-md border px-3",
-          multiline ? "items-start" : "h-control-md items-center",
-          transitionColors,
-          disabled
-            ? "cursor-not-allowed border-rule bg-paper-shade text-ink-faint"
-            : cn(
-                "text-ink",
-                readOnly ? "bg-paper-shade" : "bg-paper-card",
-                invalid ? "border-danger" : "border-rule-strong focus-within:border-accent",
-              ),
-          // keyboard focus on the input draws the shared pollen ring around the whole frame
-          focusRingWithin,
-          "[&_svg]:size-icon",
-        )}
+  const [inner, setInner] = useState(defaultValue ?? "");
+  const current = value ?? inner;
+  const local = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
+  const [textarea, setTextarea] = useState<HTMLTextAreaElement | null>(null);
+  useAutosize(textarea, multiline && autosize, current, rows, maxRows);
+
+  function change(next: string) {
+    if (value === undefined) setInner(next);
+    onValueChange?.(next);
+  }
+
+  const clear =
+    clearable && !disabled && !readOnly && current.length > 0 ? (
+      <button
+        type="button"
+        aria-label={clearLabel ?? s.clear}
+        className={fieldButton}
+        // keep the focus in the input
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => {
+          change("");
+          onClear?.();
+          local.current?.focus();
+        }}
       >
-        {prefix && <span className={cn("inline-flex shrink-0 text-ink-faint", multiline && "py-2.5")}>{prefix}</span>}
+        <ClearIcon aria-hidden />
+      </button>
+    ) : null;
+
+  const end = trailing || clear || suffix;
+  const limit = counter && maxLength !== undefined ? formatString(s.maxLength, { max: maxLength }) : undefined;
+  const description = [limit, srDescription].filter(Boolean).join(". ") || undefined;
+
+  return (
+    <FieldShell
+      label={label}
+      hideLabel={hideLabel}
+      hint={hint}
+      error={error}
+      disabled={disabled}
+      name={name}
+      className={className}
+      aside={counter ? (maxLength !== undefined ? `${current.length}/${maxLength}` : `${current.length}`) : undefined}
+      srDescription={description}
+      below={below}
+    >
+      <FieldFrame
+        size={size}
+        variant={variant}
+        invalid={invalid}
+        disabled={disabled}
+        readOnly={readOnly}
+        multiline={multiline}
+        prefix={prefix}
+        suffix={
+          end ? (
+            <>
+              {trailing}
+              {clear}
+              {suffix}
+            </>
+          ) : undefined
+        }
+        addonBefore={addonBefore}
+        addonAfter={addonAfter}
+        busy={busy}
+      >
         <Field.Control
           {...rest}
-          type={multiline ? undefined : type}
-          value={value}
-          defaultValue={defaultValue}
-          onValueChange={onValueChange ? (v) => onValueChange(v) : undefined}
-          readOnly={readOnly}
-          render={multiline ? <textarea rows={rows} /> : undefined}
-          className={cn(
-            "min-w-0 flex-1 bg-transparent text-body text-inherit outline-none placeholder:text-ink-faint",
-            "disabled:cursor-not-allowed",
-            multiline ? "resize-y py-2.5" : "h-full",
+          ref={mergeRefs<HTMLInputElement>(
+            ref,
+            local as never,
+            multiline ? (setTextarea as never) : undefined,
           )}
+          type={multiline ? undefined : type}
+          value={current}
+          onValueChange={(v) => change(v)}
+          readOnly={readOnly}
+          maxLength={maxLength}
+          render={multiline ? <textarea rows={rows} /> : undefined}
+          className={cn(controlClass(multiline), multiline && (autosize ? "resize-none" : "resize-y"))}
         />
-        {suffix && <span className={cn("inline-flex shrink-0 text-ink-faint", multiline && "py-2.5")}>{suffix}</span>}
-      </div>
-      {!invalid && hint && <Field.Description className={cn(fieldHint, "mt-1.5")}>{hint}</Field.Description>}
-      {/* Always mounted, so a new error is announced when it appears. */}
-      <div aria-live="polite">
-        {invalid && (
-          <Field.Error match className={cn(fieldError, "mt-1.5")}>
-            {error}
-          </Field.Error>
-        )}
-      </div>
-    </Field.Root>
+      </FieldFrame>
+    </FieldShell>
   );
 }

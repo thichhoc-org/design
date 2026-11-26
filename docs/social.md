@@ -1,8 +1,8 @@
-# Social artwork (`@thichhoc/social`)
+# Social artwork (`@thichhoc-org/social`)
 
 Templates for the images thichhoc publishes on Facebook, Instagram, TikTok,
 YouTube and as link previews. Each template is an HTML page built only from
-`@thichhoc/tokens` (colours, type scale, space) and `@thichhoc/brand` (the
+`@thichhoc-org/tokens` (colours, type scale, space) and `@thichhoc-org/brand` (the
 lockup, the daisy, the motif, the fonts), rendered to PNG at the exact pixel
 size by Playwright's Chromium. Artwork therefore uses the same palette, type and
 logo as the apps, and a change to a token reaches the next render.
@@ -99,9 +99,9 @@ See `packages/social/examples/carousel-tu-vung.json`.
 ## Rendering
 
 ```bash
-pnpm --filter @thichhoc/social exec playwright install chromium   # once per machine
-pnpm --filter @thichhoc/social render path/to/spec.json            # → path/to/spec.png
-pnpm --filter @thichhoc/social render a.json b.md --out out/ --safe --html
+pnpm --filter @thichhoc-org/social exec playwright install chromium   # once per machine
+pnpm --filter @thichhoc-org/social render path/to/spec.json            # → path/to/spec.png
+pnpm --filter @thichhoc-org/social render a.json b.md --out out/ --safe --html
 ```
 
 - `--out <dir>` — where to write (default: next to each spec). Relative paths
@@ -111,7 +111,7 @@ pnpm --filter @thichhoc/social render a.json b.md --out out/ --safe --html
 
 Before each screenshot the renderer checks that every font loaded, the text
 fits, every word is large text, and logo and text are inside the safe zone (and
-the avatar circle). Fonts come only from `@thichhoc/brand/fonts` through local
+the avatar circle). Fonts come only from `@thichhoc-org/brand/fonts` through local
 `@font-face`, every other request is blocked, and the page is drawn at device
 scale 1 with hinting off — so a spec renders the same on every machine, up to
 the operating system's antialiasing.
@@ -124,8 +124,8 @@ carousel, a story, a reel cover, a YouTube thumbnail, a Facebook cover, an
 avatar), plus `.safe.png` previews.
 
 ```bash
-pnpm --filter @thichhoc/social examples      # re-render all of them
-pnpm --filter @thichhoc/social test:render   # every format × layout, in Chromium
+pnpm --filter @thichhoc-org/social examples      # re-render all of them
+pnpm --filter @thichhoc-org/social test:render   # every format × layout, in Chromium
 ```
 
 CI has no browser, so `pnpm check` does not re-render: it rebuilds each

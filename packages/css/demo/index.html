@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@thichhoc/css — demo</title>
+<title>@thichhoc-org/css — demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../dist/thichhoc.css">
+<link rel="stylesheet" href="../dist/thichhoc-extra.css">
 <script>
   /* ?theme=dark|light|auto, so screenshots can pick a scheme. */
   const t = new URLSearchParams(location.search).get("theme");
@@ -41,7 +42,7 @@
 </svg>
 
 <header class="th-page demo-header th-stack">
-  <p class="demo-label">@thichhoc/css · demo</p>
+  <p class="demo-label">@thichhoc-org/css · demo</p>
   <h1>Hệ thống thiết kế thichhoc cho trang HTML thuần</h1>
   <p class="th-lead">Một tệp CSS, không cần build. Mọi màu, cỡ chữ, khoảng cách đều đọc từ token. Đổi giao diện sáng/tối ngay bên dưới.</p>
   <div class="th-cluster th-cluster--between">
@@ -187,6 +188,30 @@
         <label class="th-label" for="f-note">Lời nhắn</label>
         <textarea class="th-textarea" id="f-note" placeholder="Em muốn hỏi thầy cô điều gì?"></textarea>
       </div>
+      <!-- Data entry I (#31) -->
+      <div class="th-field">
+        <label class="th-label" for="f-sm">Ô nhỏ, nền tô</label>
+        <input class="th-input th-input--sm th-input--filled" id="f-sm" placeholder="Lọc theo tên">
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-lg">Ô lớn, không viền</label>
+        <input class="th-input th-input--lg th-input--borderless" id="f-lg" value="Tiêu đề bài học">
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-site">Trang của lớp</label>
+        <div class="th-addon-group">
+          <span class="th-addon">https://</span>
+          <input class="th-input" id="f-site" value="toan-7a" maxlength="40" aria-describedby="f-site-count">
+          <span class="th-addon">.thichhoc.com</span>
+        </div>
+        <p class="th-counter" id="f-site-count">7/40</p>
+      </div>
+      <div class="th-field">
+        <label class="th-label" for="f-volume">Âm lượng</label>
+        <input class="th-range" id="f-volume" type="range" min="0" max="100" value="40">
+      </div>
+      <p><span class="th-rating" style="--value: 3.5" role="img" aria-label="3,5 trên 5 sao"></span></p>
+      <p><span class="th-swatch" style="--swatch: var(--accent)"></span> Lớp 7A</p>
     </div>
   </section>
 
@@ -271,6 +296,68 @@
           <a class="th-tab" href="#segmented">Toán</a>
           <a class="th-tab" href="#segmented">Tiếng Trung</a>
         </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Layout (#25) ============ -->
+  <section class="demo-section" id="layout">
+    <h2>Bố cục</h2>
+    <div class="th-stack th-stack--lg">
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-header · th-footer — logo và nội dung cùng một mép</p>
+        <div style="border: 1px solid var(--rule); border-radius: var(--r-md); overflow: hidden">
+          <header class="th-header" style="position: static">
+            <div class="th-page">
+              <strong>thichhoc</strong>
+              <a class="th-btn th-btn--primary th-btn--sm" href="#layout">Liên hệ</a>
+            </div>
+          </header>
+          <div class="th-page" style="padding-block: calc(var(--space-unit) * 6)">
+            <header class="th-page-header">
+              <a class="th-btn th-btn--ghost th-btn--sm" href="#layout" style="margin-inline-start: calc(var(--space-unit) * -3); align-self: flex-start">‹ Quay lại</a>
+              <div class="th-page-header__row">
+                <div class="th-stack th-stack--xs">
+                  <h1>Tuyển dụng</h1>
+                  <p class="th-lead">Cùng làm sản phẩm học tập cho người Việt.</p>
+                </div>
+                <div class="th-page-header__actions">
+                  <a class="th-btn th-btn--secondary" href="#layout">Xem vị trí</a>
+                  <a class="th-btn th-btn--primary" href="#layout">Ứng tuyển</a>
+                </div>
+              </div>
+            </header>
+          </div>
+          <footer class="th-footer">
+            <div class="th-page"><p class="th-muted">© 2026 Công ty TNHH Thích Học</p></div>
+          </footer>
+        </div>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-space · th-space--compact</p>
+        <div class="th-space">
+          <button class="th-btn th-btn--secondary">Huỷ</button>
+          <button class="th-btn th-btn--primary">Lưu</button>
+        </div>
+        <div class="th-space th-space--compact" role="group" aria-label="Chế độ xem">
+          <button class="th-btn th-btn--secondary">Ngày</button>
+          <button class="th-btn th-btn--secondary">Tuần</button>
+          <button class="th-btn th-btn--secondary">Tháng</button>
+        </div>
+        <div class="th-space th-space--compact" role="search">
+          <input class="th-input" type="search" aria-label="Tìm bài học" placeholder="Phân số…">
+          <button class="th-btn th-btn--primary">Tìm</button>
+        </div>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-masonry</p>
+        <div class="th-masonry">
+          <article class="th-card"><h3 class="th-card__title">Toán lớp 6</h3><p>36 bài học, từ số tự nhiên đến hình học phẳng.</p></article>
+          <article class="th-card"><h3 class="th-card__title">Tiếng Anh</h3><p>Mỗi ngày 15 phút.</p></article>
+          <article class="th-card"><h3 class="th-card__title">Ngữ văn lớp 9</h3><p>Ôn thi vào lớp 10: nghị luận xã hội, nghị luận văn học, đọc hiểu và 20 đề luyện có lời giải.</p></article>
+          <article class="th-card"><h3 class="th-card__title">Vật lý</h3><p>Chuyển động, lực, năng lượng.</p></article>
+          <article class="th-card"><h3 class="th-card__title">Lập trình Python</h3><p>Biến, vòng lặp, hàm, rồi một trò chơi nhỏ tự viết.</p></article>
+        </div>
       </div>
     </div>
   </section>
@@ -370,6 +457,10 @@
         <svg class="th-banner__icon" aria-hidden="true"><use href="#i-alert"/></svg>
         <div class="th-banner__body"><p class="th-banner__title">Không gửi được</p><p>Mất kết nối mạng. Kiểm tra Wi-Fi rồi thử lại.</p></div>
       </div>
+      <div class="th-banner th-banner--full th-banner--warning" role="status">
+        <svg class="th-banner__icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div class="th-banner__body"><p class="th-banner__title">Bảo trì hệ thống 22:00–23:00 tối nay</p><p>Bài làm đang dở được lưu tự động.</p></div>
+      </div>
     </div>
   </section>
 
@@ -431,6 +522,41 @@
           <div class="th-empty__action"><button class="th-btn th-btn--secondary">Thử lại</button></div>
         </div>
       </div>
+      <div class="th-stack">
+        <progress class="th-progress" value="45" max="100" aria-label="Tiến độ khoá học">45%</progress>
+        <progress class="th-progress th-progress--success" value="100" max="100" aria-label="Đã xong">100%</progress>
+        <progress class="th-progress th-progress--warning" value="70" max="100" aria-label="Dung lượng">70%</progress>
+        <progress class="th-progress th-progress--danger" value="52" max="100" aria-label="Tải lên lỗi">52%</progress>
+        <progress class="th-progress" aria-label="Đang chuẩn bị"></progress>
+      </div>
+      <div class="th-card th-result">
+        <svg class="th-result__art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160"><ellipse cx="100" cy="146" rx="64" ry="6" fill="var(--paper-shade)"/><circle cx="100" cy="78" r="62" fill="var(--accent-soft)"/><rect x="62" y="30" width="76" height="100" rx="10" fill="var(--paper-card)" stroke="var(--rule-strong)" stroke-width="2" stroke-dasharray="6 6"/><path d="M143 115 l16 16" fill="none" stroke="var(--ink-soft)" stroke-width="9" stroke-linecap="round"/><circle cx="128" cy="100" r="20" fill="var(--paper-card)" stroke="var(--ink-soft)" stroke-width="6"/><rect x="118" y="97" width="20" height="6" rx="3" fill="var(--rule)"/></svg>
+        <h3 class="th-result__title">Không tìm thấy trang</h3>
+        <p class="th-result__body">Trang này không tồn tại hoặc đã được chuyển đi.</p>
+        <div class="th-result__actions"><a class="th-btn th-btn--primary" href="#feedback">Về trang chủ</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Foundations ============ -->
+  <section class="demo-section" id="foundations">
+    <h2>Chữ phụ trợ, đường kẻ, dấu chìm</h2>
+    <div class="demo-cols">
+      <div class="th-stack">
+        <p>Nhấn <kbd class="th-kbd">Ctrl</kbd> + <kbd class="th-kbd">K</kbd> để tìm <mark class="th-mark">bài học</mark>, rồi chạy <code class="th-code">npm test</code>.</p>
+        <p class="th-clamp" style="--th-clamp: 2">Đoạn văn dài bị cắt sau hai dòng: học sinh đọc kỹ đề bài, gạch chân dữ kiện, rồi mới bắt đầu tính từng bước một cho đến khi ra đáp số cuối cùng, sau đó soát lại toàn bộ bài làm.</p>
+        <hr class="th-divider">
+        <div class="th-divider" role="separator" aria-label="hoặc"><span>hoặc</span></div>
+        <div class="th-divider th-divider--dashed" role="separator" aria-label="Phần tự luận"><span>Phần tự luận</span></div>
+        <div class="th-cluster"><span>Sửa</span><span class="th-divider th-divider--vertical" role="separator" aria-orientation="vertical"></span><span>Xoá</span></div>
+      </div>
+      <!-- contain: paint makes the fixed mark cover this box instead of the window. -->
+      <div class="th-card th-watermark" data-watermark="Bản xem thử" style="contain: paint">
+        <h3>Đề kiểm tra 15 phút</h3>
+        <p>Câu 1. Tính 12 × 8.</p>
+        <p>Câu 2. Viết số lớn nhất có ba chữ số.</p>
+        <p class="th-sr-only">Bản xem thử</p>
+      </div>
     </div>
   </section>
 
@@ -464,6 +590,210 @@
         <div class="th-grid th-grid--xl"><span class="demo-box">1</span><span class="demo-box">2</span></div>
       </div>
     </div>
+  </section>
+
+  <!-- ============ Navigation (#30) ============ -->
+  <section class="demo-section" id="navigation">
+    <h2>Điều hướng</h2>
+    <div class="th-stack th-stack--lg">
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-breadcrumb</p>
+        <nav aria-label="Đường dẫn"><ol class="th-breadcrumb"><li><a href="#navigation">Trang chủ</a></li><li><a href="#navigation">Lớp học</a></li><li aria-current="page">Lớp 9A</li></ol></nav>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-pagination</p>
+        <nav aria-label="Phân trang" class="th-pagination"><a href="#navigation" aria-label="Trang 1">1</a><a aria-current="page" aria-label="Trang 2">2</a><a href="#navigation" aria-label="Trang 3">3</a><span aria-hidden="true">…</span><a href="#navigation" aria-label="Trang 12">12</a></nav>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-steps · th-step--finish · --process · --error · th-steps--vertical</p>
+        <ol class="th-steps">
+          <li class="th-step th-step--finish"><span class="th-step__marker">✓</span><span><span class="th-step__title">Tài khoản</span><span class="th-step__desc">Email, mật khẩu</span></span></li>
+          <li class="th-step th-step--process" aria-current="step"><span class="th-step__marker">2</span><span class="th-step__title">Hồ sơ</span></li>
+          <li class="th-step"><span class="th-step__marker">3</span><span class="th-step__title">Thanh toán</span></li>
+        </ol>
+        <ol class="th-steps th-steps--vertical">
+          <li class="th-step th-step--finish"><span class="th-step__marker">✓</span><span class="th-step__title">Nộp bài</span></li>
+          <li class="th-step th-step--error" aria-current="step"><span class="th-step__marker">✕</span><span class="th-step__title">Chấm điểm</span></li>
+        </ol>
+      </div>
+      <div class="th-stack th-stack--xs">
+        <p class="demo-label">th-toc · th-fab (nút "lên đầu trang", góc dưới)</p>
+        <nav aria-label="Mục lục"><ul class="th-toc"><li><a href="#vat-nang" aria-current="location">1. Vật nặng có rơi nhanh hơn không?</a><ul class="th-toc"><li><a href="#can-nang">2. Bạn nặng bao nhiêu trên hành tinh khác?</a></li></ul></li></ul></nav>
+        <a class="th-fab" href="#top" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="form">
+    <h2>Biểu mẫu</h2>
+    <div class="th-stack th-stack--lg">
+      <form class="th-form th-form--horizontal" novalidate>
+        <div class="th-banner th-banner--danger" role="alert">
+          <svg class="th-banner__icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div class="th-banner__body">
+            <p class="th-banner__title">Còn 1 mục cần sửa</p>
+            <ul><li><a class="th-link" href="#form-email">Email chưa đúng dạng email</a></li></ul>
+          </div>
+        </div>
+        <div class="th-field">
+          <label class="th-label" for="form-name">Họ và tên<span class="th-required"></span></label>
+          <input class="th-input" id="form-name" required value="Nguyễn Lan Anh">
+        </div>
+        <div class="th-field">
+          <label class="th-label" for="form-email">Email<span class="th-required"></span></label>
+          <input class="th-input" id="form-email" type="email" required aria-invalid="true" aria-describedby="form-email-error" value="lan@">
+          <p class="th-error" id="form-email-error">Email chưa đúng dạng email</p>
+        </div>
+        <div class="th-field">
+          <label class="th-label" for="form-phone">Số điện thoại<span class="th-optional">(không bắt buộc)</span></label>
+          <input class="th-input" id="form-phone" type="tel">
+        </div>
+        <div class="th-form-actions"><button class="th-btn">Gửi</button><button class="th-btn th-btn--ghost" type="reset">Nhập lại</button></div>
+      </form>
+      <form class="th-form th-form--inline" role="search" novalidate>
+        <div class="th-field">
+          <label class="th-label" for="form-q">Tên lớp</label>
+          <input class="th-input" id="form-q">
+        </div>
+        <div class="th-form-actions"><button class="th-btn th-btn--secondary">Lọc</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="demo-section" id="data-entry-2">
+    <h2>Lịch, mục lục, tải tệp</h2>
+    <table class="th-calendar">
+      <caption>Lịch dạy tháng 11, 2026</caption>
+      <thead><tr><th scope="col" abbr="Thứ Hai">T2</th><th scope="col" abbr="Thứ Ba">T3</th><th scope="col" abbr="Thứ Tư">T4</th><th scope="col" abbr="Thứ Năm">T5</th><th scope="col" abbr="Thứ Sáu">T6</th><th scope="col" abbr="Thứ Bảy">T7</th><th scope="col" abbr="Chủ Nhật">CN</th></tr></thead>
+      <tbody>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td><span>1</span></td></tr>
+          <tr><td><span>2</span><span class="th-calendar__event">Toán 6A</span></td><td><span>3</span></td><td><span>4</span></td><td><span>5</span></td><td><span>6</span></td><td><span>7</span></td><td><span>8</span></td></tr>
+          <tr><td><span>9</span></td><td><span>10</span></td><td><span>11</span><span class="th-calendar__event">Họp phụ huynh</span></td><td><span>12</span></td><td><span>13</span></td><td><span>14</span></td><td><span>15</span></td></tr>
+          <tr><td><span>16</span></td><td><span>17</span></td><td><span>18</span></td><td><span>19</span></td><td><span>20</span><span class="th-calendar__event">Ngày Nhà giáo</span></td><td><span>21</span></td><td><span>22</span></td></tr>
+          <tr><td><span>23</span></td><td><span>24</span></td><td><span>25</span></td><td aria-current="date"><span>26</span><span class="th-calendar__event">Toán 6A</span></td><td><span>27</span></td><td><span>28</span></td><td><span>29</span></td></tr>
+          <tr><td><span>30</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <ul class="th-tree" aria-label="Toán 6">
+      <li><details open><summary>Chương 1. Số tự nhiên</summary>
+        <ul><li>Bài 1. Tập hợp</li><li>Bài 2. Cách ghi số tự nhiên</li></ul></details></li>
+      <li><details><summary>Chương 2. Tính chia hết</summary>
+        <ul><li>Bài 8. Quan hệ chia hết</li></ul></details></li>
+    </ul>
+    <label class="th-dropzone"><input type="file" multiple accept="image/*,.pdf">
+      <strong>Kéo thả tệp vào đây</strong> hoặc bấm để chọn tệp (ảnh, PDF)</label>
+  </section>
+  <section class="demo-section" id="table">
+    <h2>Bảng dữ liệu</h2>
+    <div class="th-table-wrap th-table--sticky" style="max-height: 16rem">
+      <table class="th-table th-table--data">
+        <caption>Bảng điểm lớp 9A</caption>
+        <thead><tr><th scope="col">Họ tên</th><th scope="col">Lớp</th><th scope="col" class="th-num">Toán</th><th scope="col" class="th-num">Học phí (₫)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nguyễn Lan Anh</th><td>9A</td><td class="th-num">8.5</td><td class="th-num">1.200.000</td></tr>
+          <tr><th scope="row">Trần Minh Khoa</th><td>9A</td><td class="th-num">7</td><td class="th-num">1.350.000</td></tr>
+          <tr><th scope="row">Phạm Thu Hà</th><td>9A</td><td class="th-num">9.25</td><td class="th-num">1.110.000</td></tr>
+          <tr><th scope="row">Lê Đức Huy</th><td>9A</td><td class="th-num">6.75</td><td class="th-num">1.200.000</td></tr>
+        </tbody>
+        <tfoot class="th-table__summary"><tr><th scope="row">Trung bình</th><td></td><td class="th-num">7.88</td><td class="th-num">1.215.000</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="demo-section" id="data-display">
+    <h2>Hiển thị dữ liệu</h2>
+    <div class="th-stack th-stack--lg">
+      <div>
+        <p class="demo-label">th-count · th-tag</p>
+        <div class="th-cluster">
+          <span class="th-count-anchor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="th-count" aria-hidden="true">12</span><span class="th-sr-only">12 thông báo mới</span></span>
+          <span class="th-count-anchor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="th-count" aria-hidden="true"></span><span class="th-sr-only">Có tin nhắn mới</span></span>
+          <span class="th-tag">Toán</span>
+          <span class="th-tag th-tag--accent">Lớp 6</span>
+          <span class="th-tag th-tag--success">Miễn phí</span>
+          <span class="th-tag th-tag--warning">Sắp đóng</span>
+          <span class="th-tag th-tag--danger">Khó</span>
+          <span class="th-tag">Hình học <button class="th-tag__close" type="button" aria-label="Bỏ Hình học">✕</button></span>
+          <button class="th-tag" type="button" aria-pressed="true">Có chứng chỉ</button>
+          <button class="th-tag" type="button" aria-pressed="false">Dưới 1 giờ</button>
+        </div>
+      </div>
+      <div class="th-grid">
+        <article class="th-card">
+          <div class="th-card__cover" style="aspect-ratio: 2 / 1; background: var(--accent-soft)"></div>
+          <h3 class="th-card__title">Toán lớp 6</h3>
+          <p>42 bài · 12 giờ học</p>
+          <div class="th-card__actions"><a class="th-btn th-btn--primary th-btn--sm" href="#data-display">Học tiếp</a></div>
+        </article>
+        <div class="th-card th-stack th-stack--sm">
+          <div class="th-stat">
+            <div class="th-stat__label">Học sinh đang học</div>
+            <div class="th-stat__value">1.248</div>
+            <div class="th-stat__delta th-stat__delta--up">↑ Tăng 12,5% so với tháng trước</div>
+          </div>
+          <div class="th-stat">
+            <div class="th-stat__label">Doanh thu</div>
+            <div class="th-stat__value">48.500.000 đ</div>
+            <div class="th-stat__delta th-stat__delta--down">↓ Giảm 4% so với tháng trước</div>
+          </div>
+          <div class="th-stat">
+            <div class="th-stat__label">Điểm trung bình</div>
+            <div class="th-stat__value">7,85</div>
+            <div class="th-stat__delta">– Không đổi</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="demo-label">th-accordion (details) · th-accordion--borderless</p>
+        <div class="th-accordion">
+          <details name="faq" open><summary>Học phí gồm những gì?</summary><p>Toàn bộ bài học, bài tập và bài kiểm tra của khoá.</p></details>
+          <details name="faq"><summary>Hoàn tiền thế nào?</summary><p>Trong 7 ngày đầu, nếu chưa học quá 3 bài.</p></details>
+        </div>
+        <div class="th-accordion th-accordion--borderless" style="margin-top: 1rem">
+          <details><summary>Chương 1 · Số tự nhiên</summary><p>Tập hợp, phép cộng và phép trừ.</p></details>
+        </div>
+      </div>
+      <div>
+        <p class="demo-label">th-dl · th-dl--bordered</p>
+        <dl class="th-dl">
+          <div><dt>Họ tên</dt><dd>Nguyễn Lan Anh</dd></div>
+          <div><dt>Lớp</dt><dd>6A</dd></div>
+          <div><dt>Ngày sinh</dt><dd>12/03/2014</dd></div>
+        </dl>
+        <dl class="th-dl th-dl--bordered" style="margin-top: 1rem">
+          <div><dt>Mã đơn</dt><dd>TH-2026-0042</dd></div>
+          <div><dt>Gói học</dt><dd>Toán lớp 6 · 12 tháng</dd></div>
+          <div><dt>Số tiền</dt><dd>1.200.000 đ</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="demo-label">th-timeline</p>
+        <ol class="th-timeline">
+          <li class="th-timeline--warning"><time>08:30 · Hôm nay</time> <strong>Nộp bài tập 3</strong><p>Trễ 10 phút.</p></li>
+          <li><time>09:15</time> <strong>Thầy Đức nhận xét</strong></li>
+          <li class="th-timeline--success"><time>10:00</time> <strong>Đã chấm: 9 điểm</strong></li>
+          <li class="th-timeline--danger"><time>Hôm qua</time> <strong>Lần nộp đầu bị lỗi tệp</strong></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="media">
+    <h2>Gợi ý, trình chiếu, ảnh</h2>
+    <p>
+      <span class="th-tooltip">
+        <button class="th-icon-btn" aria-label="Tìm kiếm"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+        <span class="th-tooltip__tip" role="tooltip">Tìm kiếm</span>
+      </span>
+    </p>
+    <section class="th-carousel" aria-roledescription="Trình chiếu" aria-label="Giới thiệu thichhoc" style="aspect-ratio: 1200 / 630; max-width: 30rem">
+      <div class="th-carousel__slide" role="group" aria-roledescription="Trang chiếu" aria-label="1 trên 2"><img src="../../brand/assets/svg/og-card.svg" alt="Thẻ giới thiệu thichhoc.com"></div>
+      <div class="th-carousel__slide" role="group" aria-roledescription="Trang chiếu" aria-label="2 trên 2"><img src="../../brand/assets/svg/square.svg" alt="Biểu tượng bông cúc"></div>
+    </section>
+    <figure class="th-image" style="max-width: 20rem">
+      <img src="../../brand/assets/svg/og-card.svg" alt="Thẻ giới thiệu thichhoc.com" style="aspect-ratio: 1200 / 630">
+      <figcaption>Ảnh có chú thích; nền giữ chỗ trước khi ảnh tải xong.</figcaption>
+    </figure>
   </section>
 </main>
 

@@ -6,6 +6,7 @@ import { Badge } from "./badge";
 import { Card } from "./card";
 import { ListRow } from "./list-row";
 import { Switch } from "./switch";
+import { Tag } from "./tag";
 
 const meta = {
   title: "Display/ListRow",
@@ -41,6 +42,31 @@ export const InACard: Story = {
           <Switch label="Thông báo bài tập mới" description="Gửi khi giáo viên giao bài" defaultChecked />
         </div>
         <ListRow leading={<Download />} title="Xuất bảng điểm" subtitle="Cần quyền giáo viên chủ nhiệm" onClick={() => {}} disabled />
+      </div>
+    </Card>
+  ),
+};
+
+// Item meta (#34)
+export const WithDescriptionAndMeta: Story = {
+  render: () => (
+    <Card padding="md" className="max-w-app p-0!">
+      <div className="divide-y divide-rule">
+        <ListRow
+          leading={<Avatar name="Trần Minh Đức" decorative />}
+          title="Bài tập 3 · Phân số"
+          subtitle="Hạn: 20:00 hôm nay"
+          description="Làm câu 1–10 trang 24, trình bày lời giải câu 8."
+          meta={
+            <>
+              <Tag tone="warning">Sắp hết hạn</Tag>
+              <span>12 học sinh đã nộp</span>
+            </>
+          }
+          chevron
+          href="#bai-tap-3"
+        />
+        <ListRow title="Bài tập 2 · Số thập phân" subtitle="Đã đóng" description="Đã chấm xong." meta={<Tag tone="success">Hoàn thành</Tag>} />
       </div>
     </Card>
   ),

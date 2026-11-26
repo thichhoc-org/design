@@ -1,0 +1,547 @@
+/* ============================================================
+   @thichhoc-org/book — the interior of a printed book.
+
+   Loaded by @thichhoc-org/print after tokens.css, print.css, markdown.css
+   and its base.css. Every size is a token (pt scale, print rule, safe
+   area) or a multiple of the body line (--bk-line), so the vertical
+   rhythm follows the type. Colour: text is ink only; accent is for
+   rules and marks (it prints as a mid grey; see docs/print.md).
+   The engine injects --bk-area-height (the page area: the page minus
+   its top and bottom margins).
+   ============================================================ */
+
+:root {
+  --bk-line: calc(var(--pt-body) * var(--pt-body-lh));
+  --bk-rule: var(--print-rule) solid var(--rule-strong);
+  --bk-bar: var(--print-rule-heavy) solid var(--accent);
+}
+
+.bk-book a {
+  color: inherit;
+  text-decoration: none;
+}
+.bk-pg {
+  font-variant-numeric: tabular-nums;
+}
+.bk-end {
+  height: 0;
+}
+/* An empty page so the next piece starts on its side (html.js). */
+.bk-blank {
+  break-before: page;
+  height: 0;
+}
+
+/* ---------- body text ---------- */
+
+.bk-chapter p,
+.bk-preface p,
+.bk-chapter li {
+  text-align: justify;
+}
+.bk-chapter p,
+.bk-preface p {
+  margin: 0 0 calc(var(--bk-line) * 0.5);
+}
+.bk-chapter :is(figcaption, .bk-box-title, .bk-callout-title, td, th) {
+  text-align: left;
+}
+
+/* ---------- headings ---------- */
+
+.bk-book h1 {
+  font-family: var(--pt-h1-face);
+}
+.bk-section {
+  margin: calc(var(--bk-line) * 1.5) 0 calc(var(--bk-line) * 0.5);
+}
+.bk-num {
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.35em;
+}
+.bk-subsection {
+  margin: var(--bk-line) 0 calc(var(--bk-line) * 0.25);
+}
+
+/* ---------- openers ---------- */
+
+.bk-opener {
+  padding-top: calc(var(--bk-line) * 5);
+  margin-bottom: calc(var(--bk-line) * 2);
+}
+.bk-chapter-label {
+  font-family: var(--pt-label-face);
+  font-size: var(--pt-label);
+  font-weight: var(--pt-label-w);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 calc(var(--bk-line) * 0.5);
+  padding-top: calc(var(--bk-line) * 0.5);
+  border-top: var(--bk-bar);
+  width: max-content;
+}
+.bk-chapter-number {
+  font-family: var(--pt-display-face);
+  font-size: var(--pt-display);
+  line-height: var(--pt-display-lh);
+  font-weight: var(--pt-display-w);
+  letter-spacing: 0;
+  margin-left: 0.15em;
+  vertical-align: -0.2em;
+}
+.bk-chapter-title {
+  font-size: var(--pt-display);
+  line-height: var(--pt-display-lh);
+  letter-spacing: var(--pt-display-ls);
+  margin: 0;
+  max-width: 85%;
+}
+
+.bk-part {
+  padding-top: calc(var(--bk-area-height) * 0.3);
+  text-align: center;
+}
+.bk-part-label {
+  font-size: var(--pt-label);
+  font-weight: var(--pt-label-w);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 auto var(--bk-line);
+  padding-top: calc(var(--bk-line) * 0.5);
+  border-top: var(--bk-bar);
+  width: max-content;
+}
+.bk-part-title {
+  font-size: var(--pt-display);
+  line-height: var(--pt-display-lh);
+  letter-spacing: var(--pt-display-ls);
+}
+
+/* ---------- front matter ---------- */
+
+.bk-half-title {
+  padding-top: calc(var(--bk-area-height) * 0.28);
+  text-align: center;
+}
+.bk-half-title-text {
+  font-family: var(--pt-h2-face);
+  font-size: var(--pt-h2);
+  font-weight: var(--pt-h2-w);
+  letter-spacing: var(--pt-h2-ls);
+}
+
+/* Full-page pieces with a block at the foot. Not a flex column: Chromium
+   lays out a column's auto margin but paints its items higher when the
+   container is fragmented for print. */
+.bk-title-page,
+.bk-copyright,
+.bk-colophon {
+  position: relative;
+  height: var(--bk-area-height);
+}
+.bk-title-block {
+  padding-top: calc(var(--bk-area-height) * 0.18);
+}
+.bk-series {
+  font-size: var(--pt-label);
+  font-weight: var(--pt-label-w);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-top: calc(var(--bk-line) * 0.5);
+  border-top: var(--bk-bar);
+  width: max-content;
+  margin: 0 0 calc(var(--bk-line) * 1.5);
+}
+.bk-title {
+  font-family: var(--pt-display-face);
+  font-size: var(--pt-display);
+  line-height: var(--pt-display-lh);
+  font-weight: var(--pt-display-w);
+  letter-spacing: var(--pt-display-ls);
+  margin: 0 0 calc(var(--bk-line) * 0.5);
+}
+.bk-subtitle {
+  font-family: var(--pt-h3-face);
+  font-size: var(--pt-h3);
+  font-weight: 400;
+  margin: 0 0 calc(var(--bk-line) * 3);
+}
+.bk-authors {
+  font-weight: 500;
+}
+.bk-publisher {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-size: var(--pt-small);
+}
+.bk-publisher svg {
+  display: block;
+  height: calc(var(--bk-line) * 2);
+  width: auto;
+  margin-bottom: calc(var(--bk-line) * 0.5);
+}
+.bk-publisher p {
+  margin: 0;
+}
+
+.bk-copyright-block,
+.bk-colophon-block {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+.bk-copyright-block p,
+.bk-colophon-block p {
+  margin: 0 0 calc(var(--bk-line) * 0.5);
+}
+.bk-cip {
+  border: var(--bk-rule);
+  padding: calc(var(--bk-line) * 0.5);
+  margin-bottom: var(--bk-line);
+}
+.bk-cip p {
+  margin: 0;
+}
+.bk-legal {
+  border-top: var(--bk-rule);
+  padding-top: calc(var(--bk-line) * 0.5);
+}
+.bk-isbn {
+  font-weight: 600;
+}
+
+/* contents */
+.bk-toc h1,
+.bk-preface h1,
+.bk-answers h1,
+.bk-index h1 {
+  padding-top: calc(var(--bk-line) * 3);
+  margin-bottom: calc(var(--bk-line) * 1.5);
+}
+.bk-toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bk-toc li {
+  break-inside: avoid;
+}
+.bk-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+.bk-toc-label {
+  flex: none;
+}
+.bk-toc-leader {
+  flex: 1;
+  min-width: 2em;
+  border-bottom: var(--print-rule) dotted var(--rule-strong);
+}
+.bk-toc-page {
+  flex: none;
+  min-width: 2em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bk-toc-part {
+  margin-top: var(--bk-line);
+  font-family: var(--pt-title-face);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: var(--pt-label);
+}
+.bk-toc-chapter {
+  margin-top: calc(var(--bk-line) * 0.6);
+  font-family: var(--pt-title-face);
+  font-size: var(--pt-title);
+  font-weight: var(--pt-title-w);
+}
+.bk-toc-part .bk-toc-label::after,
+.bk-toc-chapter .bk-toc-label::after {
+  content: ".";
+}
+.bk-toc-section {
+  padding-left: 2.2em;
+}
+.bk-toc-section .bk-toc-label {
+  min-width: 2.2em;
+  font-variant-numeric: tabular-nums;
+}
+.bk-toc-front,
+.bk-toc-back {
+  margin-top: calc(var(--bk-line) * 0.6);
+  font-family: var(--pt-title-face);
+  font-weight: 600;
+}
+
+.bk-signature {
+  text-align: right !important;
+  font-style: italic;
+  margin-top: var(--bk-line) !important;
+}
+
+/* ---------- lesson blocks ---------- */
+
+.bk-box-title,
+.bk-callout-title {
+  break-after: avoid;
+  font-family: var(--pt-title-face);
+  font-size: var(--pt-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 calc(var(--bk-line) * 0.4) !important;
+}
+
+.bk-objectives,
+.bk-summary {
+  border-top: var(--bk-bar);
+  border-bottom: var(--bk-rule);
+  padding: calc(var(--bk-line) * 0.5) 0 calc(var(--bk-line) * 0.3);
+  margin: var(--bk-line) 0;
+  break-inside: avoid;
+}
+.bk-objectives ul,
+.bk-summary ul {
+  margin-bottom: calc(var(--bk-line) * 0.3);
+}
+
+.bk-callout {
+  border-left: var(--bk-bar);
+  padding: 0 0 0 0.9em;
+  margin: var(--bk-line) 0;
+  break-inside: avoid;
+}
+.bk-callout > :last-child {
+  margin-bottom: 0;
+}
+
+.bk-label {
+  font-family: var(--pt-title-face);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bk-label-title {
+  font-family: var(--face-body);
+  font-weight: 600;
+  white-space: normal;
+}
+
+.bk-definition,
+.bk-theorem {
+  border: var(--bk-rule);
+  padding: calc(var(--bk-line) * 0.5) 0.9em calc(var(--bk-line) * 0.1);
+  margin: var(--bk-line) 0;
+  break-inside: avoid;
+}
+.bk-theorem {
+  border-left: var(--bk-bar);
+}
+.bk-example {
+  margin: var(--bk-line) 0;
+}
+/* The statement of an example stays with the start of its solution. */
+.bk-example > p:first-child {
+  break-after: avoid;
+}
+.bk-solution {
+  border-left: var(--bk-rule);
+  padding-left: 0.9em;
+  margin: calc(var(--bk-line) * 0.3) 0 calc(var(--bk-line) * 0.5);
+}
+
+.bk-exercises {
+  border-top: var(--bk-bar);
+  padding-top: calc(var(--bk-line) * 0.5);
+  margin: calc(var(--bk-line) * 1.5) 0 var(--bk-line);
+}
+.bk-exercise-list {
+  list-style: none;
+  padding: 0;
+}
+.bk-exercise-list > li {
+  margin-bottom: calc(var(--bk-line) * 0.4);
+}
+.bk-exercise-list > li > p {
+  margin-bottom: calc(var(--bk-line) * 0.25);
+}
+.bk-exercises-answers {
+  font-size: var(--pt-small);
+  text-align: right !important;
+  margin: 0;
+}
+
+/* Margin notes float to the outside edge of the text block (the side is
+   known after the first pass) and the text wraps round them. */
+.bk-margin {
+  width: 30%;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+  border-top: var(--bk-bar);
+  padding-top: calc(var(--bk-line) * 0.3);
+  margin-bottom: calc(var(--bk-line) * 0.5);
+  break-inside: avoid;
+}
+.bk-margin p {
+  text-align: left !important;
+  margin: 0 0 calc(var(--bk-line) * 0.3) !important;
+}
+.bk-margin-right {
+  float: right;
+  margin-left: 1.2em;
+}
+.bk-margin-left {
+  float: left;
+  margin-right: 1.2em;
+}
+
+/* ---------- figures, tables, listings ---------- */
+
+.bk-figure,
+.bk-table,
+.bk-listing {
+  margin: var(--bk-line) 0;
+  break-inside: avoid;
+}
+.bk-figure {
+  text-align: center;
+}
+.bk-figure p {
+  margin: 0 !important;
+  text-align: center !important;
+}
+.bk-figure img {
+  max-width: 100%;
+}
+.bk-book figcaption {
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+  margin-top: calc(var(--bk-line) * 0.4);
+}
+.bk-table figcaption,
+.bk-listing figcaption {
+  margin: 0 0 calc(var(--bk-line) * 0.4);
+}
+.bk-table table {
+  margin: 0 auto;
+}
+.bk-book .bk-figure figcaption {
+  text-align: center;
+}
+.bk-listing pre {
+  margin: 0;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+
+/* ---------- notes ---------- */
+
+.bk-noteref {
+  font-size: 0.7em;
+  line-height: 0;
+  margin-left: 0.1em;
+}
+.bk-notes {
+  margin-top: calc(var(--bk-line) * 1.5);
+  font-size: var(--pt-footnote);
+  line-height: var(--pt-footnote-lh);
+}
+/* A short rule over the notes. Never size a block by max-content here: a
+   block wider than the text block makes Chromium shrink EVERY page to fit. */
+.bk-notes::before {
+  content: "";
+  display: block;
+  width: 30%;
+  border-top: var(--bk-rule);
+  margin-bottom: calc(var(--bk-line) * 0.4);
+}
+.bk-notes ol {
+  padding-left: 1.4em;
+  margin: 0;
+}
+.bk-notes li {
+  text-align: left;
+}
+.bk-back {
+  white-space: nowrap;
+}
+
+/* ---------- back matter ---------- */
+
+.bk-answers-chapter {
+  font-size: var(--pt-h3);
+  margin-top: calc(var(--bk-line) * 1.5);
+}
+.bk-answer-list {
+  list-style: none;
+  padding: 0;
+}
+.bk-answer-list li {
+  margin-bottom: calc(var(--bk-line) * 0.3);
+  break-inside: avoid;
+}
+.bk-answer-list p {
+  margin: 0 0 calc(var(--bk-line) * 0.2);
+}
+.bk-answer-page {
+  font-size: var(--pt-small);
+}
+
+.bk-index-columns {
+  columns: 2;
+  column-gap: calc(var(--bk-line) * 1.5);
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+.bk-index-group {
+  break-inside: avoid-column;
+  margin-bottom: calc(var(--bk-line) * 0.6);
+}
+.bk-index-letter {
+  font-family: var(--pt-title-face);
+  font-size: var(--pt-title);
+  font-weight: 600;
+  margin: 0 0 calc(var(--bk-line) * 0.2);
+}
+.bk-index-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bk-index-group li {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+.bk-colophon {
+  break-before: left;
+}
+.bk-colophon-title {
+  font-family: var(--pt-title-face);
+  font-size: var(--pt-title);
+  font-weight: 600;
+}
+.bk-credits {
+  border-collapse: collapse;
+  margin: 0 0 calc(var(--bk-line) * 0.5);
+  font-size: var(--pt-small);
+}
+.bk-credits th,
+.bk-credits td {
+  border: 0;
+  padding: 0 1em 0.15em 0;
+}
+.bk-credits th {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.bk-credits td {
+  font-weight: 600;
+}

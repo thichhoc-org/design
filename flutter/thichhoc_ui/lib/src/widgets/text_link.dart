@@ -28,7 +28,7 @@ class ThTextLink extends StatelessWidget {
     required this.onPressed,
     this.tone = ThTextLinkTone.accent,
     this.external = false,
-    this.externalHint = 'Mở ngoài ứng dụng',
+    this.externalHint,
     super.key,
   });
 
@@ -39,8 +39,9 @@ class ThTextLink extends StatelessWidget {
   final ThTextLinkTone tone;
   final bool external;
 
-  /// Read by screen readers when [external].
-  final String externalHint;
+  /// Read by screen readers when [external]; null = the theme's
+  /// `strings.externalLink`.
+  final String? externalHint;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +57,11 @@ class ThTextLink extends StatelessWidget {
     );
     return Pressable(
       onPressed: onPressed,
-      semantics: SemanticsProperties(link: true, label: label, hint: external ? externalHint : null),
+      semantics: SemanticsProperties(
+        link: true,
+        label: label,
+        hint: external ? (externalHint ?? context.th.strings.externalLink) : null,
+      ),
       builder: (context, s) {
         final underline = s.hovered || s.pressed || s.focused;
         final text = Text.rich(
@@ -68,7 +73,7 @@ class ThTextLink extends StatelessWidget {
                   alignment: PlaceholderAlignment.middle,
                   child: Padding(
                     padding: const EdgeInsetsDirectional.only(start: Sp.x1),
-                    // 0.875 em, as in @thichhoc/ui, scaled with the text.
+                    // 0.875 em, as in @thichhoc-org/ui, scaled with the text.
                     child: Icon(
                       ThIcons.external,
                       size: MediaQuery.textScalerOf(context).scale((base.fontSize ?? ThText.body.size) * .875),

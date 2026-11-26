@@ -19,6 +19,7 @@ others, so it lives here and is consumed as versioned packages.
 | `text`, `radius` | The sizes the company site already uses, made into a named scale |
 | `size.control-*`, `hit` | thichhoc-class `metrics.json` (44 px minimum touch target) |
 | `format` | Current platform specs for OG, feed posts, stories, reels/TikTok, covers |
+| `page`, `print`, `print-text` | ISO paper sizes, the Vietnamese 17 × 24 cm book size, the 13.333 × 7.5 in slide; exam margins from docs/exam.md; printers' 3 mm bleed; the screen type scale compressed to pt (see docs/print.md) |
 
 **Not included:** the lesson reader palette (warm paper `#f5f1e8`, Fraunces /
 Spectral). It belongs to the lesson content contract in thichhoc-v2
@@ -61,9 +62,100 @@ The starting set is ported from thichhoc-class (`packages/ui` and
 `apps/mobile/lib/ui`), restyled onto these tokens. Domain components stay in
 their app; a component moves here when a second app needs it.
 
-## Distribution (open — see the Distribution issue)
+## Print: native Chromium paged media, not Paged.js
 
-The consumer apps install with npm and build on Firebase App Hosting, so
-installing from a private source needs a token at build time. Options are
-tracked in the Distribution issue; until it is decided, packages are consumed
-from a git tag.
+Exams, books, documents and slides become PDF through `@thichhoc-org/print`:
+HTML + CSS paged media printed by Playwright's Chromium, then finished with
+pdf-lib (metadata, no timestamps, bleed and crop marks). Markdown and TeX are
+rendered before printing by `@thichhoc-org/markdown`, which the browser UIs use
+too.
+
+**Decision: Chromium's own paged media, no Paged.js polyfill.** Chromium (159
+with Playwright 1.65) supports what the publications need: `@page` sizes and
+margins, the 16 margin boxes with `counter(page)` / `counter(pages)` (since
+Chrome 131), `:first` / `:left` / `:right`, named pages with their own size,
+`break-before/after/inside` including `avoid` (LayoutNG fragmentation),
+`orphans` / `widows`, repeated table headers, tagged PDF and an outline. It
+prints a page in a few hundred milliseconds with no script in the page, so the
+output is deterministic and the page needs no JavaScript at all.
+
+Paged.js would add footnotes (`float: footnote`), page numbers of other
+elements (`target-counter()` for cross-references and a TOC), and running
+heads taken from the content (`string-set`). It costs a client-side script
+that re-lays out the whole document (slow on a 300-page book, fragile with
+KaTeX), and its own pagination bugs — for features no current publication
+needs:
+- exams: one running footer, Trang x/y, keep a question whole — native;
+- documents and slides: native;
+- books: a TOC, index and "xem trang 12" with page numbers, and running
+  heads that follow the content, are done in two passes without Paged.js
+  (print once with `locate`, read each element's page back from the PDF's
+  named destinations, fill the numbers in and set per-page margin text with
+  `pageText`, print again — `printSettled`; fixed-width numbers keep the
+  layout stable). Notes go at the end of the chapter.
+
+Revisit if a book needs real footnotes at the foot of the page. The engine's
+API (`print(source, options)` → PDF) would not change.
+
+## Forms
+
+**Decision: our own form state on both platforms**, a small store per form
+(`packages/ui/src/form-store.ts` ↔ `ThFormController`) with the same rules,
+messages and behaviour on web and Flutter. The visual parts (`Form`,
+`FormField`, `FormList` ↔ `Th…`) do not depend on it: a Form given no state
+only lays out, so react-hook-form or Flutter's own `Form` / `FormField` can
+drive them instead (story *Form/WithReactHookForm*, the gallery's "Với Form
+của Flutter").
+
+Why not react-hook-form on the web: it would be a runtime dependency of
+every app (and a peer to keep in step), yet what the issue asks for sits on
+top of it anyway — Vietnamese messages from our strings table, the error
+summary with links, scroll-to-first-error, FormList that keeps errors with
+their rows — and its `register` model (uncontrolled DOM inputs) does not fit
+Base UI controls, which need `Controller` wrappers. Its performance edge
+(no re-render per keystroke) we get by reading the store per field with
+`useSyncExternalStore`: typing in one field re-renders that field only.
+
+Why not Flutter's `Form` / `FormField` as the engine: its validators are
+sync only, it has no blur trigger, no nested paths or list rows, and no
+order of fields to summarise or scroll to; building those on it would mean
+replacing most of it. Owning both lets one rule table (tested row for row in
+`form.test.tsx` and `form_test.dart`) produce the same message on both
+platforms.
+
+Behaviour shared by both: validate on blur by default; once a field shows
+an error, was left, or the form was submitted, it re-checks on every change;
+async rules never run per keystroke and a stale answer loses to a newer one;
+values of fields no longer on screen are left out of the submit.
+
+Revisit if an app already standardised on react-hook-form needs our
+summary or FormList: they take outside errors and controlled rows today.
+
+## Distribution: private GitHub Packages, one version (decided in #7)
+
+The design system is internal. npm packages are published to **GitHub
+Packages** under the org scope **`@thichhoc-org/*`** (GitHub Packages only
+accepts the owner's name as the scope, so `@thichhoc` would need a paid npm
+org). They stay separate packages rather than one umbrella package: a Next.js
+app installs `@thichhoc-org/ui` + `@thichhoc-org/tokens` only, while `social`,
+`print`, `exam`, `book`, `documents` and `slides` are Node tooling that pulls
+Playwright/Chromium and must never reach an app bundle.
+
+- **One version for everything.** `scripts/version.mjs set X.Y.Z` writes it
+  into every `package.json` and `pubspec.yaml`; an app pins one design-system
+  version, never a mix.
+- **Release = an annotated tag.** Merge to main, `git tag -a vX.Y.Z`, push the
+  tag; `.github/workflows/publish.yml` checks the versions match the tag,
+  runs the gates and `pnpm -r publish` (pnpm rewrites `workspace:` ranges to
+  the real version).
+- **Consuming on the web** needs an `.npmrc` with
+  `@thichhoc-org:registry=https://npm.pkg.github.com` and
+  `//npm.pkg.github.com/:_authToken=${NPM_TOKEN}`, where `NPM_TOKEN` is a
+  token with `read:packages` (locally a personal token; on Firebase App
+  Hosting a build secret; in GitHub Actions of a repo in the org,
+  `GITHUB_TOKEN` once the package grants that repo access).
+- **Static pages** (the blog on R2) cannot load the stylesheet from a public
+  CDN: the page's build copies `@thichhoc-org/css/dist/*.min.css` next to the
+  page.
+- **Flutter** apps use a `git:` dependency on the same tag (`ref: vX.Y.Z`);
+  CI of the app needs read access to this repo.

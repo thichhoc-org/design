@@ -1,17 +1,21 @@
 #!/usr/bin/env node
 /* ============================================================
-   build.mjs — assemble @thichhoc/css from the tokens and src/.
+   build.mjs — assemble @thichhoc-org/css from the tokens and src/.
 
      node scripts/build.mjs          write dist/
      node scripts/build.mjs --check  write nothing; fail if dist/ on disk
                                      differs from what would be written, or
                                      if the stylesheet is over its size budget
 
-   Inputs:  @thichhoc/tokens/tokens.css   the CSS variables, copied verbatim
-            @thichhoc/tokens/tokens.json  breakpoint values for media queries
+   Inputs:  @thichhoc-org/tokens/tokens.css   the CSS variables, copied verbatim
+            @thichhoc-org/tokens/tokens.json  breakpoint values for media queries
             src/*.css                     hand-written rules, in SOURCES order
-   Outputs: dist/thichhoc.css             readable, with comments
-            dist/thichhoc.min.css         the same, minified
+   Outputs: dist/thichhoc.css             the core: tokens, base, prose, layout and the
+                                          everyday components (readable, with comments)
+            dist/thichhoc.min.css         the same, minified — what a page loads
+            dist/thichhoc-extra.css       every other component (tables, navigation,
+            dist/thichhoc-extra.min.css   feedback, data entry…); load it AFTER the core,
+                                          only on pages that use those classes
 
    src/ never contains a design value. It reads the token variables, and the
    one thing CSS variables cannot do — appear in a media query — is solved
@@ -30,6 +34,15 @@ const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
    live inside `@layer th`, so any unlayered CSS a page adds wins over them
    without a specificity fight. Prose sits BELOW components: a .th-btn inside
    .th-prose stays a button, not an underlined prose link. */
+/* The core bundle: what a blog post or a landing page needs. Everything else in
+   SOURCES goes to thichhoc-extra.css, so a new component never slows down the
+   first paint of every page — it is opt-in. Move a file into CORE deliberately,
+   in review, and only if most static pages use it. */
+export const CORE = new Set([
+  "reset.css", "base.css", "prose.css", "layout.css", "button.css", "link.css", "field.css", "choice.css",
+  "segmented.css", "tabs.css", "badge.css", "card.css", "list.css", "banner.css", "dialog.css",
+  "foundations.css", "utilities.css",
+]);
 export const LAYERS = ["reset", "base", "prose", "layout", "components", "utilities"];
 export const SOURCES = [
   ["reset.css", "reset"],
@@ -40,14 +53,22 @@ export const SOURCES = [
   ["link.css", "components"],
   ["field.css", "components"],
   ["choice.css", "components"],
+  ["entry.css", "components"],
   ["segmented.css", "components"],
   ["tabs.css", "components"],
   ["badge.css", "components"],
   ["card.css", "components"],
   ["list.css", "components"],
+  ["table.css", "components"],
   ["banner.css", "components"],
   ["dialog.css", "components"],
   ["feedback.css", "components"],
+  ["foundations.css", "components"],
+  ["navigation.css", "components"],
+  ["display.css", "components"],
+  ["media.css", "components"],
+  ["form.css", "components"],
+  ["data-entry-2.css", "components"],
   ["utilities.css", "utilities"],
 ];
 
@@ -56,10 +77,13 @@ export const SOURCES = [
    about one round trip on a slow phone connection. Raise it deliberately,
    in review, never to make a build pass. */
 export const BUDGET = { minBytes: 48 * 1024, gzipBytes: 10 * 1024 };
+/* thichhoc-extra.min.css loads only on pages that use its components (and can
+   load without blocking the first paint of the article around them). */
+export const EXTRA_BUDGET = { minBytes: 64 * 1024, gzipBytes: 12 * 1024 };
 
 const resolveDep = (spec) => fileURLToPath(import.meta.resolve(spec));
-const tokensCss = readFileSync(resolveDep("@thichhoc/tokens/tokens.css"), "utf8");
-const tokensJson = JSON.parse(readFileSync(resolveDep("@thichhoc/tokens/tokens.json"), "utf8"));
+const tokensCss = readFileSync(resolveDep("@thichhoc-org/tokens/tokens.css"), "utf8");
+const tokensJson = JSON.parse(readFileSync(resolveDep("@thichhoc-org/tokens/tokens.json"), "utf8"));
 const rem = (px) => `${+(px / 16).toFixed(4)}rem`;
 
 /* ---------- assemble ---------- */
@@ -70,6 +94,7 @@ export function assemble() {
     if (f.endsWith(".css") && !listed.has(f)) errors.push(`src/${f} is not listed in SOURCES`);
   }
   const parts = [];
+  const extraParts = [];
   for (const [file, layer] of SOURCES) {
     if (!LAYERS.includes(layer)) errors.push(`${file}: unknown layer "${layer}"`);
     const path = join(PKG, "src", file);
@@ -90,7 +115,7 @@ export function assemble() {
     );
     if (/--bp-/.test(css)) errors.push(`src/${file}: --bp-* may only appear in an @media prelude`);
     const body = css.replace(/^/gm, "  ").replace(/^ +$/gm, "");
-    parts.push(`/* ---- src/${file} ---- */\n@layer th.${layer} {\n${body}\n}`);
+    (CORE.has(file) ? parts : extraParts).push(`/* ---- src/${file} ---- */\n@layer th.${layer} {\n${body}\n}`);
   }
   if (errors.length) {
     console.error(errors.join("\n"));
@@ -98,16 +123,25 @@ export function assemble() {
   }
 
   const header =
-    `/* @thichhoc/css ${pkg.version} — the thichhoc design system for plain HTML pages.\n` +
-    `   AUTO-GENERATED by packages/css/scripts/build.mjs from @thichhoc/tokens (token set ${tokensJson.version})\n` +
+    `/* @thichhoc-org/css ${pkg.version} — the thichhoc design system for plain HTML pages.\n` +
+    `   AUTO-GENERATED by packages/css/scripts/build.mjs from @thichhoc-org/tokens (token set ${tokensJson.version})\n` +
     `   and packages/css/src/*.css. Do not edit: change src/ and run \`pnpm build\`. */\n`;
   const order = `@layer th.${LAYERS.join(", th.")};\n`;
   const full = `${header}\n${order}\n${tokensCss.trim()}\n\n${parts.join("\n\n")}\n`;
   const min =
-    `/* @thichhoc/css ${pkg.version} (tokens ${tokensJson.version}) — generated, do not edit */\n` +
+    `/* @thichhoc-org/css ${pkg.version} (tokens ${tokensJson.version}) — generated, do not edit */\n` +
     minify(`${order}\n${tokensCss}\n${parts.join("\n")}`) +
     "\n";
-  return { full, min };
+  const extraHeader =
+    `/* @thichhoc-org/css ${pkg.version} — extra components (tables, navigation, feedback, data entry…).\n` +
+    `   Load AFTER thichhoc.css / thichhoc.min.css, which holds the tokens and the core components.\n` +
+    `   AUTO-GENERATED by packages/css/scripts/build.mjs. Do not edit: change src/ and run \`pnpm build\`. */\n`;
+  const extraFull = `${extraHeader}\n${order}\n${extraParts.join("\n\n")}\n`;
+  const extraMin =
+    `/* @thichhoc-org/css ${pkg.version} extra (load after thichhoc.min.css) — generated, do not edit */\n` +
+    minify(`${order}\n${extraParts.join("\n")}`) +
+    "\n";
+  return { full, min, extraFull, extraMin };
 }
 
 /* ---------- a small, safe minifier ----------
@@ -135,8 +169,13 @@ export function minify(css) {
 /* ---------- write or check ---------- */
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
-  const { full, min } = assemble();
-  const outputs = { "dist/thichhoc.css": full, "dist/thichhoc.min.css": min };
+  const { full, min, extraFull, extraMin } = assemble();
+  const outputs = {
+    "dist/thichhoc.css": full,
+    "dist/thichhoc.min.css": min,
+    "dist/thichhoc-extra.css": extraFull,
+    "dist/thichhoc-extra.min.css": extraMin,
+  };
   let drift = 0;
   for (const [rel, content] of Object.entries(outputs)) {
     const file = join(PKG, rel);
@@ -152,16 +191,21 @@ if (isMain) {
       console.log(`wrote packages/css/${rel}`);
     }
   }
-  const minBytes = Buffer.byteLength(min);
-  const gzipBytes = gzipSync(min, { level: 9 }).length;
   const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
-  console.log(
-    `css: thichhoc.min.css ${kb(minBytes)} (budget ${kb(BUDGET.minBytes)}), ` +
-      `${kb(gzipBytes)} gzipped (budget ${kb(BUDGET.gzipBytes)}); thichhoc.css ${kb(Buffer.byteLength(full))}`,
-  );
   let over = 0;
-  if (minBytes > BUDGET.minBytes) over++, console.error(`over budget: minified ${kb(minBytes)} > ${kb(BUDGET.minBytes)}`);
-  if (gzipBytes > BUDGET.gzipBytes) over++, console.error(`over budget: gzipped ${kb(gzipBytes)} > ${kb(BUDGET.gzipBytes)}`);
+  for (const [name, css, readable, budget] of [
+    ["thichhoc.min.css", min, full, BUDGET],
+    ["thichhoc-extra.min.css", extraMin, extraFull, EXTRA_BUDGET],
+  ]) {
+    const minBytes = Buffer.byteLength(css);
+    const gzipBytes = gzipSync(css, { level: 9 }).length;
+    console.log(
+      `css: ${name} ${kb(minBytes)} (budget ${kb(budget.minBytes)}), ` +
+        `${kb(gzipBytes)} gzipped (budget ${kb(budget.gzipBytes)}); readable ${kb(Buffer.byteLength(readable))}`,
+    );
+    if (minBytes > budget.minBytes) over++, console.error(`over budget: ${name} minified ${kb(minBytes)} > ${kb(budget.minBytes)}`);
+    if (gzipBytes > budget.gzipBytes) over++, console.error(`over budget: ${name} gzipped ${kb(gzipBytes)} > ${kb(budget.gzipBytes)}`);
+  }
   if (drift) console.error("\nRun `pnpm build` and commit dist/. Never edit generated files by hand.");
   if (drift || over) process.exit(1);
   if (CHECK) console.log("css: dist/ matches src/ and the tokens");

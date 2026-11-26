@@ -1,0 +1,246 @@
+/* ============================================================
+   deck.css — the screen deck around the slides: the 16:9 stage
+   scaled to the window, the progress line, black screen, help, and
+   the presenter view. Token variables only.
+   ============================================================ */
+
+.th-screen {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--scrim);
+  font-family: var(--face-body);
+}
+
+/* The stage: every slide stacked at the page size, scaled as one. Hidden
+   slides use visibility, never display:none — the logo's gradients are
+   referenced by id across slides, and display:none breaks them. */
+.th-screen .th-deck:not(.pv-deck) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: var(--h);
+  transform: translate(-50%, -50%) scale(var(--fit-scale, 1));
+}
+.th-screen .th-deck:not(.pv-deck) > .th-slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.th-screen .th-deck:not(.pv-deck) > .th-slide.is-current {
+  visibility: visible;
+}
+/* Before the script runs (or without it), the first slide shows. */
+.th-screen:not(.is-ready) .th-deck > .th-slide:first-child {
+  visibility: visible;
+}
+
+.th-progress {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  height: var(--space-unit);
+  width: calc(100% * var(--progress, 0));
+  background: var(--pollen);
+  opacity: 0.85;
+  transition: width var(--duration-base) var(--easing-standard);
+}
+
+.is-black .th-deck,
+.is-black .th-progress {
+  visibility: hidden !important;
+}
+.is-black .th-deck * {
+  visibility: hidden !important;
+}
+
+/* ---------- help ---------- */
+.th-help {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--scrim) 60%, transparent);
+  z-index: 10;
+}
+.th-help[hidden] {
+  display: none;
+}
+.th-help-box {
+  padding: calc(var(--space-unit) * 8);
+  border-radius: var(--r-sheet);
+  background: var(--paper-card);
+  color: var(--ink);
+  max-width: calc(var(--t-body) * 40);
+}
+.th-help h2 {
+  margin: 0 0 calc(var(--space-unit) * 4);
+  font: var(--t-h3-w) var(--t-h3) / var(--t-h3-lh) var(--face-display);
+}
+.th-help dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: calc(var(--space-unit) * 2) calc(var(--space-unit) * 6);
+  margin: 0;
+  font-size: var(--t-body);
+}
+.th-help dt {
+  font-family: var(--face-mono);
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.th-help dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ---------- presenter view ---------- */
+.is-presenter {
+  overflow: auto;
+}
+/* The audience stage stays in the document (its logo gradients are what
+   the copies point at) but out of sight. */
+.is-presenter .th-deck:not(.pv-deck) {
+  visibility: hidden;
+  left: -200%;
+}
+.is-presenter .th-progress {
+  display: none;
+}
+.pv {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: calc(var(--space-unit) * 6);
+  padding: calc(var(--space-unit) * 6);
+  color: var(--brand-petal);
+}
+.pv-main,
+.pv-side {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 4);
+  min-width: 0;
+}
+.pv-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  outline: var(--focus-inner-width) solid var(--rule-strong);
+  flex: none;
+}
+.pv-deck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  transform-origin: 0 0;
+  transform: scale(var(--fit-scale, 0.5));
+}
+.pv-next {
+  opacity: 0.9;
+}
+.pv-label {
+  margin: 0;
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+.pv-counter {
+  font-family: var(--face-mono);
+  font-size: var(--t-title);
+  color: var(--accent-soft);
+}
+.pv-timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--space-unit) * 3);
+}
+.pv-elapsed {
+  font-family: var(--face-mono);
+  font-weight: 600;
+  font-size: var(--t-display);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.pv-remain {
+  font-family: var(--face-mono);
+  font-size: var(--t-title);
+  color: var(--accent-soft);
+}
+.pv-remain.is-over {
+  color: var(--pollen);
+}
+.pv-clock {
+  font-family: var(--face-mono);
+  font-size: var(--t-h3);
+  color: var(--accent-soft);
+}
+.pv-btn {
+  min-height: var(--hit);
+  padding: 0 calc(var(--space-unit) * 4);
+  border: var(--focus-inner-width) solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--brand-petal);
+  font: 600 var(--t-label) var(--face-body);
+  cursor: pointer;
+}
+.pv-btn:focus-visible {
+  outline: var(--focus-inner-width) solid var(--brand-petal);
+  outline-offset: var(--focus-halo-width);
+}
+.pv-notes {
+  flex: 1;
+  min-height: calc(var(--hit) * 3);
+  overflow: auto;
+  padding: calc(var(--space-unit) * 5) calc(var(--space-unit) * 6);
+  border-radius: var(--r-lg);
+  background: var(--brand-shadow);
+  font-size: calc(var(--t-reading) * 1.35);
+  line-height: 1.5;
+}
+.pv-notes.is-empty {
+  color: var(--accent-soft);
+}
+.pv-notes p {
+  margin: 0 0 0.6em;
+}
+.pv-notes:focus-visible {
+  outline: var(--focus-inner-width) solid var(--brand-petal);
+}
+
+/* ---------- printing the deck from the browser: every slide, final state ---------- */
+@media print {
+  .th-screen {
+    height: auto;
+    overflow: visible;
+    background: none;
+  }
+  .th-screen .th-deck:not(.pv-deck) {
+    position: static;
+    transform: none;
+  }
+  .th-screen .th-deck:not(.pv-deck) > .th-slide {
+    position: relative;
+    visibility: visible;
+    break-after: page;
+  }
+  /* the browser prints each slide as it ends: the answer shown */
+  .th-screen .th-slide .answer {
+    visibility: visible;
+  }
+  .th-progress,
+  .th-help,
+  .pv {
+    display: none !important;
+  }
+}

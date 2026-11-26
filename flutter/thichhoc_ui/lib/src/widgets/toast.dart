@@ -8,6 +8,8 @@ import '../foundation/pressable.dart';
 import '../icons.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
+import 'bottom_bar_inset.dart';
+import 'spinner.dart';
 
 /// [ThToast] tones.
 enum ThToastTone {
@@ -19,6 +21,40 @@ enum ThToastTone {
 
   /// A danger icon before the message: an action failed.
   danger,
+
+  /// A spinner before the message: work in progress ("Đang lưu…"). Stays
+  /// until updated ([ThToastController.update]) or closed.
+  loading,
+}
+
+/// Handle on a toast shown with [ThToast.show]: change it in place (the
+/// loading → success / error pattern) or close it early.
+class ThToastController {
+  ThToastController._(this._data);
+
+  final _ToastData _data;
+
+  /// Whether the toast is still on screen (and not leaving).
+  bool get isOpen =>
+      _ToastStack.items.value.any((t) => identical(t, _data)) && !_ToastStack.leaving.value.contains(_data.id);
+
+  /// Changes the same toast; null keeps a value. The timer restarts:
+  /// [duration], or the default for the new tone and action (a loading
+  /// toast stays). The new message is announced. No-op once closed.
+  void update({String? message, ThToastTone? tone, ThToastAction? action, Duration? duration}) {
+    if (!isOpen) return;
+    final d = _data
+      ..message = message ?? _data.message
+      ..tone = tone ?? _data.tone
+      ..action = action ?? _data.action;
+    d
+      ..duration = duration ?? ThToast._durationFor(d.tone, d.action)
+      ..version += 1;
+    _ToastStack.touch();
+  }
+
+  /// Closes the toast (with its exit animation).
+  void close() => _ToastStack.dismiss(_data.id);
 }
 
 /// The one action a toast may carry ("Hoàn tác", "Thử lại").
@@ -45,7 +81,7 @@ class ThToast extends StatelessWidget {
     this.tone = ThToastTone.neutral,
     this.action,
     this.onClose,
-    this.closeLabel = 'Đóng',
+    this.closeLabel,
     super.key,
   });
 
@@ -58,8 +94,8 @@ class ThToast extends StatelessWidget {
   /// The × button; null hides it. [ThToast.show] wires it to close the toast.
   final VoidCallback? onClose;
 
-  /// Accessible name of the × button.
-  final String closeLabel;
+  /// Accessible name of the × button; null = the theme's `strings.close`.
+  final String? closeLabel;
 
   /// How long a plain toast stays (docs/components/README.md: 4 s).
   static const defaultDuration = Duration(seconds: 4);
@@ -71,27 +107,58 @@ class ThToast extends StatelessWidget {
   static const maxVisible = 3;
 
   /// Shows a toast at the bottom of the root [Overlay], under the ones
-  /// already on screen. [duration] defaults to [defaultDuration], or
-  /// [actionDuration] when there is an [action].
-  static void show(
+  /// already on screen, and returns its controller. [duration] defaults to
+  /// [defaultDuration], or [actionDuration] when there is an [action]; a
+  /// [ThToastTone.loading] toast stays ([Duration.zero]: until updated or
+  /// closed).
+  ///
+  /// The stack keeps clear of the bottom safe area and of a bottom
+  /// navigation bar ([ThBottomBarInset.of] [context]).
+  static ThToastController show(
     BuildContext context, {
     required String message,
     ThToastTone tone = ThToastTone.neutral,
     ThToastAction? action,
     Duration? duration,
-    String closeLabel = 'Đóng',
+    String? closeLabel,
   }) {
-    _ToastStack.add(
-      Overlay.of(context, rootOverlay: true),
-      _ToastData(
-        message: message,
-        tone: tone,
-        action: action,
-        duration: duration ?? (action == null ? defaultDuration : actionDuration),
-        closeLabel: closeLabel,
-      ),
+    final data = _ToastData(
+      message: message,
+      tone: tone,
+      action: action,
+      duration: duration ?? _durationFor(tone, action),
+      closeLabel: closeLabel,
     );
+    _ToastStack.add(Overlay.of(context, rootOverlay: true), data, bottomBar: ThBottomBarInset.of(context));
+    return ThToastController._(data);
   }
+
+  /// Shows a loading toast while [future] runs, then turns the same toast
+  /// into a success ([success] of the value) or danger ([error] of the
+  /// error) one. Completes like [future] (errors are rethrown).
+  static Future<T> promise<T>(
+    BuildContext context,
+    Future<T> future, {
+    required String loading,
+    required String Function(T value) success,
+    required String Function(Object error) error,
+  }) async {
+    final toast = show(context, message: loading, tone: ThToastTone.loading);
+    try {
+      final value = await future;
+      toast.update(message: success(value), tone: ThToastTone.success);
+      return value;
+    } catch (e) {
+      toast.update(message: error(e), tone: ThToastTone.danger);
+      rethrow;
+    }
+  }
+
+  static Duration _durationFor(ThToastTone tone, ThToastAction? action) => tone == ThToastTone.loading
+      ? Duration.zero
+      : action == null
+      ? defaultDuration
+      : actionDuration;
 
   /// Closes every toast on screen.
   static void hide() => _ToastStack.dismissAll();
@@ -101,7 +168,7 @@ class ThToast extends StatelessWidget {
     final th = context.th;
     final c = th.colors;
     final (IconData? icon, Color? iconColor) = switch (tone) {
-      ThToastTone.neutral => (null, null),
+      ThToastTone.neutral || ThToastTone.loading => (null, null),
       ThToastTone.success => (ThIcons.success, c.success),
       ThToastTone.danger => (ThIcons.danger, c.danger),
     };
@@ -127,6 +194,12 @@ class ThToast extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: Sp.x3),
                   child: Icon(icon, size: ThSize.icon, color: iconColor),
+                )
+              else if (tone == ThToastTone.loading)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: Sp.x3),
+                  // The message says what is loading; the ring is decorative.
+                  child: ThSpinner(color: c.accent, label: null),
                 ),
               Flexible(
                 child: Padding(
@@ -145,7 +218,7 @@ class ThToast extends StatelessWidget {
                     },
                   ),
                 ),
-              if (close != null) _CloseButton(label: closeLabel, onPressed: close),
+              if (close != null) _CloseButton(label: closeLabel ?? th.strings.close, onPressed: close),
             ],
           ),
         ),
@@ -240,11 +313,16 @@ class _ToastData {
   static int _nextId = 0;
 
   final int id;
-  final String message;
-  final ThToastTone tone;
-  final ThToastAction? action;
-  final Duration duration;
-  final String closeLabel;
+  String message;
+  ThToastTone tone;
+  ThToastAction? action;
+
+  /// Zero: stays until updated or closed.
+  Duration duration;
+  final String? closeLabel;
+
+  /// Bumped by every update, so the presenter restarts its timer.
+  int version = 0;
 }
 
 /// The one overlay entry that holds every toast on screen.
@@ -256,8 +334,12 @@ abstract final class _ToastStack {
   static OverlayEntry? _entry;
   static OverlayState? _overlay;
 
-  static void add(OverlayState overlay, _ToastData data) {
+  /// Height of the bottom bar to keep clear of (the latest show's).
+  static final bottomBar = ValueNotifier<double>(0);
+
+  static void add(OverlayState overlay, _ToastData data, {double bottomBar = 0}) {
     if (_entry != null && (!identical(_overlay, overlay) || !overlay.mounted)) _clear();
+    _ToastStack.bottomBar.value = bottomBar;
     final out = leaving.value;
     final live = [...items.value.where((t) => !out.contains(t.id)), data];
     // Over the limit: the oldest goes at once, without an exit animation.
@@ -273,6 +355,9 @@ abstract final class _ToastStack {
   }
 
   static void dismiss(int id) => leaving.value = {...leaving.value, id};
+
+  /// A toast changed in place: rebuild the stack.
+  static void touch() => items.value = [...items.value];
 
   static void dismissAll() => leaving.value = {...items.value.map((t) => t.id)};
 
@@ -305,10 +390,14 @@ class _ToastHost extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final padding = MediaQuery.paddingOf(context);
-    return Positioned(
-      left: ThSpace.gutter,
-      right: ThSpace.gutter,
-      bottom: padding.bottom + ThSpace.gutter,
+    return ValueListenableBuilder<double>(
+      valueListenable: _ToastStack.bottomBar,
+      builder: (context, bar, child) => Positioned(
+        left: ThSpace.gutter,
+        right: ThSpace.gutter,
+        bottom: padding.bottom + bar + ThSpace.gutter,
+        child: child!,
+      ),
       // Material resets the text style: an overlay entry otherwise inherits
       // MaterialApp's red "missing Material" style.
       child: m.Material(
@@ -341,8 +430,11 @@ class _ToastPresenterState extends State<_ToastPresenter> with SingleTickerProvi
   late final _motion = AnimationController(vsync: this);
   Timer? _timer;
   bool _started = false;
+  int _version = 0;
 
-  bool get _stays => (MediaQuery.maybeAccessibleNavigationOf(context) ?? false) && widget.data.action != null;
+  bool get _stays =>
+      widget.data.duration == Duration.zero ||
+      ((MediaQuery.maybeAccessibleNavigationOf(context) ?? false) && widget.data.action != null);
 
   @override
   void didChangeDependencies() {
@@ -358,7 +450,12 @@ class _ToastPresenterState extends State<_ToastPresenter> with SingleTickerProvi
   @override
   void didUpdateWidget(_ToastPresenter old) {
     super.didUpdateWidget(old);
-    if (widget.leaving && !old.leaving) _exit();
+    if (widget.leaving && !old.leaving) {
+      _exit();
+    } else if (!widget.leaving && widget.data.version != _version) {
+      _version = widget.data.version;
+      _startTimer();
+    }
   }
 
   void _startTimer() {

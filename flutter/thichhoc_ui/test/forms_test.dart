@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:thichhoc_ui/src/foundation/pressable.dart' show FocusRing;
 import 'package:thichhoc_ui/thichhoc_ui.dart';
 
 import 'support/golden.dart';
@@ -59,6 +60,16 @@ void main() {
         find.descendant(of: find.byType(ThTextField), matching: find.byType(AnimatedContainer)),
       );
       expect((box.decoration! as BoxDecoration).border!.top.color, ThColors.light.accent);
+    });
+
+    testWidgets('a tap shows the focus ring too, not only keyboard focus', (tester) async {
+      await tester.pumpWidget(harness(const ThTextField(label: 'Email')));
+      FocusRing ring() => tester.widget<FocusRing>(find.descendant(of: find.byType(ThTextField), matching: find.byType(FocusRing)));
+      expect(ring().visible, isFalse);
+      await tester.tap(find.byType(EditableText));
+      await tester.pump();
+      expect(FocusManager.instance.highlightMode, FocusHighlightMode.touch);
+      expect(ring().visible, isTrue);
     });
 
     goldenTest(

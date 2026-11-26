@@ -12,6 +12,9 @@ import '../tokens.g.dart';
 /// With [onPressed] the whole row is one button whose name is its text; it
 /// shows a chevron unless [chevron] is false. [enabled] false dims the row
 /// and ignores presses.
+///
+/// [description] and [meta] (Ant's item meta) grow the row; [leading] and
+/// [trailing] then align to the top.
 class ThListRow extends StatelessWidget {
   const ThListRow({
     required this.title,
@@ -21,6 +24,8 @@ class ThListRow extends StatelessWidget {
     this.onPressed,
     this.chevron = false,
     this.enabled = true,
+    this.description,
+    this.meta = const [],
     super.key,
   });
 
@@ -36,13 +41,22 @@ class ThListRow extends StatelessWidget {
   final bool chevron;
   final bool enabled;
 
+  /// A sentence under the title and subtitle (`small`, `inkSoft`, wraps).
+  final String? description;
+
+  /// A row under the text — tags, badges, a time — wrapping, 2 units apart.
+  final List<Widget> meta;
+
   /// Minimum row height: 14 space units.
-  static const double minHeight = Sp.x14;
+  /// The comfortable minimum height; compact density uses
+  /// `context.th.sizes.row`.
+  static const double minHeight = ThSize.row;
 
   @override
   Widget build(BuildContext context) {
     final th = context.th;
     final c = th.colors;
+    final tall = description != null || meta.isNotEmpty;
 
     Widget row({bool active = false, bool focused = false}) => FocusRing(
       visible: focused,
@@ -50,11 +64,12 @@ class ThListRow extends StatelessWidget {
       inside: true,
       child: AnimatedContainer(
         duration: th.duration(ThMotion.durationFast),
-        constraints: const BoxConstraints(minHeight: minHeight),
-        padding: const EdgeInsets.symmetric(horizontal: Sp.x4, vertical: Sp.x2),
+        constraints: BoxConstraints(minHeight: th.sizes.row),
+        padding: EdgeInsets.symmetric(horizontal: th.sizes.inset, vertical: Sp.x2),
         color: active ? c.paperShade : Th.transparent,
         child: Row(
           spacing: Sp.x3,
+          crossAxisAlignment: tall ? CrossAxisAlignment.start : CrossAxisAlignment.center,
           children: [
             if (leading case final l?)
               IconTheme(
@@ -78,6 +93,20 @@ class ThListRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: th.text.small.copyWith(color: c.inkFaint),
+                    ),
+                  if (description case final d?) Text(d, style: th.text.small.copyWith(color: c.inkSoft)),
+                  if (meta.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: Sp.x1),
+                      child: DefaultTextStyle.merge(
+                        style: th.text.caption.copyWith(color: c.inkFaint),
+                        child: Wrap(
+                          spacing: Sp.x2,
+                          runSpacing: Sp.x1,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: meta,
+                        ),
+                      ),
                     ),
                 ],
               ),

@@ -6,7 +6,7 @@
    Proportions follow the site header, the lockup people already know
    (thichhoc-v2 Wordmark.tsx): a 32 px tile, a 10 px gap, 21 px type.
    ============================================================ */
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { OUTLINES } from "./outlines.g.js";
 import { SQUIRCLE_RATIO, defs, ids, placedFlower } from "./daisy.js";
 import { assertSize, num, suffixFor, svgOpen } from "./util.js";
@@ -45,7 +45,7 @@ export function lockupBox({ domain = true } = {}) {
  *  type. `height` is in px; the width follows the aspect ratio. */
 export function lockupSvg({ theme = "light", domain = true, height = 64, idSuffix, title } = {}) {
   assertSize("height", height);
-  if (theme !== "light" && theme !== "dark") throw new TypeError(`[@thichhoc/brand] theme must be "light" or "dark"`);
+  if (theme !== "light" && theme !== "dark") throw new TypeError(`[@thichhoc-org/brand] theme must be "light" or "dark"`);
   const o = word(domain);
   const s = TYPE / o.size;
   const box = lockupBox({ domain });

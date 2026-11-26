@@ -3,7 +3,6 @@ import 'package:flutter/widgets.dart';
 
 import '../theme.dart';
 import '../tokens.g.dart';
-import 'metrics.dart';
 
 /// The interaction states a [Pressable] reports to its builder.
 @immutable
@@ -104,7 +103,10 @@ class _PressableState extends State<Pressable> {
         toggled: props.toggled,
         selected: props.selected,
         inMutuallyExclusiveGroup: props.inMutuallyExclusiveGroup,
+        header: props.header,
         link: props.link,
+        expanded: props.expanded,
+        onDismiss: props.onDismiss,
         label: props.label,
         value: props.value,
         hint: props.hint,
@@ -148,10 +150,12 @@ class _PressableState extends State<Pressable> {
   }
 }
 
-/// Paints the keyboard focus ring — `pollen`, [Th.focusRingWidth] wide,
-/// [Th.focusGap] outside the child — without changing the child's layout.
-/// [inside] draws it just inside the child's edge instead, for full-width
-/// rows whose neighbours would cover an outer ring.
+/// Paints the focus ring from the `focus` tokens without changing the child's
+/// layout: an [ThFocus.inner] ring (`ink`, [ThFocus.innerWidth] wide) right
+/// against the child — it carries WCAG 1.4.11's 3:1 on every surface — and
+/// the [ThFocus.halo] (`pollen`, [ThFocus.haloWidth]) outside it. [inside]
+/// draws it inside the child's edge instead (inner ring on the edge, halo
+/// inside it), for full-width rows whose neighbours would cover an outer ring.
 class FocusRing extends StatelessWidget {
   const FocusRing({
     required this.visible,
@@ -170,35 +174,58 @@ class FocusRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!visible) return child;
+    final c = context.th.colors;
+    // Always the same tree, painter or not: wrapping the child only while
+    // focused would remount it — a text field would lose its editing state
+    // the moment it gains focus.
     return CustomPaint(
-      foregroundPainter: _RingPainter(color: context.th.colors.pollen, radius: radius, circle: circle, inside: inside),
+      foregroundPainter: visible
+          ? _RingPainter(inner: ThFocus.inner(c), halo: ThFocus.halo(c), radius: radius, circle: circle, inside: inside)
+          : null,
       child: child,
     );
   }
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.color, required this.radius, required this.circle, required this.inside});
+  _RingPainter({
+    required this.inner,
+    required this.halo,
+    required this.radius,
+    required this.circle,
+    required this.inside,
+  });
 
-  final Color color;
+  final Color inner;
+  final Color halo;
   final double radius;
   final bool circle;
   final bool inside;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final inset = inside ? -Th.focusRingWidth / 2 : Th.focusGap + Th.focusRingWidth / 2;
-    final rect = (Offset.zero & size).inflate(inset);
+    const innerW = ThFocus.innerWidth;
+    const bandW = ThFocus.innerWidth + ThFocus.haloWidth;
+    // Signed distance from the child's edge to each stroke's centre line
+    // (positive = outside). The halo fills the whole band and the inner ring
+    // is painted over its near side, so no seam shows between the two.
+    final innerAt = inside ? -innerW / 2 : ThFocus.offset + innerW / 2;
+    final bandAt = inside ? -bandW / 2 : ThFocus.offset + bandW / 2;
+    _stroke(canvas, size, bandAt, bandW, halo);
+    _stroke(canvas, size, innerAt, innerW, inner);
+  }
+
+  void _stroke(Canvas canvas, Size size, double at, double width, Color color) {
+    final rect = (Offset.zero & size).inflate(at);
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = Th.focusRingWidth;
+      ..strokeWidth = width;
     if (circle) {
       canvas.drawOval(rect, paint);
     } else {
       canvas.drawRRect(
-        RRect.fromRectAndRadius(rect, Radius.circular((radius + inset).clamp(0, double.infinity))),
+        RRect.fromRectAndRadius(rect, Radius.circular((radius + at).clamp(0, double.infinity))),
         paint,
       );
     }
@@ -206,7 +233,7 @@ class _RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RingPainter old) =>
-      old.color != color || old.radius != radius || old.circle != circle || old.inside != inside;
+      old.inner != inner || old.halo != halo || old.radius != radius || old.circle != circle || old.inside != inside;
 }
 
 /// Pads [child] vertically so the hit area is at least [ThSize.hit] tall,

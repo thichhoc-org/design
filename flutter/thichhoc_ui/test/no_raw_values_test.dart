@@ -15,6 +15,9 @@ void main() {
     'Color(0x00000000)', // Th.transparent: "nothing", not a design colour
     'Duration(seconds: 4)', // ThToast.defaultDuration: the contract's 4 s
     'Duration(seconds: 8)', // ThToast.actionDuration: the contract's 8 s with an action
+    'Duration(seconds: 1)', // ThCountdown: the clock's one-second tick, not a motion value
+    'Duration(milliseconds: 500)', // ThTooltip.defaultDelay: the contract's tooltip / hover-popover delay
+    'Duration(seconds: 5)', // ThCarousel.defaultInterval: the contract's autoplay interval
   };
   final raw = [
     RegExp(r'Color\(0x[0-9A-Fa-f]+\)'),

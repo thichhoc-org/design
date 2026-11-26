@@ -3,10 +3,10 @@
    fits, and logo + text inside tokens.format.*.safe (and the avatar circle).
    Needs Playwright's Chromium, so it is NOT part of `pnpm test` / CI:
 
-     pnpm --filter @thichhoc/social test:render                         */
+     pnpm --filter @thichhoc-org/social test:render                         */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { FORMATS, LAYOUTS, openRenderer, validateSpec } from "../src/index.js";
 
 /* Copy on the long side of what each layout is meant for, in Vietnamese with

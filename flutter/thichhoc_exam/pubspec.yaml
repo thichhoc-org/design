@@ -1,0 +1,25 @@
+name: thichhoc_exam
+description: Exam UI for Flutter on thichhoc_ui — the screen renderer of packages/exam (docs/exam.md §5, §8, §9).
+version: 0.2.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # TeX → widgets, the KaTeX metrics and fonts (Apache-2.0).
+  flutter_math_fork: ^0.7.4
+  lucide_icons_flutter: ^4.0.3
+  # CommonMark + GitHub tables parser from the Dart team (BSD-3-Clause).
+  markdown: ^7.3.1
+  material_ui: ^1.11.1
+  thichhoc_ui:
+    path: ../thichhoc_ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

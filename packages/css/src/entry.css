@@ -1,0 +1,140 @@
+/* Data entry I (#31) — field sizes and variants, addons, counter, range,
+   rating and colour swatch. docs/components/text-field.md, slider.md,
+   rating.md, color-picker.md.
+
+     <input class="th-input th-input--sm th-input--filled">
+     <div class="th-addon-group">
+       <span class="th-addon">https://</span>
+       <input class="th-input" aria-label="Tên miền">
+       <span class="th-addon">.thichhoc.com</span>
+     </div>
+     <p class="th-counter">12/100</p>
+     <input class="th-range" type="range" aria-label="Âm lượng">
+     <span class="th-rating" style="--value: 3.5" role="img" aria-label="3,5 trên 5 sao"></span>
+     <span class="th-swatch" style="--swatch: …"></span>
+
+   Filled and borderless fields fall under 3:1 for their boundary: use them
+   only where the label or the layout already marks the field. */
+
+.th-input--sm {
+  min-height: var(--control-sm);
+  padding-block: var(--space-unit);
+}
+
+.th-input--lg {
+  min-height: var(--control-lg);
+}
+
+.th-input--filled:not(:focus, :focus-within, [aria-invalid="true"]) {
+  border-color: transparent;
+  background-color: var(--paper-shade);
+}
+
+.th-input--filled:hover:not(:focus, :focus-within, [aria-invalid="true"]) {
+  border-color: var(--rule-strong);
+}
+
+.th-input--borderless:not(:focus, :focus-within, [aria-invalid="true"]) {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+/* Addons: shaded boxes joined to the field; only the outer corners round. */
+.th-addon-group {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.th-addon-group > * {
+  border-radius: 0;
+}
+
+.th-addon-group > :first-child {
+  border-start-start-radius: var(--r-md);
+  border-end-start-radius: var(--r-md);
+}
+
+.th-addon-group > :last-child {
+  border-start-end-radius: var(--r-md);
+  border-end-end-radius: var(--r-md);
+}
+
+.th-addon-group > :not(:first-child) {
+  margin-inline-start: -1px;
+}
+
+.th-addon-group > :focus,
+.th-addon-group > :focus-within {
+  position: relative;
+}
+
+.th-addon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding-inline: calc(var(--space-unit) * 3);
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-shade);
+  color: var(--ink-soft);
+  font: var(--t-body-w) var(--t-body) / var(--t-body-lh) var(--t-body-face);
+}
+
+.th-counter {
+  margin: 0;
+  color: var(--ink-faint);
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--t-small-face);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Native range: the platform's slider (keyboard and screen readers for
+   free) in the accent colour, on a 44 tall hit area. */
+.th-range {
+  width: 100%;
+  min-height: var(--hit);
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.th-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Read-only stars: --value of --max (5), filled pollen over rule-strong.
+   The text value belongs in aria-label; the stars are the picture. */
+.th-rating {
+  --value: 0;
+  --max: 5;
+  display: inline-block;
+  font-size: var(--icon-lg);
+  letter-spacing: calc(var(--space-unit) / 2);
+  line-height: 1;
+}
+
+.th-rating::before {
+  content: "★★★★★";
+  background: linear-gradient(
+    90deg,
+    var(--pollen) calc(var(--value) / var(--max) * 100%),
+    var(--rule-strong) 0
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* A colour dot (a class's or a tag's colour); --swatch is data, set inline. */
+.th-swatch {
+  --swatch: transparent;
+  display: inline-block;
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  background-color: var(--swatch);
+  vertical-align: middle;
+}

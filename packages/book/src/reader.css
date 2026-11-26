@@ -1,0 +1,219 @@
+/* ============================================================
+   @thichhoc-org/book — the web reader edition (screen).
+
+   The same markup as the printed interior (book.css), set on the
+   SCREEN tokens: the reading measure (--reader-width), the px type
+   scale (--t-*), paper/ink in light and dark (data-theme on <html>).
+   Load after @thichhoc-org/tokens/tokens.css and
+   @thichhoc-org/markdown/markdown.css.
+   ============================================================ */
+
+.bk-reader {
+  --bk-gap: calc(var(--space-unit) * 3);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--face-body);
+  font-size: var(--t-reading);
+  line-height: var(--t-reading-lh);
+  max-width: var(--reader-width);
+  margin: 0 auto;
+  padding: calc(var(--space-unit) * 6) var(--space-gutter);
+}
+html:has(.bk-reader),
+body:has(.bk-reader) {
+  background: var(--paper);
+  margin: 0;
+}
+.bk-reader a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+.bk-reader :is(h1, h2, h3, .bk-title, .bk-chapter-title, .bk-part-title) {
+  color: var(--ink);
+  font-family: var(--face-display);
+}
+.bk-reader h1 {
+  font-size: var(--t-h1);
+  line-height: var(--t-h1-lh);
+  font-weight: var(--t-h1-w);
+  letter-spacing: var(--t-h1-ls);
+}
+.bk-reader h2 {
+  font-size: var(--t-h2);
+  line-height: var(--t-h2-lh);
+  font-weight: var(--t-h2-w);
+  margin: calc(var(--bk-gap) * 1.5) 0 var(--space-unit);
+}
+.bk-reader h3 {
+  font-size: var(--t-h3);
+  line-height: var(--t-h3-lh);
+  font-weight: var(--t-h3-w);
+}
+.bk-reader p {
+  margin: 0 0 var(--space-unit) 0;
+}
+
+/* Each piece of the book is a block separated by a rule, not a page. */
+.bk-reader :is(.bk-title-page, .bk-copyright, .bk-toc, .bk-preface, .bk-part, .bk-chapter, .bk-answers, .bk-colophon) {
+  padding-block: calc(var(--bk-gap) * 2);
+  border-top: 1px solid var(--rule);
+}
+.bk-reader .bk-title-page {
+  border-top: 0;
+  padding-top: 0;
+}
+.bk-reader .bk-publisher svg {
+  height: calc(var(--t-h1) * 1.4);
+  width: auto;
+}
+.bk-reader :is(.bk-series, .bk-chapter-label, .bk-part-label, .bk-box-title, .bk-callout-title) {
+  font-size: var(--t-label);
+  font-weight: var(--t-label-w);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.bk-reader :is(.bk-series, .bk-chapter-label, .bk-part-label) {
+  border-top: 3px solid var(--accent);
+  padding-top: var(--space-unit);
+  width: max-content;
+}
+.bk-reader :is(.bk-title, .bk-chapter-title, .bk-part-title) {
+  font-size: var(--t-display);
+  line-height: var(--t-display-lh);
+  font-weight: var(--t-display-w);
+  letter-spacing: var(--t-display-ls);
+  margin: var(--space-unit) 0;
+}
+.bk-reader .bk-chapter-number {
+  margin-left: 0.3em;
+}
+.bk-reader .bk-subtitle {
+  font-size: var(--t-lead);
+  line-height: var(--t-lead-lh);
+}
+.bk-reader :is(.bk-copyright, .bk-colophon) {
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--ink-faint);
+}
+.bk-reader :is(.bk-cip, .bk-credits) {
+  border: 1px solid var(--rule);
+  padding: var(--space-unit);
+  border-radius: var(--r-sm);
+}
+.bk-reader .bk-credits th {
+  text-align: left;
+  font-weight: 400;
+  padding-right: var(--space-unit);
+}
+
+/* contents: links, no page numbers */
+.bk-reader .bk-toc ol {
+  list-style: none;
+  padding: 0;
+}
+.bk-reader .bk-toc a {
+  display: flex;
+  gap: 0.5em;
+  padding-block: calc(var(--space-unit) / 2);
+  min-height: var(--hit);
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+}
+.bk-reader :is(.bk-toc-chapter, .bk-toc-part, .bk-toc-front, .bk-toc-back) {
+  font-weight: 600;
+}
+.bk-reader .bk-toc-section {
+  padding-left: 2em;
+}
+.bk-reader .bk-toc-label {
+  min-width: 2.5em;
+  color: var(--ink-faint);
+}
+
+/* lesson blocks: tinted panels on screen (paper uses rules only) */
+.bk-reader :is(.bk-objectives, .bk-summary, .bk-definition, .bk-theorem, .bk-callout, .bk-exercises, .bk-margin) {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: calc(var(--space-unit) * 2);
+  margin: calc(var(--bk-gap)) 0;
+}
+.bk-reader :is(.bk-theorem, .bk-callout, .bk-objectives) {
+  border-left: 4px solid var(--accent);
+}
+.bk-reader .bk-summary {
+  background: var(--paper-shade);
+}
+.bk-reader .bk-label {
+  font-family: var(--face-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+.bk-reader .bk-solution {
+  border-left: 2px solid var(--rule-strong);
+  padding-left: calc(var(--space-unit) * 2);
+}
+.bk-reader .bk-exercise-list,
+.bk-reader .bk-answer-list {
+  list-style: none;
+  padding: 0;
+}
+.bk-reader .bk-margin {
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+}
+@media (min-width: 82rem) {
+  /* A wide screen has a margin: the note hangs in it. */
+  .bk-reader .bk-margin {
+    float: right;
+    clear: right;
+    width: 12rem;
+    margin: 0 -14rem 0 var(--bk-gap);
+  }
+}
+.bk-reader :is(.bk-figure, .bk-table, .bk-listing) {
+  margin: var(--bk-gap) 0;
+}
+.bk-reader .bk-figure {
+  text-align: center;
+}
+.bk-reader .bk-figure img {
+  max-width: 100%;
+  /* Figures are drawn for paper (ink on white): keep them on a light plate
+     in the dark theme too. */
+  background: var(--brand-petal);
+  border-radius: var(--r-sm);
+}
+.bk-reader figcaption {
+  font-size: var(--t-small);
+  color: var(--ink-faint);
+  margin-top: var(--space-unit);
+}
+.bk-reader table {
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+.bk-reader :is(th, td) {
+  border: 1px solid var(--rule-strong);
+  padding: 0.3em 0.7em;
+}
+.bk-reader pre {
+  background: var(--paper-shade);
+  border-radius: var(--r-sm);
+  padding: var(--space-unit) calc(var(--space-unit) * 2);
+  overflow-x: auto;
+  font-family: var(--face-mono);
+  font-size: var(--t-small);
+}
+.bk-reader :is(.bk-notes, .bk-exercises-answers) {
+  font-size: var(--t-small);
+  color: var(--ink-faint);
+}
+.bk-reader .bk-notes {
+  border-top: 1px solid var(--rule);
+  margin-top: var(--bk-gap);
+  padding-top: var(--space-unit);
+}

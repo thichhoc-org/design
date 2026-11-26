@@ -6,10 +6,10 @@
    thichhoc-class (brand/daisy.mjs) carried byte-identical copies of
    this geometry; this file replaces all three.
 
-   Colours come from @thichhoc/tokens `brand.*` only. The masks of the
+   Colours come from @thichhoc-org/tokens `brand.*` only. The masks of the
    monochrome form use white/black as luminance values, not as colours.
    ============================================================ */
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { assertSize, num, suffixFor, svgOpen } from "./util.js";
 
 const B = tokens.brand;

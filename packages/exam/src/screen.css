@@ -1,0 +1,314 @@
+/* ============================================================
+   @thichhoc-org/exam — the static web paper (docs/exam.md §1–3, 8).
+
+   Loaded after @thichhoc-org/css (tokens, base, th-reader). Screen type
+   scale (--t-*), the UI palette in light and dark, paper-card question
+   cards. Maths is MathML (no KaTeX assets); the browser draws it.
+   Values come from the token variables only.
+   ============================================================ */
+
+.ex--screen {
+  padding-block: calc(var(--space-unit) * 8);
+  font: var(--t-body-w) var(--t-body) / var(--t-body-lh) var(--t-body-face);
+  color: var(--ink);
+}
+.ex--screen p {
+  margin: 0 0 calc(var(--space-unit) * 2);
+}
+.ex--screen math {
+  font-size: 1.05em;
+}
+.ex--screen math[display="block"] {
+  margin-block: calc(var(--space-unit) * 3);
+}
+.ex--screen .th-math-display {
+  overflow-x: auto;
+}
+
+/* ---------- header ---------- */
+
+.ex--screen .ex-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(var(--space-unit) * 4) calc(var(--space-unit) * 8);
+  padding-bottom: calc(var(--space-unit) * 5);
+  margin-bottom: calc(var(--space-unit) * 6);
+  border-bottom: 2px solid var(--accent);
+}
+.ex--screen .ex-lockup svg {
+  display: block;
+  height: var(--control-sm);
+  width: auto;
+}
+.ex--screen .ex-lockup--dark {
+  display: none;
+}
+:root[data-theme="dark"] .ex--screen .ex-lockup--light {
+  display: none;
+}
+:root[data-theme="dark"] .ex--screen .ex-lockup--dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .ex--screen .ex-lockup--light {
+    display: none;
+  }
+  :root[data-theme="auto"] .ex--screen .ex-lockup--dark {
+    display: block;
+  }
+}
+.ex--screen .ex-head__issuer {
+  margin: calc(var(--space-unit) * 2) 0 0;
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--t-small-face);
+  color: var(--ink-soft);
+}
+.ex--screen .ex-head__meta {
+  text-align: right;
+}
+.ex--screen .ex-head__meta p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.ex--screen .ex-head__title {
+  margin: 0 0 var(--space-unit);
+  font: var(--t-h3-w) var(--t-h3) / var(--t-h3-lh) var(--t-h3-face);
+  letter-spacing: var(--t-h3-ls);
+  text-transform: uppercase;
+}
+.ex--screen .ex-code {
+  display: inline-block;
+  padding: 0 calc(var(--space-unit) * 2);
+  border: 1px solid var(--rule-strong);
+  border-radius: calc(var(--r-sm) / 2);
+  font-family: var(--face-mono);
+  color: var(--ink);
+}
+
+/* ---------- instructions, parts ---------- */
+
+.ex--screen .ex-note {
+  margin: 0 0 calc(var(--space-unit) * 8);
+  padding: calc(var(--space-unit) * 4) calc(var(--space-unit) * 5);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+.ex--screen .ex-note__title {
+  font: var(--t-label-w) var(--t-label) / var(--t-label-lh) var(--face-display);
+}
+.ex--screen .ex-note > :last-child {
+  margin-bottom: 0;
+}
+
+.ex--screen .ex-part {
+  margin-top: calc(var(--space-unit) * 10);
+}
+.ex--screen .ex-part__head {
+  margin: 0 0 calc(var(--space-unit) * 2);
+  padding-left: calc(var(--space-unit) * 3);
+  border-left: 3px solid var(--accent);
+  font: var(--t-title-w) var(--t-title) / var(--t-title-lh) var(--face-display);
+}
+.ex--screen .ex-part__label {
+  text-transform: uppercase;
+}
+.ex--screen .ex-part__note {
+  margin-bottom: calc(var(--space-unit) * 4);
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--t-small-face);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.ex--screen .ex-part__note p {
+  margin: 0;
+}
+
+/* ---------- questions: one card each ---------- */
+
+.ex--screen .ex-q {
+  margin: 0 0 calc(var(--space-unit) * 4);
+  padding: calc(var(--space-unit) * 5);
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--elev-1);
+  scroll-margin-top: calc(var(--space-unit) * 4);
+}
+.ex--screen .ex-n {
+  font: var(--t-label-w) var(--t-label) / inherit var(--face-display);
+}
+.ex--screen .ex-pts {
+  font-size: var(--t-small);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.ex--screen .ex-key {
+  flex: none;
+  font: var(--t-label-w) var(--t-label) / inherit var(--t-label-face);
+}
+.ex--screen .ex-q__stem > :last-child {
+  margin-bottom: 0;
+}
+.ex--screen .ex-q__main--aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--ex-fig-w) * 100%);
+  gap: calc(var(--space-unit) * 5);
+  align-items: start;
+}
+@media (width < --bp-sm) {
+  .ex--screen .ex-q__main--aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Figures are grey line drawings made for paper: they keep a paper-white
+   ground in the dark scheme too. */
+.ex--screen .ex-fig {
+  margin: 0;
+}
+.ex--screen .ex-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: calc(var(--space-unit) * 2);
+  box-sizing: border-box;
+  background: var(--brand-petal);
+  border-radius: var(--r-sm);
+}
+.ex--screen .ex-figs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space-unit) * 5);
+  margin: calc(var(--space-unit) * 3) 0;
+}
+.ex--screen .ex-fig--below {
+  width: calc(var(--ex-fig-w, 1) * 100%);
+}
+.ex--screen .ex-fig--below:not([style]) img {
+  width: auto;
+  max-width: 100%;
+}
+.ex--screen .ex-fig figcaption {
+  margin-top: var(--space-unit);
+  text-align: center;
+  font: var(--t-caption-w) var(--t-caption) / var(--t-caption-lh) var(--t-caption-face);
+  color: var(--ink-soft);
+}
+
+/* Choices: 4 / 2 / 1 columns from measured widths (the page's one script);
+   without script, one column — never a wrapped cell. */
+.ex--screen .ex-choices {
+  --ex-cols: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--ex-cols), minmax(0, 1fr));
+  column-gap: calc(var(--space-unit) * 6);
+  row-gap: var(--space-unit);
+  margin: calc(var(--space-unit) * 3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ex--screen .ex-choices[data-cols="2"] {
+  --ex-cols: 2;
+}
+.ex--screen .ex-choices[data-cols="4"] {
+  --ex-cols: 4;
+}
+.ex--screen .ex-choice {
+  display: flex;
+  gap: calc(var(--space-unit) * 2);
+  align-items: baseline;
+  min-width: 0;
+}
+.ex--screen .ex-choices:is([data-cols="2"], [data-cols="4"]) .ex-choice,
+.ex--screen .ex-choices--measure .ex-choice {
+  white-space: nowrap;
+}
+.ex--screen .ex-choices.ex-choices--measure {
+  display: block;
+}
+.ex--screen .ex-choices--measure .ex-choice {
+  width: max-content;
+}
+
+/* Đúng / Sai */
+.ex--screen .ex-tf {
+  width: 100%;
+  margin: calc(var(--space-unit) * 3) 0 0;
+  border-collapse: collapse;
+}
+.ex--screen .ex-tf th,
+.ex--screen .ex-tf td {
+  padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 3);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+  vertical-align: middle;
+}
+.ex--screen .ex-tf th {
+  font: var(--t-label-w) var(--t-label) / var(--t-label-lh) var(--t-label-face);
+  color: var(--ink-soft);
+}
+.ex--screen .ex-tf .ex-tf__text {
+  text-align: left;
+  width: 100%;
+}
+.ex--screen .ex-box {
+  display: inline-block;
+  width: var(--icon);
+  height: var(--icon);
+  border: 2px solid var(--rule-strong);
+  border-radius: calc(var(--r-sm) / 2);
+  vertical-align: middle;
+}
+
+/* Short answer */
+.ex--screen .ex-cells {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 3);
+  margin-top: calc(var(--space-unit) * 3);
+  color: var(--ink-soft);
+}
+.ex--screen .ex-cells__row {
+  display: inline-flex;
+}
+.ex--screen .ex-cell {
+  display: block;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  border: 1px solid var(--rule-strong);
+}
+.ex--screen .ex-cell + .ex-cell {
+  border-left: 0;
+}
+.ex--screen .ex-hint {
+  margin: calc(var(--space-unit) * 2) 0 0;
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--t-small-face);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Essay */
+.ex--screen .ex-sub {
+  margin: calc(var(--space-unit) * 3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ex--screen .ex-sub li {
+  display: flex;
+  gap: calc(var(--space-unit) * 2);
+  margin-bottom: var(--space-unit);
+}
+
+/* Lời giải */
+.ex--screen .ex-sol {
+  margin: calc(var(--space-unit) * 4) 0 0;
+  padding: calc(var(--space-unit) * 1) 0 calc(var(--space-unit) * 1) calc(var(--space-unit) * 4);
+  border-left: 3px solid var(--accent);
+}
+.ex--screen .ex-sol__title {
+  font: var(--t-label-w) var(--t-label) / var(--t-label-lh) var(--face-display);
+}
+.ex--screen .ex-sol > :last-child {
+  margin-bottom: 0;
+}

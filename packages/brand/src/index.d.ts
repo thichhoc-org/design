@@ -1,4 +1,4 @@
-/* Types for @thichhoc/brand. Every function returns a complete, standalone
+/* Types for @thichhoc-org/brand. Every function returns a complete, standalone
    <svg> string (no XML prolog) that can be inlined into HTML, written to a
    file or rasterised. */
 

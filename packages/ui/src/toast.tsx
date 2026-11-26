@@ -6,8 +6,11 @@ import { useCallback, type ReactNode } from "react";
 import { focusRing, transitionColors } from "./classes.js";
 import { cn } from "./cn.js";
 import { CircleAlertIcon, CircleCheckIcon, CloseIcon } from "./icons.js";
+import { Spinner } from "./spinner.js";
+import { useStrings } from "./theme-provider.js";
 
-export type ToastTone = "neutral" | "success" | "danger";
+/** `loading` (#35): a spinner, and the toast stays until it is updated or closed. */
+export type ToastTone = "neutral" | "success" | "danger" | "loading";
 
 export interface ToastAction {
   /** Usually "Hoàn tác". */
@@ -20,8 +23,15 @@ export interface ToastOptions {
   tone?: ToastTone;
   /** One action. A toast with an action stays twice as long. */
   action?: ToastAction;
-  /** Override the auto-dismiss delay in ms. */
+  /** Override the auto-dismiss delay in ms. 0 = stays until closed. A `loading` toast never times out. */
   timeout?: number;
+}
+
+/** A message for each outcome of `toast.promise`: a string, or one computed from the value / error. */
+export interface ToastPromiseMessages<Value> {
+  loading: string;
+  success: string | ((value: Value) => string);
+  error: string | ((error: unknown) => string);
 }
 
 /** Auto-dismiss delays (ms): 4 s plain, 8 s with an action so there is time to reach it. */
@@ -29,21 +39,26 @@ export const TOAST_TIMEOUT = { plain: 4000, withAction: 8000 } as const;
 
 const manager = BaseToast.createToastManager();
 
-function add({ message, tone = "neutral", action, timeout }: ToastOptions): string {
-  const id: string = manager.add({
+/** The Base UI fields for `options`; `id` is the toast the action closes. */
+function fields(id: () => string, { message, tone = "neutral", action, timeout }: ToastOptions) {
+  return {
     title: message,
     type: tone,
-    timeout: timeout ?? (action ? TOAST_TIMEOUT.withAction : TOAST_TIMEOUT.plain),
+    timeout: tone === "loading" ? 0 : (timeout ?? (action ? TOAST_TIMEOUT.withAction : TOAST_TIMEOUT.plain)),
     actionProps: action
       ? {
           children: action.label,
           onClick: () => {
-            manager.close(id);
+            manager.close(id());
             action.onClick();
           },
         }
       : undefined,
-  });
+  };
+}
+
+function add(options: ToastOptions): string {
+  const id: string = manager.add(fields(() => id, options));
   return id;
 }
 
@@ -60,6 +75,35 @@ toast.dismiss = (id?: string): void => {
   manager.close(id);
 };
 
+/**
+ * Replace a toast's content in place — the same toast, re-announced, its timer restarted: a `loading` toast turning
+ * into its result. Fields left out are cleared to their defaults (pass the whole new toast).
+ */
+toast.update = (id: string, options: ToastOptions | string): void => {
+  const next = typeof options === "string" ? { message: options } : options;
+  manager.update(id, fields(() => id, next));
+};
+
+/**
+ * A `loading` toast for `promise`, updated to `success` or `danger` when it settles. Returns the promise itself, so
+ * `await toast.promise(save(), { loading: "Đang lưu…", success: "Đã lưu", error: "Không lưu được" })` still throws.
+ */
+toast.promise = <Value,>(promise: Promise<Value>, messages: ToastPromiseMessages<Value>): Promise<Value> => {
+  const id = add({ message: messages.loading, tone: "loading" });
+  return promise.then(
+    (value) => {
+      const m = messages.success;
+      toast.update(id, { message: typeof m === "function" ? m(value) : m, tone: "success" });
+      return value;
+    },
+    (error: unknown) => {
+      const m = messages.error;
+      toast.update(id, { message: typeof m === "function" ? m(error) : m, tone: "danger" });
+      throw error;
+    },
+  );
+};
+
 /** The same `toast` function as a hook, for code that prefers hooks. */
 export function useToast(): typeof toast {
   return useCallback(toast, []);
@@ -67,21 +111,29 @@ export function useToast(): typeof toast {
 
 export interface ToastProviderProps {
   children?: ReactNode;
-  /** Accessible name of the toast region (F6 jumps to it). */
+  /** Accessible name of the toast region (F6 jumps to it). Defaults to the locale's "Thông báo". */
   label?: string;
-  /** Accessible name of each toast's close button. */
+  /** Accessible name of each toast's close button. Defaults to the locale's "Đóng". */
   closeLabel?: string;
 }
 
 /** Mount once near the root (the app layout). Toasts stack at the bottom centre, above everything. */
-export function ToastProvider({ children, label = "Thông báo", closeLabel = "Đóng" }: ToastProviderProps) {
+export function ToastProvider({ children, label, closeLabel }: ToastProviderProps) {
+  const t = useStrings();
+  label ??= t.notifications;
+  closeLabel ??= t.close;
   return (
     <BaseToast.Provider toastManager={manager} limit={3}>
       {children}
       <BaseToast.Portal>
         <BaseToast.Viewport
           aria-label={label}
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-app flex-col-reverse gap-2 outline-none sm:bottom-6"
+          className={cn(
+            "fixed inset-x-4 z-50 mx-auto flex max-w-app flex-col-reverse gap-2 outline-none",
+            // above the home indicator and, on phones, a bottom navigation bar (--th-bottom-bar, styles.css)
+            "bottom-[calc(var(--th-bottom-bar,0px)+env(safe-area-inset-bottom)+var(--space-unit)*4)]",
+            "sm:bottom-[calc(var(--th-bottom-bar,0px)+env(safe-area-inset-bottom)+var(--space-unit)*6)]",
+          )}
         >
           <ToastList closeLabel={closeLabel} />
         </BaseToast.Viewport>
@@ -94,6 +146,7 @@ const glyphs: Record<ToastTone, ReactNode> = {
   neutral: null,
   success: <CircleCheckIcon aria-hidden className="size-icon shrink-0 text-success" />,
   danger: <CircleAlertIcon aria-hidden className="size-icon shrink-0 text-danger" />,
+  loading: <Spinner label={null} className="text-accent" />,
 };
 
 function ToastList({ closeLabel }: { closeLabel: string }) {

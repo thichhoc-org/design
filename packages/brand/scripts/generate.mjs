@@ -21,7 +21,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { createRequire } from "node:module";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { outlinesModule } from "./outlines.mjs";
 import { TARGETS } from "./targets.mjs";
 
@@ -55,7 +55,7 @@ const outlinesPath = join(PKG, "src", "outlines.g.js");
 const outlines = outlinesModule();
 if (CHECK) {
   if (!existsSync(outlinesPath) || readFileSync(outlinesPath, "utf8") !== outlines) {
-    fail("src/outlines.g.js is stale — run `pnpm --filter @thichhoc/brand generate`");
+    fail("src/outlines.g.js is stale — run `pnpm --filter @thichhoc-org/brand generate`");
   }
 } else {
   writeFileSync(outlinesPath, outlines);
@@ -130,9 +130,9 @@ for (const p of walk(ASSETS)) {
 }
 
 if (errors.length) {
-  console.error(`@thichhoc/brand: ${CHECK ? "check failed" : "generate failed"}:\n  - ${errors.join("\n  - ")}`);
+  console.error(`@thichhoc-org/brand: ${CHECK ? "check failed" : "generate failed"}:\n  - ${errors.join("\n  - ")}`);
   process.exit(1);
 }
 console.log(
-  `@thichhoc/brand: ${Object.keys(texts).length} text + ${rasters.length} raster files ${CHECK ? "match src/" : "written"} (${rel(ASSETS)}/).`,
+  `@thichhoc-org/brand: ${Object.keys(texts).length} text + ${rasters.length} raster files ${CHECK ? "match src/" : "written"} (${rel(ASSETS)}/).`,
 );

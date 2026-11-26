@@ -1,0 +1,571 @@
+/* ============================================================
+   @thichhoc-org/exam — the print template (docs/exam.md §1–7).
+
+   Loaded by @thichhoc-org/print after tokens.css, print.css, KaTeX and
+   the engine's base.css. Values come from the token variables only
+   (--pt-* type, --print-* production values, the colour scheme);
+   em multiples are layout proportions of the text size.
+
+   Paper must survive a black-and-white laser printer: text is ink,
+   accent only for rules and the part bar, outlines instead of fills,
+   nothing behind a question.
+   ============================================================ */
+
+html {
+  font-family: var(--pt-reading-face);
+  font-size: var(--pt-reading);
+  line-height: var(--pt-reading-lh);
+  font-weight: var(--pt-reading-w);
+}
+
+/* While the layout pass measures (screen media, before printing), the
+   article is exactly the printed text width; print.js sets it from the
+   page tokens. */
+@media screen {
+  .ex {
+    width: var(--ex-text-width);
+  }
+}
+
+.ex p {
+  margin: 0 0 0.35em;
+}
+
+/* ---------- header ---------- */
+
+.ex-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2em;
+  padding-bottom: 0.7em;
+  margin-bottom: 0.9em;
+  border-bottom: var(--print-rule-heavy) solid var(--accent);
+}
+.ex-lockup svg {
+  display: block;
+  height: 3.1em;
+  width: auto;
+}
+.ex-head__issuer {
+  margin: 0.45em 0 0;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+  font-weight: 500;
+}
+.ex-head__meta {
+  text-align: right;
+}
+.ex .ex-head__meta p {
+  margin: 0;
+}
+.ex-head__kind {
+  font-family: var(--face-display);
+  font-size: var(--pt-small);
+  font-weight: 600;
+  letter-spacing: var(--pt-paper-title-ls);
+  text-transform: uppercase;
+}
+.ex-head__title {
+  margin: 0 0 0.15em;
+  font-family: var(--pt-paper-title-face);
+  font-size: var(--pt-paper-title);
+  line-height: var(--pt-paper-title-lh);
+  font-weight: var(--pt-paper-title-w);
+  letter-spacing: var(--pt-paper-title-ls);
+  text-transform: uppercase;
+}
+.ex-head__line {
+  font-size: var(--pt-label);
+  line-height: var(--pt-label-lh);
+}
+.ex-head__code {
+  margin-top: 0.3em;
+  font-size: var(--pt-label);
+  font-weight: 600;
+}
+.ex-code {
+  display: inline-block;
+  min-width: 3em;
+  padding: 0.05em 0.5em;
+  border: var(--print-rule) solid var(--ink);
+  text-align: center;
+  font-family: var(--face-mono);
+}
+
+/* ---------- candidate line, instructions ---------- */
+
+.ex-candidate {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin-bottom: 0.9em;
+}
+.ex-candidate__label {
+  flex: none;
+}
+.ex-fill {
+  flex: 3;
+  border-bottom: var(--print-rule) dotted var(--ink);
+  min-height: 1em;
+}
+.ex-fill--short {
+  flex: 1.2;
+}
+.ex-candidate__label + .ex-fill + .ex-candidate__label {
+  margin-left: 1.5em;
+}
+
+.ex-note {
+  margin: 0 0 1em;
+  padding: 0.55em 0.9em 0.45em;
+  border: var(--print-rule) solid var(--rule-strong);
+  break-inside: avoid;
+}
+.ex-note__title {
+  font-family: var(--face-display);
+  font-size: var(--pt-title);
+  line-height: var(--pt-title-lh);
+  font-weight: 600;
+}
+.ex-note p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- parts ---------- */
+
+.ex-part {
+  margin-top: 1.1em;
+}
+/* Capitals with stacked marks (PHẦN, Ầ) rise above the line box; at the
+   top of a page Chromium paints that overflow on the page BEFORE. The
+   padding keeps the marks inside the heading's own box. */
+.ex-part__head,
+.ex-sheet__head,
+.ex-head__title,
+.ex-head__kind {
+  padding-top: 0.2em;
+}
+.ex-part__head {
+  margin: 0 0 0.25em;
+  padding-left: 0.6em;
+  border-left: var(--print-rule-heavy) solid var(--accent);
+  font-family: var(--pt-title-face);
+  font-size: var(--pt-title);
+  line-height: var(--pt-title-lh);
+  font-weight: var(--pt-title-w);
+}
+.ex-part__label {
+  text-transform: uppercase;
+}
+.ex-part__note {
+  margin-bottom: 0.6em;
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+  font-style: italic;
+}
+.ex-part__note p {
+  margin: 0;
+}
+
+/* ---------- questions ---------- */
+
+.ex-q {
+  margin: 0 0 0.85em;
+}
+.ex-n {
+  font-family: var(--face-display);
+  font-weight: 600;
+}
+.ex-pts {
+  font-size: var(--pt-small);
+  font-style: italic;
+}
+.ex-key {
+  font-weight: 600;
+  flex: none;
+}
+.ex-q__stem > :last-child {
+  margin-bottom: 0;
+}
+.ex-q__main--aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--ex-fig-w) * 100%);
+  gap: 1.5em;
+  align-items: start;
+}
+
+.ex-fig {
+  margin: 0;
+  break-inside: avoid;
+}
+.ex-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ex-figs {
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
+  margin: 0.5em 0;
+}
+.ex-fig--below {
+  width: calc(var(--ex-fig-w, 1) * 100%);
+}
+.ex-fig--below:not([style]) img {
+  width: auto;
+  max-width: 100%;
+}
+.ex-fig figcaption {
+  margin-top: 0.3em;
+  text-align: center;
+  font-size: var(--pt-small);
+  font-style: italic;
+}
+
+/* Choices: 4 / 2 / 1 columns, chosen by layout.js from measured widths. */
+.ex-choices {
+  --ex-cols: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--ex-cols), minmax(0, 1fr));
+  column-gap: 1.5em;
+  row-gap: 0.15em;
+  margin: 0.35em 0 0;
+  padding: 0;
+  list-style: none;
+  break-inside: avoid;
+  break-before: avoid;
+}
+.ex-choices[data-cols="2"] {
+  --ex-cols: 2;
+}
+.ex-choices[data-cols="4"] {
+  --ex-cols: 4;
+}
+.ex-choice {
+  display: flex;
+  gap: 0.4em;
+  align-items: baseline;
+  min-width: 0;
+}
+.ex-choices:is([data-cols="2"], [data-cols="4"]) .ex-choice,
+.ex-choices--measure .ex-choice {
+  white-space: nowrap;
+}
+.ex-choices.ex-choices--measure {
+  display: block;
+}
+.ex-choices--measure .ex-choice {
+  width: max-content;
+}
+
+/* Đúng / Sai table */
+.ex-tf {
+  width: 100%;
+  margin: 0.4em 0 0;
+  font-size: inherit;
+  line-height: inherit;
+  break-before: avoid;
+}
+.ex-tf th {
+  font-size: var(--pt-label);
+  font-weight: 600;
+  text-align: center;
+  width: 3.5em;
+}
+.ex-tf th.ex-tf__text {
+  text-align: left;
+  width: auto;
+}
+.ex-tf td {
+  padding: 0.25em 0.6em;
+}
+.ex-tf__mark {
+  text-align: center;
+  vertical-align: middle;
+}
+.ex-box {
+  display: inline-block;
+  width: var(--print-bubble);
+  height: var(--print-bubble);
+  border: var(--print-rule) solid var(--ink);
+  vertical-align: middle;
+}
+
+/* Short-answer cells (no answer sheet) */
+.ex-cells {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 0.4em;
+}
+.ex-cells__row {
+  display: inline-flex;
+}
+.ex-cells .ex-cell + .ex-cell {
+  border-left: 0;
+}
+
+/* Essay */
+.ex-sub {
+  margin: 0.3em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ex-sub li {
+  display: flex;
+  gap: 0.4em;
+  margin-bottom: 0.15em;
+}
+.ex-lines {
+  margin-top: 0.4em;
+}
+.ex-line {
+  display: block;
+  height: var(--print-answer-line);
+  border-bottom: var(--print-rule) dotted var(--rule-strong);
+}
+
+.ex-hint {
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+  font-style: italic;
+}
+.ex .ex-hint {
+  margin: 0.35em 0 0;
+}
+
+/* Lời giải: a left rule in accent, no fill. */
+.ex-sol {
+  margin: 0.55em 0 0;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: var(--print-rule-heavy) solid var(--accent);
+}
+.ex-sol__title {
+  font-family: var(--face-display);
+  font-weight: 600;
+}
+.ex .ex-sol__title {
+  margin: 0;
+}
+.ex-sol > :last-child {
+  margin-bottom: 0;
+}
+
+.ex-end {
+  margin: 1.4em 0 0;
+  text-align: center;
+  font-family: var(--face-display);
+  font-weight: 600;
+  letter-spacing: var(--pt-paper-title-ls);
+}
+
+/* ---------- pages ---------- */
+
+.ex-blank {
+  break-before: page;
+  break-after: page;
+  padding-top: 40vh;
+  text-align: center;
+  font-size: var(--pt-small);
+  font-style: italic;
+}
+.ex-sheet-page {
+  page: ex-sheet;
+}
+.ex--sheet {
+  break-before: page;
+}
+
+/* ---------- answer sheet ---------- */
+
+.ex-head--sheet {
+  margin-bottom: 0.7em;
+}
+.ex-sheet__id {
+  margin-bottom: 0.4em;
+}
+.ex-sheet__who {
+  flex: 1;
+}
+.ex-sheet__line {
+  display: flex;
+  gap: 0.5em;
+  align-items: baseline;
+  margin-bottom: 0.9em;
+}
+.ex-sheet__line .ex-fill {
+  flex: 1;
+}
+.ex-codebox {
+  flex: none;
+}
+
+/* Parts sit side by side when they fit, so a short paper's sheet stays on
+   one page; a long Phần I takes a row of its own. */
+.ex-sheet__parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 2.5em;
+  row-gap: 0.9em;
+  margin-top: 0.8em;
+}
+.ex-sheet__part {
+  flex: none;
+}
+.ex-sheet__head {
+  /* The heading wraps to the width of its bubbles instead of widening them. */
+  contain: inline-size;
+  margin: 0 0 0.45em;
+  padding-left: 0.6em;
+  border-left: var(--print-rule-heavy) solid var(--accent);
+  font-family: var(--pt-title-face);
+  font-size: var(--pt-label);
+  line-height: var(--pt-label-lh);
+  font-weight: 600;
+}
+
+/* A bubble: outline only, the letter faint, so a pencil mark is the
+   darkest thing on the sheet. */
+.ex-bubble {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--print-bubble);
+  height: var(--print-bubble);
+  border: var(--print-rule) solid var(--rule-strong);
+  border-radius: 50%;
+  font-family: var(--face-body);
+  font-size: var(--print-bubble-label);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+.ex-bubble--none {
+  visibility: hidden;
+}
+.ex-row {
+  display: flex;
+  align-items: center;
+  gap: var(--print-bubble-gap);
+  height: calc(var(--print-bubble) + var(--print-bubble-gap));
+}
+.ex-row__n {
+  width: 2em;
+  text-align: right;
+  padding-right: 0.3em;
+  font-size: var(--pt-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-mcq {
+  display: flex;
+  gap: 3em;
+  flex-wrap: wrap;
+}
+.ex-mcq__col {
+  padding: 0.3em 0.8em 0.3em 0;
+  border: var(--print-rule) solid var(--rule-strong);
+}
+
+.ex-tfs,
+.ex-saqs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2em;
+}
+.ex-tfq,
+.ex-saq {
+  padding: 0.3em 0.8em 0.4em 0.2em;
+  border: var(--print-rule) solid var(--rule-strong);
+  break-inside: avoid;
+}
+.ex .ex-tfq__n,
+.ex .ex-saq__n {
+  margin: 0 0 0.2em 0.6em;
+  font-size: var(--pt-label);
+  font-weight: 600;
+}
+.ex-tfq__h {
+  font-weight: 600;
+  width: var(--print-bubble);
+  text-align: center;
+  font-size: var(--print-bubble-label);
+  color: var(--ink-faint);
+  overflow: visible;
+  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+}
+.ex-row--head {
+  height: auto;
+}
+.ex-saq {
+  padding-left: 0.8em;
+}
+
+/* A column: a writing cell over its bubbles (Mã đề, short answers). */
+.ex-codebox__cols,
+.ex-saq__cols {
+  display: flex;
+}
+.ex-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--print-bubble-gap);
+  width: calc(var(--print-bubble) + var(--print-bubble-gap) * 2);
+}
+.ex-cell {
+  display: block;
+  box-sizing: border-box;
+  width: calc(var(--print-bubble) + var(--print-bubble-gap) * 2);
+  height: var(--print-answer-cell);
+  border: var(--print-rule) solid var(--ink);
+}
+.ex-col + .ex-col .ex-cell {
+  border-left: 0;
+}
+.ex-col .ex-cell {
+  margin-bottom: calc(var(--print-bubble-gap) / 2);
+}
+
+/* ---------- key ---------- */
+
+.ex-keypart {
+  margin-top: 1em;
+}
+.ex-keypart .ex-part__head {
+  margin-bottom: 0.5em;
+}
+.ex-keytab {
+  font-size: var(--pt-label);
+  line-height: var(--pt-label-lh);
+  margin-bottom: 0.5em;
+}
+.ex-keytab th {
+  font-weight: 600;
+  text-align: left;
+}
+.ex-keytab td {
+  min-width: 2.2em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ex-keytab td:last-child:not(:first-child) {
+  text-align: left;
+}
+.ex-keytab.ex-keytab--mcq td:last-child:not(:first-child) {
+  text-align: center;
+}
+.ex-keytab__a {
+  font-weight: 600;
+}
+.ex-keytab__tf + .ex-keytab__tf {
+  margin-left: 1em;
+}

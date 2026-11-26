@@ -1,4 +1,4 @@
-# Brand — the daisy logo (`@thichhoc/brand`)
+# Brand — the daisy logo (`@thichhoc-org/brand`)
 
 The rules below are the ones published at
 [thichhoc.com/branding](https://thichhoc.com/branding), restated for code. The
@@ -63,7 +63,7 @@ each other. The favicon set (16/32/48) is the one exception, drawn for that job.
 The logo goes **top-left**, inside the platform's safe zone (`format.*.safe`):
 it is where the eye lands first and the one corner no app covers with buttons or
 captions. On feed images keep it to **¼–⅓ of the width**, on vertical video at
-most **half**. `@thichhoc/social` applies this — see [social.md](social.md).
+most **half**. `@thichhoc-org/social` applies this — see [social.md](social.md).
 
 ## The daisy motif (not the logo)
 
@@ -78,7 +78,7 @@ for exactly this: the daisy as a *restrained ornament*.
 
 ## Colour
 
-All values come from `@thichhoc/tokens`; this table is a summary.
+All values come from `@thichhoc-org/tokens`; this table is a summary.
 
 **Logo colours** (`brand.*`) — for drawing the mark and large decorative areas.
 Not UI text colours.
@@ -93,7 +93,8 @@ Not UI text colours.
 
 **Interface colours** (`color.*`, light scheme shown) — paper `#f6f9f8`, ink
 `#14302e`, accent `#2c6b66` (links, buttons; AA), pollen `#f2b705` (decoration
-and focus ring only, **never text**). Everything is drawn from the logo: the teal
+and the focus ring's outer halo only, **never text**; the ring's contrast comes
+from the ink ring inside it). Everything is drawn from the logo: the teal
 of the tile, the white of the petals, the yellow of the centre.
 
 ## Type
@@ -103,13 +104,13 @@ such as ệ, ở, ữ sit correctly): **Bricolage Grotesque** for headings and t
 wordmark, **Be Vietnam Pro** for everything else; **JetBrains Mono** for code.
 The font files (SIL OFL 1.1) are committed in `packages/brand/fonts/` with their
 licences and checksums (`fonts.json`), downloaded unmodified from
-[google/fonts](https://github.com/google/fonts). `@thichhoc/social` uses the same
+[google/fonts](https://github.com/google/fonts). `@thichhoc-org/social` uses the same
 files.
 
 ## Using the package
 
 ```js
-import { lockupSvg, roundedSvg } from "@thichhoc/brand";
+import { lockupSvg, roundedSvg } from "@thichhoc-org/brand";
 
 header.innerHTML = lockupSvg({ height: 32, title: "thichhoc" });
 ```
@@ -120,7 +121,7 @@ Ids inside each SVG carry a suffix hashed from the call's parameters, so several
 marks can be inlined in one page; pass `idSuffix` (e.g. React's `useId()`) to
 force a fresh set. `title` adds `role="img"` and an accessible name.
 
-Static files are exported as `@thichhoc/brand/assets/<path>`:
+Static files are exported as `@thichhoc-org/brand/assets/<path>`:
 
 ```
 assets/
@@ -137,7 +138,7 @@ assets/
 ## Changing the mark
 
 ```bash
-pnpm --filter @thichhoc/brand generate   # rewrite src/outlines.g.js and assets/
+pnpm --filter @thichhoc-org/brand generate   # rewrite src/outlines.g.js and assets/
 pnpm check                               # CI: fails if anything is stale
 ```
 

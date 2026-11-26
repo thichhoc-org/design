@@ -11,7 +11,9 @@ One row of a list. React `ListRow` ↔ Flutter `ThListRow`.
 
 Min height 56 (14 units), padding 4 units across and 2 down, gap 3 units.
 Title `body` semibold `ink`, subtitle `small` `ink-faint`, both truncate.
-Rows carry no dividers themselves; the list adds them (`divide-y divide-rule`).
+Rows carry no dividers themselves; the list adds them (`divide-y divide-rule`,
+or [List](list.md)). With a `description` or `meta` (Ant's item meta) the row
+grows, and `leading` and `trailing` align to the top instead of the centre.
 
 ## Props
 
@@ -21,6 +23,8 @@ Rows carry no dividers themselves; the list adds them (`divide-y divide-rule`).
 | `subtitle` | node | — | Data, not a sentence. |
 | `leading` | node | — | Avatar, icon (sized `icon`), thumbnail. |
 | `trailing` | node | — | Badge, value. |
+| `description` | node / String | — | (#34) A sentence under the title and subtitle: `small` `ink-soft`, wraps. |
+| `meta` | node (Flutter `List<Widget>`) | — | (#34) A row under the text — Tags, Badges, a time — wrapping, 2 units apart, 1 unit below. |
 | `chevron` | boolean | `false` | The row opens another screen. |
 | `onClick` | handler | — | Makes the row a `<button>`. This is the contract's `onPress`. |
 | `href` / `render` | | — | Makes the row a link (`render` for next/link). |
@@ -29,8 +33,9 @@ Rows carry no dividers themselves; the list adds them (`divide-y divide-rule`).
 
 ## States
 
-pressable rows: hover and pressed `paper-shade`; focus: the shared `pollen`
-ring drawn inside the row (so it is not clipped by a card). Disabled: 45 %.
+pressable rows: hover and pressed `paper-shade`; focus (keyboard only): the
+shared focus ring drawn inside the row — ink on the edge, pollen inside — so a
+card does not clip it. Disabled: 45 %.
 
 ## Accessibility
 
@@ -41,5 +46,5 @@ ring drawn inside the row (so it is not clipped by a card). Disabled: 45 %.
 
 ## Tokens used
 
-`ink`, `ink-soft`, `ink-faint`, `paper-shade`, `pollen`; `icon`;
+`ink`, `ink-soft`, `ink-faint`, `paper-shade`, `focus`; `icon`;
 `text-body`, `text-small`; `space-unit`; `duration-fast`, `ease-standard`.

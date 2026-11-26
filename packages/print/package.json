@@ -1,0 +1,48 @@
+{
+  "name": "@thichhoc-org/print",
+  "version": "0.2.0",
+  "description": "thichhoc paged documents: HTML or Markdown + the design tokens → PDF with Playwright's Chromium. Page sizes, running heads and footers, Trang x/y, embedded brand fonts, KaTeX, PDF metadata, bleed and crop marks, byte-for-byte deterministic output.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./base.css": "./src/base.css",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "thichhoc-print": "./bin/print.mjs"
+  },
+  "files": [
+    "src",
+    "bin"
+  ],
+  "scripts": {
+    "print": "node bin/print.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:pdf": "node --test --test-concurrency=1 test/pdf.browser.mjs",
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@thichhoc-org/brand": "workspace:*",
+    "@thichhoc-org/markdown": "workspace:*",
+    "@thichhoc-org/tokens": "workspace:*",
+    "pdf-lib": "1.17.1",
+    "playwright": "1.65.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thichhoc-org/design.git",
+    "directory": "packages/print"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

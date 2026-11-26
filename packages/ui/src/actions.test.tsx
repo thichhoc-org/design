@@ -2,7 +2,19 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
+import { focusRing, focusRingInset, focusRingWithin } from "./classes.js";
 import { Button, IconButton, TextLink } from "./index.js";
+
+describe("focus ring", () => {
+  it("draws the ink inner ring and the pollen halo from the focus tokens, never pollen alone", () => {
+    for (const ring of [focusRing, focusRingInset, focusRingWithin]) {
+      expect(ring).toMatch(/outline-\(length:--focus-inner-width\)/);
+      expect(ring).toMatch(/outline-focus-inner/);
+      expect(ring).toMatch(/ring-focus-halo/);
+      expect(ring).not.toMatch(/pollen/);
+    }
+  });
+});
 
 describe("Button", () => {
   it("is a button named by its label; click and keyboard both press it", async () => {

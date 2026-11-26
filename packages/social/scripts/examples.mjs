@@ -21,7 +21,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { tokens } from "@thichhoc/tokens";
+import { tokens } from "@thichhoc-org/tokens";
 import { FONTS_JSON, buildHtml } from "../src/html.js";
 import { expandSpec, parseSpec } from "../src/spec.js";
 
@@ -84,10 +84,10 @@ if (CHECK) {
     if (f.endsWith(".png") && !expected.has(f)) errors.push(`examples/${f} has no spec — delete it`);
   }
   if (errors.length) {
-    console.error(`@thichhoc/social: examples out of date — run \`pnpm --filter @thichhoc/social examples\`:\n  - ${errors.join("\n  - ")}`);
+    console.error(`@thichhoc-org/social: examples out of date — run \`pnpm --filter @thichhoc-org/social examples\`:\n  - ${errors.join("\n  - ")}`);
     process.exit(1);
   }
-  console.log(`@thichhoc/social: ${items.length} example PNGs match their specs and templates.`);
+  console.log(`@thichhoc-org/social: ${items.length} example PNGs match their specs and templates.`);
 } else {
   const { openRenderer } = await import("../src/render.js");
   const renderer = await openRenderer();

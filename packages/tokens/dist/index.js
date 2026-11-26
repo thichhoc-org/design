@@ -37,8 +37,8 @@ export const tokens = {
     },
     "dark": {
       "paper": "#0f1d1c",
-      "paper-shade": "#162a28",
-      "paper-card": "#1b302e",
+      "paper-shade": "#142725",
+      "paper-card": "#1d3331",
       "ink": "#e8f1ef",
       "ink-soft": "#bccdca",
       "ink-faint": "#91a8a4",
@@ -48,8 +48,8 @@ export const tokens = {
       "on-accent": "#0f1d1c",
       "leaf": "#4a8a84",
       "pollen": "#f2b705",
-      "rule": "#2b4643",
-      "rule-strong": "#5f7f7b",
+      "rule": "#2e4a47",
+      "rule-strong": "#658581",
       "success": "#7ccb80",
       "success-soft": "#1c3a20",
       "warning": "#f2c14e",
@@ -169,8 +169,9 @@ export const tokens = {
   "space": {
     "unit": 4,
     "gutter": 16,
-    "gutter-wide": 32,
-    "section": 96
+    "gutter-wide": 24,
+    "section": 96,
+    "inset": 16
   },
   "size": {
     "control-md": 44,
@@ -179,9 +180,14 @@ export const tokens = {
     "hit": 44,
     "icon": 20,
     "icon-sm": 16,
+    "icon-lg": 24,
+    "row": 56,
     "page-width": 1160,
     "reader-width": 740,
-    "app-width": 480
+    "app-width": 480,
+    "header-height": 64,
+    "bottom-nav-height": 64,
+    "nav-width": 256
   },
   "radius": {
     "sm": 8,
@@ -204,6 +210,17 @@ export const tokens = {
       "css": "0 16px 40px rgb(20 48 46 / 0.14), 0 4px 12px rgb(20 48 46 / 0.08)",
       "level": 6
     }
+  },
+  "focus": {
+    "inner": {
+      "color": "ink",
+      "width": 2
+    },
+    "halo": {
+      "color": "pollen",
+      "width": 3
+    },
+    "offset": 0
   },
   "motion": {
     "duration-fast": 120,
@@ -314,6 +331,268 @@ export const tokens = {
         40,
         40
       ]
+    }
+  },
+  "density": {
+    "compact": {
+      "size": {
+        "control-sm": 32,
+        "control-md": 36,
+        "control-lg": 44,
+        "row": 44
+      },
+      "space": {
+        "inset": 12
+      }
+    }
+  },
+  "page": {
+    "a4": {
+      "width": 210,
+      "height": 297,
+      "margin": [
+        18,
+        15,
+        18,
+        15
+      ],
+      "unit": "mm"
+    },
+    "a5": {
+      "width": 148,
+      "height": 210,
+      "margin": [
+        14,
+        12,
+        16,
+        14
+      ],
+      "unit": "mm"
+    },
+    "book": {
+      "width": 170,
+      "height": 240,
+      "margin": [
+        20,
+        16,
+        22,
+        20
+      ],
+      "unit": "mm"
+    },
+    "b5": {
+      "width": 176,
+      "height": 250,
+      "margin": [
+        20,
+        16,
+        22,
+        20
+      ],
+      "unit": "mm"
+    },
+    "slide": {
+      "width": 338.67,
+      "height": 190.5,
+      "margin": [
+        12.7,
+        12.7,
+        12.7,
+        12.7
+      ],
+      "unit": "mm",
+      "raster": [
+        1920,
+        1080
+      ]
+    }
+  },
+  "print": {
+    "bleed": {
+      "value": 3,
+      "unit": "mm"
+    },
+    "safe": {
+      "value": 5,
+      "unit": "mm"
+    },
+    "crop-mark-length": {
+      "value": 5,
+      "unit": "mm"
+    },
+    "crop-mark-offset": {
+      "value": 3,
+      "unit": "mm"
+    },
+    "crop-mark-weight": {
+      "value": 0.25,
+      "unit": "pt"
+    },
+    "rule": {
+      "value": 0.5,
+      "unit": "pt"
+    },
+    "rule-heavy": {
+      "value": 1.5,
+      "unit": "pt"
+    },
+    "bubble": {
+      "value": 4.5,
+      "unit": "mm"
+    },
+    "bubble-gap": {
+      "value": 1.5,
+      "unit": "mm"
+    },
+    "bubble-label": {
+      "value": 7,
+      "unit": "pt"
+    },
+    "answer-cell": {
+      "value": 7,
+      "unit": "mm"
+    },
+    "answer-line": {
+      "value": 8,
+      "unit": "mm"
+    },
+    "lockup": {
+      "value": 9,
+      "unit": "mm"
+    },
+    "qr": {
+      "value": 20,
+      "unit": "mm"
+    },
+    "answer-grid": {
+      "value": 5,
+      "unit": "mm"
+    },
+    "book-gutter-step": {
+      "value": 2,
+      "unit": "mm"
+    },
+    "paper-caliper": {
+      "value": 0.1,
+      "unit": "mm"
+    },
+    "spine-allowance": {
+      "value": 0.5,
+      "unit": "mm"
+    },
+    "spine-text-min": {
+      "value": 6,
+      "unit": "mm"
+    },
+    "barcode-module": {
+      "value": 0.33,
+      "unit": "mm"
+    }
+  },
+  "printText": {
+    "display": {
+      "size": 28,
+      "lineHeight": 1.1,
+      "weight": 600,
+      "tracking": -0.02,
+      "font": "display",
+      "from": "display"
+    },
+    "h1": {
+      "size": 20,
+      "lineHeight": 1.15,
+      "weight": 600,
+      "tracking": -0.015,
+      "font": "display",
+      "from": "h1"
+    },
+    "h2": {
+      "size": 15,
+      "lineHeight": 1.2,
+      "weight": 600,
+      "tracking": -0.01,
+      "font": "display",
+      "from": "h2"
+    },
+    "h3": {
+      "size": 12.5,
+      "lineHeight": 1.25,
+      "weight": 600,
+      "tracking": 0,
+      "font": "display",
+      "from": "h3"
+    },
+    "title": {
+      "size": 11.5,
+      "lineHeight": 1.3,
+      "weight": 600,
+      "tracking": 0,
+      "font": "display",
+      "from": "title"
+    },
+    "reading": {
+      "size": 11,
+      "lineHeight": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "font": "body",
+      "from": "reading"
+    },
+    "body": {
+      "size": 10.5,
+      "lineHeight": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "font": "body",
+      "from": "body"
+    },
+    "label": {
+      "size": 10,
+      "lineHeight": 1.35,
+      "weight": 600,
+      "tracking": 0,
+      "font": "body",
+      "from": "label"
+    },
+    "small": {
+      "size": 9.5,
+      "lineHeight": 1.4,
+      "weight": 400,
+      "tracking": 0,
+      "font": "body",
+      "from": "small"
+    },
+    "footnote": {
+      "size": 9.5,
+      "lineHeight": 1.35,
+      "weight": 400,
+      "tracking": 0,
+      "font": "body",
+      "from": "caption"
+    },
+    "running-head": {
+      "size": 9.5,
+      "lineHeight": 1.2,
+      "weight": 500,
+      "tracking": 0.02,
+      "font": "body",
+      "from": "caption"
+    },
+    "paper-title": {
+      "size": 14,
+      "lineHeight": 1.2,
+      "weight": 600,
+      "tracking": 0.02,
+      "font": "display",
+      "from": "h3"
+    },
+    "cover": {
+      "size": 40,
+      "lineHeight": 1.05,
+      "weight": 600,
+      "tracking": -0.025,
+      "font": "display",
+      "from": "display"
     }
   }
 };

@@ -1,24 +1,40 @@
 {
-  "name": "@thichhoc/css",
-  "version": "0.1.0",
+  "name": "@thichhoc-org/css",
+  "version": "0.2.0",
   "description": "thichhoc design system as one plain stylesheet: tokens, base element rules and th-* component classes for standalone HTML pages. No build step for consumers.",
   "type": "module",
   "license": "UNLICENSED",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "style": "./dist/thichhoc.css",
   "exports": {
     ".": "./dist/thichhoc.css",
     "./thichhoc.css": "./dist/thichhoc.css",
     "./thichhoc.min.css": "./dist/thichhoc.min.css",
+    "./thichhoc-extra.css": "./dist/thichhoc-extra.css",
+    "./thichhoc-extra.min.css": "./dist/thichhoc-extra.min.css",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "src", "README.md"],
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@thichhoc/tokens": "workspace:*"
+    "@thichhoc-org/tokens": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thichhoc-org/design.git",
+    "directory": "packages/css"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

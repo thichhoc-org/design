@@ -1,4 +1,4 @@
-/* Types for @thichhoc/social. */
+/* Types for @thichhoc-org/social. */
 
 export type Format = "og" | "post-square" | "post-portrait" | "story" | "reel" | "fb-cover" | "avatar" | "yt-thumb";
 export type Layout = "tip" | "quote" | "title" | "list" | "announcement" | "mark";

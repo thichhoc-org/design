@@ -1,0 +1,192 @@
+/* ============================================================
+   @thichhoc-org/book — the cover spread (back · spine · front).
+
+   One page, margin 0: the page box is the trimmed spread plus the
+   bleed (--th-bleed, 3 mm print-ready, 0 otherwise), so the outer
+   panels are one bleed wider than their trimmed width. Text and logos
+   stay --cv-safe inside the trim and the folds. cover.js sets the
+   --cv-* sizes from the tokens and the spine width.
+   ============================================================ */
+
+@page {
+  margin: 0;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+.cv {
+  display: grid;
+  grid-template-columns: calc(var(--cv-panel) + var(--th-bleed)) var(--cv-spine) calc(var(--cv-panel) + var(--th-bleed));
+  height: var(--th-page-height);
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.cv svg {
+  display: block;
+}
+
+/* ---------- front ---------- */
+
+.cv-front {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--th-bleed) + var(--cv-top)) calc(var(--th-bleed) + var(--cv-outside)) calc(var(--th-bleed) + var(--cv-bottom)) calc(var(--cv-outside) + var(--cv-safe));
+}
+.cv-motif {
+  position: absolute;
+  width: calc(var(--cv-panel) * 0.95);
+  right: calc(var(--cv-panel) * -0.3);
+  bottom: calc(var(--cv-panel) * 0.08);
+  opacity: 1;
+}
+.cv-motif svg {
+  width: 100%;
+  height: auto;
+}
+.cv-front-text,
+.cv-front-foot {
+  position: relative;
+}
+.cv-series {
+  font-family: var(--pt-label-face);
+  font-size: var(--pt-label);
+  font-weight: var(--pt-label-w);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 calc(var(--pt-cover) * 0.8);
+  padding-top: 0.6em;
+  border-top: var(--print-rule-heavy) solid var(--pollen);
+  width: max-content;
+}
+.cv-title {
+  font-family: var(--pt-cover-face);
+  font-size: var(--pt-cover);
+  line-height: var(--pt-cover-lh);
+  font-weight: var(--pt-cover-w);
+  letter-spacing: var(--pt-cover-ls);
+  margin: 0 0 0.35em;
+  max-width: 80%;
+}
+.cv-subtitle {
+  font-family: var(--pt-h2-face);
+  font-size: var(--pt-h2);
+  line-height: var(--pt-h2-lh);
+  font-weight: 400;
+  margin: 0;
+}
+.cv-front-foot {
+  margin-top: auto;
+}
+.cv-authors {
+  font-size: var(--pt-reading);
+  font-weight: 500;
+  margin: 0 0 1.2em;
+}
+.cv-front-foot svg {
+  height: calc(var(--pt-cover) * 0.9);
+  width: auto;
+}
+
+/* ---------- spine ---------- */
+
+.cv-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--th-bleed) + var(--cv-top)) 0 calc(var(--th-bleed) + var(--cv-safe) * 2);
+  overflow: hidden;
+}
+.cv-spine-text {
+  writing-mode: vertical-rl;
+  margin: 0;
+  display: flex;
+  gap: 1.5em;
+  align-items: center;
+  font-size: min(var(--pt-h3), calc(var(--cv-spine) * 0.55));
+  line-height: 1;
+  white-space: nowrap;
+}
+.cv-spine-title {
+  font-family: var(--pt-h3-face);
+  font-weight: 600;
+}
+.cv-spine-author {
+  font-weight: 400;
+}
+.cv-spine svg {
+  width: calc(var(--cv-spine) * 0.7);
+  height: auto;
+}
+
+/* ---------- back ---------- */
+
+.cv-back {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--th-bleed) + var(--cv-top)) calc(var(--cv-outside) + var(--cv-safe)) calc(var(--th-bleed) + var(--cv-bottom)) calc(var(--th-bleed) + var(--cv-outside));
+}
+.cv-blurb {
+  font-size: var(--pt-reading);
+  line-height: var(--pt-reading-lh);
+  max-width: 92%;
+}
+.cv-blurb p {
+  margin: 0 0 0.8em;
+}
+.cv-blurb h2 {
+  font-size: var(--pt-title);
+  line-height: var(--pt-title-lh);
+  margin: 1.2em 0 0.4em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cv-blurb ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.cv-blurb li {
+  margin-bottom: 0.2em;
+}
+.cv-back-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1em;
+}
+.cv-imprint svg {
+  height: calc(var(--pt-cover) * 0.7);
+  width: auto;
+}
+.cv-imprint p {
+  font-size: var(--pt-small);
+  margin: 0.6em 0 0;
+}
+.cv-barcode svg {
+  margin: 0.2em auto;
+}
+.cv-barcode {
+  background: var(--paper-card);
+  color: var(--ink);
+  padding: 0.5em 0.6em 0.4em;
+  text-align: center;
+}
+.cv-isbn,
+.cv-price {
+  font-family: var(--face-mono);
+  font-size: var(--pt-small);
+  margin: 0;
+}
+.cv-price {
+  font-family: var(--face-body);
+  font-weight: 600;
+}

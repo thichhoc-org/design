@@ -1,0 +1,44 @@
+/* @thichhoc-org/markdown — styles the HTML that renderMarkdown() produces needs.
+   KaTeX's stylesheet (its fonts are loaded relative to it, from the katex
+   package), plus the thichhoc rules for math and Vietnamese text. Layout
+   (tables, lists, spacing) belongs to the template that shows the text. */
+@import "katex/dist/katex.min.css";
+
+/* Math sits at 1.05 em of the text (docs/exam.md): Computer Modern looks
+   small beside Be Vietnam Pro's large x-height, KaTeX's 1.21 em too big. */
+.katex {
+  font-size: 1.05em;
+}
+
+/* \text{…} inside a formula is prose: set it in the body face, which has
+   every Vietnamese diacritic (KaTeX_Main has none of ơ, ư, ệ). */
+.katex .text {
+  font-family: var(--face-body, inherit);
+}
+
+/* Display math: centred on its own line; a wide formula scrolls on a
+   screen rather than overflowing the column. */
+.th-math-display {
+  margin: 0.75em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.th-math-display > .katex-display {
+  margin: 0;
+}
+
+/* An inline formula and the punctuation after it never part at a line end. */
+.th-math-nowrap {
+  white-space: nowrap;
+}
+
+/* A formula that did not parse (non-strict rendering): visible, never hidden. */
+.th-math-error {
+  font-family: var(--face-mono, monospace);
+  text-decoration: underline wavy;
+}
+
+/* Vietnamese breaks lines only between syllables: never hyphenate. */
+:lang(vi) {
+  hyphens: manual;
+}

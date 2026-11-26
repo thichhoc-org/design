@@ -25,7 +25,7 @@ the selected one is a `paper-card` pill with `elev-1`.
 - **selected**: `paper-card`, `ink`, `elev-1`.
 - **unselected**: transparent, `ink-soft`; hover `ink`.
 - **disabled**: 45 %, not-allowed cursor.
-- **focus**: the shared `pollen` ring on the focused segment.
+- **focus**: the shared focus ring (ink + pollen halo) on the focused segment, keyboard only.
 
 ## Accessibility
 
@@ -35,6 +35,6 @@ the selected one is a `paper-card` pill with `elev-1`.
 
 ## Tokens used
 
-`paper-shade`, `paper-card`, `ink`, `ink-soft`, `pollen`; `control-sm`,
+`paper-shade`, `paper-card`, `ink`, `ink-soft`, `focus`; `control-sm`,
 `control-md`; `text-label`, `text-small`; `radius-md`, `radius-sm`; `elev-1`;
 `duration-fast`, `ease-standard`.

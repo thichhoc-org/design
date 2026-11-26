@@ -1,0 +1,256 @@
+/* Navigation (#30) — docs/components/breadcrumb.md, pagination.md, steps.md,
+   anchor.md, float-button.md. Static versions: no collapsing breadcrumb, no
+   scroll spy, no menus (those need script).
+
+     <nav aria-label="Đường dẫn"><ol class="th-breadcrumb">
+       <li><a href="/">Trang chủ</a></li><li aria-current="page">Toán</li></ol></nav>
+     <nav aria-label="Phân trang" class="th-pagination">
+       <a href="?p=1" aria-label="Trang 1">1</a><a aria-current="page" aria-label="Trang 2">2</a> …</nav>
+     <ol class="th-steps"><li class="th-step th-step--finish">
+       <span class="th-step__marker">1</span><span class="th-step__title">Tài khoản</span></li> …</ol>
+     <nav aria-label="Mục lục"><ul class="th-toc"><li><a href="#a">Giới thiệu</a></li></ul></nav>
+     <a class="th-fab" href="#top" aria-label="Lên đầu trang"><svg …/></a> */
+
+.th-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-unit) calc(var(--space-unit) * 1.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--face-body);
+  color: var(--ink-soft);
+}
+
+.th-breadcrumb > li {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 1.5);
+  min-width: 0;
+}
+
+/* the chevron (lucide chevron-right), in currentColor */
+.th-breadcrumb > li + li::before {
+  content: "";
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  background: var(--ink-faint);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.th-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+.th-breadcrumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.th-breadcrumb [aria-current="page"] {
+  color: var(--ink);
+}
+
+.th-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-unit);
+}
+
+.th-pagination > a,
+.th-pagination > button {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--control-md);
+  height: var(--control-md);
+  border: 0;
+  border-radius: var(--r-md);
+  padding-inline: calc(var(--space-unit) * 2);
+  background: none;
+  color: var(--ink-soft);
+  font: var(--t-label-w) var(--t-label) / 1 var(--face-body);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+.th-pagination > a:hover {
+  background: var(--paper-shade);
+  color: var(--ink);
+}
+
+.th-pagination > [aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.th-steps {
+  display: flex;
+  gap: calc(var(--space-unit) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.th-step {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: calc(var(--space-unit) * 3);
+  min-width: 0;
+  color: var(--ink-soft);
+  font: var(--t-label-w) var(--t-label) / var(--t-label-lh) var(--face-body);
+}
+
+/* the connector to the next step */
+.th-step:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  min-width: calc(var(--space-unit) * 6);
+  height: 1px;
+  background: var(--rule);
+}
+
+.th-step:last-child {
+  flex: none;
+}
+
+.th-step__marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--space-unit) * 8);
+  height: calc(var(--space-unit) * 8);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  font-variant-numeric: tabular-nums;
+}
+
+.th-step__title {
+  color: inherit;
+}
+
+.th-step__desc {
+  display: block;
+  color: var(--ink-soft);
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--face-body);
+}
+
+.th-step--process,
+.th-step--finish {
+  color: var(--ink);
+}
+
+.th-step--process > .th-step__marker {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.th-step--finish > .th-step__marker {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.th-step--finish::after {
+  height: 2px;
+  background: var(--accent);
+}
+
+.th-step--error {
+  color: var(--danger);
+}
+
+.th-step--error > .th-step__marker {
+  border-color: transparent;
+  background: var(--danger-soft);
+}
+
+.th-steps--vertical {
+  flex-direction: column;
+}
+
+.th-steps--vertical > .th-step {
+  flex-wrap: wrap;
+}
+
+.th-steps--vertical > .th-step::after {
+  display: none;
+}
+
+@media (width < --bp-sm) {
+  .th-steps {
+    flex-direction: column;
+  }
+
+  .th-step::after {
+    display: none;
+  }
+}
+
+.th-toc {
+  margin: 0;
+  padding: 0;
+  border-inline-start: 2px solid var(--rule);
+  list-style: none;
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--face-body);
+}
+
+.th-toc .th-toc {
+  border: 0;
+}
+
+.th-toc a {
+  display: flex;
+  align-items: center;
+  min-height: var(--hit);
+  margin-inline-start: calc(2px * -1);
+  border-inline-start: 2px solid transparent;
+  padding-inline-start: calc(var(--space-unit) * 3);
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.th-toc .th-toc a {
+  padding-inline-start: calc(var(--space-unit) * 6);
+}
+
+.th-toc a:hover {
+  color: var(--ink);
+}
+
+.th-toc a[aria-current] {
+  border-inline-start-color: var(--accent);
+  color: var(--accent);
+}
+
+.th-fab {
+  position: fixed;
+  inset-inline-end: var(--space-gutter);
+  bottom: calc(env(safe-area-inset-bottom) + var(--space-gutter));
+  z-index: 30;
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-lg);
+  height: var(--control-lg);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  background: var(--paper-card);
+  box-shadow: var(--elev-2);
+  color: var(--ink);
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+.th-fab:hover {
+  background: var(--paper-shade);
+}
+
+.th-fab > svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}

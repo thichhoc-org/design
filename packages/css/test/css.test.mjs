@@ -12,8 +12,8 @@ const dep = (spec) => readFileSync(fileURLToPath(import.meta.resolve(spec)), "ut
 const srcFiles = readdirSync(pkg("src")).filter((f) => f.endsWith(".css"));
 const src = Object.fromEntries(srcFiles.map((f) => [f, read(`src/${f}`)]));
 const allSrc = Object.values(src).join("\n");
-const tokensCss = dep("@thichhoc/tokens/tokens.css");
-const tokens = JSON.parse(dep("@thichhoc/tokens/tokens.json"));
+const tokensCss = dep("@thichhoc-org/tokens/tokens.css");
+const tokens = JSON.parse(dep("@thichhoc-org/tokens/tokens.json"));
 const demo = read("demo/index.html");
 
 /* Comments and quoted strings (data: URIs) are not design values. */
@@ -43,7 +43,7 @@ test("src/ holds no design values: no colour literals, px only for hairline stro
     assert.equal(fn, null, `src/${file}: raw colour function ${fn}`);
     const named = code.match(/:\s*[^;{}]*\b(white|black|gr[ae]y|red|green|blue)\b/gi);
     assert.equal(named, null, `src/${file}: named colour in ${named}`);
-    // 1–3px are stroke widths (borders, outlines, the focus ring); anything
+    // 1–3px are stroke widths (borders, outlines); anything
     // larger is a size and must come from a token (rem via --space-unit etc.).
     for (const [px] of code.matchAll(/-?\d*\.?\d+px\b/g)) {
       assert.ok(["1px", "2px", "3px", "-1px", "-3px"].includes(px), `src/${file}: raw size ${px}`);
@@ -102,6 +102,19 @@ test("text pairs chosen by the components meet WCAG AA in both schemes", () => {
       assert.ok(r >= 4.5, `${scheme}: ${fg} on ${bg} is ${r.toFixed(2)}:1`);
     }
   }
+});
+
+test("the extra bundle holds every non-core source, without the tokens", async () => {
+  const { CORE, SOURCES } = await import("../scripts/build.mjs");
+  const core = read("dist/thichhoc.css");
+  const extra = read("dist/thichhoc-extra.css");
+  for (const [file] of SOURCES) {
+    const marker = `/* ---- src/${file} ---- */`;
+    assert.equal(core.includes(marker), CORE.has(file), `${file} in thichhoc.css`);
+    assert.equal(extra.includes(marker), !CORE.has(file), `${file} in thichhoc-extra.css`);
+  }
+  assert.doesNotMatch(extra, /--color-paper:/, "extra must not repeat the tokens");
+  assert.doesNotMatch(read("dist/thichhoc-extra.min.css"), /--bp-/);
 });
 
 test("minify keeps strings and selector spaces intact", () => {

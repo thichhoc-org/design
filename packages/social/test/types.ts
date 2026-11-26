@@ -1,5 +1,5 @@
 // Compiled by `pnpm build` (tsc --noEmit): fails if the public types drift from how callers use them.
-import { buildHtml, expandSpec, openRenderer, validateSpec, FORMATS, type Spec, type Slide } from "@thichhoc/social";
+import { buildHtml, expandSpec, openRenderer, validateSpec, FORMATS, type Spec, type Slide } from "@thichhoc-org/social";
 
 const spec: Spec = {
   format: "post-portrait",

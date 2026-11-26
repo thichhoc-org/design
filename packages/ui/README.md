@@ -1,36 +1,36 @@
-# @thichhoc/ui
+# @thichhoc-org/ui
 
 React 19 components of the thichhoc design system, on Tailwind 4 and
-[Base UI](https://base-ui.com), styled only from `@thichhoc/tokens`.
+[Base UI](https://base-ui.com), styled only from `@thichhoc-org/tokens`.
 The contract shared with Flutter is [`docs/components/README.md`](../../docs/components/README.md);
 each component has its own spec beside it.
 
 ## Use it in a Next.js app
 
-Install `@thichhoc/ui` and `@thichhoc/tokens` (see the Distribution issue for
+Install `@thichhoc-org/ui` and `@thichhoc-org/tokens` (see the Distribution issue for
 the source), then:
 
 ```css
 /* app/globals.css */
 @import "tailwindcss";
-@import "@thichhoc/tokens/tokens.css";
-@import "@thichhoc/tokens/theme.css";
-@import "@thichhoc/ui/styles.css";
+@import "@thichhoc-org/tokens/tokens.css";
+@import "@thichhoc-org/tokens/theme.css";
+@import "@thichhoc-org/ui/styles.css";
 ```
 
-`@thichhoc/ui/styles.css` carries `@source "./"`, which points Tailwind at the
-compiled components in `node_modules/@thichhoc/ui/dist`, so their classes are
+`@thichhoc-org/ui/styles.css` carries `@source "./"`, which points Tailwind at the
+compiled components in `node_modules/@thichhoc-org/ui/dist`, so their classes are
 generated without any extra line. If your setup drops that (an older Tailwind,
 a CSS pipeline that inlines imports before Tailwind sees them), add it
 yourself, relative to the CSS file:
 
 ```css
-@source "../node_modules/@thichhoc/ui/dist";
+@source "../node_modules/@thichhoc-org/ui/dist";
 ```
 
 ```tsx
 // app/layout.tsx
-import { ToastProvider } from "@thichhoc/ui";
+import { ToastProvider } from "@thichhoc-org/ui";
 
 <html lang="vi" className={`${display.variable} ${body.variable}`}>
   <body className="bg-paper text-ink font-body">
@@ -40,7 +40,7 @@ import { ToastProvider } from "@thichhoc/ui";
 ```
 
 ```tsx
-import { Button, Card, TextField, toast } from "@thichhoc/ui";
+import { Button, Card, TextField, toast } from "@thichhoc-org/ui";
 import Link from "next/link";
 
 <Button render={<Link href="/khoa-hoc" />}>Xem khoá học</Button>
@@ -58,10 +58,10 @@ import Link from "next/link";
 ## Develop
 
 ```bash
-pnpm --filter @thichhoc/ui storybook        # http://localhost:6106, light/dark in the toolbar
-pnpm --filter @thichhoc/ui test             # typecheck + vitest
-pnpm --filter @thichhoc/ui build            # tsc → dist/, copies styles.css
-pnpm --filter @thichhoc/ui build-storybook  # static Storybook in storybook-static/
+pnpm --filter @thichhoc-org/ui storybook        # http://localhost:6106, light/dark in the toolbar
+pnpm --filter @thichhoc-org/ui test             # typecheck + vitest
+pnpm --filter @thichhoc-org/ui build            # tsc → dist/, copies styles.css
+pnpm --filter @thichhoc-org/ui build-storybook  # static Storybook in storybook-static/
 ```
 
 Rules: no raw hex, px or durations in a component — Tailwind utilities from

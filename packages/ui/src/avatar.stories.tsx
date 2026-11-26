@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Avatar } from "./avatar";
+import { Avatar, AvatarGroup } from "./avatar";
 
 const meta = {
   title: "Display/Avatar",
@@ -31,6 +31,21 @@ export const SizesAndTones: Story = {
         {/* The photo fails to load: initials stay. */}
         <Avatar name="Đặng Quốc Bảo" src="/anh-khong-ton-tai.jpg" />
       </div>
+    </div>
+  ),
+};
+
+// AvatarGroup (#34)
+const people = ["Nguyễn Lan Anh", "Trần Minh Đức", "Lê Thu Hà", "Phạm Quốc Bảo", "Võ Mai", "Đặng Khoa", "Huỳnh Ngọc Trâm", "Bùi An"].map(
+  (name) => ({ name }),
+);
+
+export const Group: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <AvatarGroup items={people} size="sm" label="Thành viên lớp 6A" />
+      <AvatarGroup items={people} max={3} label="Thành viên lớp 6A" />
+      <AvatarGroup items={people.slice(0, 4)} size="lg" label="Giáo viên" />
     </div>
   ),
 };

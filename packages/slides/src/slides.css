@@ -1,0 +1,690 @@
+/* ============================================================
+   slides.css — the thichhoc slide layouts.
+
+   Written ONLY in token variables (tokens.css) times unitless factors.
+   theme.js sets on .th-deck:
+     --w --h                  the slide page (tokens.page.slide), mm
+     --k                      the projection scale: a token × --k is its
+                              size on the slide (body 16 → 40 px at 1920)
+     --safe-t/-r/-b/-l        the safe area (tokens.page.slide.margin)
+   and scopes the dark palette to .theme-ink.
+
+   Sizes quoted in comments are px at the 1920 × 1080 raster.
+   ============================================================ */
+
+/* Slides are a fixed canvas: rem is the token base (16 px), never the
+   document's print size or the reader's browser setting. */
+html {
+  font-size: medium;
+}
+.th-deck,
+.th-deck *,
+.th-deck *::before,
+.th-deck *::after {
+  box-sizing: border-box;
+}
+
+.th-slide {
+  /* one step of the grid: the 4 px space unit, projected (10 px) */
+  --s: calc(var(--space-unit) * var(--k));
+  /* the type scale for projection */
+  --fs-display: calc(var(--t-display) * var(--k)); /* 140 — title, section, closing */
+  --fs-title: calc(var(--t-h2) * var(--k)); /* 75 — slide title */
+  --fs-h3: calc(var(--t-h3) * var(--k)); /* 55 — sub-heading */
+  --fs-lead: calc(var(--t-lead) * var(--k)); /* 47.5 — lead, short bullets */
+  --fs-body: calc(var(--t-body) * var(--k)); /* 40 — body, bullets */
+  --fs-dense: calc(var(--t-small) * var(--k)); /* 32.5 — tables, code, two columns */
+  --fs-small: calc(var(--t-caption) * var(--k)); /* 30 — captions, sources, footer: the floor */
+  /* the text frame: the safe area plus a breathing margin */
+  --pad-t: calc(var(--safe-t) + var(--s) * 2.4);
+  --pad-r: calc(var(--safe-r) + var(--s) * 4);
+  --pad-b: calc(var(--safe-b) + var(--s) * 2.4);
+  --pad-l: calc(var(--safe-l) + var(--s) * 4);
+  --gutter: calc(var(--s) * 4);
+
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--face-body);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  font-weight: 400;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ---------- themes ----------
+   paper: the light UI palette — the default for teaching: lit rooms,
+          projectors that wash out dark backgrounds, PDFs that get printed.
+   teal:  the logo's tile colour, petal type — structure only: title,
+          section dividers, a quote, closing. Never dense text.
+   ink:   the dark UI palette — dark rooms, stages, webinars on screen. */
+.theme-paper,
+.theme-ink {
+  --bg: var(--paper);
+  --card: var(--paper-shade);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --fg-faint: var(--ink-faint);
+  --em: var(--accent);
+  --num: var(--accent);
+  --rule-c: var(--rule);
+  --rule-s: var(--rule-strong);
+  --motif: var(--rule);
+}
+.theme-teal {
+  --bg: var(--brand-teal);
+  --card: var(--brand-shadow);
+  --fg: var(--brand-petal);
+  --fg-soft: var(--accent-soft);
+  --fg-faint: var(--accent-soft);
+  --em: var(--brand-petal);
+  --num: var(--brand-petal);
+  --rule-c: var(--brand-shadow);
+  --rule-s: var(--accent-soft);
+  --motif: var(--brand-shadow);
+}
+
+/* ---------- the frame: header (logo), content, footer (chrome) ---------- */
+.frame {
+  position: absolute;
+  inset: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
+  display: flex;
+  flex-direction: column;
+}
+.content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow: hidden;
+}
+.content > * {
+  max-width: 100%;
+}
+/* Slides that teach start at the top, under the title, where the eye
+   returns on every slide; title, section, stat, quote and closing sit in
+   the middle. */
+:is(.layout-agenda, .layout-content, .layout-columns, .layout-figure, .layout-math, .layout-code, .layout-table, .layout-exercise) .content {
+  justify-content: flex-start;
+}
+
+.top {
+  flex: none;
+  display: flex;
+}
+.top-logo {
+  height: calc(var(--s) * 7.2); /* 72: a quarter of the width at most */
+}
+.top-logo svg,
+.chrome-logo svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.chrome {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s) * 3);
+  padding-top: calc(var(--s) * 2.4);
+  font-size: var(--fs-small);
+  line-height: 1.2;
+  color: var(--fg-faint);
+}
+.chrome-logo {
+  height: calc(var(--s) * 4.2); /* 42: the tile stays above the 24 px minimum */
+  flex: none;
+}
+.chrome-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chrome-num {
+  flex: none;
+  font-family: var(--face-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fg-soft);
+}
+.chrome-total {
+  color: var(--fg-faint);
+  font-weight: 400;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the daisy motif: large, quiet, cropped by the edge (as on social) ---------- */
+.motif {
+  position: absolute;
+  width: calc(var(--h) * 1.5);
+  aspect-ratio: 1;
+  right: calc(var(--h) * -0.45);
+  bottom: calc(var(--h) * -0.55);
+  color: var(--motif);
+}
+.motif svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.layout-quote .motif {
+  right: auto;
+  left: calc(var(--h) * -0.7);
+  bottom: calc(var(--h) * -0.75);
+}
+
+/* ---------- type ---------- */
+.th-slide :where(h1, h2, h3, h4, p, ul, ol, blockquote, figure, table, pre) {
+  margin: 0;
+}
+.th-slide :where(blockquote, table, th, td, pre) {
+  border: 0;
+  padding: 0;
+}
+.th-slide :where(strong, b) {
+  font-weight: 600;
+}
+.th-slide :where(em) {
+  font-style: normal;
+  color: var(--em);
+}
+.th-slide :where(a) {
+  color: inherit;
+  text-decoration-color: var(--rule-s);
+  text-underline-offset: 0.18em;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s) * 2);
+  margin-bottom: calc(var(--s) * 3);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--em);
+}
+.theme-teal .eyebrow {
+  color: var(--fg-soft);
+}
+/* The pollen bar: daisy-centre yellow, decoration only. */
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: calc(var(--s) * 6);
+  height: calc(var(--s) * 0.9);
+  border-radius: var(--r-pill);
+  background: var(--pollen);
+}
+
+.display {
+  font-family: var(--face-display);
+  font-weight: 600;
+  font-size: var(--fs-display);
+  line-height: 1.06;
+  letter-spacing: var(--t-h3-ls);
+  text-wrap: balance;
+  color: var(--fg);
+}
+.slide-title {
+  flex: none;
+  font-family: var(--face-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.1;
+  letter-spacing: var(--t-h3-ls);
+  text-wrap: balance;
+  color: var(--fg);
+  margin-bottom: calc(var(--s) * 5);
+}
+.lead {
+  margin-top: calc(var(--s) * 4);
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+  color: var(--fg-soft);
+  max-width: 28em;
+  text-wrap: pretty;
+}
+.lead p + p {
+  margin-top: 0.5em;
+}
+.byline {
+  margin-top: calc(var(--s) * 6);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--fg-soft);
+}
+
+/* Body text and its blocks. */
+.prose {
+  min-height: 0;
+  text-wrap: pretty;
+}
+.prose > * + * {
+  margin-top: calc(var(--s) * 3);
+}
+.prose h3 {
+  font-family: var(--face-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  letter-spacing: var(--t-h3-ls);
+  color: var(--fg);
+}
+.prose h4 {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.prose p {
+  color: var(--fg-soft);
+  max-width: 34em;
+}
+.prose strong {
+  color: var(--fg);
+}
+.prose :where(ul, ol) {
+  padding-left: 1.2em;
+  color: var(--fg);
+}
+.prose li + li {
+  margin-top: calc(var(--s) * 1.6);
+}
+.prose li::marker {
+  color: var(--num);
+  font-weight: 600;
+}
+.prose ul > li {
+  list-style: none;
+  position: relative;
+}
+/* A short accent dash, sized to the text: the bullet. */
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: 0.66em;
+  width: 0.5em;
+  height: 0.12em;
+  border-radius: var(--r-pill);
+  background: var(--num);
+}
+.prose li > :where(ul, ol) {
+  margin-top: calc(var(--s) * 1.2);
+  font-size: var(--fs-dense);
+  color: var(--fg-soft);
+}
+.prose code {
+  font-family: var(--face-mono);
+  font-size: 0.9em;
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(var(--h) * 0.45);
+}
+
+/* ---------- title, section, closing ---------- */
+.layout-title .content,
+.layout-closing .content {
+  padding-bottom: calc(var(--s) * 4);
+}
+.layout-title .display {
+  max-width: 11em;
+}
+.layout-section .content {
+  justify-content: center;
+}
+.layout-section .display {
+  max-width: 12em;
+}
+.contact {
+  list-style: none;
+  padding: 0;
+  margin-top: calc(var(--s) * 6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--s) * 1.6) calc(var(--s) * 6);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  color: var(--fg);
+}
+.contact a {
+  text-decoration: none;
+}
+
+/* ---------- agenda ---------- */
+.agenda ol,
+.agenda ul {
+  list-style: none;
+  padding: 0;
+  counter-reset: agenda;
+  display: grid;
+  grid-auto-flow: row;
+  gap: 0 var(--gutter);
+}
+.agenda--two ol,
+.agenda--two ul {
+  grid-template-columns: 1fr 1fr;
+}
+.agenda li {
+  counter-increment: agenda;
+  display: grid;
+  grid-template-columns: calc(var(--fs-lead) * 1.9) 1fr;
+  align-items: baseline;
+  padding-block: calc(var(--s) * 2.4);
+  border-top: calc(var(--s) * 0.2) solid var(--rule-c);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.agenda li::before {
+  content: counter(agenda, decimal-leading-zero);
+  font-family: var(--face-display);
+  font-weight: 600;
+  color: var(--num);
+}
+
+/* ---------- two columns ---------- */
+.cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--gutter) * 2);
+  align-content: start;
+}
+/* Two columns hold half as much: body size unless the text needs less. */
+.col {
+  font-size: var(--fs-body);
+}
+.col h3 {
+  font-size: var(--fs-lead);
+  padding-bottom: calc(var(--s) * 1.6);
+  border-bottom: calc(var(--s) * 0.3) solid var(--num);
+}
+
+/* ---------- full-bleed image ---------- */
+.layout-image .frame {
+  inset: 0;
+}
+.layout-image .content {
+  justify-content: flex-end;
+  padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
+}
+.bleed {
+  position: absolute;
+  inset: 0;
+}
+.bleed img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Text on a picture sits on a solid card, never straight on the image. */
+.caption-card {
+  position: relative;
+  align-self: flex-start;
+  max-width: 50%;
+  padding: calc(var(--s) * 3) calc(var(--s) * 4);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  font-size: var(--fs-dense);
+  color: var(--fg-soft);
+}
+.caption-card .slide-title {
+  font-size: var(--fs-h3);
+  margin-bottom: calc(var(--s) * 1.2);
+}
+
+/* ---------- figure + caption ---------- */
+.figure-row {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: calc(var(--gutter) * 1.5);
+  align-items: center;
+}
+.figure-row:not(:has(.side)) {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.figure {
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--s) * 1.6);
+}
+.figure img {
+  display: block;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--r-lg);
+}
+.figure figcaption {
+  font-size: var(--fs-small);
+  color: var(--fg-faint);
+}
+.side {
+  font-size: var(--fs-dense);
+}
+
+/* ---------- big number ---------- */
+.layout-stat .content {
+  justify-content: center;
+}
+.stat-number {
+  font-family: var(--face-display);
+  font-weight: 700;
+  font-size: calc(var(--fs-display) * 1.9); /* 266 */
+  line-height: 0.95;
+  letter-spacing: var(--t-display-ls);
+  color: var(--num);
+  font-variant-numeric: lining-nums;
+}
+.stat-label {
+  margin-top: calc(var(--s) * 4);
+  font-family: var(--face-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.12;
+  letter-spacing: var(--t-h3-ls);
+  max-width: 22em;
+  text-wrap: pretty;
+}
+.stat-source {
+  margin-top: calc(var(--s) * 4);
+  font-size: var(--fs-small);
+  color: var(--fg-faint);
+  max-width: 50em;
+}
+
+/* ---------- quote ---------- */
+.quote-mark {
+  font-family: var(--face-display);
+  font-weight: 700;
+  font-size: calc(var(--fs-display) * 2);
+  line-height: 1;
+  height: 0.45em;
+  color: var(--pollen);
+}
+.quote {
+  font-family: var(--face-display);
+  font-weight: 600;
+  font-size: calc(var(--fs-title) * 1.1); /* 82 */
+  line-height: 1.12;
+  letter-spacing: var(--t-h3-ls);
+  max-width: 20em;
+  text-wrap: balance;
+}
+.quote p + p {
+  margin-top: 0.4em;
+}
+.attribution {
+  margin-top: calc(var(--s) * 5);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  color: var(--fg-soft);
+}
+.attribution::before {
+  content: "— ";
+}
+
+/* ---------- math ---------- */
+.prose--math .th-math-display {
+  margin: calc(var(--s) * 2) 0;
+  font-size: calc(var(--fs-body) * 2); /* 80: a formula is read from the back */
+  overflow: visible;
+}
+.prose--math .th-math-display + .th-math-display {
+  margin-top: 0;
+}
+.prose--math ul,
+.prose--math ol,
+.prose--math p {
+  font-size: var(--fs-dense);
+}
+
+/* ---------- code ---------- */
+.prose pre {
+  padding: calc(var(--s) * 3) calc(var(--s) * 4);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border-left: calc(var(--s) * 0.8) solid var(--num);
+  font-family: var(--face-mono);
+  font-size: var(--fs-dense);
+  line-height: 1.45;
+  color: var(--fg);
+  white-space: pre;
+  overflow: hidden;
+  tab-size: 2;
+}
+.prose pre code {
+  font-size: 1em;
+}
+.prose--code p {
+  font-size: var(--fs-dense);
+}
+
+/* ---------- table ---------- */
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--fs-dense);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.prose th,
+.prose td {
+  padding: calc(var(--s) * 1.6) calc(var(--s) * 2.4);
+  border-bottom: calc(var(--s) * 0.2) solid var(--rule-c);
+  text-align: left;
+  vertical-align: top;
+}
+.prose thead th {
+  background: var(--card);
+  color: var(--fg);
+  font-weight: 600;
+  border-bottom: calc(var(--s) * 0.3) solid var(--num);
+}
+.prose tbody th,
+.prose tbody td:first-child {
+  font-weight: 600;
+  color: var(--fg);
+}
+.prose td {
+  color: var(--fg-soft);
+}
+.prose--table p {
+  font-size: var(--fs-small);
+  color: var(--fg-faint);
+}
+
+/* ---------- exercise: the answer appears on the next step ---------- */
+.exercise {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: calc(var(--gutter) * 1.5);
+  align-items: start;
+}
+.exercise:not(:has(.answer)) {
+  grid-template-columns: 1fr;
+}
+.question ol,
+.question ul {
+  list-style: none;
+  padding: 0;
+}
+.question li {
+  padding: calc(var(--s) * 1.4) calc(var(--s) * 2.4);
+  border: calc(var(--s) * 0.2) solid var(--rule-c);
+  border-radius: var(--r-md);
+}
+.question ul > li::before {
+  content: none;
+}
+.answer {
+  padding: calc(var(--s) * 3) calc(var(--s) * 3.6);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border-top: calc(var(--s) * 0.8) solid var(--num);
+  font-size: var(--fs-body);
+  /* hidden until revealed, but its room is kept: nothing moves */
+  visibility: hidden;
+}
+.is-revealed .answer {
+  visibility: visible;
+}
+.answer-label {
+  margin-bottom: calc(var(--s) * 1.6);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--num);
+}
+.answer .prose p,
+.answer p {
+  color: var(--fg);
+}
+
+/* ---------- notes never show on a slide ---------- */
+.notes {
+  display: none;
+}
+
+/* ---------- paged output: one slide per page ---------- */
+.th-print .th-slide {
+  break-after: page;
+  break-inside: avoid;
+}
+.th-print .th-slide:last-child {
+  break-after: auto;
+}

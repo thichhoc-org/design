@@ -1,12 +1,12 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' as m;
 
 import '../foundation/metrics.dart';
 import '../foundation/pressable.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
 import 'spinner.dart';
+import 'tooltip.dart';
 
 /// [ThIconButton] variants.
 enum ThIconButtonVariant {
@@ -41,7 +41,7 @@ class ThIconButton extends StatelessWidget {
     this.size = ThIconButtonSize.md,
     this.tooltip = true,
     this.loading = false,
-    this.loadingLabel = 'Đang xử lý',
+    this.loadingLabel,
     this.focusNode,
     super.key,
   });
@@ -63,8 +63,9 @@ class ThIconButton extends StatelessWidget {
   /// keyboard focus.
   final bool loading;
 
-  /// Read by screen readers after [label] while [loading].
-  final String loadingLabel;
+  /// Read by screen readers after [label] while [loading]; null = the
+  /// theme's `strings.busy`.
+  final String? loadingLabel;
   final FocusNode? focusNode;
 
   @override
@@ -72,11 +73,15 @@ class ThIconButton extends StatelessWidget {
     final th = context.th;
     final c = th.colors;
     final (dimension, glyph) = size == ThIconButtonSize.sm
-        ? (ThSize.controlSm, ThSize.iconSm)
-        : (ThSize.controlMd, ThSize.icon);
+        ? (th.sizes.controlSm, ThSize.iconSm)
+        : (th.sizes.controlMd, ThSize.icon);
     final button = Pressable(
       onPressed: loading ? (onPressed == null ? null : () {}) : onPressed,
-      semantics: SemanticsProperties(button: true, label: label, value: loading ? loadingLabel : null),
+      semantics: SemanticsProperties(
+        button: true,
+        label: label,
+        value: loading ? (loadingLabel ?? th.strings.busy) : null,
+      ),
       focusNode: focusNode,
       builder: (context, s) {
         final active = !loading && (s.pressed || s.hovered);
@@ -115,6 +120,6 @@ class ThIconButton extends StatelessWidget {
       },
     );
     if (!tooltip) return button;
-    return m.Tooltip(message: label, excludeFromSemantics: true, child: button);
+    return ThTooltip(message: label, excludeFromSemantics: true, child: button);
   }
 }
