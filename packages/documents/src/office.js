@@ -432,7 +432,11 @@ function officialLetterDoc(d) {
 /* Zip again with fixed entry times and fixed core-property dates, same entry order. */
 function normalise(buf, { tableStyle = false } = {}) {
   const files = unzipSync(new Uint8Array(buf));
-  const mtime = new Date(EPOCH);
+  // A zip stores DOS times in LOCAL wall-clock fields, so a Date built from a
+  // UTC instant zips differently in every time zone. Build it from local
+  // fields instead: the bytes are then the same on a Mac in Asia/Ho_Chi_Minh
+  // and on the Linux CI runner in UTC.
+  const mtime = new Date(2026, 0, 1, 0, 0, 0);
   const out = {};
   // docx numbers drawings with a counter that lives as long as the module:
   // renumber them per document, in entry order, so a build never depends on
