@@ -12,3 +12,5 @@ build/
 .flutter-plugins-dependencies
 pubspec.lock
 !flutter/**/example/pubspec.lock
+# Flutter golden mismatch output (written by failed golden tests)
+flutter/**/test/failures/
