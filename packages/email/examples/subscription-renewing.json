@@ -1,0 +1,11 @@
+{
+  "template": "subscription-expiring",
+  "data": {
+    "name": "Lan",
+    "planName": "Gói Học Plus",
+    "expiresAt": "2026-12-04T16:59:00Z",
+    "price": 1290000,
+    "autoRenew": true,
+    "url": "https://thichhoc.com/goi-hoc"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "template": "security-alert",
+  "data": {
+    "event": "new-login",
+    "name": "Lan",
+    "at": "2026-11-27T13:40:00Z",
+    "device": "Ứng dụng thichhoc trên Android",
+    "location": "Đà Nẵng, Việt Nam",
+    "url": "https://thichhoc.com/bao-mat"
+  }
+}

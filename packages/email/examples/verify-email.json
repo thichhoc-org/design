@@ -1,0 +1,10 @@
+{
+  "template": "verify-email",
+  "data": {
+    "name": "Lan",
+    "email": "lan.nguyen@example.com",
+    "url": "https://thichhoc.com/xac-nhan?token=8f2c1e",
+    "code": "731905",
+    "expiresInMinutes": 60
+  }
+}

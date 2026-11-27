@@ -1,0 +1,53 @@
+{
+  "$comment": "An app's own mail, built from blocks with composeEmail: a class reminder (domain mail stays in the app).",
+  "message": {
+    "subject": "Nhắc lịch: Toán nâng cao lúc 19:30 tối nay",
+    "preheader": "Buổi 12 – Hàm số bậc hai. Vào lớp sớm 5 phút để kiểm tra micro.",
+    "reason": "Bạn nhận được thư này vì đang học lớp 10A1 – Toán nâng cao trên thichhoc.com.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Tối nay bạn có buổi học"
+      },
+      {
+        "type": "paragraph",
+        "text": "Chào Lan,"
+      },
+      {
+        "type": "paragraph",
+        "text": "Buổi 12 của lớp **10A1 – Toán nâng cao** bắt đầu lúc **19:30 tối nay**."
+      },
+      {
+        "type": "details",
+        "rows": [
+          [
+            "Chủ đề",
+            "Hàm số bậc hai"
+          ],
+          [
+            "Giáo viên",
+            "Cô Trần Thu Hà"
+          ],
+          [
+            "Thời gian",
+            "19:30 – 21:00, 27/11/2026"
+          ]
+        ]
+      },
+      {
+        "type": "callout",
+        "tone": "success",
+        "text": "Bạn đã nộp đủ bài tập tuần trước. Giữ phong độ nhé!"
+      },
+      {
+        "type": "button",
+        "label": "Vào lớp",
+        "url": "https://thichhoc.com/lop/10a1/buoi-12"
+      },
+      {
+        "type": "note",
+        "text": "Không tham gia được? Báo vắng trong ứng dụng để cô gửi bản ghi buổi học."
+      }
+    ]
+  }
+}

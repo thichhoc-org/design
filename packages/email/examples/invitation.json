@@ -1,0 +1,11 @@
+{
+  "template": "invitation",
+  "data": {
+    "inviterName": "Cô Trần Thu Hà",
+    "groupName": "Lớp 10A1 – Toán nâng cao",
+    "role": "học sinh",
+    "message": "Chào em, cô gửi lời mời vào lớp để em nhận bài tập tuần này nhé.",
+    "url": "https://thichhoc.com/loi-moi/9c4d2f",
+    "expiresAt": "2026-12-04T16:59:00Z"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "template": "payment-failed",
+  "data": {
+    "name": "Lan",
+    "planName": "Gói Học Plus – 12 tháng",
+    "amount": 1290000,
+    "reason": "ngân hàng từ chối giao dịch",
+    "orderId": "TH-20261127-0143",
+    "url": "https://thichhoc.com/thanh-toan/TH-20261127-0143"
+  }
+}
