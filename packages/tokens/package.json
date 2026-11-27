@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "thichhoc design tokens: CSS variables, Tailwind 4 theme, JS/TS and JSON, generated from one source.",
   "type": "module",
   "license": "UNLICENSED",

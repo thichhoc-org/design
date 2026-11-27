@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/exam-react",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The thichhoc exam on screen: practice, exam and review modes for the @thichhoc-org/exam format, on @thichhoc-org/ui and @thichhoc-org/markdown. Controlled: the app owns answers, persistence and time.",
   "type": "module",
   "license": "UNLICENSED",

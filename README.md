@@ -106,7 +106,7 @@ Then `bg-paper text-ink font-display text-h1 rounded-lg shadow-1 max-w-page` all
 ```yaml
 dependencies:
   thichhoc_ui:
-    git: { url: git@github.com:thichhoc-org/design.git, path: flutter/thichhoc_ui, ref: v0.2.0 }
+    git: { url: git@github.com:thichhoc-org/design.git, path: flutter/thichhoc_ui, ref: v0.3.0 }
 ```
 
 ```dart

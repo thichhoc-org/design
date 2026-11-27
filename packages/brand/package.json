@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/brand",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The thichhoc daisy logo as code: pure SVG functions, the wordmark as outlines, and every generated icon (iOS, Android, favicon, PWA, OG card).",
   "type": "module",
   "license": "UNLICENSED",
