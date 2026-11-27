@@ -29,8 +29,9 @@ into code every app can install, so no app has to copy a hex value by hand.
 | `packages/tokens` | `@thichhoc-org/tokens` | Colours (light + dark), type scale, space, radius, elevation, motion, breakpoints, artwork formats. Generates every other platform's tokens. | everything |
 | `packages/ui` | `@thichhoc-org/ui` | React 19 components on Tailwind 4 + Base UI, with Storybook | Next.js apps |
 | `packages/css` | `@thichhoc-org/css` | One stylesheet with base rules and `th-*` component classes, no build step | standalone HTML, blog posts, emails-in-browser |
-| `packages/brand` | `@thichhoc-org/brand` | The daisy logo as code: SVG marks, lockups, favicons, iOS/Android icons, OG card | apps, sites, social |
+| `packages/brand` | `@thichhoc-org/brand` | The daisy logo as code: SVG marks, lockups, favicons, iOS/Android icons, OG card, email lockups; the registered company facts (`COMPANY`) | apps, sites, social, documents, email |
 | `packages/social` | `@thichhoc-org/social` | Templates for feed posts, stories, reels/TikTok, covers and OG images, rendered to PNG | marketing |
+| `packages/email` | `@thichhoc-org/email` | Account, security, payment and announcement emails, plus blocks for an app's own mail: HTML that holds up in Gmail, Outlook and Apple Mail (light and dark) and the plain-text part, from pure functions ([docs/email.md](docs/email.md)) | app backends |
 | `packages/markdown` | `@thichhoc-org/markdown` | Markdown + KaTeX → sanitised HTML with Vietnamese typesetting; pure, runs in the browser and Node | exam UIs, print |
 | `packages/print` | `@thichhoc-org/print` | Paged documents → PDF with Chromium: page sizes, running heads, Trang x/y, bleed and crop marks, deterministic output; CLI `thichhoc-print` ([docs/print.md](docs/print.md)) | exams, books, documents, slides |
 | `packages/exam` | `@thichhoc-org/exam` | The exam format (JSON Schema) and its print/static renderers: paper, answer sheet, key, solutions as PDF, the paper as static HTML; CLI `thichhoc-exam`; adapter from thichhoc-exam-web ([docs/exam.md](docs/exam.md)) | exam apps |
@@ -40,6 +41,7 @@ into code every app can install, so no app has to copy a hex value by hand.
 | `packages/book` | `@thichhoc-org/book` | Books: Markdown chapters + `book.yaml` → print-ready interior (contents, running heads, notes, answers, index with page numbers) and cover spread (spine from the page count, ISBN barcode, bleed and crop marks); web reader edition; CLI `thichhoc-book` ([docs/publications/book.md](docs/publications/book.md)) | reference books, workbooks |
 | `flutter/thichhoc_ui` | `thichhoc_ui` (Dart) | Theme, bundled fonts and the same core widgets as `@thichhoc-org/ui` | Flutter apps |
 | `docs/` | — | Principles, component specs shared by React and Flutter | humans and agents |
+| `skills/thichhoc-design` | — | Agent skill: tells an agent working in any app which package to use before it builds UI, email, a logo or a document by hand. Install: `ln -s "$PWD/skills/thichhoc-design" ~/.claude/skills/thichhoc-design` | agents in app repos |
 
 ## Quick start
 

@@ -1,0 +1,11 @@
+{
+  "template": "login-code",
+  "data": {
+    "name": "Lan",
+    "code": "482913",
+    "expiresInMinutes": 10,
+    "at": "2026-11-27T07:05:00Z",
+    "device": "Chrome trên macOS",
+    "location": "Đà Nẵng, Việt Nam"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "template": "notice",
+  "data": {
+    "title": "Lịch nghỉ Tết Dương lịch 2027",
+    "preheader": "Các lớp nghỉ ngày 1/1, học bù vào Chủ nhật 3/1.",
+    "name": "Lan",
+    "paragraphs": [
+      "Các lớp trên thichhoc.com **nghỉ ngày 1/1/2027** (thứ Sáu). Buổi học của ngày này được dời sang **Chủ nhật 3/1/2027**, cùng khung giờ.",
+      "Bài tập tuần vẫn mở như thường; hạn nộp lùi thêm một ngày."
+    ],
+    "cta": {
+      "label": "Xem lịch học mới",
+      "url": "https://thichhoc.com/lich-hoc"
+    },
+    "footnote": "Chúc bạn và gia đình năm mới an khang, học hành tấn tới!",
+    "unsubscribeUrl": "https://thichhoc.com/huy-dang-ky?u=5f1e"
+  }
+}

@@ -250,6 +250,19 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/email:
+    dependencies:
+      '@thichhoc-org/brand':
+        specifier: workspace:*
+        version: link:../brand
+      '@thichhoc-org/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+    devDependencies:
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
   packages/exam:
     dependencies:
       '@thichhoc-org/brand':

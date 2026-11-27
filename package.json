@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present run build",
-    "check": "node scripts/version.mjs check && pnpm -r --if-present run check",
+    "check": "node scripts/version.mjs check && node scripts/skill.mjs check && pnpm -r --if-present run check",
     "test": "pnpm -r --if-present run test",
     "tokens": "pnpm --filter @thichhoc-org/tokens run build",
     "version": "node scripts/version.mjs"

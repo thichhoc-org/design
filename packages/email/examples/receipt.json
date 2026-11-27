@@ -1,0 +1,27 @@
+{
+  "template": "receipt",
+  "data": {
+    "name": "Lan",
+    "orderId": "TH-20261127-0142",
+    "paidAt": "2026-11-27T08:12:00Z",
+    "method": "Chuyển khoản qua VietQR",
+    "items": [
+      {
+        "name": "Gói Học Plus – 12 tháng",
+        "detail": "27/11/2026 – 26/11/2027",
+        "amount": 1290000
+      },
+      {
+        "name": "Bộ đề luyện thi THPT 2027",
+        "amount": 199000
+      }
+    ],
+    "adjustments": [
+      {
+        "name": "Mã giảm giá CHAOXUAN",
+        "amount": -150000
+      }
+    ],
+    "url": "https://thichhoc.com/don-hang/TH-20261127-0142"
+  }
+}

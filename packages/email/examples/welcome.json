@@ -1,0 +1,8 @@
+{
+  "template": "welcome",
+  "data": {
+    "name": "Lan",
+    "email": "lan.nguyen@example.com",
+    "url": "https://thichhoc.com/bat-dau"
+  }
+}

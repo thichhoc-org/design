@@ -1,0 +1,27 @@
+Subject: Xác nhận địa chỉ email của bạn
+Preheader: Chỉ còn một bước: xác nhận lan.nguyen@example.com cho tài khoản thichhoc.com.
+
+thichhoc.com
+
+XÁC NHẬN EMAIL CỦA BẠN
+
+Chào Lan,
+
+Chỉ còn một bước nữa: xác nhận lan.nguyen@example.com là email của bạn. Nhờ vậy bạn lấy lại được tài khoản khi quên mật khẩu và nhận đủ thông báo học tập.
+
+Xác nhận email:
+https://thichhoc.com/xac-nhan?token=8f2c1e
+
+Hoặc nhập mã này trong ứng dụng:
+
+    731905
+
+Liên kết có hiệu lực trong 1 giờ. Nếu bạn không đăng ký tài khoản thichhoc.com, hãy bỏ qua thư này.
+
+Nút không bấm được? Mở liên kết này trong trình duyệt:
+https://thichhoc.com/xac-nhan?token=8f2c1e
+
+————————————————————————
+Bạn nhận được thư này vì địa chỉ lan.nguyen@example.com vừa được dùng để đăng ký tài khoản thichhoc.com.
+Công ty TNHH THICHHOC · Tầng 6, Tòa nhà dầu khí, Số 2 đường 30-4, Phường Hòa Cường, TP Đà Nẵng, Việt Nam
+https://thichhoc.com/ · contact@thichhoc.com

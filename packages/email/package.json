@@ -1,0 +1,42 @@
+{
+  "name": "@thichhoc-org/email",
+  "version": "0.2.0",
+  "description": "thichhoc emails on the design tokens: account, security, payment and announcement templates, plus blocks for an app's own mail. HTML that holds up in Gmail, Outlook and Apple Mail (light and dark) and the plain-text part, from pure functions.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "examples": "node scripts/examples.mjs",
+    "check": "node scripts/examples.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@thichhoc-org/brand": "workspace:*",
+    "@thichhoc-org/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thichhoc-org/design.git",
+    "directory": "packages/email"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

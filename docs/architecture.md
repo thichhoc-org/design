@@ -131,6 +131,24 @@ values of fields no longer on screen are left out of the submit.
 Revisit if an app already standardised on react-hook-form needs our
 summary or FormList: they take outside errors and controlled rows today.
 
+## Email: tokens written out inline, one block list for both parts
+
+**Decision: our own small renderer, not MJML or React Email.** Mail clients
+need what MJML produces (tables, inline styles, Outlook conditionals), but the
+templates here are a dozen blocks on one layout. A renderer of a few hundred
+lines reads the tokens directly and emits the HTML and the plain-text part
+from the same block list, so the two parts never disagree. It is a pure
+function with no dependency beyond tokens and brand, so it runs anywhere an
+app sends mail, Workers included. MJML would add a compiler and a second
+template language. React Email would tie every sender to React.
+
+Tokens reach mail as literal values (clients resolve neither CSS variables
+nor `rem`). Colours keep their roles as classes, so `<style>` can repaint them
+dark where a client allows it. See [docs/email.md](email.md).
+
+Revisit if mail needs layouts beyond one column of blocks (multi-column
+newsletters), where MJML's grid would start paying for itself.
+
 ## Distribution: private GitHub Packages, one version (decided in #7)
 
 The design system is internal. npm packages are published to **GitHub
