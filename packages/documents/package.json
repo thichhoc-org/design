@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/documents",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "thichhoc everyday documents: worksheets, handouts, formula sheets, letterhead, official letters (Nghị định 30/2020), quotations, reports and certificates from Markdown + front matter to PDF, plus Word templates generated from the design tokens.",
   "type": "module",
   "license": "UNLICENSED",

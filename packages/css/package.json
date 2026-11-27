@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/css",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "thichhoc design system as one plain stylesheet: tokens, base element rules and th-* component classes for standalone HTML pages. No build step for consumers.",
   "type": "module",
   "license": "UNLICENSED",

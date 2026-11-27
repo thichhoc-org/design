@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "thichhoc React components on Tailwind 4 and Base UI, styled from @thichhoc-org/tokens.",
   "type": "module",
   "license": "UNLICENSED",

@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/print",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "thichhoc paged documents: HTML or Markdown + the design tokens → PDF with Playwright's Chromium. Page sizes, running heads and footers, Trang x/y, embedded brand fonts, KaTeX, PDF metadata, bleed and crop marks, byte-for-byte deterministic output.",
   "type": "module",
   "license": "UNLICENSED",

@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/social",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "thichhoc artwork templates for TikTok, Instagram, Facebook, YouTube and link previews: HTML/CSS on the design tokens and the daisy, rendered to PNG at the exact pixel size.",
   "type": "module",
   "license": "UNLICENSED",

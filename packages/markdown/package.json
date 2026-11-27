@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/markdown",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Markdown + KaTeX → sanitised HTML with Vietnamese typesetting. Pure: runs in the browser and in Node, no DOM needed.",
   "type": "module",
   "license": "UNLICENSED",

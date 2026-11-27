@@ -1,6 +1,6 @@
 {
   "name": "@thichhoc-org/slides",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "thichhoc slide decks: Markdown (one --- per slide) → an HTML deck with keyboard navigation and a presenter view, a PDF through @thichhoc-org/print, PNGs of single slides, and a PowerPoint / Google Slides template generated from the tokens.",
   "type": "module",
   "license": "UNLICENSED",
