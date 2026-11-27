@@ -333,6 +333,10 @@ export declare const tokens: {
       ]
     }
   },
+  "email": {
+    "width": 600,
+    "logo-height": 32
+  },
   "density": {
     "compact": {
       "size": {

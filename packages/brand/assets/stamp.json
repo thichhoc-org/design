@@ -1,5 +1,5 @@
 {
-  "inputs": "7f410250358d0ab8d0fb2e40102b8a4457b095b83ed63516f10997b6f7eb9e0c",
+  "inputs": "8b608cc45fb9a42dce6c646266965a4f9279c9e3c8c066c9a793122694a99ebf",
   "renderer": "@resvg/resvg-js 2.6.2",
   "outputs": {
     "web/favicon.ico": "3192abad908defbd69ccc50a228644742ff3455535d1490703443f7b06582606",
@@ -11,6 +11,8 @@
     "png/lockup-light.png": "5b4d99ab168c0fa5e74b161b292f1662f0a7f0bc178a1349f5ea236ec33995a5",
     "png/lockup-dark.png": "65f4b10195cf8a08b083e4cc109732ca7462b997d2b90a3db36276c1e291aee0",
     "png/rounded-1024.png": "6deaaa6c3fc63590da17ad461f952d4914a00c3364101a0c61782d365c316376",
+    "png/lockup-email-light.png": "ea33d46c97788ad870b260afae1f71b2b2d5fbcbdea05294750fe6e801c96a1d",
+    "png/lockup-email-dark.png": "87944320a700d42768a55d0845c71ec62c1fb0dd2928c99d5f7c41cffe4307a8",
     "ios/AppIcon.appiconset/Icon-App-20x20@1x.png": "053d5fc9b7eb381f328a5051e0ab603ee09501396f420b7fc683277a1f8882ec",
     "ios/AppIcon.appiconset/Icon-App-20x20@2x.png": "5d08d2b9b199e1843f3dcc16322a812f05aabab1f8c674c67a1f0ad8fe8c8085",
     "ios/AppIcon.appiconset/Icon-App-20x20@3x.png": "94aa414c102f751982035334441d70e02aa255e14ed98021171e26d10218f002",

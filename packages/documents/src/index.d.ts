@@ -1,4 +1,5 @@
 /* Types for @thichhoc-org/documents. See docs/publications/documents.md. */
+import type { Company } from "@thichhoc-org/brand";
 import type { PrintOptions, PrintResult } from "@thichhoc-org/print";
 
 export type TemplateName =
@@ -37,18 +38,7 @@ export interface Template {
 
 export const TEMPLATES: Readonly<Record<TemplateName, Template>>;
 
-export interface Company {
-  name: string;
-  shortName: string;
-  abbreviation: string;
-  taxId: string;
-  address: string;
-  city: string;
-  phone: string;
-  email: string;
-  website: string;
-  representative: { name: string; title: string };
-}
+export type { Company };
 /** The operating company, as registered (from thichhoc.com's legal page). */
 export const COMPANY: Readonly<Company>;
 export function companyOf(spec: Partial<DocumentSpec>): Company;

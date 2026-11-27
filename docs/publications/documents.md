@@ -34,8 +34,9 @@ Each sample is committed with its PDF and a PNG per page beside it
   Nghị định 30/2020 exactly; the brand steps back to where the format leaves
   room. Everywhere else the brand style applies.
 - **Facts come from one place.** Company name, tax code, address, phone, email
-  and website are in `packages/documents/src/company.js`, copied from the
-  registration certificate via the thichhoc.com legal page. A document never
+  and website are `COMPANY` in `packages/brand/src/company.js` (shared with
+  the email footer), copied from the registration certificate via the
+  thichhoc.com legal page. A document never
   retypes them; `company:` in the front matter overrides a field when needed.
 - **Nothing smaller than 9.5 pt**, never hyphenated, Vietnamese number and date
   notation (`2,5`, `10 000`, `ngày 05 tháng 01 năm 2026`).

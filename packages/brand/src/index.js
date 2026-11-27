@@ -12,3 +12,4 @@ export {
 } from "./daisy.js";
 export { lockupSvg, lockupBox, ogCardSvg } from "./lockup.js";
 export { motifSvg } from "./motif.js";
+export { COMPANY, formatPhone } from "./company.js";

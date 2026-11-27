@@ -13,6 +13,7 @@
 import { tokens } from "@thichhoc-org/tokens";
 
 const TEAL = tokens.brand.teal;
+const EMAIL_LOGO = tokens.email["logo-height"] * 3;
 
 /* iOS AppIcon.appiconset — every slot Xcode's legacy template lists, so the
    set drops into a project that still targets older iOS. */
@@ -133,6 +134,10 @@ export async function TARGETS() {
     png("png/lockup-light.png", b.lockupSvg({ theme: "light", height: 256 }), null, 256),
     png("png/lockup-dark.png", b.lockupSvg({ theme: "dark", height: 256 }), null, 256),
     png("png/rounded-1024.png", b.roundedSvg(1024), 1024),
+    /* ---- the email header lockup at 3× (@thichhoc-org/email): small
+       files for an inbox, sharp on a 3× phone screen ---- */
+    png("png/lockup-email-light.png", b.lockupSvg({ theme: "light", height: EMAIL_LOGO }), null, EMAIL_LOGO),
+    png("png/lockup-email-dark.png", b.lockupSvg({ theme: "dark", height: EMAIL_LOGO }), null, EMAIL_LOGO),
     /* ---- iOS: full-bleed squares, opaque; the OS rounds them ---- */
     ...IOS_ICONS.map(([name, size]) => png(`ios/AppIcon.appiconset/${name}`, b.squareSvg(size), size, size, TEAL)),
     /* ---- Android ---- */

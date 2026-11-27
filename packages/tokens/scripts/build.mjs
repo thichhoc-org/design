@@ -62,7 +62,7 @@ const FOCUS_MIN = 3;
     }
     need(v.why, `text.${k}: missing "why"`);
   }
-  for (const g of ["space", "size", "radius", "breakpoint"]) {
+  for (const g of ["space", "size", "radius", "breakpoint", "email"]) {
     for (const [k, v] of entries(t[g])) {
       need(typeof v.value === "number", `${g}.${k}: value must be a number (px)`);
       need(v.why, `${g}.${k}: missing "why"`);
@@ -170,6 +170,7 @@ const resolved = {
   motion: strip(t.motion, ({ why, ...v }) => v.value ?? v.bezier),
   breakpoint: strip(t.breakpoint, (v) => v.value),
   format: strip(t.format, ({ why, ...v }) => v),
+  email: strip(t.email, (v) => v.value),
   density: densityResolved(),
   page: strip(t.page, ({ why, ...v }) => v),
   print: strip(t.print, ({ why, ...v }) => v),

@@ -29,7 +29,7 @@ into code every app can install, so no app has to copy a hex value by hand.
 | `packages/tokens` | `@thichhoc-org/tokens` | Colours (light + dark), type scale, space, radius, elevation, motion, breakpoints, artwork formats. Generates every other platform's tokens. | everything |
 | `packages/ui` | `@thichhoc-org/ui` | React 19 components on Tailwind 4 + Base UI, with Storybook | Next.js apps |
 | `packages/css` | `@thichhoc-org/css` | One stylesheet with base rules and `th-*` component classes, no build step | standalone HTML, blog posts, emails-in-browser |
-| `packages/brand` | `@thichhoc-org/brand` | The daisy logo as code: SVG marks, lockups, favicons, iOS/Android icons, OG card | apps, sites, social |
+| `packages/brand` | `@thichhoc-org/brand` | The daisy logo as code: SVG marks, lockups, favicons, iOS/Android icons, OG card, email lockups; the registered company facts (`COMPANY`) | apps, sites, social, documents, email |
 | `packages/social` | `@thichhoc-org/social` | Templates for feed posts, stories, reels/TikTok, covers and OG images, rendered to PNG | marketing |
 | `packages/markdown` | `@thichhoc-org/markdown` | Markdown + KaTeX → sanitised HTML with Vietnamese typesetting; pure, runs in the browser and Node | exam UIs, print |
 | `packages/print` | `@thichhoc-org/print` | Paged documents → PDF with Chromium: page sizes, running heads, Trang x/y, bleed and crop marks, deterministic output; CLI `thichhoc-print` ([docs/print.md](docs/print.md)) | exams, books, documents, slides |

@@ -62,3 +62,20 @@ export const PETAL_PATH: string;
 export const NATIVE_DIAMETER: number;
 /** Corner radius of the rounded tile as a share of its side (0.2237). */
 export const SQUIRCLE_RATIO: number;
+
+/** The operating company, as registered (from thichhoc.com's legal page). */
+export interface Company {
+  name: string;
+  shortName: string;
+  abbreviation: string;
+  taxId: string;
+  address: string;
+  city: string;
+  phone: string;
+  email: string;
+  website: string;
+  representative: { name: string; title: string };
+}
+export const COMPANY: Readonly<Company>;
+/** "0862118531" → "0862 118 531" (Vietnamese mobile grouping). Other lengths stay as written. */
+export function formatPhone(phone: string): string;
