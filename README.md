@@ -41,6 +41,7 @@ into code every app can install, so no app has to copy a hex value by hand.
 | `packages/book` | `@thichhoc-org/book` | Books: Markdown chapters + `book.yaml` → print-ready interior (contents, running heads, notes, answers, index with page numbers) and cover spread (spine from the page count, ISBN barcode, bleed and crop marks); web reader edition; CLI `thichhoc-book` ([docs/publications/book.md](docs/publications/book.md)) | reference books, workbooks |
 | `flutter/thichhoc_ui` | `thichhoc_ui` (Dart) | Theme, bundled fonts and the same core widgets as `@thichhoc-org/ui` | Flutter apps |
 | `docs/` | — | Principles, component specs shared by React and Flutter | humans and agents |
+| `skills/thichhoc-design` | — | Agent skill: tells an agent working in any app which package to use before it builds UI, email, a logo or a document by hand. Install: `ln -s "$PWD/skills/thichhoc-design" ~/.claude/skills/thichhoc-design` | agents in app repos |
 
 ## Quick start
 
