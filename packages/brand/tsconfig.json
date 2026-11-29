@@ -9,5 +9,9 @@
     "skipLibCheck": false,
     "types": []
   },
-  "include": ["src/index.d.ts", "test/types.ts"]
+  "include": [
+    "src/index.d.ts",
+    "node/index.d.ts",
+    "test/types.ts"
+  ]
 }

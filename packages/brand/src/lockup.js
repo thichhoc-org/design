@@ -70,6 +70,89 @@ export function lockupSvg({ theme = "light", domain = true, height = 64, idSuffi
 }
 
 /* ============================================================
+   Project lockup — "<project> | [daisy] thichhoc.com".
+
+   For a project (an app, a product line, a publication) that has no logo
+   of its own: its name, set like the wordmark, then a bar, then the full
+   primary lockup, unchanged. The bar is a drawn rule, not a "|" glyph, so
+   its length and weight do not depend on the font.
+   ============================================================ */
+
+/* At the header's 32 px tile: 12 px either side of the bar, a 2 × 20 px bar. */
+const BAR_GAP = MARK * (12 / 32);
+const BAR_W = MARK * (2 / 32);
+const BAR_H = MARK * (20 / 32);
+
+/** A line of type as outlines, at font size `size` (node/outline.js makes them). */
+function checkOutlined(project) {
+  if (typeof project === "string") {
+    throw new TypeError(
+      `[@thichhoc-org/brand] projectLockupSvg needs the project name as outlines. ` +
+        `Import it from "@thichhoc-org/brand/node", which outlines a string, or run \`thichhoc-brand lockup "<name>"\``,
+    );
+  }
+  const ok =
+    project &&
+    typeof project.d === "string" &&
+    project.d !== "" &&
+    typeof project.size === "number" &&
+    project.ink &&
+    ["x0", "y0", "x1", "y1"].every((k) => Number.isFinite(project.ink[k]));
+  if (!ok) throw new TypeError(`[@thichhoc-org/brand] project must be an outlined line { d, size, ink }`);
+  return project;
+}
+
+function projectLayout(project) {
+  const p = checkOutlined(project);
+  const o = word(true);
+  const s = TYPE / o.size;
+  const ps = TYPE / p.size;
+  const baseline = baselineFor(o, s);
+  const nameW = (p.ink.x1 - p.ink.x0) * ps;
+  const lockupX = nameW + BAR_GAP + BAR_W + BAR_GAP;
+  // Stacked Vietnamese marks (Ấ, Ể) can rise above the tile: grow the box, never clip.
+  const top = Math.min(0, baseline + p.ink.y0 * ps);
+  const bottom = Math.max(MARK, baseline + p.ink.y1 * ps);
+  return { p, o, s, ps, baseline, nameW, lockupX, top, bottom, width: lockupX + lockupBox({ domain: true }).width };
+}
+
+/** The project lockup's native box (the tile is 200 high), for its aspect ratio. */
+export function projectLockupBox(project) {
+  const l = projectLayout(project);
+  return { width: num(l.width), height: num(l.bottom - l.top) };
+}
+
+/** "<project> | [daisy] thichhoc.com": the logo of a project without its own.
+ *  `project` is the name as outlines; "@thichhoc-org/brand/node" takes a
+ *  plain string. Themes as `lockupSvg`; `height` is the tile's height in px
+ *  (the same size as a plain lockup at that height), the width follows. */
+export function projectLockupSvg({ project, theme = "light", height = 64, idSuffix, title } = {}) {
+  assertSize("height", height);
+  if (theme !== "light" && theme !== "dark") throw new TypeError(`[@thichhoc-org/brand] theme must be "light" or "dark"`);
+  const l = projectLayout(project);
+  const id = ids(suffixFor("project-lockup", [theme, height, l.p.d], idSuffix));
+  const k = height / MARK;
+  const boxH = l.bottom - l.top;
+  const c = MARK / 2;
+  const ink = theme === "light" ? C.light.ink : B.petal;
+  const mark =
+    theme === "light"
+      ? `<clipPath id="${id.clip}"><rect width="${MARK}" height="${MARK}" rx="${num(MARK * SQUIRCLE_RATIO)}" ry="${num(MARK * SQUIRCLE_RATIO)}"/></clipPath>` +
+        `<g clip-path="url(#${id.clip})"><rect width="${MARK}" height="${MARK}" fill="${B.teal}"/>${placedFlower(c, c, DAISY, id)}</g>`
+      : placedFlower(c, c, DAISY, id);
+  return (
+    svgOpen(l.width * k, boxH * k, { title, viewBox: `0 ${num(l.top)} ${num(l.width)} ${num(boxH)}` }) +
+    defs(id) +
+    `<path transform="translate(${num(-l.p.ink.x0 * l.ps)} ${num(l.baseline)}) scale(${num(l.ps)})" fill="${ink}" d="${l.p.d}"/>` +
+    `<rect x="${num(l.nameW + BAR_GAP)}" y="${num((MARK - BAR_H) / 2)}" width="${num(BAR_W)}" height="${num(BAR_H)}" fill="${ink}"/>` +
+    `<g transform="translate(${num(l.lockupX)} 0)">` +
+    mark +
+    `<path transform="translate(${num(MARK + GAP - l.o.ink.x0 * l.s)} ${num(l.baseline)}) scale(${num(l.s)})" fill="${ink}" d="${l.o.d}"/>` +
+    `</g></svg>`
+  );
+}
+
+/* ============================================================
    OG card — the fallback link preview (1200 × 630, format.og).
    ============================================================ */
 const OG = tokens.format.og;
