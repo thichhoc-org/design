@@ -114,6 +114,8 @@ export interface ExamStrings {
   duration: string;
   /** "Mã đề {code}" */
   code: string;
+  /** "Năm học {year}" */
+  schoolYear: string;
   /** "Ý {key}" — an essay subpart. */
   subpart: string;
 }
@@ -193,6 +195,7 @@ export const examStrings: Record<Locale, ExamStrings> = {
     grade: "Lớp {grade}",
     duration: "Thời gian: {minutes} phút",
     code: "Mã đề {code}",
+    schoolYear: "Năm học {year}",
     subpart: "Ý {key}",
   },
   en: {
@@ -269,6 +272,7 @@ export const examStrings: Record<Locale, ExamStrings> = {
     grade: "Grade {grade}",
     duration: "Time: {minutes} minutes",
     code: "Code {code}",
+    schoolYear: "School year {year}",
     subpart: "Part {key}",
   },
 };

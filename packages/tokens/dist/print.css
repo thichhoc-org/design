@@ -32,6 +32,7 @@
   --print-bubble-gap: 1.5mm;
   --print-bubble-label: 7pt;
   --print-answer-cell: 7mm;
+  --print-question-gap: 4mm;
   --print-answer-line: 8mm;
   --print-lockup: 9mm;
   --print-qr: 20mm;

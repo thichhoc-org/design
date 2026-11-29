@@ -95,25 +95,42 @@ function lockup(ctx) {
   return `<div class="ex-lockup ex-lockup--light">${light}</div><div class="ex-lockup ex-lockup--dark">${dark}</div>`;
 }
 
+/** "Năm học 2026 – 2027" from "2026-2027". */
+const schoolYearText = (exam) => (exam.schoolYear ? `Năm học ${exam.schoolYear.replace(/\s*[-–]\s*/, " – ")}` : "");
+
 /**
- * The header: lockup + issuer (left); kind, title, subject · grade,
- * duration, Mã đề (right). `kind` ("Lời giải", "Đáp án") sits above the
- * title on the derived documents. `heading` is the title's element.
+ * The header (docs/exam.md §1): a top row with the lockup on the left and
+ * who set the paper on the right (issuer, school year), then the title
+ * block centred under it (kind · subject · grade, the title, duration and
+ * Mã đề) and the heavy rule. The logo never shares a row with the title,
+ * so a long title has the full width. `kind` ("Lời giải", "Đáp án") leads
+ * the line above the title on the derived documents; `heading` is the
+ * title's element.
  */
 function header(exam, ctx, { kind = "", heading = "h1", title = exam.title } = {}) {
+  const year = schoolYearText(exam);
+  const eyebrow = [kind, subjectText(exam)].filter(Boolean).join(" · ");
   const meta = [
-    kind ? `<p class="ex-head__kind">${esc(kind)}</p>` : "",
-    `<${heading} class="ex-head__title">${esc(typeset(title))}</${heading}>`,
-    `<p class="ex-head__line">${esc(typeset(subjectText(exam)))}</p>`,
-    exam.durationMinutes ? `<p class="ex-head__line">${esc(typeset(durationText(exam)))}</p>` : "",
-    exam.code ? `<p class="ex-head__code">Mã đề <span class="ex-code">${esc(exam.code)}</span></p>` : "",
-  ];
+    exam.durationMinutes ? `<span>${esc(typeset(durationText(exam)))}</span>` : "",
+    exam.code ? `<span class="ex-head__code">Mã đề <span class="ex-code">${esc(exam.code)}</span></span>` : "",
+  ].filter(Boolean);
   return [
     '<header class="ex-head">',
-    `<div class="ex-head__brand">${lockup(ctx)}<p class="ex-head__issuer">${esc(typeset(exam.issuer))}</p></div>`,
-    `<div class="ex-head__meta">${meta.filter(Boolean).join("")}</div>`,
+    '<div class="ex-head__top">',
+    `<div class="ex-head__brand">${lockup(ctx)}</div>`,
+    `<div class="ex-head__by"><p class="ex-head__issuer">${esc(typeset(exam.issuer))}</p>` +
+      (year ? `<p class="ex-head__year">${esc(year)}</p>` : "") +
+      "</div>",
+    "</div>",
+    '<div class="ex-head__main">',
+    `<p class="ex-head__kind">${esc(typeset(eyebrow))}</p>`,
+    `<${heading} class="ex-head__title">${esc(typeset(title))}</${heading}>`,
+    meta.length ? `<p class="ex-head__meta">${meta.join('<span class="ex-head__sep" aria-hidden="true"> · </span>')}</p>` : "",
+    "</div>",
     "</header>",
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 function candidateLine() {

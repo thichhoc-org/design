@@ -12,7 +12,7 @@
     "issuer": {
       "type": "string",
       "default": "Đề luyện tập",
-      "description": "The line under the lockup in the header: 'Đề luyện tập', 'Đề thi thử', or the school that set it."
+      "description": "Who set the paper, printed in capitals at the top right of the header (docs/exam.md §1): the school ('Trường THCS ABC'), or 'Đề luyện tập' / 'Đề thi thử'."
     },
     "title": { "type": "string", "description": "Exam title, e.g. 'Đề luyện tập giữa kỳ I'. Printed uppercase." },
     "subject": { "type": "string", "description": "Môn, e.g. 'Toán'." },

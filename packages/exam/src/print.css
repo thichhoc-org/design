@@ -33,56 +33,74 @@ html {
 
 /* ---------- header ---------- */
 
+/* Two rows (docs/exam.md §1). Top: the lockup left, who set the paper
+   right, both centred on the same line. Below: the title block, centred on
+   the page, then the one heavy rule. */
 .ex-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 2em;
   padding-bottom: 0.7em;
   margin-bottom: 0.9em;
   border-bottom: var(--print-rule-heavy) solid var(--accent);
 }
+.ex-head__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2em;
+  padding-bottom: 0.6em;
+  border-bottom: var(--print-rule) solid var(--rule);
+}
 .ex-lockup svg {
   display: block;
-  height: 3.1em;
+  height: 2.4em;
   width: auto;
 }
-.ex-head__issuer {
-  margin: 0.45em 0 0;
-  font-size: var(--pt-small);
-  line-height: var(--pt-small-lh);
-  font-weight: 500;
-}
-.ex-head__meta {
+.ex-head__by {
   text-align: right;
 }
-.ex .ex-head__meta p {
+.ex .ex-head__by p {
+  margin: 0;
+}
+.ex-head__issuer {
+  font-size: var(--pt-label);
+  line-height: var(--pt-label-lh);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.ex-head__year {
+  font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
+}
+.ex-head__main {
+  padding-top: 0.75em;
+  text-align: center;
+}
+.ex .ex-head__main p {
   margin: 0;
 }
 .ex-head__kind {
-  font-family: var(--face-display);
   font-size: var(--pt-small);
+  line-height: var(--pt-small-lh);
   font-weight: 600;
   letter-spacing: var(--pt-paper-title-ls);
   text-transform: uppercase;
 }
 .ex-head__title {
-  margin: 0 0 0.15em;
+  margin: 0.2em 0 0.3em;
   font-family: var(--pt-paper-title-face);
   font-size: var(--pt-paper-title);
   line-height: var(--pt-paper-title-lh);
   font-weight: var(--pt-paper-title-w);
   letter-spacing: var(--pt-paper-title-ls);
   text-transform: uppercase;
+  text-wrap: balance;
 }
-.ex-head__line {
+.ex .ex-head__meta {
   font-size: var(--pt-label);
   line-height: var(--pt-label-lh);
 }
 .ex-head__code {
-  margin-top: 0.3em;
-  font-size: var(--pt-label);
   font-weight: 600;
+  white-space: nowrap;
 }
 .ex-code {
   display: inline-block;
@@ -170,8 +188,9 @@ html {
 
 /* ---------- questions ---------- */
 
+/* One blank line between questions (print.question-gap). */
 .ex-q {
-  margin: 0 0 0.85em;
+  margin: 0 0 var(--print-question-gap);
 }
 .ex-n {
   font-family: var(--face-display);

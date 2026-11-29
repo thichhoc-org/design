@@ -292,7 +292,7 @@ class Exam {
   final int version;
   final String? id;
 
-  /// The line under the lockup: "Đề luyện tập", "Đề thi thử", a school.
+  /// Who set the paper: a school, "Đề luyện tập", "Đề thi thử" (docs/exam.md §1).
   final String issuer;
   final String title;
 

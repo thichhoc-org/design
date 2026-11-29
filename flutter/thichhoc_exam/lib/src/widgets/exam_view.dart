@@ -494,8 +494,9 @@ class _ExamViewState extends State<ExamView> {
   }
 }
 
-/// The top of the paper: issuer line, title, subject · grade, duration,
-/// exam code (docs/exam.md §1, screen column).
+/// The top of the paper (docs/exam.md §1, screen): the title block, centred
+/// — issuer · subject · grade, the title, then school year · duration · code —
+/// over a heavy accent rule. The lockup belongs to the app bar, not the paper.
 class ExamHeader extends StatelessWidget {
   const ExamHeader({required this.exam, super.key});
 
@@ -505,23 +506,50 @@ class ExamHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final th = context.th;
     final t = ExamScope.stringsOf(context);
-    final meta = [
+    final eyebrow = [
+      exam.issuer,
       fill(t.subject, {'subject': exam.subject}),
       if (exam.grade case final g?) fill(t.grade, {'grade': g}),
+    ];
+    final meta = [
+      if (exam.schoolYear case final y?) fill(t.schoolYear, {'year': y.replaceFirst('-', ' – ')}),
       if (exam.durationMinutes case final m?) fill(t.duration, {'minutes': m}),
       if (exam.code case final c?) fill(t.code, {'code': c}),
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: Sp.x1,
-      children: [
-        Text(exam.issuer, style: th.text.caption.copyWith(color: th.colors.accent)),
-        Semantics(
-          header: true,
-          child: Text(exam.title.toUpperCase(), style: th.text.h3.copyWith(letterSpacing: ThText.h3.size * .02)),
-        ),
-        Text(meta.join(' · '), style: th.text.small),
-      ],
+    return Container(
+      padding: const EdgeInsets.only(bottom: Sp.x5),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: th.colors.accent, width: Th.border * 2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Sp.x1,
+        children: [
+          Text(
+            eyebrow.join(' · ').toUpperCase(),
+            textAlign: TextAlign.center,
+            style: th.text.small.copyWith(
+              color: th.colors.accent,
+              fontWeight: FontWeight.w600,
+              letterSpacing: ThText.small.size * .06,
+            ),
+          ),
+          Semantics(
+            header: true,
+            child: Text(
+              exam.title.toUpperCase(),
+              textAlign: TextAlign.center,
+              style: th.text.h3.copyWith(letterSpacing: ThText.h3.size * .02),
+            ),
+          ),
+          if (meta.isNotEmpty)
+            Text(
+              meta.join(' · '),
+              textAlign: TextAlign.center,
+              style: th.text.small.copyWith(color: th.colors.inkSoft),
+            ),
+        ],
+      ),
     );
   }
 }

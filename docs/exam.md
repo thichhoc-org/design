@@ -17,11 +17,13 @@ renderer must draw correctly.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ [daisy] thichhoc.com            ĐỀ LUYỆN TẬP GIỮA KỲ I       │  header
-│ Đề luyện tập                    Môn Toán · Lớp 12            │
-│                                 Thời gian: 90 phút           │
-│                                 Mã đề 101                    │
-│──────────────────────────────────────────────────────────────│
+│ [daisy] thichhoc.com                        TRƯỜNG THCS ABC  │  header: top row
+│                                         Năm học 2026 – 2027  │
+│ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │  hairline
+│                    MÔN TOÁN · LỚP 12                         │  header: title block
+│                 ĐỀ LUYỆN TẬP GIỮA KỲ I                       │  (centred)
+│      Thời gian làm bài: 90 phút · Mã đề [101]                │
+│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│  heavy rule
 │ Họ và tên: …………………………………………   Số báo danh: ……………………      │  candidate line (print only)
 │ ┌ Lưu ý ─────────────────────────────────────────────────┐   │  instructions (optional)
 │ └────────────────────────────────────────────────────────┘   │
@@ -37,13 +39,41 @@ renderer must draw correctly.
 
 | Element | Content | Print | Screen |
 |---|---|---|---|
-| Header | lockup + issuer line (left); title, subject · grade, duration, exam code (right) | first page only, rule below | top of the paper view; collapses to a compact bar while scrolling |
+| Header | two rows, see "The header" below | first page only, heavy rule below | static page: the same two rows; in an app (React, Flutter) the title block only, see below |
 | Candidate line | Họ và tên, Số báo danh | always on page 1 | never (the account knows who you are) |
 | Instructions | `instructions` (Markdown) | bordered box | same box, collapsible after the first view |
 | Part heading | `PHẦN I.` + heading, then the note | display face, keeps with the first question | section heading + sticky label in the navigator |
 | Question | `Câu n.` + stem, figures, then the answer area for its type | never split across pages when it fits on one | one card per question in exam mode, or the continuous paper |
 | End mark | `— HẾT —` | after the last question | not shown; the submit bar takes its place |
 | Running footer | `thichhoc.com · Mã đề 101` · `Trang x/y` | every page | — |
+
+### The header
+
+Two rows, so the page is balanced and a long title never wraps beside the logo.
+
+1. **Top row**: the lockup on the left, who set the paper on the right
+   (`issuer` in capitals, 600 weight, then `Năm học 2026 – 2027` from
+   `schoolYear`). Both are centred on the same line; a hairline (`rule`)
+   closes the row.
+2. **Title block**, centred on the page:
+   - a small line in capitals: the document's kind on the derived documents
+     (`ĐÁP ÁN`, `LỜI GIẢI`, the exam title on the answer sheet), then
+     `MÔN TOÁN · LỚP 12`;
+   - the title, `paper-title` (display face, capitals), balanced over two
+     lines when it is long;
+   - `Thời gian làm bài: 90 phút (…) · Mã đề [101]`, the code in its box.
+3. The one heavy rule (`print.rule-heavy`, `accent`) under it all.
+
+Rules:
+- The lockup never shares a row with the title, and nothing sits between
+  the lockup and the right-hand block.
+- On paper every header line is `ink`; the rules are the only colour.
+- The answer sheet, the key and the solutions use the same header.
+- In an app (`@thichhoc-org/exam-react`, `thichhoc_exam`) the app bar
+  already carries the logo, so the paper starts at the title block: the
+  issuer joins the small line (`ĐỀ LUYỆN TẬP · MÔN TOÁN · LỚP 12`, in
+  `accent`) and the school year joins the last one
+  (`Năm học 2026 – 2027 · Thời gian: 90 phút · Mã đề 101`).
 
 ## 2. Typography
 
@@ -90,6 +120,7 @@ Rules:
 | Size | A4, 210 × 297 mm, portrait |
 | Margins | 18 mm top, 15 mm sides, 18 mm bottom (footer sits in the bottom margin) |
 | Columns | one; choices may use 2 or 4 inner columns |
+| Space between questions | `print.question-gap` (4 mm, about one blank line of the stem); a part heading adds its own space above |
 | Breaks | a question is kept whole when it fits on a page; a part heading keeps with its first question; a figure keeps with its stem; never a lone choice line at the top of a page |
 | Figures | vector (SVG) or ≥ 300 dpi; at most 60 % of the text width beside the stem (`placement: "right"`) or up to the full width below it; grey lines, no colour coding |
 | Page count | even number of pages when the paper is printed double-sided (`print.duplex`), padding with a blank "Trang này để trống." page |

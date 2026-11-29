@@ -28,14 +28,18 @@
 /* ---------- header ---------- */
 
 .ex--screen .ex-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: calc(var(--space-unit) * 4) calc(var(--space-unit) * 8);
   padding-bottom: calc(var(--space-unit) * 5);
   margin-bottom: calc(var(--space-unit) * 6);
   border-bottom: 2px solid var(--accent);
+}
+.ex--screen .ex-head__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--space-unit) * 2) calc(var(--space-unit) * 6);
+  padding-bottom: calc(var(--space-unit) * 3);
+  border-bottom: 1px solid var(--rule);
 }
 .ex--screen .ex-lockup svg {
   display: block;
@@ -59,23 +63,47 @@
     display: block;
   }
 }
+.ex--screen .ex-head__by {
+  margin-left: auto;
+  text-align: right;
+}
+.ex--screen .ex-head__by p {
+  margin: 0;
+}
 .ex--screen .ex-head__issuer {
-  margin: calc(var(--space-unit) * 2) 0 0;
+  font: var(--t-label-w) var(--t-label) / var(--t-label-lh) var(--t-label-face);
+  text-transform: uppercase;
+}
+.ex--screen .ex-head__year {
   font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--t-small-face);
   color: var(--ink-soft);
 }
-.ex--screen .ex-head__meta {
-  text-align: right;
+.ex--screen .ex-head__main {
+  padding-top: calc(var(--space-unit) * 4);
+  text-align: center;
 }
-.ex--screen .ex-head__meta p {
+.ex--screen .ex-head__main p {
   margin: 0;
-  color: var(--ink-soft);
+}
+.ex--screen .ex-head__kind {
+  font: var(--t-small-w) var(--t-small) / var(--t-small-lh) var(--t-small-face);
+  font-weight: 600;
+  letter-spacing: var(--t-h3-ls);
+  text-transform: uppercase;
+  color: var(--accent);
 }
 .ex--screen .ex-head__title {
-  margin: 0 0 var(--space-unit);
+  margin: var(--space-unit) 0;
   font: var(--t-h3-w) var(--t-h3) / var(--t-h3-lh) var(--t-h3-face);
   letter-spacing: var(--t-h3-ls);
   text-transform: uppercase;
+  text-wrap: balance;
+}
+.ex--screen .ex-head__meta {
+  color: var(--ink-soft);
+}
+.ex--screen .ex-head__code {
+  white-space: nowrap;
 }
 .ex--screen .ex-code {
   display: inline-block;
