@@ -253,15 +253,28 @@ function ExamViewInner({
       {/* ---------- Paper + navigator column ---------- */}
       <div className="mx-auto w-full max-w-page px-gutter py-6 sm:px-gutter-wide lg:grid lg:grid-cols-[minmax(0,1fr)_var(--nav-width)] lg:gap-8">
         <main className="mx-auto flex w-full max-w-reader min-w-0 flex-col gap-6 lg:mx-0 lg:justify-self-center">
-          <header className={cn("flex flex-col gap-1", oneAtATime && current !== firstKey && "max-lg:hidden")}>
-            {exam.issuer && <p className="text-small text-ink-soft">{exam.issuer}</p>}
-            <Heading level={1} size="h3" className="uppercase">
+          {/* The paper's title block (docs/exam.md §1), centred. The lockup is the app bar's, not the paper's. */}
+          <header
+            className={cn(
+              "flex flex-col items-center gap-1 border-b-2 border-accent pb-5 text-center",
+              oneAtATime && current !== firstKey && "max-lg:hidden",
+            )}
+          >
+            <p className="text-small font-semibold tracking-wide text-accent uppercase">
+              {[
+                exam.issuer,
+                fill(t.subject, { subject: exam.subject }),
+                exam.grade !== undefined ? fill(t.grade, { grade: exam.grade }) : null,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            <Heading level={1} size="h3" className="text-balance uppercase">
               {exam.title}
             </Heading>
             <p className="text-small text-ink-soft">
               {[
-                fill(t.subject, { subject: exam.subject }),
-                exam.grade !== undefined ? fill(t.grade, { grade: exam.grade }) : null,
+                exam.schoolYear ? fill(t.schoolYear, { year: exam.schoolYear.replace(/\s*[-–]\s*/, " – ") }) : null,
                 exam.durationMinutes !== undefined ? fill(t.duration, { minutes: exam.durationMinutes }) : null,
                 exam.code ? fill(t.code, { code: exam.code }) : null,
               ]

@@ -84,6 +84,9 @@ test("the paper: header, candidate line, Lưu ý, parts, — HẾT —", () => {
   const html = paperHtml(e, { sheet: true });
   assert.match(html, /<h1 class="ex-head__title">Đề luyện tập giữa kỳ I<\/h1>/);
   assert.match(html, /Môn Toán · Lớp 12/);
+  // Top row: lockup left, who set it right; the title block under it, never beside the logo.
+  assert.match(html, /<div class="ex-head__top">\n<div class="ex-head__brand">[\s\S]*?<\/div>\n<div class="ex-head__by"><p class="ex-head__issuer">Đề luyện tập<\/p><p class="ex-head__year">Năm học 2026 – 2027<\/p><\/div>/);
+  assert.match(html, /<p class="ex-head__kind">Môn Toán · Lớp 12<\/p>/);
   assert.match(html, /Thời gian làm bài: 90[  ]phút \(không kể thời gian phát đề\)/);
   assert.match(html, /Mã đề <span class="ex-code">101<\/span>/);
   assert.match(html, /<svg[^>]*aria-label="thichhoc.com"/, "the lockup is inlined");
@@ -161,7 +164,7 @@ test("the key: a compact table per part; missing answers are warned about", () =
   const e = normalizeExam(example());
   delete e.parts[0].questions[2].answer;
   const html = keyHtml(e, { warnings });
-  assert.match(html, /<p class="ex-head__kind">Đáp án<\/p>/);
+  assert.match(html, /<p class="ex-head__kind">Đáp án · Môn Toán · Lớp 12<\/p>/);
   assert.match(html, /<td class="ex-keytab__a">B<\/td><td class="ex-keytab__a">A<\/td><td class="ex-keytab__a">—<\/td>/);
   assert.match(html, /<span>a<\/span> <strong>Đ<\/strong><\/span> <span class="ex-keytab__tf"><span>b<\/span> <strong>Đ<\/strong><\/span> <span class="ex-keytab__tf"><span>c<\/span> <strong>S<\/strong>/);
   assert.match(html, /<td class="ex-keytab__a">4<\/td><td>4,0<\/td>/);

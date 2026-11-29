@@ -82,6 +82,7 @@ class ExamStrings {
     required this.grade,
     required this.duration,
     required this.code,
+    required this.schoolYear,
     required this.subpart,
   });
 
@@ -262,6 +263,9 @@ class ExamStrings {
   /// "Mã đề {code}"
   final String code;
 
+  /// "Năm học {year}"
+  final String schoolYear;
+
   /// "Ý {key}" — an essay subpart.
   final String subpart;
 
@@ -340,6 +344,7 @@ class ExamStrings {
     grade: 'Lớp {grade}',
     duration: 'Thời gian: {minutes} phút',
     code: 'Mã đề {code}',
+    schoolYear: 'Năm học {year}',
     subpart: 'Ý {key}',
   );
 
@@ -418,6 +423,7 @@ class ExamStrings {
     grade: 'Grade {grade}',
     duration: 'Time: {minutes} minutes',
     code: 'Code {code}',
+    schoolYear: 'School year {year}',
     subpart: 'Part {key}',
   );
 
@@ -505,6 +511,7 @@ class ExamStrings {
     String? grade,
     String? duration,
     String? code,
+    String? schoolYear,
     String? subpart,
   }) => ExamStrings(
     question: question ?? this.question,
@@ -580,6 +587,7 @@ class ExamStrings {
     grade: grade ?? this.grade,
     duration: duration ?? this.duration,
     code: code ?? this.code,
+    schoolYear: schoolYear ?? this.schoolYear,
     subpart: subpart ?? this.subpart,
   );
 }

@@ -456,6 +456,10 @@ export const tokens = {
       "value": 7,
       "unit": "mm"
     },
+    "question-gap": {
+      "value": 4,
+      "unit": "mm"
+    },
     "answer-line": {
       "value": 8,
       "unit": "mm"
