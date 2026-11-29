@@ -20,6 +20,7 @@ below and use it.
 | A plain HTML page, blog post or landing page without React | `@thichhoc-org/css` (`th-*` classes) | `README.md` "In a plain HTML page" |
 | Flutter theme and widgets (same names as the React ones) | `thichhoc_ui` (git dependency, `ThTheme.light()/dark()`) | `docs/components/<name>.md` |
 | Logo, lockup, favicon, iOS/Android icons, OG fallback card, fonts | `@thichhoc-org/brand` | `docs/brand.md` |
+| Logo for a project, app or product without its own ("Đề thi \| [daisy] thichhoc.com") | `@thichhoc-org/brand/node` `projectLockupSvg`, CLI `thichhoc-brand lockup` | `docs/brand.md` "A project without its own logo" |
 | Company facts (legal name, address, tax ID, phone, email) | `COMPANY` from `@thichhoc-org/brand` | `packages/brand/src/company.js` |
 | Email: verify address, login code, password reset, welcome, security alert, invitation, receipt, payment failed, plan expiring, announcement; or an app's own mail from blocks | `@thichhoc-org/email` (`renderEmail`, `composeEmail`) | `docs/email.md` |
 | Social images: feed post, story, reel/TikTok cover, OG image | `@thichhoc-org/social` (CLI `thichhoc-social`) | `docs/social.md` |
@@ -47,6 +48,8 @@ Paths in "Read first" are relative to the design repo. To read them:
   is missing, it is added to the design repo's `tokens.json`, not to the app.
 - **Never draw, trace, recolour or re-export the logo by hand.** Take the files
   or functions from `@thichhoc-org/brand`.
+- **A project without its own logo does not get a new one.** It uses the
+  project lockup, "<project> | [daisy] thichhoc.com" (`thichhoc-brand lockup`).
 - **Never copy a component's or template's source into the app.** Install the
   package. If it does not fit, extend it in the design repo or wrap it in the
   app.

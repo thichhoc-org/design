@@ -199,13 +199,13 @@ importers:
       '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens
+      fontkit:
+        specifier: 3.0.0
+        version: 3.0.0
     devDependencies:
       '@resvg/resvg-js':
         specifier: 2.6.2
         version: 2.6.2
-      fontkit:
-        specifier: 3.0.0
-        version: 3.0.0
       typescript:
         specifier: ^7.0.2
         version: 7.0.2

@@ -1,7 +1,7 @@
 {
   "name": "@thichhoc-org/brand",
   "version": "0.3.0",
-  "description": "The thichhoc daisy logo as code: pure SVG functions, the wordmark as outlines, and every generated icon (iOS, Android, favicon, PWA, OG card).",
+  "description": "The thichhoc daisy logo as code: pure SVG functions, the wordmark as outlines, every generated icon (iOS, Android, favicon, PWA, OG card), and the project lockup for projects without a logo of their own.",
   "type": "module",
   "license": "UNLICENSED",
   "sideEffects": false,
@@ -12,13 +12,22 @@
       "types": "./src/index.d.ts",
       "default": "./src/index.js"
     },
+    "./node": {
+      "types": "./node/index.d.ts",
+      "default": "./node/index.js"
+    },
     "./fonts.json": "./fonts/fonts.json",
     "./fonts/*": "./fonts/*",
     "./assets/*": "./assets/*",
     "./package.json": "./package.json"
   },
+  "bin": {
+    "thichhoc-brand": "./bin/thichhoc-brand.mjs"
+  },
   "files": [
     "src",
+    "node",
+    "bin",
     "fonts",
     "assets"
   ],
@@ -29,11 +38,19 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@thichhoc-org/tokens": "workspace:*"
+    "@thichhoc-org/tokens": "workspace:*",
+    "fontkit": "3.0.0"
+  },
+  "peerDependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  },
+  "peerDependenciesMeta": {
+    "@resvg/resvg-js": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
-    "fontkit": "3.0.0",
     "typescript": "^7.0.2"
   },
   "repository": {

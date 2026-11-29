@@ -16,6 +16,7 @@ favicons, avatars).
 | Lockup, light | `lockupSvg()` | `assets/svg/lockup-light.svg`, `png/lockup-light.png` | The primary logo on paper or any light surface |
 | Lockup, dark | `lockupSvg({ theme: "dark" })` | `assets/svg/lockup-dark.svg`, `png/lockup-dark.png` | Dark or teal surfaces — the tile would vanish there, so the bare daisy stands on the host colour |
 | Lockup, short | `lockupSvg({ domain: false })` | `assets/svg/lockup-short-*.svg` | Only where "thichhoc.com" cannot fit. The brand's one name is thichhoc.com |
+| Project lockup | `projectLockupSvg({ project })` | none: made per project (`thichhoc-brand lockup`) | A project without a logo of its own: "Đề thi \| [daisy] thichhoc.com". See below |
 | Rounded tile | `roundedSvg(size)` | `assets/svg/rounded.svg` | Site header, favicon, PWA "any" icons — wherever nothing masks the icon for us |
 | Square (full-bleed) | `squareSvg(size)` | `assets/svg/square.svg` | Where the OS rounds the icon itself: iOS, App Store, Play, PWA maskable |
 | Adaptive foreground | `foregroundSvg(size)` | `assets/svg/foreground.svg` | Android adaptive-icon foreground; stays inside the 66/108 safe circle |
@@ -28,6 +29,52 @@ case — the same setting as the site header. Proportions also follow the header
 the tile is 32, the gap 10, the type 21. In the files the wordmark is converted
 to outlines, so it renders the same in a browser without the font, in an image
 pipeline or in a print shop.
+
+### A project without its own logo
+
+A project, app, product line or publication that has no logo of its own
+does **not** get a new one. It uses the **project lockup**: its name, a bar,
+then the primary lockup unchanged.
+
+```
+Đề thi | [daisy] thichhoc.com
+```
+
+- The name is set like the wordmark (Bricolage Grotesque SemiBold, −0.02 em,
+  outlined), at the same size and in the same colour, in the project's own
+  capitalisation and with its Vietnamese marks ("Đề thi", not "DE THI").
+- The bar is drawn, not typed: 2 × 20 at the 32 px tile, 12 either side.
+- Always the full "thichhoc.com": the short wordmark never follows a project name.
+- `height` is the tile's height, so a project lockup and a plain one at the
+  same `height` have the same tile and type size. A name with stacked marks
+  (Ấ, Ể) makes the drawing slightly taller rather than clipping them.
+- Light and dark themes, clear space, minimum size and the don'ts are those
+  of the lockup. The whole lockup is one logo: never set the name apart from
+  it in another face or colour.
+- When the project gets a logo of its own, it replaces this.
+
+The name cannot be outlined in advance, so this form needs the font files:
+
+```js
+// Node (a server, a build script, a CLI): takes a plain string.
+import { projectLockupSvg } from "@thichhoc-org/brand/node";
+const svg = projectLockupSvg({ project: "Đề thi", theme: "light", height: 32, title: "Đề thi – thichhoc.com" });
+
+// Browser or worker: outline the name at build time, ship the outlines.
+import { outlineText } from "@thichhoc-org/brand/node"; // build step
+import { projectLockupSvg } from "@thichhoc-org/brand"; // runtime, pure
+projectLockupSvg({ project: outlinedName, height: 32 });
+```
+
+Or make the files once and commit them in the app:
+
+```bash
+npx thichhoc-brand lockup "Đề thi" --out public/brand              # 256 px PNGs
+npx thichhoc-brand lockup "Đề thi" --out public/email --height 96  # email header (3 × 32 px)
+# → lockup-de-thi-{light,dark}.{svg,png}
+```
+
+PNG output needs `@resvg/resvg-js` (an optional peer dependency).
 
 ### Clear space
 

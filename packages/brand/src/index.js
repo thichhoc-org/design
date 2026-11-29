@@ -10,6 +10,6 @@ export {
   NATIVE_DIAMETER,
   SQUIRCLE_RATIO,
 } from "./daisy.js";
-export { lockupSvg, lockupBox, ogCardSvg } from "./lockup.js";
+export { lockupSvg, lockupBox, projectLockupSvg, projectLockupBox, ogCardSvg } from "./lockup.js";
 export { motifSvg } from "./motif.js";
 export { COMPANY, formatPhone } from "./company.js";

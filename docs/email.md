@@ -98,7 +98,9 @@ Mail needs an absolute image URL. Host the two PNGs that `@thichhoc-org/brand`
 generates for email (`assets/png/lockup-email-light.png` and
 `lockup-email-dark.png`, 3× the 32 px header, about 15 kB each) on a domain you
 control. Copy them in the app's build as the stylesheet is copied, and pass the
-URLs as `logoUrl` / `logoDarkUrl`. While a client blocks images, the `alt`
+URLs as `logoUrl` / `logoDarkUrl`. A project without a logo of its own uses its project lockup
+("Đề thi | [daisy] thichhoc.com", [brand.md](brand.md)): make the two PNGs with
+`thichhoc-brand lockup "<project>" --height 96` and pass those URLs instead. While a client blocks images, the `alt`
 text "thichhoc.com" shows in the accent colour in place of the logo.
 
 ## How it holds up in mail clients

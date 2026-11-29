@@ -34,3 +34,21 @@ const numbers: number[] = [NATIVE_DIAMETER, SQUIRCLE_RATIO, box.width];
 lockupSvg({ theme: "blue" });
 void strings;
 void numbers;
+
+// The project lockup: outlines in the pure entry, a string in the Node one.
+import { outlineText, projectLockupSvg as projectFromString, projectLockupBox as boxFromString, WORDMARK_TYPE } from "@thichhoc-org/brand/node";
+import { projectLockupSvg, projectLockupBox, type OutlinedText } from "@thichhoc-org/brand";
+
+const name: OutlinedText = outlineText("Đề thi");
+const projectStrings: string[] = [
+  projectLockupSvg({ project: name }),
+  projectLockupSvg({ project: name, theme: "dark", height: 32, title: "Đề thi – thichhoc.com" }),
+  projectFromString({ project: "Đề thi" }),
+  projectFromString({ project: name, theme: "light" }),
+];
+const projectBoxes: { width: number; height: number }[] = [projectLockupBox(name), boxFromString("Đề thi")];
+const bodyName: OutlinedText = outlineText("Đề thi", { face: "body-semibold", tracking: 0 });
+void projectStrings;
+void projectBoxes;
+void bodyName;
+void WORDMARK_TYPE;

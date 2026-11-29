@@ -47,6 +47,32 @@ export function lockupSvg(options?: LockupOptions): string;
 /** The lockup's native box (height 200), for its aspect ratio. */
 export function lockupBox(options?: { domain?: boolean }): { width: number; height: number };
 
+/** A line of type as SVG path data at font size `size`: y-down, baseline at
+ *  y = 0. `outlineText` in "@thichhoc-org/brand/node" makes one. */
+export interface OutlinedText {
+  text?: string;
+  size: number;
+  advance?: number;
+  xHeight?: number;
+  capHeight?: number;
+  /** Ink box, for layout. */
+  ink: { x0: number; y0: number; x1: number; y1: number };
+  d: string;
+}
+export interface ProjectLockupOptions extends IdOptions {
+  /** The project's name as outlines. "@thichhoc-org/brand/node" also takes a string. */
+  project: OutlinedText;
+  /** As lockupSvg. Default "light". */
+  theme?: LockupTheme;
+  /** The tile's height in px (the drawing is taller only when stacked
+   *  Vietnamese marks rise above it); width follows. Default 64. */
+  height?: number;
+}
+/** "<project> | [daisy] thichhoc.com": the logo of a project without its own. */
+export function projectLockupSvg(options: ProjectLockupOptions): string;
+/** The project lockup's native box (tile height 200), for its aspect ratio. */
+export function projectLockupBox(project: OutlinedText): { width: number; height: number };
+
 /** The fallback Open Graph card, 1200 × 630 native; `width` scales it. */
 export function ogCardSvg(options?: IdOptions & { width?: number }): string;
 
