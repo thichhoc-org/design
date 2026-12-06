@@ -27,8 +27,12 @@ export interface Spec {
   code?: string;
   /** `lesson`: a chess position as FEN, drawn as a board. */
   board?: string;
-  /** `lesson`: squares of `board` to ring in pollen, e.g. ["e4"]. */
+  /** `lesson`: squares washed yellow, as chess.com shows the move just played, e.g. ["e2", "e4"]. */
   highlight?: string[];
+  /** `lesson`: squares washed red, as chess.com marks a square to notice (a king in check). */
+  marked?: string[];
+  /** `lesson`: orange arrows for moves, e.g. ["a1a8"] (at most 4). */
+  arrows?: string[];
   /** `lesson`: show `board` from Black's side. */
   flip?: boolean;
   /** Who said it, for `quote`. */

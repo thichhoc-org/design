@@ -77,6 +77,9 @@ test("lesson slides: numeral, KaTeX math with its stylesheet, code, board", () =
   assert.equal((b.match(/class="sq [^"]*sq--hl"/g) ?? []).length, 1);
   assert.equal((b.match(/<span class="pc"><svg aria-hidden="true"/g) ?? []).length, 9, "9 pieces, each the Cburnett SVG");
   assert.doesNotMatch(b, /[\u2654-\u265F]/, "no Unicode chess glyphs");
+  const m = buildHtml(validateSpec({ format: "post-portrait", layout: "lesson", title: "Xe a8", board: "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", arrows: ["a1a8"], marked: ["g8"] }));
+  assert.equal((m.match(/<polygon class="arrow"/g) ?? []).length, 1);
+  assert.equal((m.match(/class="sq [^"]*sq--mark"/g) ?? []).length, 1);
   assert.throws(() => buildHtml(validateSpec({ format: "og", layout: "lesson", title: "a", formula: "$\\frac{1}{$" })), "broken TeX is an error, never published");
 });
 
@@ -138,6 +141,7 @@ test("spec validation names the problem", () => {
     [{ format: "og", layout: "lesson", title: "a", board: "8/8" }, /FEN/],
     [{ format: "og", layout: "lesson", title: "a", formula: "$x$", code: "x" }, /one of/],
     [{ format: "og", layout: "lesson", title: "a", board: "8/8/8/8/8/8/8/8", highlight: ["z9"] }, /squares/],
+    [{ format: "og", layout: "lesson", title: "a", board: "8/8/8/8/8/8/8/8", arrows: ["a1"] }, /moves such as/],
   ];
   for (const [spec, re] of bad) assert.throws(() => validateSpec(spec), (e) => e instanceof SpecError && re.test(e.message));
 });

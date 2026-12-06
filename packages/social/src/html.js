@@ -117,9 +117,20 @@ const PIECES = Object.fromEntries(
     ]),
   ),
 );
+/* The board follows the chess.com conventions people already read:
+   - highlight: a translucent yellow over the square (the move just played, the piece in play);
+   - marked: a translucent red (the square to notice: a king in check, a hanging piece);
+   - arrows: translucent orange arrows from square to square (the move to find);
+   - coordinates inside the edge squares, in the colour of the other square. */
 function board(spec) {
   const grid = fenRanks(spec.board);
   const hl = new Set(spec.highlight ?? []);
+  const mk = new Set(spec.marked ?? []);
+  const view = (sq) => {
+    const c = "abcdefgh".indexOf(sq[0]);
+    const r = 8 - +sq[1];
+    return spec.flip ? [7 - c, 7 - r] : [c, r];
+  };
   let cells = "";
   for (let vr = 0; vr < 8; vr++) {
     for (let vc = 0; vc < 8; vc++) {
@@ -127,14 +138,32 @@ function board(spec) {
       const c = spec.flip ? 7 - vc : vc;
       const sq = "abcdefgh"[c] + (8 - r);
       const pc = grid[r][c];
-      const cls = ["sq", (r + c) % 2 === 0 ? "sq--light" : "sq--dark", hl.has(sq) ? "sq--hl" : ""].filter(Boolean).join(" ");
+      const cls = ["sq", (r + c) % 2 === 0 ? "sq--light" : "sq--dark", hl.has(sq) ? "sq--hl" : "", mk.has(sq) ? "sq--mark" : ""].filter(Boolean).join(" ");
       const piece = pc ? `<span class="pc">${PIECES[pc]}</span>` : "";
       const rank = vc === 0 ? `<span class="coord coord--rank">${8 - r}</span>` : "";
       const file = vr === 7 ? `<span class="coord coord--file">${"abcdefgh"[c]}</span>` : "";
       cells += `<div class="${cls}">${piece}${rank}${file}</div>`;
     }
   }
-  return `<div class="board" role="img" aria-label="${esc(spec.board)}">${cells}</div>`;
+  // Arrows in board units (a square is 1): shaft from the centre of the
+  // first square, head ending short of the centre of the second.
+  const arrows = (spec.arrows ?? []).map((a) => {
+    const [x1, y1] = view(a.slice(0, 2)).map((v) => v + 0.5);
+    const [x2, y2] = view(a.slice(2)).map((v) => v + 0.5);
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    const head = 0.45, half = 0.27, shaft = 0.1;
+    const bx = x2 - ux * head, by = y2 - uy * head;
+    const px = -uy, py = ux;
+    const f = (n) => +n.toFixed(3);
+    const pts = [
+      [x1 + px * shaft, y1 + py * shaft], [bx + px * shaft, by + py * shaft], [bx + px * half, by + py * half],
+      [x2, y2], [bx - px * half, by - py * half], [bx - px * shaft, by - py * shaft], [x1 - px * shaft, y1 - py * shaft],
+    ].map(([x, y]) => `${f(x)},${f(y)}`).join(" ");
+    return `<polygon class="arrow" points="${pts}"/>`;
+  }).join("");
+  const overlay = arrows ? `<svg class="arrows" viewBox="0 0 8 8" aria-hidden="true">${arrows}</svg>` : "";
+  return `<div class="board" role="img" aria-label="${esc(spec.board)}">${cells}${overlay}</div>`;
 }
 
 function lessonBlock(spec) {

@@ -31,11 +31,13 @@ const FIELDS = {
   code: "string",
   board: "string",
   highlight: "array",
+  marked: "array",
+  arrows: "array",
   flip: "boolean",
 };
 
 /** Fields only the lesson layout draws. */
-const LESSON_FIELDS = ["formula", "code", "board", "highlight", "flip"];
+const LESSON_FIELDS = ["formula", "code", "board", "highlight", "marked", "arrows", "flip"];
 
 /** A FEN position's placement field: 8 ranks of pieces and empty counts. */
 function fenRanks(fen) {
@@ -103,9 +105,15 @@ export function validateSpec(spec, where = "spec") {
       if (spec.formula !== undefined && spec.formula.split("\n").length > 6) err(`"formula" holds at most 6 lines — split it into slides`);
       if (spec.code !== undefined && spec.code.split("\n").length > 12) err(`"code" holds at most 12 lines — split it into slides`);
       if (spec.board !== undefined && !fenRanks(spec.board)) err(`"board" must be a FEN position (8 ranks of 8 squares)`);
-      if (spec.highlight !== undefined) {
-        if (spec.board === undefined) err(`"highlight" needs "board"`);
-        if (!spec.highlight.every((q) => typeof q === "string" && /^[a-h][1-8]$/.test(q))) err(`"highlight" holds squares such as "e4"`);
+      for (const f of ["highlight", "marked"]) {
+        if (spec[f] === undefined) continue;
+        if (spec.board === undefined) err(`"${f}" needs "board"`);
+        if (!spec[f].every((q) => typeof q === "string" && /^[a-h][1-8]$/.test(q))) err(`"${f}" holds squares such as "e4"`);
+      }
+      if (spec.arrows !== undefined) {
+        if (spec.board === undefined) err(`"arrows" needs "board"`);
+        if (!spec.arrows.every((a) => typeof a === "string" && /^[a-h][1-8][a-h][1-8]$/.test(a) && a.slice(0, 2) !== a.slice(2))) err(`"arrows" holds moves such as "e2e4"`);
+        if (spec.arrows.length > 4) err(`"arrows" holds at most 4 moves`);
       }
       if (spec.flip !== undefined && spec.board === undefined) err(`"flip" needs "board"`);
       break;

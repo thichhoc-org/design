@@ -330,6 +330,9 @@ body {
   white-space: pre;
 }
 .board {
+  --sq-light: var(--paper-card);
+  --sq-dark: color-mix(in srgb, var(--brand-teal) 55%, var(--paper-card));
+  position: relative;
   margin-top: calc(var(--s) * 6);
   width: calc(var(--w) * 0.62 * var(--fit));
   aspect-ratio: 1;
@@ -339,23 +342,29 @@ body {
   flex: none;
   border-radius: var(--r-md);
   overflow: hidden;
-  border: calc(var(--s) * 1) solid var(--block);
 }
 .sq { position: relative; display: flex; align-items: center; justify-content: center; }
-.sq--light { background: var(--paper-card); }
-.sq--dark { background: color-mix(in srgb, var(--brand-teal) 55%, var(--paper-card)); }
-.sq--hl { box-shadow: inset 0 0 0 calc(var(--s) * 1.5) var(--pollen); }
+.sq--light { background: var(--sq-light); }
+.sq--dark { background: var(--sq-dark); }
+/* chess.com: the move square is washed yellow, the marked square red; both translucent. */
+.sq--light.sq--hl { background: color-mix(in srgb, var(--brand-center) 55%, var(--sq-light)); }
+.sq--dark.sq--hl { background: color-mix(in srgb, var(--brand-center) 55%, var(--sq-dark)); }
+.sq--light.sq--mark { background: color-mix(in srgb, var(--danger) 60%, var(--sq-light)); }
+.sq--dark.sq--mark { background: color-mix(in srgb, var(--danger) 60%, var(--sq-dark)); }
 /* The Cburnett pieces keep their own black and white: the standard look. */
 .pc { position: relative; z-index: 1; width: 92%; height: 92%; }
 .pc svg { display: block; width: 100%; height: 100%; }
+.arrows { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.arrow { fill: color-mix(in srgb, var(--brand-gold) 82%, transparent); }
 .coord {
   position: absolute;
-  font-family: var(--face-mono);
-  font-weight: 600;
+  font-family: var(--face-body);
+  font-weight: 700;
   font-size: calc(var(--t-label) * 1.34);
   line-height: 1;
-  color: var(--ink-soft);
 }
+.sq--light .coord { color: var(--sq-dark); }
+.sq--dark .coord { color: var(--sq-light); }
 .coord--rank { top: calc(var(--s) * 0.75); left: calc(var(--s) * 1); }
 .coord--file { bottom: calc(var(--s) * 0.75); right: calc(var(--s) * 1); }
 
