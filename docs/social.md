@@ -3,7 +3,7 @@
 Templates for the images thichhoc publishes on Facebook, Instagram, TikTok,
 YouTube and as link previews. Each template is an HTML page built only from
 `@thichhoc-org/tokens` (colours, type scale, space) and `@thichhoc-org/brand` (the
-lockup, the daisy, the motif, the fonts), rendered to PNG at the exact pixel
+lockup, the daisy, the fonts), rendered to PNG at the exact pixel
 size by Playwright's Chromium. Artwork therefore uses the same palette, type and
 logo as the apps, and a change to a token reaches the next render.
 
@@ -56,8 +56,11 @@ such as `Mặt Trăng` on one line. Long text is shrunk step by step (down to
 
 - The lockup sits **top-left**, inside the safe zone, at about a quarter of the
   canvas width — light lockup on paper, dark lockup on teal and ink.
-- The daisy *motif* (outline only, never the logo) is large, quiet and cropped
-  by the canvas edge, in a tint one step from the background.
+- The background daisy is the **logo's own flower** (`daisySvg`: white petals,
+  teal shadow, gold centre), faded to 25 % on paper, 28 % on teal and 12 % on ink,
+  large and cropped by the canvas edge. The outline motif (`motifSvg`) is **not
+  used on social artwork**: a colourless outline daisy reads as a different
+  mark.
 - Pollen yellow is decoration only: the bar before the eyebrow, the quotation
   mark, the emphasis underline on teal. Never a text colour.
 - No raw colours or sizes in `styles.css`: token variables times unitless

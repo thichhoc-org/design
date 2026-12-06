@@ -19,7 +19,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tokens } from "@thichhoc-org/tokens";
-import { daisySvg, lockupSvg, motifSvg } from "@thichhoc-org/brand";
+import { daisySvg, lockupSvg } from "@thichhoc-org/brand";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const resolvePath = (spec) => fileURLToPath(import.meta.resolve(spec));
@@ -199,9 +199,10 @@ export function buildHtml(spec, { fontBase = "/fonts/", safeOverlay = false } = 
 
   // The mark layout on a square canvas (the avatar) is the tile itself.
   const markTile = spec.layout === "mark" && shape !== "landscape";
-  const motifEl = (cls = "") =>
-    `<div class="motif${cls}" aria-hidden="true">${motifSvg(1000, { strokeWidth: 3, idSuffix: `motif${cls ? "-l" : ""}` })}</div>`;
-  const motif = spec.layout !== "mark" ? motifEl() : shape === "landscape" ? motifEl() + motifEl(" motif--left") : "";
+  // The background daisy: the logo's own flower, faded (never the outline motif).
+  const bgDaisyEl = (cls = "") =>
+    `<div class="bg-daisy${cls}" aria-hidden="true">${daisySvg(1000, { idSuffix: `bg${cls ? "-l" : ""}` })}</div>`;
+  const bgDaisy = spec.layout !== "mark" ? bgDaisyEl() : shape === "landscape" ? bgDaisyEl() + bgDaisyEl(" bg-daisy--left") : "";
   const header =
     spec.layout === "mark"
       ? ""
@@ -216,7 +217,7 @@ export function buildHtml(spec, { fontBase = "/fonts/", safeOverlay = false } = 
     ? `<div class="safe safe--tile"><div class="tile-daisy" data-safe>${daisySvg(1000, { idSuffix: "tile" })}</div>` +
       (spec.title ? `<p class="tile-line" data-safe>${rich(spec.title)}</p>` : "") +
       `</div>`
-    : `${motif}${spec.layout === "collection" ? sheets(spec) : ""}<div class="safe">${header}<section class="content" data-fit>${content(spec)}</section>${footer(spec, spec.format)}</div>`;
+    : `${bgDaisy}${spec.layout === "collection" ? sheets(spec) : ""}<div class="safe">${header}<section class="content" data-fit>${content(spec)}</section>${footer(spec, spec.format)}</div>`;
 
   const cls = [
     "canvas",
