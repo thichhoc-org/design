@@ -102,9 +102,21 @@ function eyebrow(spec) {
   return spec.eyebrow ? `<p class="eyebrow" data-safe>${esc(spec.eyebrow)}</p>` : "";
 }
 
-/* Chess pieces: the solid glyphs for both sides, coloured by side, so the
-   shapes match; ranks top-down from the side to move unless flipped. */
-const GLYPH = { k: "\u265A", q: "\u265B", r: "\u265C", b: "\u265D", n: "\u265E", p: "\u265F" };
+/* Chess pieces: the standard Cburnett set (pieces/cburnett, BSD — see its
+   LICENSE.md), inlined as SVG so every machine draws the same pieces; never
+   Unicode glyphs, whose shapes depend on the fonts installed. Ranks run
+   top-down from White's side unless flipped. */
+const PIECES = Object.fromEntries(
+  ["K", "Q", "R", "B", "N", "P"].flatMap((p) =>
+    [["w", p], ["b", p.toLowerCase()]].map(([side, fen]) => [
+      fen,
+      read(join(HERE, "pieces", "cburnett", `${side}${p}.svg`))
+        .replace(/<\?xml[^>]*>\s*/, "")
+        .replace(/\sstyle="[^"]*"/, "")
+        .replace("<svg ", `<svg aria-hidden="true" `),
+    ]),
+  ),
+);
 function board(spec) {
   const grid = fenRanks(spec.board);
   const hl = new Set(spec.highlight ?? []);
@@ -116,7 +128,7 @@ function board(spec) {
       const sq = "abcdefgh"[c] + (8 - r);
       const pc = grid[r][c];
       const cls = ["sq", (r + c) % 2 === 0 ? "sq--light" : "sq--dark", hl.has(sq) ? "sq--hl" : ""].filter(Boolean).join(" ");
-      const piece = pc ? `<span class="pc ${pc === pc.toUpperCase() ? "pc--w" : "pc--b"}">${GLYPH[pc.toLowerCase()]}</span>` : "";
+      const piece = pc ? `<span class="pc">${PIECES[pc]}</span>` : "";
       const rank = vc === 0 ? `<span class="coord coord--rank">${8 - r}</span>` : "";
       const file = vr === 7 ? `<span class="coord coord--file">${"abcdefgh"[c]}</span>` : "";
       cells += `<div class="${cls}">${piece}${rank}${file}</div>`;

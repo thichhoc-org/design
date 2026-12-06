@@ -345,9 +345,9 @@ body {
 .sq--light { background: var(--paper-card); }
 .sq--dark { background: color-mix(in srgb, var(--brand-teal) 55%, var(--paper-card)); }
 .sq--hl { box-shadow: inset 0 0 0 calc(var(--s) * 1.5) var(--pollen); }
-.pc { font-size: calc(var(--w) * 0.062 * var(--fit)); line-height: 1; }
-.pc--b { color: var(--ink); }
-.pc--w { color: var(--brand-petal); -webkit-text-stroke: calc(var(--s) * 0.35) var(--ink); }
+/* The Cburnett pieces keep their own black and white: the standard look. */
+.pc { position: relative; z-index: 1; width: 92%; height: 92%; }
+.pc svg { display: block; width: 100%; height: 100%; }
 .coord {
   position: absolute;
   font-family: var(--face-mono);

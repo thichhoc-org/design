@@ -75,6 +75,8 @@ test("lesson slides: numeral, KaTeX math with its stylesheet, code, board", () =
   const b = buildHtml(validateSpec({ format: "post-portrait", layout: "lesson", title: "Chiếu hết", board: "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", highlight: ["a1"] }));
   assert.equal((b.match(/class="sq /g) ?? []).length, 64);
   assert.equal((b.match(/class="sq [^"]*sq--hl"/g) ?? []).length, 1);
+  assert.equal((b.match(/<span class="pc"><svg aria-hidden="true"/g) ?? []).length, 9, "9 pieces, each the Cburnett SVG");
+  assert.doesNotMatch(b, /[\u2654-\u265F]/, "no Unicode chess glyphs");
   assert.throws(() => buildHtml(validateSpec({ format: "og", layout: "lesson", title: "a", formula: "$\\frac{1}{$" })), "broken TeX is an error, never published");
 });
 
