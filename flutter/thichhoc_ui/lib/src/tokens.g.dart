@@ -50,6 +50,20 @@ class ThColors {
     required this.warningSoft,
     required this.danger,
     required this.dangerSoft,
+    required this.level1,
+    required this.level1Soft,
+    required this.level2,
+    required this.level2Soft,
+    required this.level3,
+    required this.level3Soft,
+    required this.level4,
+    required this.level4Soft,
+    required this.level5,
+    required this.level5Soft,
+    required this.level6,
+    required this.level6Soft,
+    required this.level7,
+    required this.level7Soft,
     required this.scrim,
   });
 
@@ -93,6 +107,34 @@ class ThColors {
   final Color danger;
   /// Background of an error banner or badge.
   final Color dangerSoft;
+  /// Difficulty level 1 of 7 (grey): periodic tests: mid-term, end-of-term. Seven steps in the order of the Codeforces rating colours (grey, green, cyan, blue, violet, orange, red), darkened until each passes AA as text; harder is further along. Rank, not status: always show the step number or a meter next to the colour.
+  final Color level1;
+  /// Tint behind level-1 text: exam covers, level chips, legend rows.
+  final Color level1Soft;
+  /// Difficulty level 2 of 7 (green): graduation exam, mass grade-10 entrance.
+  final Color level2;
+  /// Tint behind level-2 text: exam covers, level chips, legend rows.
+  final Color level2Soft;
+  /// Difficulty level 3 of 7 (cyan): aptitude tests, common papers of specialised-school entrance. Same values as accent / accent-soft on purpose: the brand teal sits on the ladder's cyan step.
+  final Color level3;
+  /// Tint behind level-3 text: exam covers, level chips, legend rows.
+  final Color level3Soft;
+  /// Difficulty level 4 of 7 (blue): district contests, the major paper of specialised-school entrance.
+  final Color level4;
+  /// Tint behind level-4 text: exam covers, level chips, legend rows.
+  final Color level4Soft;
+  /// Difficulty level 5 of 7 (violet): provincial gifted-student contests.
+  final Color level5;
+  /// Tint behind level-5 text: exam covers, level chips, legend rows.
+  final Color level5Soft;
+  /// Difficulty level 6 of 7 (orange): national olympiad.
+  final Color level6;
+  /// Tint behind level-6 text: exam covers, level chips, legend rows.
+  final Color level6Soft;
+  /// Difficulty level 7 of 7 (red): team selection and international olympiads.
+  final Color level7;
+  /// Tint behind level-7 text: exam covers, level chips, legend rows.
+  final Color level7Soft;
   /// Behind modals and sheets; consumers apply their own opacity (about 45%).
   final Color scrim;
 
@@ -117,6 +159,20 @@ class ThColors {
     warningSoft: Color(0xFFFBEEC6),
     danger: Color(0xFFC0392B),
     dangerSoft: Color(0xFFFBE9E7),
+    level1: Color(0xFF59636E),
+    level1Soft: Color(0xFFECEFF2),
+    level2: Color(0xFF28763A),
+    level2Soft: Color(0xFFE3F2E5),
+    level3: Color(0xFF2C6B66),
+    level3Soft: Color(0xFFD5E6E2),
+    level4: Color(0xFF2147B8),
+    level4Soft: Color(0xFFE3E9FB),
+    level5: Color(0xFF86279A),
+    level5Soft: Color(0xFFF4E3F7),
+    level6: Color(0xFF9C4D00),
+    level6Soft: Color(0xFFFDEBD5),
+    level7: Color(0xFFB3221B),
+    level7Soft: Color(0xFFFBE4E2),
     scrim: Color(0xFF0B1A19),
   );
   static const dark = ThColors(
@@ -140,6 +196,20 @@ class ThColors {
     warningSoft: Color(0xFF3A2F12),
     danger: Color(0xFFFF8F82),
     dangerSoft: Color(0xFF3D201D),
+    level1: Color(0xFFB4BEC8),
+    level1Soft: Color(0xFF252B31),
+    level2: Color(0xFF8FD39C),
+    level2Soft: Color(0xFF17311D),
+    level3: Color(0xFF7CBDB5),
+    level3Soft: Color(0xFF1F3F3B),
+    level4: Color(0xFFA9BDF6),
+    level4Soft: Color(0xFF1A2647),
+    level5: Color(0xFFDFA6EC),
+    level5Soft: Color(0xFF33183A),
+    level6: Color(0xFFF5B36B),
+    level6Soft: Color(0xFF3B2610),
+    level7: Color(0xFFF5A29C),
+    level7Soft: Color(0xFF3D1A18),
     scrim: Color(0xFF000000),
   );
 
@@ -164,6 +234,20 @@ class ThColors {
     Color? warningSoft,
     Color? danger,
     Color? dangerSoft,
+    Color? level1,
+    Color? level1Soft,
+    Color? level2,
+    Color? level2Soft,
+    Color? level3,
+    Color? level3Soft,
+    Color? level4,
+    Color? level4Soft,
+    Color? level5,
+    Color? level5Soft,
+    Color? level6,
+    Color? level6Soft,
+    Color? level7,
+    Color? level7Soft,
     Color? scrim,
   }) {
     return ThColors(
@@ -187,6 +271,20 @@ class ThColors {
       warningSoft: warningSoft ?? this.warningSoft,
       danger: danger ?? this.danger,
       dangerSoft: dangerSoft ?? this.dangerSoft,
+      level1: level1 ?? this.level1,
+      level1Soft: level1Soft ?? this.level1Soft,
+      level2: level2 ?? this.level2,
+      level2Soft: level2Soft ?? this.level2Soft,
+      level3: level3 ?? this.level3,
+      level3Soft: level3Soft ?? this.level3Soft,
+      level4: level4 ?? this.level4,
+      level4Soft: level4Soft ?? this.level4Soft,
+      level5: level5 ?? this.level5,
+      level5Soft: level5Soft ?? this.level5Soft,
+      level6: level6 ?? this.level6,
+      level6Soft: level6Soft ?? this.level6Soft,
+      level7: level7 ?? this.level7,
+      level7Soft: level7Soft ?? this.level7Soft,
       scrim: scrim ?? this.scrim,
     );
   }
@@ -213,6 +311,20 @@ class ThColors {
       warningSoft: Color.lerp(a.warningSoft, b.warningSoft, t)!,
       danger: Color.lerp(a.danger, b.danger, t)!,
       dangerSoft: Color.lerp(a.dangerSoft, b.dangerSoft, t)!,
+      level1: Color.lerp(a.level1, b.level1, t)!,
+      level1Soft: Color.lerp(a.level1Soft, b.level1Soft, t)!,
+      level2: Color.lerp(a.level2, b.level2, t)!,
+      level2Soft: Color.lerp(a.level2Soft, b.level2Soft, t)!,
+      level3: Color.lerp(a.level3, b.level3, t)!,
+      level3Soft: Color.lerp(a.level3Soft, b.level3Soft, t)!,
+      level4: Color.lerp(a.level4, b.level4, t)!,
+      level4Soft: Color.lerp(a.level4Soft, b.level4Soft, t)!,
+      level5: Color.lerp(a.level5, b.level5, t)!,
+      level5Soft: Color.lerp(a.level5Soft, b.level5Soft, t)!,
+      level6: Color.lerp(a.level6, b.level6, t)!,
+      level6Soft: Color.lerp(a.level6Soft, b.level6Soft, t)!,
+      level7: Color.lerp(a.level7, b.level7, t)!,
+      level7Soft: Color.lerp(a.level7Soft, b.level7Soft, t)!,
       scrim: Color.lerp(a.scrim, b.scrim, t)!,
     );
   }

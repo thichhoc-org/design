@@ -17,6 +17,7 @@ const COPY = {
   title: { eyebrow: "Vật lý", title: "Vì sao Mặt Trăng *không rơi* xuống đất?" },
   list: { eyebrow: "Thói quen", title: "Một buổi ôn bài 25 phút", items: ["5 phút nhớ lại bài cũ, không mở sách", "15 phút làm bài tập mới", "5 phút ghi ra ba điều vừa học"] },
   announcement: { eyebrow: "Bài viết mới", title: "Lực hấp dẫn: vì sao Mặt Trăng không rơi?", body: "Những thí nghiệm bạn tự chạy ngay trên trang.", cta: "thichhoc.com/blog" },
+  collection: { eyebrow: "Đề chính thức · HSG cấp tỉnh · Lớp 9", title: "Đề thi học sinh giỏi *Ngữ văn* 9 tỉnh Nghệ An năm học 2024–2025", items: ["Có đáp án", "Hướng dẫn chấm", "Word, PDF"], badge: "1250 đề", sheet: "Ngữ văn" },
   mark: { title: "Học tập để vươn mình cùng dân tộc" },
 };
 
@@ -26,6 +27,7 @@ after(() => r?.close());
 
 for (const format of FORMATS) {
   for (const layout of LAYOUTS) {
+    if (layout === "collection" && format !== "og") continue;
     // A one-line tagline is the most the avatar circle holds under the daisy.
     const copy = format === "avatar" && layout === "mark" ? { title: "Toán" } : COPY[layout];
     test(`${format} × ${layout}`, async () => {
