@@ -432,6 +432,9 @@ importers:
       '@thichhoc-org/brand':
         specifier: workspace:*
         version: link:../brand
+      '@thichhoc-org/markdown':
+        specifier: workspace:*
+        version: link:../markdown
       '@thichhoc-org/tokens':
         specifier: workspace:*
         version: link:../tokens

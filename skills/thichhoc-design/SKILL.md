@@ -23,7 +23,7 @@ below and use it.
 | Logo for a project, app or product without its own ("Đề thi \| [daisy] thichhoc.com") | `@thichhoc-org/brand/node` `projectLockupSvg`, CLI `thichhoc-brand lockup` | `docs/brand.md` "A project without its own logo" |
 | Company facts (legal name, address, tax ID, phone, email) | `COMPANY` from `@thichhoc-org/brand` | `packages/brand/src/company.js` |
 | Email: verify address, login code, password reset, welcome, security alert, invitation, receipt, payment failed, plan expiring, announcement; or an app's own mail from blocks | `@thichhoc-org/email` (`renderEmail`, `composeEmail`) | `docs/email.md` |
-| Social images: feed post, story, reel/TikTok cover, OG image | `@thichhoc-org/social` (CLI `thichhoc-social`) | `docs/social.md` |
+| Social images: feed post, story, reel/TikTok cover, OG image; lesson carousels with math, code or a chess board | `@thichhoc-org/social` (CLI `thichhoc-social`) | `docs/social.md` |
 | Markdown + math (KaTeX) → safe HTML, Vietnamese typesetting | `@thichhoc-org/markdown` | `docs/print.md` |
 | HTML or Markdown → PDF (page sizes, running heads, page numbers, bleed) | `@thichhoc-org/print` (CLI `thichhoc-print`) | `docs/print.md` |
 | Exams: format, printed paper, answer sheet, key | `@thichhoc-org/exam` (CLI `thichhoc-exam`) | `docs/exam.md` |

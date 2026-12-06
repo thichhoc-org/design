@@ -16,6 +16,7 @@ const sample = (layout) =>
     list: { title: "Ba bước", items: ["Một", "Hai", "Ba"] },
     announcement: { title: "Bài viết mới", cta: "thichhoc.com/blog" },
     mark: {},
+    lesson: { title: "Căn bậc hai", start: 2, formula: "$\\sqrt{A^2} = |A|$" },
   })[layout];
 
 test("one template set per tokens.format entry, all eight of them", () => {
@@ -59,6 +60,27 @@ test("fonts are local @font-face only: every brand file, no local(), no network"
 test("text is escaped; *emphasis* becomes <em>", () => {
   const html = buildHtml(validateSpec({ format: "og", layout: "tip", title: "<b>x</b> *nhớ lâu*" }));
   assert.match(html, /&lt;b&gt;x&lt;\/b&gt; <em>nhớ lâu<\/em>/);
+});
+
+test("lesson slides: numeral, KaTeX math with its stylesheet, code, board", () => {
+  const f = buildHtml(validateSpec({ format: "post-portrait", layout: "lesson", title: "Thử $x = 1$", start: 2, formula: "Vế trái: $\\sqrt{4} = 2$\n$2 \\neq -2$" }));
+  assert.match(f, /class="lesson-num" data-safe>02</);
+  assert.match(f, /class="katex"/);
+  assert.match(f, /url\(\/katex\/KaTeX_/, "KaTeX fonts come from the private origin");
+  assert.equal((f.match(/class="formula-line"/g) ?? []).length, 2);
+  const plain = buildHtml(validateSpec({ format: "post-portrait", layout: "tip", title: "Không có công thức" }));
+  assert.doesNotMatch(plain, /KaTeX_/, "no math, no KaTeX stylesheet");
+  const c = buildHtml(validateSpec({ format: "post-portrait", layout: "lesson", title: "Đảo chuỗi", code: "s = 'a<b'\nprint(s[::-1])" }));
+  assert.match(c, /<pre class="code" data-safe><code>s = &#39;a&lt;b&#39;/);
+  const b = buildHtml(validateSpec({ format: "post-portrait", layout: "lesson", title: "Chiếu hết", board: "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", highlight: ["a1"] }));
+  assert.equal((b.match(/class="sq /g) ?? []).length, 64);
+  assert.equal((b.match(/class="sq [^"]*sq--hl"/g) ?? []).length, 1);
+  assert.equal((b.match(/<span class="pc"><svg aria-hidden="true"/g) ?? []).length, 9, "9 pieces, each the Cburnett SVG");
+  assert.doesNotMatch(b, /[\u2654-\u265F]/, "no Unicode chess glyphs");
+  const m = buildHtml(validateSpec({ format: "post-portrait", layout: "lesson", title: "Xe a8", board: "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", arrows: ["a1a8"], marked: ["g8"] }));
+  assert.equal((m.match(/<polygon class="arrow"/g) ?? []).length, 1);
+  assert.equal((m.match(/class="sq [^"]*sq--mark"/g) ?? []).length, 1);
+  assert.throws(() => buildHtml(validateSpec({ format: "og", layout: "lesson", title: "a", formula: "$\\frac{1}{$" })), "broken TeX is an error, never published");
 });
 
 test("styles.css uses token variables only: no hex colours, no px sizes", () => {
@@ -115,6 +137,11 @@ test("spec validation names the problem", () => {
     [{ format: "og", layout: "tip", title: "a", colour: "red" }, /unknown field "colour"/],
     [{ format: "og", layout: "tip", title: "a", theme: "neon" }, /theme/],
     [{ format: "og", layout: "tip", title: 5 }, /"title" must be a string/],
+    [{ format: "og", layout: "tip", title: "a", formula: "$x$" }, /only for layout "lesson"/],
+    [{ format: "og", layout: "lesson", title: "a", board: "8/8" }, /FEN/],
+    [{ format: "og", layout: "lesson", title: "a", formula: "$x$", code: "x" }, /one of/],
+    [{ format: "og", layout: "lesson", title: "a", board: "8/8/8/8/8/8/8/8", highlight: ["z9"] }, /squares/],
+    [{ format: "og", layout: "lesson", title: "a", board: "8/8/8/8/8/8/8/8", arrows: ["a1"] }, /moves such as/],
   ];
   for (const [spec, re] of bad) assert.throws(() => validateSpec(spec), (e) => e instanceof SpecError && re.test(e.message));
 });

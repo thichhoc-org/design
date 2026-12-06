@@ -38,6 +38,7 @@ body {
           canvas is "large text" (≥ 24 px). The motif is the petal shadow.
    ink:   the dark UI palette (html[data-theme=dark] flips the variables). */
 .theme-paper {
+  --block: var(--paper-card);
   --bg: var(--paper);
   --fg: var(--ink);
   --fg-soft: var(--ink-soft);
@@ -51,6 +52,7 @@ body {
   --cta-fg: var(--on-accent);
 }
 .theme-teal {
+  --block: var(--brand-shadow);
   --bg: var(--brand-teal);
   --fg: var(--brand-petal);
   --fg-soft: var(--accent-soft);
@@ -64,6 +66,7 @@ body {
   --cta-fg: var(--accent);
 }
 .theme-ink {
+  --block: var(--paper-card);
   --bg: var(--paper);
   --fg: var(--ink);
   --fg-soft: var(--ink-soft);
@@ -284,6 +287,86 @@ body {
   font-size: 1.75em;
   margin-bottom: calc(var(--s) * 5);
 }
+
+/* ---------- lesson: one point of a lesson, with its formula, code or board ----------
+   The numeral and headline follow the single-item carousel slide; the block
+   below is the thing to save. Math comes from KaTeX (@thichhoc-org/markdown),
+   sized like markdown.css: 1.05 em of the text, prose inside in the body face. */
+.lesson-num {
+  font-family: var(--face-display);
+  font-weight: 600;
+  font-size: calc(var(--t-h1) * var(--k) * 1.35 * 1.75 * var(--fit));
+  line-height: 1;
+  letter-spacing: var(--t-h2-ls);
+  color: var(--num);
+  margin-bottom: calc(var(--s) * 5);
+}
+.title--lesson {
+  font-size: calc(var(--t-h1) * var(--k) * 1.35 * var(--fit));
+  line-height: 1.12;
+  letter-spacing: var(--t-h3-ls);
+}
+.math .katex { font-size: 1.05em; }
+.math .katex .text { font-family: var(--face-body); }
+.math { white-space: nowrap; }
+.formula, .code {
+  margin-top: calc(var(--s) * 7);
+  padding: calc(var(--s) * 5) calc(var(--s) * 6);
+  border-radius: var(--r-lg);
+  border-left: calc(var(--s) * 1.5) solid var(--pollen);
+  background: var(--block);
+  color: var(--fg);
+}
+.formula {
+  font-size: max(calc(var(--t-h3) * var(--k) * 1.45 * var(--fit)), calc(var(--t-h3) * 1.1));
+  font-weight: 500;
+  line-height: 1.45;
+}
+.formula-line + .formula-line { margin-top: calc(var(--s) * 2); }
+.code {
+  font-family: var(--face-mono);
+  font-size: max(calc(var(--t-lead) * var(--k) * 0.95 * var(--fit)), calc(var(--t-h3) * 1.1));
+  line-height: 1.45;
+  white-space: pre;
+}
+.board {
+  --sq-light: var(--paper-card);
+  --sq-dark: color-mix(in srgb, var(--brand-teal) 55%, var(--paper-card));
+  position: relative;
+  margin-top: calc(var(--s) * 6);
+  width: calc(var(--w) * 0.62 * var(--fit));
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  flex: none;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.sq { position: relative; display: flex; align-items: center; justify-content: center; }
+.sq--light { background: var(--sq-light); }
+.sq--dark { background: var(--sq-dark); }
+/* chess.com: the move square is washed yellow, the marked square red; both translucent. */
+.sq--light.sq--hl { background: color-mix(in srgb, var(--brand-center) 55%, var(--sq-light)); }
+.sq--dark.sq--hl { background: color-mix(in srgb, var(--brand-center) 55%, var(--sq-dark)); }
+.sq--light.sq--mark { background: color-mix(in srgb, var(--danger) 60%, var(--sq-light)); }
+.sq--dark.sq--mark { background: color-mix(in srgb, var(--danger) 60%, var(--sq-dark)); }
+/* The Cburnett pieces keep their own black and white: the standard look. */
+.pc { position: relative; z-index: 1; width: 92%; height: 92%; }
+.pc svg { display: block; width: 100%; height: 100%; }
+.arrows { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.arrow { fill: color-mix(in srgb, var(--brand-gold) 82%, transparent); }
+.coord {
+  position: absolute;
+  font-family: var(--face-body);
+  font-weight: 700;
+  font-size: calc(var(--t-label) * 1.34);
+  line-height: 1;
+}
+.sq--light .coord { color: var(--sq-dark); }
+.sq--dark .coord { color: var(--sq-light); }
+.coord--rank { top: calc(var(--s) * 0.75); left: calc(var(--s) * 1); }
+.coord--file { bottom: calc(var(--s) * 0.75); right: calc(var(--s) * 1); }
 
 /* ---------- announcement ---------- */
 .cta { margin-top: calc(var(--s) * 9); }

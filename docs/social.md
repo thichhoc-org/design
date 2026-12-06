@@ -40,6 +40,24 @@ rectangle dashed (and the crop circle for the avatar):
 | `list` | `eyebrow`, `title`, `items` (1–6), `start` | Numbered steps; with one item per slide, a carousel |
 | `announcement` | `eyebrow`, `title`, `body`, `cta` | A new post, an event, a release |
 | `mark` | `title` (optional tagline) | The brand itself: avatar, page cover |
+| `lesson` | `eyebrow`, `start` (big numeral), `title`, one of `formula` / `code` / `board`, `body` | One point of a lesson carousel: a worked formula, a code listing, a chess position |
+
+### Lesson blocks: formulas, code, chess
+
+- **Math** — `$TeX$` (inline) and `$$TeX$$` (display) work in every text field
+  of every layout. They are set by `renderMath` from `@thichhoc-org/markdown`
+  (decimal comma, MathML beside the HTML) and KaTeX's stylesheet is inlined only
+  on slides that have math; its fonts are served like the brand faces. TeX that
+  does not parse is an error, never published. In JSON every `\` is doubled.
+- **`formula`** — up to 6 lines (`\n`), each mixing text and `$TeX$`, in a
+  block with the pollen bar: `"Vế trái: $\\sqrt{4} = 2$\n$2 \\neq -2$"`.
+- **`code`** — up to 12 lines in the mono face, whitespace kept.
+- **`board`** — a FEN position drawn with the standard **Cburnett** pieces
+  (SVG, BSD — `src/pieces/cburnett/LICENSE.md`), never Unicode glyphs. Marks
+  follow chess.com: `highlight` washes squares yellow (the move just played),
+  `marked` washes them red (a king in check, a hanging piece), `arrows`
+  (`["a1a8"]`, at most 4) draws orange arrows; `flip` shows Black's side.
+  Coordinates sit inside the edge squares in the other square's colour.
 
 Themes: `paper` (light UI palette), `teal` (the logo's tile colour, petal type)
 and `ink` (the dark UI palette). Every text colour of every theme is
@@ -100,6 +118,8 @@ See `packages/social/examples/carousel-tu-vung.json`.
 
 ```bash
 pnpm --filter @thichhoc-org/social exec playwright install chromium   # once per machine
+# or use a Chromium/Chrome already installed (containers, CI):
+THICHHOC_CHROMIUM=/usr/bin/chromium pnpm --filter @thichhoc-org/social render spec.json
 pnpm --filter @thichhoc-org/social render path/to/spec.json            # → path/to/spec.png
 pnpm --filter @thichhoc-org/social render a.json b.md --out out/ --safe --html
 ```
@@ -120,7 +140,7 @@ the operating system's antialiasing.
 
 `packages/social/examples/` holds a spec and its PNG for every format and
 layout (a blog OG card, a tip, a quote in Markdown, a list, a four-slide
-carousel, a story, a reel cover, a YouTube thumbnail, a Facebook cover, an
+carousel, a lesson carousel with formulas, code and a chess board, a story, a reel cover, a YouTube thumbnail, a Facebook cover, an
 avatar), plus `.safe.png` previews.
 
 ```bash
