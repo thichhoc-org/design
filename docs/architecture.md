@@ -15,6 +15,7 @@ others, so it lives here and is consumed as versioned packages.
 | `brand` | The daisy logo (thichhoc-v2 `web/src/lib/brand.ts`) |
 | `color.light` | The "Màu giao diện" palette of thichhoc.com/branding (thichhoc-v2 `web/src/styles/tokens.css`), with four values deepened slightly so every pair in `contrast.pairs` passes AA |
 | `color.dark` | Derived from light for this repo; same hue family, AA-checked |
+| `color.level-1` … `level-7` (+ `-soft`) | Difficulty ladder for exams and exercises: the order of the Codeforces rating colours (grey, green, cyan, blue, violet, orange, red), each darkened until it passes AA as text on its tint and on cards. Step 3 reuses the accent values so the brand teal sits on the ladder. It is a rank, not a status: green and red here do not mean correct or error, so always pair the colour with the step number or a meter |
 | `font` | The brand guide: Bricolage Grotesque (display), Be Vietnam Pro (body); JetBrains Mono for code |
 | `text`, `radius` | The sizes the company site already uses, made into a named scale |
 | `size.control-*`, `hit` | thichhoc-class `metrics.json` (44 px minimum touch target) |
