@@ -9,7 +9,7 @@
 import { tokens } from "@thichhoc-org/tokens";
 
 export const FORMATS = Object.keys(tokens.format);
-export const LAYOUTS = ["tip", "quote", "title", "list", "announcement", "mark"];
+export const LAYOUTS = ["tip", "quote", "title", "list", "announcement", "mark", "lesson"];
 export const THEMES = ["paper", "teal", "ink"];
 
 const FIELDS = {
@@ -27,10 +27,37 @@ const FIELDS = {
   start: "number",
   slides: "array",
   name: "string",
+  formula: "string",
+  code: "string",
+  board: "string",
+  highlight: "array",
+  flip: "boolean",
 };
 
+/** Fields only the lesson layout draws. */
+const LESSON_FIELDS = ["formula", "code", "board", "highlight", "flip"];
+
+/** A FEN position's placement field: 8 ranks of pieces and empty counts. */
+function fenRanks(fen) {
+  const rows = String(fen).trim().split(/\s+/)[0].split("/");
+  if (rows.length !== 8) return null;
+  const grid = [];
+  for (const r of rows) {
+    const row = [];
+    for (const ch of r) {
+      if (/[1-8]/.test(ch)) for (let i = 0; i < +ch; i++) row.push("");
+      else if (/[kqrbnpKQRBNP]/.test(ch)) row.push(ch);
+      else return null;
+    }
+    if (row.length !== 8) return null;
+    grid.push(row);
+  }
+  return grid;
+}
+export { fenRanks };
+
 /** Defaults that depend on the layout: the theme each one is designed in first. */
-const DEFAULT_THEME = { tip: "paper", quote: "teal", title: "teal", list: "paper", announcement: "paper", mark: "teal" };
+const DEFAULT_THEME = { tip: "paper", quote: "teal", title: "teal", list: "paper", announcement: "paper", mark: "teal", lesson: "paper" };
 
 export class SpecError extends Error {}
 
@@ -69,6 +96,23 @@ export function validateSpec(spec, where = "spec") {
       break;
     case "mark":
       break;
+    case "lesson": {
+      need("title");
+      const blocks = ["formula", "code", "board"].filter((f) => spec[f] !== undefined);
+      if (blocks.length > 1) err(`a lesson slide holds one of "formula", "code", "board" — not ${blocks.join(" and ")}`);
+      if (spec.formula !== undefined && spec.formula.split("\n").length > 6) err(`"formula" holds at most 6 lines — split it into slides`);
+      if (spec.code !== undefined && spec.code.split("\n").length > 12) err(`"code" holds at most 12 lines — split it into slides`);
+      if (spec.board !== undefined && !fenRanks(spec.board)) err(`"board" must be a FEN position (8 ranks of 8 squares)`);
+      if (spec.highlight !== undefined) {
+        if (spec.board === undefined) err(`"highlight" needs "board"`);
+        if (!spec.highlight.every((q) => typeof q === "string" && /^[a-h][1-8]$/.test(q))) err(`"highlight" holds squares such as "e4"`);
+      }
+      if (spec.flip !== undefined && spec.board === undefined) err(`"flip" needs "board"`);
+      break;
+    }
+  }
+  if (spec.layout !== "lesson") {
+    for (const f of LESSON_FIELDS) if (spec[f] !== undefined) err(`"${f}" is only for layout "lesson"`);
   }
   if (spec.slide) {
     const { index, total } = spec.slide;

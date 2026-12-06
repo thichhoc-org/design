@@ -9,17 +9,22 @@
      · the brand faces from @thichhoc-org/brand/fonts via local @font-face
        (no local(), no network), so every machine draws the same glyphs;
      · the daisy from @thichhoc-org/brand as inline SVG;
-     · styles.css — the templates, written only in token variables.
+     · styles.css — the templates, written only in token variables;
+     · KaTeX's stylesheet (fonts served beside the brand faces), only on
+       a slide that has math ($…$ in its text, or a formula).
 
    Sizes in styles.css are token values times unitless factors; the
    per-canvas numbers (width, height, safe insets, the scale `--k`) are
    written onto the canvas element here, from tokens.format.
    ============================================================ */
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tokens } from "@thichhoc-org/tokens";
 import { daisySvg, lockupSvg, motifSvg } from "@thichhoc-org/brand";
+import { renderMath } from "@thichhoc-org/markdown";
+import { fenRanks } from "./spec.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const resolvePath = (spec) => fileURLToPath(import.meta.resolve(spec));
@@ -27,6 +32,7 @@ export const TOKENS_CSS = resolvePath("@thichhoc-org/tokens/tokens.css");
 export const FONTS_JSON = resolvePath("@thichhoc-org/brand/fonts.json");
 export const FONTS_DIR = dirname(FONTS_JSON);
 const STYLES_CSS = join(HERE, "styles.css");
+export const KATEX_DIR = dirname(createRequire(resolvePath("@thichhoc-org/markdown")).resolve("katex/dist/katex.min.css"));
 
 const read = (p) => readFileSync(p, "utf8");
 const fonts = JSON.parse(read(FONTS_JSON));
@@ -49,8 +55,29 @@ export const scaleOf = ({ width, height }) => Math.min(width, height) / 600;
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-/** Text with *emphasis*: escaped, then *…* becomes <em> (drawn in the accent). */
-const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+const MATH = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+
+/** Text with *emphasis* and $TeX$: the formulas are set by KaTeX
+ *  (@thichhoc-org/markdown: decimal comma, MathML beside the HTML), the rest is
+ *  escaped, then *…* becomes <em> (drawn in the accent). A formula that does not
+ *  parse throws: artwork is never published with broken math. */
+const rich = (s, { display = false } = {}) => {
+  const math = [];
+  const text = String(s ?? "").replace(MATH, (_, block, inline) => {
+    const tex = (block ?? inline).trim();
+    math.push(renderMath(display && block == null ? `\\displaystyle ${tex}` : tex, { display: block != null, strict: true }));
+    return `\u0000${math.length - 1}\u0000`;
+  });
+  return esc(text)
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => `<span class="math">${math[+i]}</span>`);
+};
+
+/** Whether a slide needs KaTeX's stylesheet. */
+const TEXT_FIELDS = ["eyebrow", "title", "body", "attribution", "cta", "footer", "formula"];
+export const hasMath = (spec) =>
+  TEXT_FIELDS.some((f) => typeof spec[f] === "string" && /\$[^$]+\$/.test(spec[f])) ||
+  (spec.items ?? []).some((i) => /\$[^$]+\$/.test(i));
 const paras = (s) =>
   String(s)
     .split(/\n\s*\n/)
@@ -75,8 +102,49 @@ function eyebrow(spec) {
   return spec.eyebrow ? `<p class="eyebrow" data-safe>${esc(spec.eyebrow)}</p>` : "";
 }
 
+/* Chess pieces: the solid glyphs for both sides, coloured by side, so the
+   shapes match; ranks top-down from the side to move unless flipped. */
+const GLYPH = { k: "\u265A", q: "\u265B", r: "\u265C", b: "\u265D", n: "\u265E", p: "\u265F" };
+function board(spec) {
+  const grid = fenRanks(spec.board);
+  const hl = new Set(spec.highlight ?? []);
+  let cells = "";
+  for (let vr = 0; vr < 8; vr++) {
+    for (let vc = 0; vc < 8; vc++) {
+      const r = spec.flip ? 7 - vr : vr;
+      const c = spec.flip ? 7 - vc : vc;
+      const sq = "abcdefgh"[c] + (8 - r);
+      const pc = grid[r][c];
+      const cls = ["sq", (r + c) % 2 === 0 ? "sq--light" : "sq--dark", hl.has(sq) ? "sq--hl" : ""].filter(Boolean).join(" ");
+      const piece = pc ? `<span class="pc ${pc === pc.toUpperCase() ? "pc--w" : "pc--b"}">${GLYPH[pc.toLowerCase()]}</span>` : "";
+      const rank = vc === 0 ? `<span class="coord coord--rank">${8 - r}</span>` : "";
+      const file = vr === 7 ? `<span class="coord coord--file">${"abcdefgh"[c]}</span>` : "";
+      cells += `<div class="${cls}">${piece}${rank}${file}</div>`;
+    }
+  }
+  return `<div class="board" role="img" aria-label="${esc(spec.board)}">${cells}</div>`;
+}
+
+function lessonBlock(spec) {
+  if (spec.formula !== undefined) {
+    const lines = spec.formula.split("\n").map((l) => `<div class="formula-line">${rich(l, { display: true })}</div>`).join("");
+    return `<div class="formula" data-safe>${lines}</div>`;
+  }
+  if (spec.code !== undefined) return `<pre class="code" data-safe><code>${esc(spec.code)}</code></pre>`;
+  if (spec.board !== undefined) return board(spec);
+  return "";
+}
+
 function content(spec) {
   switch (spec.layout) {
+    case "lesson":
+      return (
+        eyebrow(spec) +
+        (spec.start ? `<div class="lesson-num" data-safe>${pad2(spec.start)}</div>` : "") +
+        `<h1 class="title title--lesson" data-safe>${rich(spec.title)}</h1>` +
+        lessonBlock(spec) +
+        (spec.body ? `<div class="body" data-safe>${paras(spec.body)}</div>` : "")
+      );
     case "tip":
       return (
         eyebrow(spec) +
@@ -152,7 +220,7 @@ function overlay(f) {
 /** The full HTML document for one validated slide.
  *  `fontBase` — URL prefix the font files are served from.
  *  `safeOverlay` — draw the platform's unsafe edges on top (preview only). */
-export function buildHtml(spec, { fontBase = "/fonts/", safeOverlay = false } = {}) {
+export function buildHtml(spec, { fontBase = "/fonts/", katexBase = fontBase.replace(/fonts\/$/, "katex/"), safeOverlay = false } = {}) {
   const f = tokens.format[spec.format];
   if (!f) throw new Error(`unknown format ${spec.format}`);
   const shape = shapeOf(f);
@@ -205,6 +273,7 @@ export function buildHtml(spec, { fontBase = "/fonts/", safeOverlay = false } = 
 <style>
 ${fontFaces(fontBase)}
 ${read(TOKENS_CSS)}
+${hasMath(spec) ? read(join(KATEX_DIR, "katex.min.css")).replace(/url\(fonts\//g, `url(${katexBase}`) : ""}
 ${read(STYLES_CSS)}
 </style>
 </head>

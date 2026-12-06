@@ -1,0 +1,16 @@
+{
+  "$comment": "A lesson carousel: a cover, worked formulas with KaTeX, a code listing, a chess position, and a closing call to save.",
+  "format": "post-portrait",
+  "layout": "lesson",
+  "theme": "paper",
+  "eyebrow": "Bẫy rút gọn lớp 9",
+  "title": "Căn của bình phương",
+  "slides": [
+    { "layout": "title", "theme": "teal", "title": "$\\sqrt{(x-3)^2} = x-3$? *Sai rồi!*", "body": "Câu dễ nhưng nhiều bạn vẫn mất điểm." },
+    { "start": 1, "title": "Thử số $x = 1$ là lộ", "formula": "Vế trái: $\\sqrt{(1-3)^2} = \\sqrt{4} = 2$\nVế phải: $x - 3 = -2$\n$2 \\neq -2$", "body": "Căn bậc hai luôn *không âm*." },
+    { "start": 2, "title": "Quy tắc phải nhớ", "formula": "$\\sqrt{A^2} = |A|$\n$A \\geq 0 \\Rightarrow |A| = A$\n$A < 0 \\Rightarrow |A| = -A$" },
+    { "start": 3, "eyebrow": "Lập trình", "title": "Đảo chuỗi trong Python", "code": "s = \"thichhoc\"\nprint(s[::-1])", "body": "Lát cắt *[::-1]* đi ngược từ cuối về đầu." },
+    { "start": 4, "eyebrow": "Cờ vua", "title": "Trắng đi, chiếu hết", "board": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", "highlight": ["a1"] },
+    { "layout": "tip", "title": "Thử ngay: $\\sqrt{(x-5)^2}$ với $x < 5$?", "body": "Comment đáp án của bạn nhé." }
+  ]
+}
