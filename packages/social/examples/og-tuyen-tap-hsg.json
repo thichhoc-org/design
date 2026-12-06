@@ -1,0 +1,10 @@
+{
+  "$comment": "Link preview of a collection of exams on thichhoc.com/de-thi.",
+  "format": "og",
+  "layout": "collection",
+  "eyebrow": "Tuyển tập · Học sinh giỏi THCS",
+  "title": "Đề thi HSG *Tin học* THCS các tỉnh",
+  "items": ["Có đáp án", "Hướng dẫn chấm", "Word, PDF"],
+  "badge": "48 đề",
+  "sheet": "Tin học"
+}

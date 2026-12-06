@@ -2,71 +2,75 @@
   "renderer": "playwright 1.65.1 (chromium)",
   "files": {
     "avatar.png": {
-      "input": "65dc03f56cf07a7214a54e8d652b096d3e639d4363c1ac3d5f0d0a62457fd0d1",
+      "input": "c65a3c6c293a0841996683bbc981b2b84a61df8496742242791eb043623cc15f",
       "png": "01ff78c3fb6d3f0580ba2438aca05f6755d9eaf87da99374c7b6da5561ef0340"
     },
     "avatar.safe.png": {
-      "input": "e256667c8ed7d42b47afcede2694770a76cc993909c2d4d0604bfba450b26d84",
+      "input": "aae95a05abeea9fb93b94200ca54fda8bd65964630d46d741aad089e61ae84c9",
       "png": "fa8b73632ec165a03eb17a0d70204a4e398e140e80cdc6da6f2736d058813131"
     },
     "carousel-tu-vung-1.png": {
-      "input": "604b632d5933afd5f9b8024e50e742156f3aed26e0632a2cfe19e06971167a61",
+      "input": "172f01981e7574f6f7817de5195164fa73e00e86b581256dbfa0b8be8d92daeb",
       "png": "c81d7bd907d24f47d15d748da3b1df09a428e71c6df18b8ab6bc0af639396427"
     },
     "carousel-tu-vung-2.png": {
-      "input": "86ac2a7afc0bf0c131490373f9d360305aa3f5776b29f8e4d4a183c3ed96cce7",
+      "input": "c06d727db069d89458e738c29315f8a3039912a5314b64115c634857a3bfed3b",
       "png": "bf5bc06922e27ec4442ef12fd13a82f5385a8eef66b1b9756f6b9d02303c808c"
     },
     "carousel-tu-vung-3.png": {
-      "input": "34029d7eb67dc3fcd51dabc277d828881926d2df17f6b5c2e342ad56d9f4b780",
+      "input": "0727ead10fb2e7a2373f6a780700f150223877fde0a686d62a9375b3075be22d",
       "png": "dae7ca249c0e959b3058c6b6d05d2834f633948bce5fa7adbb6fa96d999f44f6"
     },
     "carousel-tu-vung-4.png": {
-      "input": "db12c32636abea5007e66b64a95be28753e77ea19d9ba9d835e880ca884a5aac",
+      "input": "d484f7f9570ac0fe70f75a1096ae15eca0757633cd6bc4d412d82fddbc5dad2e",
       "png": "7230b3805e9ee4284260a77f9de44f5b7f2ad52c5d597b043c1bacea896d9933"
     },
     "fb-cover.png": {
-      "input": "321b473516e64756178bb6b58510125547fdb892b77effabec1f60d336d2ec54",
+      "input": "2076abb2614bf113da351d17e7b097762ef00b00b58878cd61a405a1d4bb8d56",
       "png": "526a776ef7910b39be3c28aadc56124ddaa7e2d8984fb8a39c00b14b37e837d5"
     },
     "fb-cover.safe.png": {
-      "input": "dd2371be0f11665b1a97a3fdd2710b28e3ec157c378b1db5912f11d7b2314b76",
+      "input": "e4d00f1735d13e711af32fe6767dca55bd59500795e00895aef9e52713d2655f",
       "png": "f579dc4edaf95870c32c60eb0968876602d3f048d2f70b93f48002bd965df626"
     },
     "og-blog-luc-hap-dan.png": {
-      "input": "e46bbbced961ae81170e1639e2d2484e1da518a0996ebd01f471720018d2a2e7",
+      "input": "2b4f4c37dc2ee47c2255f7b32561909fa751e09ff00f356a0584739ed0da65a0",
       "png": "2ba1d90e3b8104757974b0645003e0104401d30e795d2cd090dd3eddcae3464a"
     },
+    "og-tuyen-tap-hsg.png": {
+      "input": "1d73b815b72f4cae81fc3848b573bbb8f857e20789111dce0efe1191d33ab3fb",
+      "png": "106594c40bc00cd261c5a1f648a2ae96714699d3463c373b77fbb44b5eeaee95"
+    },
     "post-square-list.png": {
-      "input": "b849af1ecf7d6537ff6147b5679c71b042af90f080eb547b76c00884e65a726f",
+      "input": "0a424d3e12255a46a609bc6bb7dd9e4c9bd82106e03f19950e20ea920934a906",
       "png": "ed5e67223d48e9e1324412dba21c557f461a915a6e4f7beccd24269a8a949206"
     },
     "post-square-quote.png": {
-      "input": "90ed74a4b46da7253d6a23a29d28f83eb5b38759c3f8662c0709e8053d0c367f",
+      "input": "5b2a75d2da238e672ad5df78d4b5edf7c50d7e9622aa7f511a58bfa333d578ab",
       "png": "d87bb63d0fc0fcd33debe184e3a207117f50e62566a07d1f2cd5b8de2158a449"
     },
     "post-square-tip.png": {
-      "input": "79e100fd7081c42507eddd0ef2643e2d9aeb9e9306fadd141ee9f089edac4b46",
+      "input": "b86d383cf6ff67c2078377cfa8704372e29dbbc1233fdae62a52dea5bc73b6da",
       "png": "90f0c413d286eece6e6f352f69226face73d1070c79b1f366e038d80cf7a0783"
     },
     "reel-cover.png": {
-      "input": "9ea5fbb7b4dd19e1bf6e4277b3622e048f44f1ed54bcdb07b6674d182b5159bb",
+      "input": "84b5f922dd8e10e5791ae1463a46bd3e1ae691a6e20f355a7b39f5a607a531dd",
       "png": "1a3c1e09edc63ff2a320c2ec38e66661fc373c94be1bd769bb8adf7677f1db1f"
     },
     "reel-cover.safe.png": {
-      "input": "79be41fc39e4394f09a0762fcc57f9744c0bceae9841c90b21a5ec9865be035b",
+      "input": "1c1ad6e71d82d0c6ab12a43c2a2ffadea6e35d655737b3d54c3b0cd30b1afa53",
       "png": "df60b8c5c3803aeae1f5a30b6f26313940a3423ce94ed0239004d0502bf54cc5"
     },
     "story-blog.png": {
-      "input": "16443c90bd2118d181d136de8127cced6a12f9183c5888cc79d6d71fd7621d0a",
+      "input": "c2b8b2a7f3fcb91e214bbce49bbd237d640ad60f717b559a168f382af9aae417",
       "png": "4b7a7fc26629ccb8929c56153b0db0774032e846cb48a96fb91a4584b155185c"
     },
     "story-blog.safe.png": {
-      "input": "5d8ddbc5d62bebe239a6a59e0cd28f1faee0a676b86e3c4be8a9896ea45c59f1",
+      "input": "d788e3851c890b03962a49e9e1d524d4cf0dce62b2e6b87207b829b841abf269",
       "png": "286eac1f303ce79875ee3f0562a4a52f3268b58527f39b96407df3d19fc83401"
     },
     "yt-thumb.png": {
-      "input": "7de59caddd6310a088dac499da173a84ca80c131d5e2469beccb62fec8ba24a5",
+      "input": "c6e5fde42f8c1e5e44a0f53462588d9786ce8673efc194f57c4819459efa2ee5",
       "png": "1f1fe1ba8fb6f836d06704b466eead7e9d2ec3fe0727f3ea9afa7e98cbb445d6"
     }
   }

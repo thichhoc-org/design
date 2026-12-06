@@ -39,6 +39,7 @@ rectangle dashed (and the crop circle for the avatar):
 | `title` | `eyebrow`, `title`, `body` | Covers: reel/TikTok cover, YouTube thumbnail, the first slide of a carousel |
 | `list` | `eyebrow`, `title`, `items` (1–6), `start` | Numbered steps; with one item per slide, a carousel |
 | `announcement` | `eyebrow`, `title`, `body`, `cta` | A new post, an event, a release |
+| `collection` | `eyebrow`, `title`, `items` (0–3 chips), `badge` ("48 đề"), `sheet`, `cta` | Link preview (`og` only) of a set of exams or documents: text left, a stack of exam sheets right with the count on a pollen sticker; teal by default |
 | `mark` | `title` (optional tagline) | The brand itself: avatar, page cover |
 
 Themes: `paper` (light UI palette), `teal` (the logo's tile colour, petal type)
