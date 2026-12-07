@@ -19,7 +19,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tokens } from "@thichhoc-org/tokens";
-import { daisySvg, lockupSvg, motifSvg } from "@thichhoc-org/brand";
+import { daisySvg, lockupSvg } from "@thichhoc-org/brand";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const resolvePath = (spec) => fileURLToPath(import.meta.resolve(spec));
@@ -113,6 +113,15 @@ function content(spec) {
         (spec.body ? `<div class="body" data-safe>${paras(spec.body)}</div>` : "") +
         (spec.cta ? `<p class="cta"><span data-safe>${esc(spec.cta)}</span></p>` : "")
       );
+    case "collection":
+      return (
+        eyebrow(spec) +
+        `<h1 class="title" data-safe>${rich(spec.title)}</h1>` +
+        (spec.items?.length
+          ? `<ul class="chips">${spec.items.map((i) => `<li data-safe>${CHECK}<span>${rich(i)}</span></li>`).join("")}</ul>`
+          : "") +
+        (spec.cta ? `<p class="cta"><span data-safe>${esc(spec.cta)}</span></p>` : "")
+      );
     case "mark":
       return (
         `<div class="mark" data-safe>${lockupSvg({ theme: "dark", domain: true, height: 200, idSuffix: "mark" })}</div>` +
@@ -121,6 +130,31 @@ function content(spec) {
     default:
       throw new Error(`unknown layout ${spec.layout}`);
   }
+}
+
+/** A tick, drawn (the brand faces have no ✓). */
+const CHECK =
+  `<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/** The collection's picture: a stack of exam sheets with the count stuck on it.
+ *  The sheets bleed off the canvas; only their words must stay in the safe zone. */
+function sheets(spec) {
+  const [num, ...unit] = (spec.badge ?? "").trim().split(/\s+/);
+  const badge = spec.badge
+    ? `<div class="badge${num.length > 3 ? " badge--long" : ""}"><span class="badge-num" data-safe>${esc(num)}</span>` +
+      (unit.length ? `<span class="badge-unit" data-safe>${esc(unit.join(" "))}</span>` : "") +
+      `</div>`
+    : "";
+  const lines = [92, 78, 86, 54, 0, 88, 70, 82, 46].map((w) => (w ? `<i style="width:${w}%"></i>` : `<b></b>`)).join("");
+  return (
+    `<div class="sheets" aria-hidden="true">` +
+    `<div class="sheet sheet--back2"></div><div class="sheet sheet--back"></div>` +
+    `<div class="sheet sheet--front">` +
+    `<p class="sheet-kicker" data-safe>Đề thi</p>` +
+    (spec.sheet ? `<p class="sheet-title" data-safe>${esc(spec.sheet)}</p>` : "") +
+    `<div class="sheet-rule"></div><div class="sheet-lines">${lines}</div>` +
+    `</div>${badge}</div>`
+  );
 }
 
 function footer(spec, format) {
@@ -165,9 +199,10 @@ export function buildHtml(spec, { fontBase = "/fonts/", safeOverlay = false } = 
 
   // The mark layout on a square canvas (the avatar) is the tile itself.
   const markTile = spec.layout === "mark" && shape !== "landscape";
-  const motifEl = (cls = "") =>
-    `<div class="motif${cls}" aria-hidden="true">${motifSvg(1000, { strokeWidth: 3, idSuffix: `motif${cls ? "-l" : ""}` })}</div>`;
-  const motif = spec.layout !== "mark" ? motifEl() : shape === "landscape" ? motifEl() + motifEl(" motif--left") : "";
+  // The background daisy: the logo's own flower, faded (never the outline motif).
+  const bgDaisyEl = (cls = "") =>
+    `<div class="bg-daisy${cls}" aria-hidden="true">${daisySvg(1000, { idSuffix: `bg${cls ? "-l" : ""}` })}</div>`;
+  const bgDaisy = spec.layout !== "mark" ? bgDaisyEl() : shape === "landscape" ? bgDaisyEl() + bgDaisyEl(" bg-daisy--left") : "";
   const header =
     spec.layout === "mark"
       ? ""
@@ -182,7 +217,7 @@ export function buildHtml(spec, { fontBase = "/fonts/", safeOverlay = false } = 
     ? `<div class="safe safe--tile"><div class="tile-daisy" data-safe>${daisySvg(1000, { idSuffix: "tile" })}</div>` +
       (spec.title ? `<p class="tile-line" data-safe>${rich(spec.title)}</p>` : "") +
       `</div>`
-    : `${motif}<div class="safe">${header}<section class="content" data-fit>${content(spec)}</section>${footer(spec, spec.format)}</div>`;
+    : `${bgDaisy}${spec.layout === "collection" ? sheets(spec) : ""}<div class="safe">${header}<section class="content" data-fit>${content(spec)}</section>${footer(spec, spec.format)}</div>`;
 
   const cls = [
     "canvas",

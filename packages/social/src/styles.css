@@ -35,8 +35,11 @@ body {
    paper: the light UI palette.
    teal:  the logo's tile colour; type in petal white. Body and eyebrow use
           accent-soft (3.6:1 on teal) — allowed because every text size on a
-          canvas is "large text" (≥ 24 px). The motif is the petal shadow.
-   ink:   the dark UI palette (html[data-theme=dark] flips the variables). */
+          canvas is "large text" (≥ 24 px).
+   ink:   the dark UI palette (html[data-theme=dark] flips the variables).
+   The background daisy is faded per theme: 25 % on paper; 28 % on teal, so
+   its petals still read; 12 % on ink, where white petals on the dark page
+   would otherwise turn grey and heavy behind the text. */
 .theme-paper {
   --bg: var(--paper);
   --fg: var(--ink);
@@ -44,7 +47,7 @@ body {
   --fg-faint: var(--ink-faint);
   --eyebrow: var(--accent);
   --em: var(--accent);
-  --motif: var(--rule);
+  --bg-daisy-opacity: 0.25;
   --rule-c: var(--rule);
   --num: var(--accent);
   --cta-bg: var(--accent);
@@ -57,7 +60,7 @@ body {
   --fg-faint: var(--accent-soft);
   --eyebrow: var(--accent-soft);
   --em: var(--brand-petal);
-  --motif: var(--brand-shadow);
+  --bg-daisy-opacity: 0.28;
   --rule-c: var(--brand-shadow);
   --num: var(--brand-petal);
   --cta-bg: var(--brand-petal);
@@ -70,26 +73,26 @@ body {
   --fg-faint: var(--ink-faint);
   --eyebrow: var(--accent);
   --em: var(--accent);
-  --motif: var(--rule);
+  --bg-daisy-opacity: 0.12;
   --rule-c: var(--rule);
   --num: var(--accent);
   --cta-bg: var(--accent);
   --cta-fg: var(--on-accent);
 }
 
-/* ---------- the daisy motif: large, quiet, cropped by the edge ---------- */
-.motif {
+/* ---------- the background daisy: the logo's flower, faded, large and
+   cropped by the edge. Never the outline motif on social artwork. ---------- */
+.bg-daisy {
   position: absolute;
   width: calc(min(var(--w), var(--h)) * 1.15);
   aspect-ratio: 1;
   right: calc(min(var(--w), var(--h)) * -0.42);
   bottom: calc(min(var(--w), var(--h)) * -0.4);
-  color: var(--motif);
+  opacity: var(--bg-daisy-opacity);
 }
-.motif svg { display: block; width: 100%; height: 100%; }
-.shape-tall .motif { width: calc(var(--w) * 1.3); right: calc(var(--w) * -0.55); bottom: calc(var(--w) * -0.2); }
-.shape-landscape .motif { width: calc(var(--h) * 1.5); right: calc(var(--h) * -0.45); bottom: calc(var(--h) * -0.55); }
-.layout-title .motif, .layout-quote .motif { color: var(--motif); }
+.bg-daisy svg { display: block; width: 100%; height: 100%; }
+.shape-tall .bg-daisy { width: calc(var(--w) * 1.3); right: calc(var(--w) * -0.55); bottom: calc(var(--w) * -0.2); }
+.shape-landscape .bg-daisy { width: calc(var(--h) * 1.5); right: calc(var(--h) * -0.45); bottom: calc(var(--h) * -0.55); }
 
 /* ---------- the safe frame ----------
    Content lives inside the platform's safe zone plus a breathing margin, and
@@ -301,6 +304,125 @@ body {
 }
 .cta span::after { content: "→"; }
 
+/* ---------- collection: a set of exams (link preview) ----------
+   Text on the left; on the right a stack of exam sheets, bleeding off the
+   bottom edge, with the count stuck on as a pollen sticker. The sheets are
+   pictures: only their words are checked against the safe zone. */
+.layout-collection .content { width: calc(var(--w) * 0.55); padding-block: calc(var(--s) * 3); }
+.layout-collection .title { font-size: calc(var(--t-display) * var(--k) * 1.08 * var(--fit)); }
+/* the subject is one word on the sheet; keep it one in the headline too */
+.layout-collection .title em { white-space: nowrap; }
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--s) * 2.5);
+  margin-top: calc(var(--s) * 8 * var(--fit));
+}
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.34em 0.85em 0.34em 0.6em;
+  border: calc(var(--s) * 0.5) solid var(--chip-line);
+  border-radius: var(--r-pill);
+  background: var(--chip-bg);
+  font-size: max(calc(var(--t-title) * var(--k) * 1.12 * var(--fit)), calc(var(--t-label) * 1.34));
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.chips em { font-style: normal; color: var(--em); }
+.tick { width: 1.05em; height: 1.05em; flex: none; color: var(--tick); }
+.theme-teal { --chip-line: color-mix(in srgb, var(--brand-petal) 45%, transparent); --chip-bg: var(--brand-shadow); --tick: var(--pollen); }
+.theme-paper, .theme-ink { --chip-line: var(--rule); --chip-bg: var(--paper-card); --tick: var(--accent); }
+
+.sheets {
+  position: absolute;
+  width: calc(var(--h) * 0.56);
+  height: calc(var(--h) * 0.8);
+  right: calc(var(--w) * 0.065);
+  top: calc(var(--h) * 0.215);
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+  background: var(--paper-card);
+  box-shadow: 0 calc(var(--s) * 5) calc(var(--s) * 14) color-mix(in srgb, var(--scrim) 38%, transparent);
+}
+.sheet--back2 { background: var(--accent-soft); transform: translate(calc(var(--s) * 9), calc(var(--s) * -3)) rotate(10deg); }
+.sheet--back { background: var(--brand-petal); transform: translate(calc(var(--s) * -6), calc(var(--s) * -2)) rotate(-6deg); }
+.sheet--front {
+  transform: rotate(3deg);
+  padding: calc(var(--s) * 10) calc(var(--s) * 9);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+/* the sheet's top block keeps its size; the lines run off the bottom edge */
+.sheet--front > * { flex: none; }
+.sheet-kicker {
+  font-size: calc(var(--t-label) * 1.34);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--accent);
+  text-align: right;
+}
+.sheet-title {
+  margin-top: calc(var(--s) * 3);
+  font-family: var(--face-display);
+  font-weight: 600;
+  font-size: calc(var(--t-h1) * var(--k) * 1.05);
+  line-height: 1.05;
+  letter-spacing: var(--t-h2-ls);
+  color: var(--ink);
+  text-align: right;
+  /* clear of the sticker on the sheet's top-left corner */
+  max-width: 74%;
+  margin-left: auto;
+  text-wrap: balance;
+}
+.sheet-rule {
+  align-self: flex-end;
+  width: 36%;
+  height: calc(var(--s) * 1.25);
+  margin-top: calc(var(--s) * 4);
+  border-radius: var(--r-pill);
+  background: var(--pollen);
+}
+.sheet-lines { margin-top: calc(var(--s) * 8); display: flex; flex-direction: column; gap: calc(var(--s) * 3.6); }
+.sheet-lines i { display: block; height: calc(var(--s) * 2); border-radius: var(--r-pill); background: var(--rule); }
+.sheet-lines b { display: block; height: calc(var(--s) * 1.5); }
+.badge {
+  position: absolute;
+  left: calc(var(--h) * -0.12);
+  top: calc(var(--h) * -0.07);
+  width: calc(var(--h) * 0.27);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pollen);
+  color: var(--ink);
+  transform: rotate(-9deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 calc(var(--s) * 3) calc(var(--s) * 8) color-mix(in srgb, var(--scrim) 30%, transparent);
+}
+.badge-num {
+  font-family: var(--face-display);
+  font-weight: 700;
+  font-size: calc(var(--t-display) * var(--k) * 1.12);
+  line-height: 0.9;
+  letter-spacing: var(--t-h2-ls);
+}
+.badge--long .badge-num { font-size: calc(var(--t-display) * var(--k) * 0.86); }
+.badge-unit { font-size: calc(var(--t-h3) * var(--k) * 1.05); font-weight: 700; line-height: 1.1; }
+
 /* ---------- mark: the brand itself (avatar, cover) ---------- */
 .layout-mark .safe { align-items: center; justify-content: center; text-align: center; }
 .layout-mark .content { align-items: center; padding: 0; }
@@ -346,9 +468,9 @@ body {
 .shape-tall .title--display { font-size: calc(var(--t-display) * var(--k) * 1.42 * var(--fit)); }
 
 /* ---------- the cover (mark on a landscape canvas): the sides are cropped on
-   phones, so they carry only ornament — a motif daisy at each edge ---------- */
-.layout-mark.shape-landscape .motif { width: calc(var(--h) * 1.25); bottom: auto; top: calc(var(--h) * -0.1); right: calc(var(--h) * -0.62); }
-.layout-mark.shape-landscape .motif--left { right: auto; left: calc(var(--h) * -0.62); top: calc(var(--h) * -0.15); }
+   phones, so they carry only ornament — a faded daisy at each edge ---------- */
+.layout-mark.shape-landscape .bg-daisy { width: calc(var(--h) * 1.25); bottom: auto; top: calc(var(--h) * -0.1); right: calc(var(--h) * -0.62); }
+.layout-mark.shape-landscape .bg-daisy--left { right: auto; left: calc(var(--h) * -0.62); top: calc(var(--h) * -0.15); }
 
 /* ---------- safe-zone preview overlay ---------- */
 .overlay { position: absolute; inset: 0; pointer-events: none; }

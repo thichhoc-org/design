@@ -1,14 +1,14 @@
 /* Types for @thichhoc-org/social. */
 
 export type Format = "og" | "post-square" | "post-portrait" | "story" | "reel" | "fb-cover" | "avatar" | "yt-thumb";
-export type Layout = "tip" | "quote" | "title" | "list" | "announcement" | "mark";
+export type Layout = "tip" | "quote" | "title" | "list" | "announcement" | "collection" | "mark";
 export type Theme = "paper" | "teal" | "ink";
 
 /** One piece of artwork. Text fields accept *emphasis* (drawn in the accent). */
 export interface Spec {
   format: Format;
   layout: Layout;
-  /** Default per layout: paper for tip/list/announcement, teal for quote/title/mark. */
+  /** Default per layout: paper for tip/list/announcement, teal for quote/title/collection/mark. */
   theme?: Theme;
   /** Small uppercase line above the headline, after a pollen bar. */
   eyebrow?: string;
@@ -16,14 +16,18 @@ export interface Spec {
   title?: string;
   /** Paragraphs (blank line between them); the quotation for `quote`. */
   body?: string;
-  /** Numbered points for `list` (1–6). */
+  /** Numbered points for `list` (1–6); short check-marked labels for `collection` (≤ 3). */
   items?: string[];
   /** Number of the first item (carousel slides continue the count). */
   start?: number;
   /** Who said it, for `quote`. */
   attribution?: string;
-  /** Call to action, drawn as a pill, for `announcement`. */
+  /** Call to action, drawn as a pill, for `announcement` and `collection`. */
   cta?: string;
+  /** `collection`: the count on the pollen sticker, number then unit ("48 đề"). */
+  badge?: string;
+  /** `collection`: the word printed on the top exam sheet (the subject, "Tin học"). */
+  sheet?: string;
   /** Bottom-left line. Defaults to a swipe hint on carousel slides. */
   footer?: string;
   /** Set by expandSpec on carousel slides. */
