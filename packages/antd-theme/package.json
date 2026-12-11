@@ -1,0 +1,43 @@
+{
+  "name": "@thichhoc-org/antd-theme",
+  "version": "0.3.0",
+  "description": "thichhoc look for apps built on Ant Design 6: ConfigProvider themes (light, dark, compact) generated from the tokens.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "antd": ">=6.0.0"
+  },
+  "devDependencies": {
+    "@thichhoc-org/tokens": "workspace:*",
+    "antd": "6.7.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thichhoc-org/design.git",
+    "directory": "packages/antd-theme"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

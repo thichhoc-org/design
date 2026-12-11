@@ -17,6 +17,7 @@ below and use it.
 |---|---|---|
 | Colours (light + dark), type scale, space, radius, shadows, motion, breakpoints | `@thichhoc-org/tokens` (`tokens.css`, `theme.css` for Tailwind 4, JS/TS) | `README.md` |
 | React components (button, form, dialog, table, toast, app shell… 80+) | `@thichhoc-org/ui` | `docs/components/<name>.md` |
+| An app built on Ant Design 6 (antd): theme for `ConfigProvider`, light and dark | `@thichhoc-org/antd-theme` (`antdTheme({ scheme })`) | `docs/antd.md` |
 | A plain HTML page, blog post or landing page without React | `@thichhoc-org/css` (`th-*` classes) | `README.md` "In a plain HTML page" |
 | Flutter theme and widgets (same names as the React ones) | `thichhoc_ui` (git dependency, `ThTheme.light()/dark()`) | `docs/components/<name>.md` |
 | Logo, lockup, favicon, iOS/Android icons, OG fallback card, fonts | `@thichhoc-org/brand` | `docs/brand.md` |

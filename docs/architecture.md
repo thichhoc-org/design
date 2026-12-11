@@ -45,6 +45,30 @@ variables without Tailwind.
 Sizes are emitted in `rem` (16 px = 1 rem) so the user's browser text size
 still applies.
 
+## Ant Design: a theme, not a second component library
+
+Apps that would rather build on Ant Design 6 than on `@thichhoc-org/ui` (admin
+screens heavy on tables, forms, trees and uploads) get
+`@thichhoc-org/antd-theme`. It is generated from `tokens.json` like every
+other output and holds no design value of its own.
+
+- **Literal values, not CSS variables.** antd derives hover, active and tint
+  shades with colour maths, which a `var()` cannot feed. The theme writes the
+  token values out per scheme, as `tokens.g.dart` does, and so never touches
+  the app's own CSS variables.
+- **Pinned after antd's algorithms.** antd's dark algorithm recomputes seed
+  colours for a dark page; the token dark colours are already tuned, so a
+  last algorithm step puts them back. The step is built once per theme: antd
+  caches a theme by its functions.
+- **Tested against antd, not only the tokens.** The tests fail when antd
+  renames a token the theme sets, when antd's final tokens drift from the
+  thichhoc values, or when text antd draws falls below AA.
+
+Semi Design was tried first and set aside: its components bake the theme in
+through SCSS at build time, which needs a webpack plugin (Next 16 builds with
+Turbopack) or a prebuilt copy of every Semi stylesheet, and its theme
+variables clash with the app's.
+
 ## Flutter
 
 `tokens.g.dart` imports only `package:flutter/widgets.dart`, so it holds values
