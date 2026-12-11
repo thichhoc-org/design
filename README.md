@@ -28,6 +28,7 @@ into code every app can install, so no app has to copy a hex value by hand.
 |---|---|---|---|
 | `packages/tokens` | `@thichhoc-org/tokens` | Colours (light + dark), type scale, space, radius, elevation, motion, breakpoints, artwork formats. Generates every other platform's tokens. | everything |
 | `packages/ui` | `@thichhoc-org/ui` | React 19 components on Tailwind 4 + Base UI, with Storybook | Next.js apps |
+| `packages/antd-theme` | `@thichhoc-org/antd-theme` | `<ConfigProvider>` themes (light, dark, compact) for apps built on Ant Design 6, generated from the tokens ([docs/antd.md](docs/antd.md)) | Next.js apps on antd |
 | `packages/css` | `@thichhoc-org/css` | One stylesheet with base rules and `th-*` component classes, no build step | standalone HTML, blog posts, emails-in-browser |
 | `packages/brand` | `@thichhoc-org/brand` | The daisy logo as code: SVG marks, lockups, favicons, iOS/Android icons, OG card, email lockups; the project lockup "<project> \| [daisy] thichhoc.com" (CLI `thichhoc-brand`); the registered company facts (`COMPANY`) | apps, sites, social, documents, email |
 | `packages/social` | `@thichhoc-org/social` | Templates for feed posts, stories, reels/TikTok, covers and OG images, rendered to PNG | marketing |
