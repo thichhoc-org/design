@@ -502,3 +502,18 @@ body {
   box-shadow: 0 0 0 calc(var(--w)) color-mix(in srgb, var(--scrim) 45%, transparent);
   outline: calc(var(--s) * 0.5) dashed var(--danger);
 }
+
+/* ---------- spotlight: a link preview centred in the canvas's middle square ----------
+   Facebook shows a shared link small in comments and Messenger by cutting the
+   middle square out of the 1200 × 630 image: logo, eyebrow, title and pill all
+   stay inside it, centred; a daisy at each side fills the wide canvas and is
+   what the square loses. */
+.layout-spotlight .safe { align-items: center; text-align: center; }
+.layout-spotlight .top { justify-content: center; }
+.layout-spotlight .content { align-items: center; width: calc(var(--h) * 0.9); }
+.layout-spotlight .eyebrow { justify-content: center; }
+.layout-spotlight .eyebrow::before { display: none; }
+.layout-spotlight .title { font-size: calc(var(--t-display) * var(--k) * 0.92 * var(--fit)); }
+.layout-spotlight .cta { margin-top: calc(var(--s) * 7); }
+.layout-spotlight.shape-landscape .bg-daisy { width: calc(var(--h) * 1.25); bottom: auto; top: calc(var(--h) * -0.1); right: calc(var(--h) * -0.72); }
+.layout-spotlight.shape-landscape .bg-daisy--left { right: auto; left: calc(var(--h) * -0.72); top: calc(var(--h) * -0.15); }

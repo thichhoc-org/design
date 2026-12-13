@@ -17,6 +17,7 @@ const sample = (layout) =>
     announcement: { title: "Bài viết mới", cta: "thichhoc.com/blog" },
     collection: { title: "Đề thi *Toán* 9", items: ["Có đáp án"], badge: "48 đề", sheet: "Toán" },
     mark: {},
+    spotlight: { title: "Đề thi có đáp án", cta: "dethi.thichhoc.com" },
   })[layout];
 
 test("one template set per tokens.format entry, all eight of them", () => {
@@ -28,7 +29,7 @@ test("every format × layout × theme builds a document at the canvas's exact si
   for (const format of FORMATS) {
     const f = tokens.format[format];
     for (const layout of LAYOUTS) {
-      if (layout === "collection" && format !== "og") continue;
+      if ((layout === "collection" || layout === "spotlight") && format !== "og") continue;
       for (const theme of THEMES) {
         const html = buildHtml(validateSpec({ format, layout, theme, ...sample(layout) }));
         assert.match(html, new RegExp(`--w:${f.width}px;--h:${f.height}px;`));
@@ -111,6 +112,14 @@ test("every theme's text passes contrast on its background", () => {
   assert.ok(contrast(tokens.brand.petal, tokens.brand[teal.slice(6)]) >= 4.5, "teal chip text");
   assert.ok(contrast(tokens.color.light.ink, tokens.color.light.pollen) >= 4.5, "the count on pollen");
   assert.ok(contrast(tokens.color.light.accent, tokens.color.light["paper-card"]) >= 4.5, "the sheet's kicker");
+});
+
+test("spotlight: only og, title needed, centred with a daisy at each side", () => {
+  const html = buildHtml(validateSpec({ format: "og", layout: "spotlight", title: "Đề thi", cta: "dethi.thichhoc.com" }));
+  assert.match(html, /layout-spotlight/);
+  assert.match(html, /bg-daisy--left/);
+  assert.throws(() => validateSpec({ format: "post-square", layout: "spotlight", title: "a" }), /"og" format only/);
+  assert.throws(() => validateSpec({ format: "og", layout: "spotlight" }), /needs "title"/);
 });
 
 test("collection: the count splits into number and unit; only og, at most three chips", () => {
