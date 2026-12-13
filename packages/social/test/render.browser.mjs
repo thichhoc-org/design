@@ -19,6 +19,7 @@ const COPY = {
   announcement: { eyebrow: "Bài viết mới", title: "Lực hấp dẫn: vì sao Mặt Trăng không rơi?", body: "Những thí nghiệm bạn tự chạy ngay trên trang.", cta: "thichhoc.com/blog" },
   collection: { eyebrow: "Đề chính thức · HSG cấp tỉnh · Lớp 9", title: "Đề thi học sinh giỏi *Ngữ văn* 9 tỉnh Nghệ An năm học 2024–2025", items: ["Có đáp án", "Hướng dẫn chấm", "Word, PDF"], badge: "1250 đề", sheet: "Ngữ văn" },
   mark: { title: "Học tập để vươn mình cùng dân tộc" },
+  spotlight: { eyebrow: "Đề thi Tin học trẻ", title: "Đề thi Tin học trẻ toàn quốc năm 2019 – Bảng B1 (THCS), lập trình Pascal/C/C++ và *Scratch*", cta: "dethi.thichhoc.com" },
 };
 
 let r;
@@ -27,7 +28,7 @@ after(() => r?.close());
 
 for (const format of FORMATS) {
   for (const layout of LAYOUTS) {
-    if (layout === "collection" && format !== "og") continue;
+    if ((layout === "collection" || layout === "spotlight") && format !== "og") continue;
     // A one-line tagline is the most the avatar circle holds under the daisy.
     const copy = format === "avatar" && layout === "mark" ? { title: "Toán" } : COPY[layout];
     test(`${format} × ${layout}`, async () => {

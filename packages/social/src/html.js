@@ -107,6 +107,7 @@ function content(spec) {
       );
     }
     case "announcement":
+    case "spotlight":
       return (
         eyebrow(spec) +
         `<h1 class="title" data-safe>${rich(spec.title)}</h1>` +
@@ -202,7 +203,9 @@ export function buildHtml(spec, { fontBase = "/fonts/", safeOverlay = false } = 
   // The background daisy: the logo's own flower, faded (never the outline motif).
   const bgDaisyEl = (cls = "") =>
     `<div class="bg-daisy${cls}" aria-hidden="true">${daisySvg(1000, { idSuffix: `bg${cls ? "-l" : ""}` })}</div>`;
-  const bgDaisy = spec.layout !== "mark" ? bgDaisyEl() : shape === "landscape" ? bgDaisyEl() + bgDaisyEl(" bg-daisy--left") : "";
+  // The mark and the spotlight on a landscape canvas: a daisy at each side, cropped away in a square.
+  const twoDaisies = (spec.layout === "mark" || spec.layout === "spotlight") && shape === "landscape";
+  const bgDaisy = twoDaisies ? bgDaisyEl() + bgDaisyEl(" bg-daisy--left") : spec.layout !== "mark" ? bgDaisyEl() : "";
   const header =
     spec.layout === "mark"
       ? ""

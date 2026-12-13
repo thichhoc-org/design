@@ -41,6 +41,7 @@ rectangle dashed (and the crop circle for the avatar):
 | `announcement` | `eyebrow`, `title`, `body`, `cta` | A new post, an event, a release |
 | `collection` | `eyebrow`, `title`, `items` (0–3 chips), `badge` ("48 đề"), `sheet`, `cta` | Link preview (`og` only) of a set of exams or documents: text left, a stack of exam sheets right with the count on a pollen sticker; teal by default |
 | `mark` | `title` (optional tagline) | The brand itself: avatar, page cover |
+| `spotlight` | `eyebrow`, `title`, `cta` | Link preview (`og` only) laid out inside the canvas's middle square: Facebook cuts that square out when it shows a link small (comments, Messenger), so logo, title and pill all survive; a daisy at each side |
 
 Themes: `paper` (light UI palette), `teal` (the logo's tile colour, petal type)
 and `ink` (the dark UI palette). Every text colour of every theme is

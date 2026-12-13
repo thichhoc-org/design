@@ -1,7 +1,7 @@
 /* Types for @thichhoc-org/social. */
 
 export type Format = "og" | "post-square" | "post-portrait" | "story" | "reel" | "fb-cover" | "avatar" | "yt-thumb";
-export type Layout = "tip" | "quote" | "title" | "list" | "announcement" | "collection" | "mark";
+export type Layout = "tip" | "quote" | "title" | "list" | "announcement" | "collection" | "mark" | "spotlight";
 export type Theme = "paper" | "teal" | "ink";
 
 /** One piece of artwork. Text fields accept *emphasis* (drawn in the accent). */
