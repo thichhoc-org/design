@@ -15,6 +15,7 @@ others, so it lives here and is consumed as versioned packages.
 | `brand` | The daisy logo (thichhoc-v2 `web/src/lib/brand.ts`) |
 | `color.light` | The "Màu giao diện" palette of thichhoc.com/branding (thichhoc-v2 `web/src/styles/tokens.css`), with four values deepened slightly so every pair in `contrast.pairs` passes AA |
 | `color.dark` | Derived from light for this repo; same hue family, AA-checked |
+| `color.level-1` … `level-7` (+ `-soft`) | Difficulty ladder for exams and exercises: the order of the Codeforces rating colours (grey, green, cyan, blue, violet, orange, red), each darkened until it passes AA as text on its tint and on cards. Step 3 reuses the accent values so the brand teal sits on the ladder. It is a rank, not a status: green and red here do not mean correct or error, so always pair the colour with the step number or a meter |
 | `font` | The brand guide: Bricolage Grotesque (display), Be Vietnam Pro (body); JetBrains Mono for code |
 | `text`, `radius` | The sizes the company site already uses, made into a named scale |
 | `size.control-*`, `hit` | thichhoc-class `metrics.json` (44 px minimum touch target) |
@@ -43,6 +44,30 @@ variables without Tailwind.
 
 Sizes are emitted in `rem` (16 px = 1 rem) so the user's browser text size
 still applies.
+
+## Ant Design: a theme, not a second component library
+
+Apps that would rather build on Ant Design 6 than on `@thichhoc-org/ui` (admin
+screens heavy on tables, forms, trees and uploads) get
+`@thichhoc-org/antd-theme`. It is generated from `tokens.json` like every
+other output and holds no design value of its own.
+
+- **Literal values, not CSS variables.** antd derives hover, active and tint
+  shades with colour maths, which a `var()` cannot feed. The theme writes the
+  token values out per scheme, as `tokens.g.dart` does, and so never touches
+  the app's own CSS variables.
+- **Pinned after antd's algorithms.** antd's dark algorithm recomputes seed
+  colours for a dark page; the token dark colours are already tuned, so a
+  last algorithm step puts them back. The step is built once per theme: antd
+  caches a theme by its functions.
+- **Tested against antd, not only the tokens.** The tests fail when antd
+  renames a token the theme sets, when antd's final tokens drift from the
+  thichhoc values, or when text antd draws falls below AA.
+
+Semi Design was tried first and set aside: its components bake the theme in
+through SCSS at build time, which needs a webpack plugin (Next 16 builds with
+Turbopack) or a prebuilt copy of every Semi stylesheet, and its theme
+variables clash with the app's.
 
 ## Flutter
 

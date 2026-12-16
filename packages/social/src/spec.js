@@ -9,7 +9,7 @@
 import { tokens } from "@thichhoc-org/tokens";
 
 export const FORMATS = Object.keys(tokens.format);
-export const LAYOUTS = ["tip", "quote", "title", "list", "announcement", "mark", "lesson"];
+export const LAYOUTS = ["tip", "quote", "title", "list", "announcement", "collection", "mark", "spotlight", "lesson"];
 export const THEMES = ["paper", "teal", "ink"];
 
 const FIELDS = {
@@ -22,6 +22,8 @@ const FIELDS = {
   items: "array",
   attribution: "string",
   cta: "string",
+  badge: "string",
+  sheet: "string",
   footer: "string",
   slide: "object",
   start: "number",
@@ -59,7 +61,7 @@ function fenRanks(fen) {
 export { fenRanks };
 
 /** Defaults that depend on the layout: the theme each one is designed in first. */
-const DEFAULT_THEME = { tip: "paper", quote: "teal", title: "teal", list: "paper", announcement: "paper", mark: "teal", lesson: "paper" };
+const DEFAULT_THEME = { tip: "paper", quote: "teal", title: "teal", list: "paper", announcement: "paper", collection: "teal", mark: "teal", spotlight: "paper", lesson: "paper" };
 
 export class SpecError extends Error {}
 
@@ -95,6 +97,20 @@ export function validateSpec(spec, where = "spec") {
       if (!spec.items?.length) err(`layout "list" needs a non-empty "items"`);
       if (spec.items.length > 6) err(`"items" holds at most 6 entries — split it into slides`);
       if (!spec.items.every((i) => typeof i === "string" && i.trim())) err(`every entry of "items" must be text`);
+      break;
+    case "collection":
+      need("title");
+      // The sheets stand beside the text: there is room for them only on a link preview.
+      if (spec.format !== "og") err(`layout "collection" is drawn on the "og" format only`);
+      if (spec.items && spec.items.length > 3) err(`"items" holds at most 3 short labels for "collection"`);
+      if (spec.items && !spec.items.every((i) => typeof i === "string" && i.trim())) err(`every entry of "items" must be text`);
+      if (spec.badge !== undefined && !/^\s*\S{1,5}(\s+\S.{0,9})?\s*$/.test(spec.badge)) err(`"badge" is a short count, e.g. "48 đề"`);
+      break;
+    case "spotlight":
+      need("title");
+      // Centred inside the canvas's middle square, which Facebook keeps when it shows a link small
+      // (comments, Messenger): a link preview layout.
+      if (spec.format !== "og") err(`layout "spotlight" is drawn on the "og" format only`);
       break;
     case "mark":
       break;

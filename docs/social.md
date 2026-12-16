@@ -3,7 +3,7 @@
 Templates for the images thichhoc publishes on Facebook, Instagram, TikTok,
 YouTube and as link previews. Each template is an HTML page built only from
 `@thichhoc-org/tokens` (colours, type scale, space) and `@thichhoc-org/brand` (the
-lockup, the daisy, the motif, the fonts), rendered to PNG at the exact pixel
+lockup, the daisy, the fonts), rendered to PNG at the exact pixel
 size by Playwright's Chromium. Artwork therefore uses the same palette, type and
 logo as the apps, and a change to a token reaches the next render.
 
@@ -39,7 +39,9 @@ rectangle dashed (and the crop circle for the avatar):
 | `title` | `eyebrow`, `title`, `body` | Covers: reel/TikTok cover, YouTube thumbnail, the first slide of a carousel |
 | `list` | `eyebrow`, `title`, `items` (1–6), `start` | Numbered steps; with one item per slide, a carousel |
 | `announcement` | `eyebrow`, `title`, `body`, `cta` | A new post, an event, a release |
+| `collection` | `eyebrow`, `title`, `items` (0–3 chips), `badge` ("48 đề"), `sheet`, `cta` | Link preview (`og` only) of a set of exams or documents: text left, a stack of exam sheets right with the count on a pollen sticker; teal by default |
 | `mark` | `title` (optional tagline) | The brand itself: avatar, page cover |
+| `spotlight` | `eyebrow`, `title`, `cta` | Link preview (`og` only) laid out inside the canvas's middle square: Facebook cuts that square out when it shows a link small (comments, Messenger), so logo, title and pill all survive; a daisy at each side |
 | `lesson` | `eyebrow`, `start` (big numeral), `title`, one of `formula` / `code` / `board`, `body` | One point of a lesson carousel: a worked formula, a code listing, a chess position |
 
 ### Lesson blocks: formulas, code, chess
@@ -58,6 +60,9 @@ rectangle dashed (and the crop circle for the avatar):
   `marked` washes them red (a king in check, a hanging piece), `arrows`
   (`["a1a8"]`, at most 4) draws orange arrows; `flip` shows Black's side.
   Coordinates sit inside the edge squares in the other square's colour.
+  A board slide **without `body`** (a puzzle, a position to study) draws the
+  board at the full text width on portrait and tall canvases, so it reads in a
+  feed; with `body` it stays at 62 % of the canvas to leave room for the text.
 
 Themes: `paper` (light UI palette), `teal` (the logo's tile colour, petal type)
 and `ink` (the dark UI palette). Every text colour of every theme is
@@ -73,8 +78,11 @@ such as `Mặt Trăng` on one line. Long text is shrunk step by step (down to
 
 - The lockup sits **top-left**, inside the safe zone, at about a quarter of the
   canvas width — light lockup on paper, dark lockup on teal and ink.
-- The daisy *motif* (outline only, never the logo) is large, quiet and cropped
-  by the canvas edge, in a tint one step from the background.
+- The background daisy is the **logo's own flower** (`daisySvg`: white petals,
+  teal shadow, gold centre), faded to 25 % on paper, 28 % on teal and 12 % on ink,
+  large and cropped by the canvas edge. The outline motif (`motifSvg`) is **not
+  used on social artwork**: a colourless outline daisy reads as a different
+  mark.
 - Pollen yellow is decoration only: the bar before the eyebrow, the quotation
   mark, the emphasis underline on teal. Never a text colour.
 - No raw colours or sizes in `styles.css`: token variables times unitless

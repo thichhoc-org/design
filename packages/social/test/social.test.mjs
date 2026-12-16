@@ -15,7 +15,9 @@ const sample = (layout) =>
     title: { title: "Ôn cách quãng" },
     list: { title: "Ba bước", items: ["Một", "Hai", "Ba"] },
     announcement: { title: "Bài viết mới", cta: "thichhoc.com/blog" },
+    collection: { title: "Đề thi *Toán* 9", items: ["Có đáp án"], badge: "48 đề", sheet: "Toán" },
     mark: {},
+    spotlight: { title: "Đề thi có đáp án", cta: "dethi.thichhoc.com" },
     lesson: { title: "Căn bậc hai", start: 2, formula: "$\\sqrt{A^2} = |A|$" },
   })[layout];
 
@@ -28,6 +30,7 @@ test("every format × layout × theme builds a document at the canvas's exact si
   for (const format of FORMATS) {
     const f = tokens.format[format];
     for (const layout of LAYOUTS) {
+      if ((layout === "collection" || layout === "spotlight") && format !== "og") continue;
       for (const theme of THEMES) {
         const html = buildHtml(validateSpec({ format, layout, theme, ...sample(layout) }));
         assert.match(html, new RegExp(`--w:${f.width}px;--h:${f.height}px;`));
@@ -126,6 +129,29 @@ test("every theme's text passes contrast on its background", () => {
     const cta = contrast(value(vars["cta-fg"]), value(vars["cta-bg"]));
     assert.ok(cta >= 4.5, `${theme}: CTA text is ${cta.toFixed(2)}:1`);
   }
+  // collection: chip text on the chip, the count on its pollen sticker, the sheet's words on paper.
+  const teal = css.match(/\.theme-teal \{ --chip-line[^}]*--chip-bg: var\(--([\w-]+)\)/)[1];
+  assert.ok(contrast(tokens.brand.petal, tokens.brand[teal.slice(6)]) >= 4.5, "teal chip text");
+  assert.ok(contrast(tokens.color.light.ink, tokens.color.light.pollen) >= 4.5, "the count on pollen");
+  assert.ok(contrast(tokens.color.light.accent, tokens.color.light["paper-card"]) >= 4.5, "the sheet's kicker");
+});
+
+test("spotlight: only og, title needed, centred with a daisy at each side", () => {
+  const html = buildHtml(validateSpec({ format: "og", layout: "spotlight", title: "Đề thi", cta: "dethi.thichhoc.com" }));
+  assert.match(html, /layout-spotlight/);
+  assert.match(html, /bg-daisy--left/);
+  assert.throws(() => validateSpec({ format: "post-square", layout: "spotlight", title: "a" }), /"og" format only/);
+  assert.throws(() => validateSpec({ format: "og", layout: "spotlight" }), /needs "title"/);
+});
+
+test("collection: the count splits into number and unit; only og, at most three chips", () => {
+  const html = buildHtml(validateSpec({ format: "og", layout: "collection", title: "a", badge: "1250 đề", sheet: "Tin học", items: ["Có đáp án"] }));
+  assert.match(html, /badge badge--long"><span class="badge-num" data-safe>1250<\/span><span class="badge-unit" data-safe>đề<\/span>/);
+  assert.match(html, /class="sheet-title" data-safe>Tin học</);
+  assert.match(html, /<ul class="chips"><li data-safe><svg class="tick"/);
+  assert.throws(() => validateSpec({ format: "post-square", layout: "collection", title: "a" }), /"og" format only/);
+  assert.throws(() => validateSpec({ format: "og", layout: "collection", title: "a", items: ["1", "2", "3", "4"] }), /at most 3/);
+  assert.throws(() => validateSpec({ format: "og", layout: "collection", title: "a", badge: "một câu rất dài không phải con số" }), /badge/);
 });
 
 test("spec validation names the problem", () => {

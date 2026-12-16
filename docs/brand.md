@@ -122,6 +122,8 @@ for exactly this: the daisy as a *restrained ornament*.
   the background (e.g. `rule` on `paper`, `accent` on `leaf`).
 - Never as a stand-in for the logo, never with the gold centre or the teal
   tile, never next to the logo at a similar size.
+- **Not on social artwork.** There the background is the logo's own daisy,
+  faded (see [social.md](social.md)), never this outline.
 
 ## Colour
 
