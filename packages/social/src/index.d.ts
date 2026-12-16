@@ -1,6 +1,8 @@
 /* Types for @thichhoc-org/social. */
 
 export type Format = "og" | "post-square" | "post-portrait" | "story" | "reel" | "fb-cover" | "avatar" | "yt-thumb";
+export type PieceSet = "cburnett" | "anarcandy" | "horsey" | "california" | "fresca" | "cooke" | "chessnut" | "totoy" | "papercut";
+export const PIECE_SETS: PieceSet[];
 export type Layout = "tip" | "quote" | "title" | "list" | "announcement" | "collection" | "mark" | "spotlight" | "lesson";
 export type Theme = "paper" | "teal" | "ink";
 
@@ -35,6 +37,8 @@ export interface Spec {
   arrows?: string[];
   /** `lesson`: show `board` from Black's side. */
   flip?: boolean;
+  /** `lesson`: chess piece set for `board` (default "cburnett", the standard look). See PIECE_SETS. */
+  pieces?: PieceSet;
   /** Who said it, for `quote`. */
   attribution?: string;
   /** Call to action, drawn as a pill, for `announcement` and `collection`. */

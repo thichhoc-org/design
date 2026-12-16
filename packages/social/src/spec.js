@@ -36,10 +36,14 @@ const FIELDS = {
   marked: "array",
   arrows: "array",
   flip: "boolean",
+  pieces: "string",
 };
 
 /** Fields only the lesson layout draws. */
-const LESSON_FIELDS = ["formula", "code", "board", "highlight", "marked", "arrows", "flip"];
+const LESSON_FIELDS = ["formula", "code", "board", "highlight", "marked", "arrows", "flip", "pieces"];
+
+/** Chess piece sets under src/pieces/ (each folder has its LICENSE.md). */
+export const PIECE_SETS = ["cburnett", "anarcandy", "horsey", "california", "fresca", "cooke", "chessnut", "totoy", "papercut"];
 
 /** A FEN position's placement field: 8 ranks of pieces and empty counts. */
 function fenRanks(fen) {
@@ -132,6 +136,10 @@ export function validateSpec(spec, where = "spec") {
         if (spec.arrows.length > 4) err(`"arrows" holds at most 4 moves`);
       }
       if (spec.flip !== undefined && spec.board === undefined) err(`"flip" needs "board"`);
+      if (spec.pieces !== undefined) {
+        if (spec.board === undefined) err(`"pieces" needs "board"`);
+        if (!PIECE_SETS.includes(spec.pieces)) err(`"pieces" must be one of ${PIECE_SETS.join(", ")}`);
+      }
       break;
     }
   }

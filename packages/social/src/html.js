@@ -102,21 +102,34 @@ function eyebrow(spec) {
   return spec.eyebrow ? `<p class="eyebrow" data-safe>${esc(spec.eyebrow)}</p>` : "";
 }
 
-/* Chess pieces: the standard Cburnett set (pieces/cburnett, BSD — see its
-   LICENSE.md), inlined as SVG so every machine draws the same pieces; never
-   Unicode glyphs, whose shapes depend on the fonts installed. Ranks run
+/* Chess pieces: SVG sets under pieces/<set>/ (each with its LICENSE.md),
+   inlined so every machine draws the same pieces; never Unicode glyphs, whose
+   shapes depend on the fonts installed. `cburnett` is the standard look and
+   the default; `pieces` picks another set (PIECE_SETS in spec.js). Ids inside
+   a piece's SVG are prefixed so 32 inlined copies never clash. Ranks run
    top-down from White's side unless flipped. */
-const PIECES = Object.fromEntries(
-  ["K", "Q", "R", "B", "N", "P"].flatMap((p) =>
-    [["w", p], ["b", p.toLowerCase()]].map(([side, fen]) => [
-      fen,
-      read(join(HERE, "pieces", "cburnett", `${side}${p}.svg`))
-        .replace(/<\?xml[^>]*>\s*/, "")
-        .replace(/\sstyle="[^"]*"/, "")
-        .replace("<svg ", `<svg aria-hidden="true" `),
-    ]),
-  ),
-);
+const pieceCache = new Map();
+function pieceSet(name = "cburnett") {
+  if (pieceCache.has(name)) return pieceCache.get(name);
+  const set = Object.fromEntries(
+    ["K", "Q", "R", "B", "N", "P"].flatMap((p) =>
+      [["w", p], ["b", p.toLowerCase()]].map(([side, fen]) => {
+        const pre = `pc-${name}-${side}${p}-`;
+        const svg = read(join(HERE, "pieces", name, `${side}${p}.svg`))
+          .replace(/<\?xml[^>]*>\s*/, "")
+          .replace(/<!--[\s\S]*?-->/g, "")
+          .replace(/\sstyle="[^"]*"/, "")
+          .replace(/\bid="([^"]+)"/g, (_, id) => `id="${pre}${id}"`)
+          .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${pre}${id})`)
+          .replace(/href="#([^"]+)"/g, (_, id) => `href="#${pre}${id}"`)
+          .replace("<svg ", `<svg aria-hidden="true" `);
+        return [fen, svg];
+      }),
+    ),
+  );
+  pieceCache.set(name, set);
+  return set;
+}
 /* The board follows the chess.com conventions people already read:
    - highlight: a translucent yellow over the square (the move just played, the piece in play);
    - marked: a translucent red (the square to notice: a king in check, a hanging piece);
@@ -124,6 +137,7 @@ const PIECES = Object.fromEntries(
    - coordinates inside the edge squares, in the colour of the other square. */
 function board(spec) {
   const grid = fenRanks(spec.board);
+  const PIECES = pieceSet(spec.pieces);
   const hl = new Set(spec.highlight ?? []);
   const mk = new Set(spec.marked ?? []);
   const view = (sq) => {
