@@ -4,7 +4,7 @@
 
    The page is served from a private origin through request
    interception: the document from memory, the fonts from
-   @thichhoc-org/brand/fonts, and every other request aborted — a
+   @thichhoc-org/brand/fonts (and KaTeX's, for math), and every other request aborted — a
    template can never pull something off the network, so two machines
    draw the same thing.
 
@@ -20,7 +20,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tokens } from "@thichhoc-org/tokens";
-import { FONTS_DIR, buildHtml } from "./html.js";
+import { FONTS_DIR, KATEX_DIR, buildHtml } from "./html.js";
 
 const ORIGIN = "https://social.thichhoc.local";
 const FIT_MIN = 0.6;
@@ -119,7 +119,10 @@ export async function openRenderer() {
   }
   let browser;
   try {
-    browser = await chromium.launch({ args: ["--font-render-hinting=none", "--disable-lcd-text"] });
+    // THICHHOC_CHROMIUM: a Chromium/Chrome already on the machine (a container
+    // with /usr/bin/chromium, CI with Chrome) instead of Playwright's download.
+    const executablePath = process.env.THICHHOC_CHROMIUM || undefined;
+    browser = await chromium.launch({ executablePath, args: ["--font-render-hinting=none", "--disable-lcd-text"] });
   } catch (e) {
     if (/Executable doesn't exist|install/i.test(String(e.message))) {
       throw new Error("Chromium for Playwright is missing — run `pnpm --filter @thichhoc-org/social exec playwright install chromium`");
@@ -146,6 +149,8 @@ export async function openRenderer() {
         if (url.pathname === "/") return route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: html });
         const m = url.pathname.match(/^\/fonts\/([\w.-]+\.ttf)$/);
         if (m) return route.fulfill({ status: 200, contentType: "font/ttf", body: readFileSync(join(FONTS_DIR, m[1])) });
+        const k = url.pathname.match(/^\/katex\/(KaTeX_[\w-]+\.(woff2|woff|ttf))$/);
+        if (k) return route.fulfill({ status: 200, contentType: `font/${k[2]}`, body: readFileSync(join(KATEX_DIR, "fonts", k[1])) });
         return route.abort();
       });
       await page.goto(`${ORIGIN}/`, { waitUntil: "load" });

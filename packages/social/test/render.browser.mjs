@@ -20,6 +20,7 @@ const COPY = {
   collection: { eyebrow: "Đề chính thức · HSG cấp tỉnh · Lớp 9", title: "Đề thi học sinh giỏi *Ngữ văn* 9 tỉnh Nghệ An năm học 2024–2025", items: ["Có đáp án", "Hướng dẫn chấm", "Word, PDF"], badge: "1250 đề", sheet: "Ngữ văn" },
   mark: { title: "Học tập để vươn mình cùng dân tộc" },
   spotlight: { eyebrow: "Đề thi Tin học trẻ", title: "Đề thi Tin học trẻ toàn quốc năm 2019 – Bảng B1 (THCS), lập trình Pascal/C/C++ và *Scratch*", cta: "dethi.thichhoc.com" },
+  lesson: { eyebrow: "Câu đố cờ mỗi ngày", title: "Trắng chiếu hết trong 3 nước", board: "6k1/1b1qbppp/3p4/3Pp2Q/4P3/4P3/1r1N2PP/5RK1 w - - 1 1", highlight: ["b4", "b2"] },
 };
 
 let r;
@@ -29,6 +30,8 @@ after(() => r?.close());
 for (const format of FORMATS) {
   for (const layout of LAYOUTS) {
     if ((layout === "collection" || layout === "spotlight") && format !== "og") continue;
+    // A lesson slide (formula, code, board) is carousel/story/reel artwork: no room for it on a cover, thumbnail or avatar.
+    if (layout === "lesson" && !["post-square", "post-portrait", "story", "reel"].includes(format)) continue;
     // A one-line tagline is the most the avatar circle holds under the daisy.
     const copy = format === "avatar" && layout === "mark" ? { title: "Toán" } : COPY[layout];
     test(`${format} × ${layout}`, async () => {

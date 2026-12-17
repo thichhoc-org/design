@@ -1,14 +1,17 @@
 /* Types for @thichhoc-org/social. */
 
 export type Format = "og" | "post-square" | "post-portrait" | "story" | "reel" | "fb-cover" | "avatar" | "yt-thumb";
-export type Layout = "tip" | "quote" | "title" | "list" | "announcement" | "collection" | "mark" | "spotlight";
+export type PieceSet = "cburnett" | "anarcandy" | "horsey" | "california" | "fresca" | "cooke" | "chessnut" | "totoy" | "papercut";
+export const PIECE_SETS: PieceSet[];
+export type Layout = "tip" | "quote" | "title" | "list" | "announcement" | "collection" | "mark" | "spotlight" | "lesson";
 export type Theme = "paper" | "teal" | "ink";
 
-/** One piece of artwork. Text fields accept *emphasis* (drawn in the accent). */
+/** One piece of artwork. Text fields accept *emphasis* (drawn in the accent) and
+ *  $TeX$ / $$TeX$$ math, set by KaTeX through @thichhoc-org/markdown. */
 export interface Spec {
   format: Format;
   layout: Layout;
-  /** Default per layout: paper for tip/list/announcement, teal for quote/title/collection/mark. */
+  /** Default per layout: paper for tip/list/announcement/spotlight/lesson, teal for quote/title/collection/mark. */
   theme?: Theme;
   /** Small uppercase line above the headline, after a pollen bar. */
   eyebrow?: string;
@@ -18,8 +21,24 @@ export interface Spec {
   body?: string;
   /** Numbered points for `list` (1–6); short check-marked labels for `collection` (≤ 3). */
   items?: string[];
-  /** Number of the first item (carousel slides continue the count). */
+  /** Number of the first item (carousel slides continue the count); the big numeral of a `lesson` slide. */
   start?: number;
+  /** `lesson`: lines of a worked formula, each mixing text and $TeX$ (≤ 6 lines). */
+  formula?: string;
+  /** `lesson`: a code listing in the mono face (≤ 12 lines). */
+  code?: string;
+  /** `lesson`: a chess position as FEN, drawn as a board. */
+  board?: string;
+  /** `lesson`: squares washed yellow, as chess.com shows the move just played, e.g. ["e2", "e4"]. */
+  highlight?: string[];
+  /** `lesson`: squares washed red, as chess.com marks a square to notice (a king in check). */
+  marked?: string[];
+  /** `lesson`: orange arrows for moves, e.g. ["a1a8"] (at most 4). */
+  arrows?: string[];
+  /** `lesson`: show `board` from Black's side. */
+  flip?: boolean;
+  /** `lesson`: chess piece set for `board` (default "cburnett", the standard look). See PIECE_SETS. */
+  pieces?: PieceSet;
   /** Who said it, for `quote`. */
   attribution?: string;
   /** Call to action, drawn as a pill, for `announcement` and `collection`. */
@@ -55,7 +74,9 @@ export function expandSpec(spec: unknown, where?: string): Slide[];
 export function parseSpec(text: string, filename?: string): Promise<Record<string, unknown>>;
 
 /** The self-contained HTML document for one slide. */
-export function buildHtml(spec: Slide, options?: { fontBase?: string; safeOverlay?: boolean }): string;
+export function buildHtml(spec: Slide, options?: { fontBase?: string; katexBase?: string; safeOverlay?: boolean }): string;
+/** Whether a slide has math, and so carries KaTeX's stylesheet. */
+export function hasMath(spec: Slide): boolean;
 export function shapeOf(size: { width: number; height: number }): "landscape" | "square" | "portrait" | "tall";
 export function scaleOf(size: { width: number; height: number }): number;
 
