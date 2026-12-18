@@ -10,7 +10,7 @@ import { tokens } from "@thichhoc-org/tokens";
 
 export const FORMATS = Object.keys(tokens.format);
 export const LAYOUTS = ["tip", "quote", "title", "list", "announcement", "collection", "mark", "spotlight", "lesson"];
-export const THEMES = ["paper", "teal", "ink"];
+export const THEMES = ["paper", "teal", "ink", "notebook"];
 
 const FIELDS = {
   format: "string",
