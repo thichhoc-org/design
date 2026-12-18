@@ -4,7 +4,7 @@ export type Format = "og" | "post-square" | "post-portrait" | "story" | "reel" |
 export type PieceSet = "cburnett" | "anarcandy" | "horsey" | "california" | "fresca" | "cooke" | "chessnut" | "totoy" | "papercut";
 export const PIECE_SETS: PieceSet[];
 export type Layout = "tip" | "quote" | "title" | "list" | "announcement" | "collection" | "mark" | "spotlight" | "lesson";
-export type Theme = "paper" | "teal" | "ink";
+export type Theme = "paper" | "teal" | "ink" | "notebook";
 
 /** One piece of artwork. Text fields accept *emphasis* (drawn in the accent) and
  *  $TeX$ / $$TeX$$ math, set by KaTeX through @thichhoc-org/markdown. */

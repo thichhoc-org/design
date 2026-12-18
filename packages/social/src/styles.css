@@ -68,6 +68,39 @@ body {
   --cta-bg: var(--brand-petal);
   --cta-fg: var(--accent);
 }
+/* notebook: a white page ruled in ô ly, the squared paper of a Vietnamese
+   school notebook (a large square of four small ones), and every word in Be
+   Vietnam Pro, headings included. The colours are paper's on white. */
+.theme-notebook {
+  --block: var(--paper);
+  --bg: var(--paper-card);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --fg-faint: var(--ink-faint);
+  --eyebrow: var(--accent);
+  --em: var(--accent);
+  --bg-daisy-opacity: 0.22;
+  --rule-c: var(--rule);
+  --num: var(--accent);
+  --cta-bg: var(--accent);
+  --cta-fg: var(--on-accent);
+  --face-display: var(--face-body);
+}
+.canvas.theme-notebook {
+  --cell: calc(min(var(--w), var(--h)) / 15);
+  --cell-minor: calc(var(--cell) / 4);
+  --line-major: calc(var(--cell) / 36);
+  --line-minor: calc(var(--cell) / 72);
+  --ink-major: color-mix(in srgb, var(--accent) 24%, transparent);
+  --ink-minor: color-mix(in srgb, var(--accent) 11%, transparent);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--ink-major) var(--line-major), transparent var(--line-major)),
+    linear-gradient(to bottom, var(--ink-major) var(--line-major), transparent var(--line-major)),
+    linear-gradient(to right, var(--ink-minor) var(--line-minor), transparent var(--line-minor)),
+    linear-gradient(to bottom, var(--ink-minor) var(--line-minor), transparent var(--line-minor));
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell), var(--cell-minor) var(--cell-minor), var(--cell-minor) var(--cell-minor);
+}
 .theme-ink {
   --block: var(--paper-card);
   --bg: var(--paper);
@@ -425,7 +458,7 @@ body {
 .chips em { font-style: normal; color: var(--em); }
 .tick { width: 1.05em; height: 1.05em; flex: none; color: var(--tick); }
 .theme-teal { --chip-line: color-mix(in srgb, var(--brand-petal) 45%, transparent); --chip-bg: var(--brand-shadow); --tick: var(--pollen); }
-.theme-paper, .theme-ink { --chip-line: var(--rule); --chip-bg: var(--paper-card); --tick: var(--accent); }
+.theme-paper, .theme-ink, .theme-notebook { --chip-line: var(--rule); --chip-bg: var(--paper-card); --tick: var(--accent); }
 
 .sheets {
   position: absolute;

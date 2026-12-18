@@ -316,7 +316,7 @@ export function buildHtml(spec, { fontBase = "/fonts/", katexBase = fontBase.rep
   const shape = shapeOf(f);
   const k = scaleOf(f);
   const [st, sr, sb, sl] = f.safe;
-  const dark = spec.theme !== "paper";
+  const dark = spec.theme === "teal" || spec.theme === "ink";
   const vars =
     `--w:${f.width}px;--h:${f.height}px;--k:${Math.round(k * 1000) / 1000};` +
     `--safe-t:${st}px;--safe-r:${sr}px;--safe-b:${sb}px;--safe-l:${sl}px`;

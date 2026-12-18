@@ -64,12 +64,16 @@ rectangle dashed (and the crop circle for the avatar):
   board at the full text width on portrait and tall canvases, so it reads in a
   feed; with `body` it stays at 62 % of the canvas to leave room for the text.
 
-Themes: `paper` (light UI palette), `teal` (the logo's tile colour, petal type)
-and `ink` (the dark UI palette). Every text colour of every theme is
+Themes: `paper` (light UI palette), `teal` (the logo's tile colour, petal type),
+`ink` (the dark UI palette) and `notebook`: a white page ruled in *ô ly*, the
+squared paper of a Vietnamese school notebook (a large square of four small
+ones, in faint accent lines), with paper's colours and **every word in Be
+Vietnam Pro**, headings included (example `meme-vo-o-ly`). The Thích Học page
+(Facebook, Instagram) posts in `notebook` only. Every text colour of every theme is
 contrast-checked in the tests, and every word on a canvas is WCAG *large text*
 (the renderer refuses anything smaller), so 3:1 is the floor everywhere.
 
-Text accepts `*emphasis*`, drawn in the accent (paper, ink) or underlined in
+Text accepts `*emphasis*`, drawn in the accent (paper, ink, notebook) or underlined in
 pollen yellow (teal). Use a non-breaking space (` ` in JSON) to keep a name
 such as `Mặt Trăng` on one line. Long text is shrunk step by step (down to
 60 %) until it fits; text that still does not fit is an error, never a crop.
@@ -77,9 +81,9 @@ such as `Mặt Trăng` on one line. Long text is shrunk step by step (down to
 ### Brand rules the templates apply
 
 - The lockup sits **top-left**, inside the safe zone, at about a quarter of the
-  canvas width — light lockup on paper, dark lockup on teal and ink.
+  canvas width — light lockup on paper and notebook, dark lockup on teal and ink.
 - The background daisy is the **logo's own flower** (`daisySvg`: white petals,
-  teal shadow, gold centre), faded to 25 % on paper, 28 % on teal and 12 % on ink,
+  teal shadow, gold centre), faded to 25 % on paper, 22 % on notebook, 28 % on teal and 12 % on ink,
   large and cropped by the canvas edge. The outline motif (`motifSvg`) is **not
   used on social artwork**: a colourless outline daisy reads as a different
   mark.
